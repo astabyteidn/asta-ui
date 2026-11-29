@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useInView } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const QR_SECS = 300;
@@ -50,9 +51,12 @@ function Finder({ x, y }: { x: number; y: number }) {
   );
 }
 
-/** A tiny, deterministic QR-looking matrix with the three finder squares. */
-function MiniQr() {
-  const N = 17;
+const N = 17;
+let qrCells: ReactNode[] | null = null;
+
+/** The matrix never changes: build its cells once, not on every countdown tick. */
+function qr() {
+  if (qrCells) return qrCells;
   const cells: ReactNode[] = [];
   const finder = (x: number, y: number) => {
     for (const [fx, fy] of [[0, 0], [N - 7, 0], [0, N - 7]]) {
@@ -65,9 +69,15 @@ function MiniQr() {
       if (finder(x, y)) continue;
       if (((x * 7 + y * 13 + x * y * 3) % 5) < 2) cells.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />);
     }
+  qrCells = cells;
+  return cells;
+}
+
+/** A tiny, deterministic QR-looking matrix with the three finder squares. */
+function MiniQr() {
   return (
     <svg viewBox={`0 0 ${N} ${N}`} className="h-full w-full text-ink" fill="currentColor" shapeRendering="crispEdges" aria-hidden>
-      {cells}
+      {qr()}
       <Finder x={0} y={0} />
       <Finder x={N - 7} y={0} />
       <Finder x={0} y={N - 7} />
@@ -80,9 +90,12 @@ export default function PayMethods() {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
   const [secs, setSecs] = useState(QR_SECS);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
 
+  // Both clocks rest while off screen or in a hidden tab.
   useEffect(() => {
-    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!auto || !visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
       setI((v) => {
         const n = (v + 1) % METHODS.length;
@@ -91,13 +104,13 @@ export default function PayMethods() {
       });
     }, 2600);
     return () => clearInterval(id);
-  }, [auto]);
+  }, [auto, visible]);
 
   useEffect(() => {
-    if (i !== 3) return;
+    if (i !== 3 || !visible) return;
     const id = setInterval(() => setSecs((s) => (s > 0 ? s - 1 : QR_SECS)), 1000);
     return () => clearInterval(id);
-  }, [i]);
+  }, [i, visible]);
 
   const pick = (n: number) => {
     setAuto(false);
@@ -145,7 +158,7 @@ export default function PayMethods() {
   ];
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-6 px-6 pb-6 pt-12" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full flex-col items-center justify-center gap-6 px-6 pb-6 pt-12" style={{ containerType: "size" }}>
       <div
         role="radiogroup"
         aria-label="Payment method"

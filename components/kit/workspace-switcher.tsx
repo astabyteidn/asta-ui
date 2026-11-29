@@ -36,7 +36,7 @@ export interface WorkspaceSwitcherProps {
 function Logo({ ws, size }: { ws: Workspace; size: "sm" | "md" }) {
   const box = size === "sm" ? "h-6 w-6 rounded-[6px] text-[11.5px]" : "h-8 w-8 rounded-[8px] text-[13px]";
   if (ws.logo) return <img src={ws.logo} alt="" width={32} height={32} loading="lazy" className={cx(box, "shrink-0 object-cover")} />;
-  return <span className={cx(box, "grid shrink-0 place-items-center bg-brand font-semibold text-white")}>{ws.name.slice(0, 1).toUpperCase()}</span>;
+  return <span className={cx(box, "grid shrink-0 place-items-center bg-brand font-semibold text-on-brand")}>{ws.name.slice(0, 1).toUpperCase()}</span>;
 }
 
 const Check = () => (

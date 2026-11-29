@@ -57,7 +57,7 @@ export default function Demo() {
               One package, zero config, typed components and tokens.
             </p>
             <div style={at(3)} className="demo-013-in mt-5 flex flex-wrap items-center gap-2">
-              <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13.5px] font-medium text-white transition-transform duration-300 hover:-translate-y-px active:scale-[.97]">
+              <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13.5px] font-medium text-on-brand transition-transform duration-300 hover:-translate-y-px active:scale-[.97]">
                 Read the quick start
               </a>
               <button type="button" onClick={() => setCopied(true)} className={`inline-flex h-9 items-center gap-2 rounded-lg bg-paper px-3 font-mono text-[12.5px] text-ink transition-colors hover:bg-paper-2 ${RING}`}>

@@ -79,7 +79,7 @@ function Tile({ o, on, big }: { o?: RichOption; on?: boolean; big?: boolean }) {
         "flex shrink-0 items-center justify-center rounded-[9px] text-[12px] font-semibold tracking-[-0.01em] transition-colors duration-300 [&_svg]:h-[17px] [&_svg]:w-[17px]",
         big ? "h-9 w-9" : "h-8 w-8",
         on
-          ? "bg-brand text-white shadow-[0_6px_14px_-6px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]"
+          ? "bg-brand text-on-brand shadow-[0_6px_14px_-6px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]"
           : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]",
       )}
     >
@@ -229,7 +229,7 @@ export function RichSelect({ options = ROLES, value, defaultValue, onChange, lab
         >
           <span aria-hidden className="pointer-events-none absolute inset-x-1.5 top-1.5 rounded-[9px] bg-paper-2" style={glide(active)} />
           <span aria-hidden className="pointer-events-none absolute right-4 top-1.5 z-10 flex items-center" style={glide(picked)}>
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-white shadow-[0_4px_10px_-4px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-on-brand shadow-[0_4px_10px_-4px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]">
               <svg key={current} viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="16" style={{ animation: `aui043-draw .5s ${EASE} .15s both` }}>
                 <path d="m4 8.5 2.6 2.5L12 5.5" />
               </svg>

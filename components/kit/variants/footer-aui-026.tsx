@@ -56,7 +56,7 @@ const CSS = `
 function Mark() {
   return (
     <span className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.03em] text-paper">
-      <span aria-hidden className="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-white shadow-[0_8px_24px_-6px_color-mix(in_srgb,var(--color-brand)_70%,transparent)]">
+      <span aria-hidden className="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-on-brand shadow-[0_8px_24px_-6px_color-mix(in_srgb,var(--color-brand)_70%,transparent)]">
         <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
           <path d="M8 2.5 13.5 13h-11L8 2.5Z" />
         </svg>

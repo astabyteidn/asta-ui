@@ -102,10 +102,10 @@ export function ArrowButton({ children, className, ...rest }: Btn) {
           EASE,
         )}
       />
-      <span className={cx("relative transition-[transform,color] duration-500 group-hover/mb:translate-x-1 group-hover/mb:text-white group-focus-visible/mb:text-white", EASE)}>
+      <span className={cx("relative transition-[transform,color] duration-500 group-hover/mb:translate-x-1 group-hover/mb:text-on-brand group-focus-visible/mb:text-on-brand", EASE)}>
         {children}
       </span>
-      <span className="relative ml-2 grid h-8 w-8 place-items-center overflow-hidden text-white">
+      <span className="relative ml-2 grid h-8 w-8 place-items-center overflow-hidden text-on-brand">
         <ArrowIcon className={cx("col-start-1 row-start-1 transition-transform duration-500 group-hover/mb:translate-x-6", EASE)} />
         <ArrowIcon className={cx("col-start-1 row-start-1 -translate-x-6 transition-transform duration-500 group-hover/mb:translate-x-0", EASE)} />
       </span>
@@ -122,7 +122,7 @@ export function ShineButton({ children, className, ...rest }: Btn) {
       {...rest}
       onPointerEnter={() => setK((v) => v + 1)}
       onFocus={() => setK((v) => v + 1)}
-      className={cx(BASE, "kit-motion overflow-hidden bg-brand text-white", LIFT, className)}
+      className={cx(BASE, "kit-motion overflow-hidden bg-brand text-on-brand", LIFT, className)}
     >
       <Styles />
       <span
@@ -209,7 +209,7 @@ export function CopyButton({ value, children = "Copy", className, ...rest }: Btn
           <path d="M10.5 5V3.8A1.8 1.8 0 0 0 8.7 2H3.8A1.8 1.8 0 0 0 2 3.8v4.9a1.8 1.8 0 0 0 1.8 1.8H5" />
         </svg>
         {done && (
-          <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 h-4 w-4 text-[#30a46c]" style={{ animation: "kit-pop .45s cubic-bezier(.16,1,.3,1) both" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 h-4 w-4 text-brand" style={{ animation: "kit-pop .45s cubic-bezier(.16,1,.3,1) both" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M3.5 8.5l3 3 6-7" />
           </svg>
         )}
@@ -263,8 +263,8 @@ export function ConfirmButton({
       className={cx(
         BASE,
         "kit-motion overflow-hidden",
-        stage === "idle" && cx("bg-paper text-[#e5484d]", RING),
-        stage === "ask" && cx("bg-[#e5484d] text-white", LIFT),
+        stage === "idle" && cx("bg-paper text-ink", RING),
+        stage === "ask" && cx("bg-ink text-paper", LIFT),
         stage === "done" && cx("bg-paper-2 text-ink-2"),
         className,
       )}
@@ -273,7 +273,7 @@ export function ConfirmButton({
       {stage === "ask" && (
         <span
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-white/60"
+          className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-paper/60"
           style={{ animation: `kit-confirm ${timeout}ms linear both` }}
         />
       )}

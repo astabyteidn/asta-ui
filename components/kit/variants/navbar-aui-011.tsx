@@ -215,15 +215,15 @@ function Panel({ menu }: { menu: CenteredNavbarMenu }) {
           href={menu.cta.href}
           style={at(6)}
           className={cx(
-            "aui-011-t group/t relative flex min-h-[176px] flex-col justify-end overflow-hidden rounded-[6px] bg-brand p-4 text-white transition-opacity duration-300 group-has-[a:hover]/m:opacity-75 hover:!opacity-100",
+            "aui-011-t group/t relative flex min-h-[176px] flex-col justify-end overflow-hidden rounded-[6px] bg-brand p-4 text-on-brand transition-opacity duration-300 group-has-[a:hover]/m:opacity-75 hover:!opacity-100",
             FOCUS,
           )}
         >
-          <span aria-hidden className={cx("absolute -right-6 -top-4 text-white/25 transition-transform duration-700 group-hover/t:-translate-y-1 group-hover/t:rotate-6", TW_EASE)}>
+          <span aria-hidden className={cx("absolute -right-6 -top-4 text-on-brand/25 transition-transform duration-700 group-hover/t:-translate-y-1 group-hover/t:rotate-6", TW_EASE)}>
             <Glyph name="vase" className="h-28 w-28" />
           </span>
           <span className="relative block text-[15px] font-medium leading-tight tracking-[-0.02em]">{menu.cta.title}</span>
-          <span className="relative mt-1 block text-[12.5px] text-white/75">{menu.cta.description}</span>
+          <span className="relative mt-1 block text-[12.5px] text-on-brand/75">{menu.cta.description}</span>
           <span className="relative mt-3 flex items-center gap-1 text-[13px] font-medium">
             {menu.cta.label}
             <Chevron className={cx("transition-transform duration-300 group-hover/t:translate-x-0.5", TW_EASE)} />

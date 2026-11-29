@@ -10,15 +10,18 @@ export default function SnapGrid() {
   const [dragging, setDragging] = useState(false);
   const area = useRef<HTMLDivElement>(null);
   const off = useRef({ x: 0, y: 0 });
+  // The area's box, measured once per drag, so pointermove never reads layout.
+  const box = useRef<DOMRect | null>(null);
 
   const down = (e: React.PointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId);
+    box.current = area.current!.getBoundingClientRect();
     off.current = { x: e.clientX - pos.x, y: e.clientY - pos.y };
     setDragging(true);
   };
   const move = (e: React.PointerEvent) => {
     if (!dragging) return;
-    const r = area.current!.getBoundingClientRect();
+    const r = (box.current ??= area.current!.getBoundingClientRect());
     setPos({
       x: Math.max(0, Math.min(r.width - CELL, e.clientX - off.current.x)),
       y: Math.max(0, Math.min(r.height - CELL, e.clientY - off.current.y)),
@@ -27,7 +30,7 @@ export default function SnapGrid() {
   const up = () => {
     if (!dragging) return;
     setDragging(false);
-    const r = area.current!.getBoundingClientRect();
+    const r = (box.current ??= area.current!.getBoundingClientRect());
     const maxX = Math.floor(r.width / CELL) - 1;
     const maxY = Math.floor(r.height / CELL) - 1;
     setPos((p) => ({
@@ -46,7 +49,7 @@ export default function SnapGrid() {
         ref={area}
         className="relative h-[176px] w-[264px] border border-line"
         style={{
-          backgroundImage: "linear-gradient(rgba(233,233,228,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(233,233,228,.08) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(color-mix(in srgb, var(--color-ink) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 8%, transparent) 1px, transparent 1px)",
           backgroundSize: `${CELL}px ${CELL}px`,
           backgroundPosition: "-1px -1px",
           backgroundColor: "transparent",
@@ -63,8 +66,8 @@ export default function SnapGrid() {
           onPointerMove={move}
           onPointerUp={up}
           onPointerCancel={up}
-          className={`absolute grid cursor-grab place-items-center bg-signal text-paper [touch-action:none] active:cursor-grabbing ${dragging ? "scale-110 shadow-[0_10px_30px_color-mix(in_srgb,var(--color-signal)_25%,transparent)]" : "transition-[left,top,transform] duration-500 ease-[cubic-bezier(.5,1.8,.4,.8)]"}`}
-          style={{ left: pos.x, top: pos.y, width: CELL, height: CELL }}
+          className={`absolute left-0 top-0 grid cursor-grab place-items-center bg-signal text-paper [touch-action:none] active:cursor-grabbing ${dragging ? "scale-110 shadow-[0_10px_30px_color-mix(in_srgb,var(--color-signal)_25%,transparent)]" : "transition-transform duration-500 ease-[cubic-bezier(.5,1.8,.4,.8)]"}`}
+          style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, width: CELL, height: CELL }}
         >
           <span className="font-mono text-[11px] uppercase tracking-[0.08em]">AB</span>
         </div>

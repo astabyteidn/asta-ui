@@ -64,7 +64,7 @@ export default function ButtonDemo() {
           <Button variant="soft" kbd="⌘K">
             Search
           </Button>
-          <Button variant="outline" iconOnly aria-label="Like" aria-pressed={liked} onClick={() => setLiked((v) => !v)} className={liked ? "text-[#e5484d]" : ""}>
+          <Button variant="outline" iconOnly aria-label="Like" aria-pressed={liked} onClick={() => setLiked((v) => !v)} className={liked ? "text-ink" : ""}>
             <Heart />
           </Button>
         </Row>

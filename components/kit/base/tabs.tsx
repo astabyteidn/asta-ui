@@ -98,7 +98,7 @@ export function Tabs({ tabs, value, defaultValue, onChange, variant = "underline
           >
             {t.label}
             {t.count !== undefined && (
-              <span className="rounded-[5px] bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] px-1.5 text-[11px] leading-[18px] tabular-nums text-mute transition-colors duration-300 group-data-[active]/tab:bg-brand group-data-[active]/tab:text-white">
+              <span className="rounded-[5px] bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] px-1.5 text-[11px] leading-[18px] tabular-nums text-mute transition-colors duration-300 group-data-[active]/tab:bg-brand group-data-[active]/tab:text-on-brand">
                 {t.count}
               </span>
             )}

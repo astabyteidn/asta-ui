@@ -30,7 +30,7 @@ export default function Demo() {
               Plan the quarter in one line, link every bar to real work.
             </p>
             <div style={at(3)} className="demo-009-in mt-6 flex gap-2">
-              <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13.5px] font-medium text-white transition-transform duration-300 hover:-translate-y-px active:scale-[.97]">
+              <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13.5px] font-medium text-on-brand transition-transform duration-300 hover:-translate-y-px active:scale-[.97]">
                 Start free
               </a>
               <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-9 items-center rounded-lg px-4 text-[13.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-colors hover:bg-paper-2">

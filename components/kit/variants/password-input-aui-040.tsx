@@ -138,7 +138,7 @@ export function ChecklistPassword({
             <span className="truncate text-[11.5px] text-mute">{r.label}</span>
             <span className="sr-only">{passed[i] ? ", done" : ", not yet"}</span>
             {passed[i] && (
-              <span aria-hidden className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-brand text-white" style={{ animation: `aui040-tick .4s ${EASE} both` }}>
+              <span aria-hidden className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `aui040-tick .4s ${EASE} both` }}>
                 <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m3.5 8.5 3 3 6-7" />
                 </svg>

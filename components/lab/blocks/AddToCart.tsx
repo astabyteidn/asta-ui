@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -32,11 +33,12 @@ export default function AddToCart({
 }: AddToCartProps = {}) {
   const [count, setCount] = useState(0);
   const [pressed, setPressed] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [held, takeOverDemo] = useTakeOver(8000);
   const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const from = useRef<HTMLDivElement>(null);
   const cart = useRef<HTMLDivElement>(null);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const badge = useRef<HTMLSpanElement>(null);
 
@@ -112,31 +114,32 @@ export default function AddToCart({
 
   const add = () => fly(() => setCount((c) => c + 1));
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
+  const takeOver = takeOverDemo;
 
   // Demo loop: press, fly, add one more, reset.
   useEffect(() => {
     if (paused) return;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires, so the loop doesn't pile up ids.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let alive = true;
-    const run = () => {
-      t.push(setTimeout(() => setPressed(true), 1100));
-      t.push(
-        setTimeout(() => {
-          setPressed(false);
-          if (alive) add();
-        }, 1280),
-      );
-      t.push(setTimeout(() => alive && add(), 3200));
-      t.push(setTimeout(() => setCount(0), 5600));
-      t.push(setTimeout(() => alive && run(), 6400));
+    const later = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, ms);
+      t.add(id);
     };
-    t.push(setTimeout(() => alive && setCount(0), 0));
+    const run = () => {
+      later(1100, () => setPressed(true));
+      later(1280, () => {
+        setPressed(false);
+        add();
+      });
+      later(3200, add);
+      later(5600, () => setCount(0));
+      later(6400, run);
+    };
+    later(0, () => setCount(0));
     run();
     return () => {
       alive = false;
@@ -175,7 +178,7 @@ export default function AddToCart({
       <div className="flex h-full w-full items-center justify-center px-5 pt-10">
         <div className="flex w-full max-w-[460px] items-center gap-[5cqw]">
           {/* Product tile */}
-          <div className={`relative shrink-0 overflow-hidden rounded-[12px] bg-[#f4f4f4] ${RING}`} style={{ width: "min(38cqw, 62cqh)", aspectRatio: "1" }}>
+          <div className={`relative shrink-0 overflow-hidden rounded-[12px] bg-paper-2 ${RING}`} style={{ width: "min(38cqw, 62cqh)", aspectRatio: "1" }}>
             {/* Photo: Unsplash (free licence), self-hosted. */}
             <img src={image} alt={imageAlt} width={480} height={480} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 h-full w-full object-cover grayscale" />
             <span className="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-black/45">Nº 04</span>

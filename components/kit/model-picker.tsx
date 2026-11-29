@@ -337,7 +337,7 @@ export function ModelPicker({
                       <span className={cx("min-w-0 flex-1", m.disabled && "opacity-55")}>
                         <span className="flex items-center gap-1.5">
                           <span className={cx("truncate text-[13.5px] font-medium", on ? "text-ink" : "text-ink-2")}>{m.label}</span>
-                          {m.isNew && <span className="shrink-0 rounded-[5px] bg-brand px-1.5 text-[10px] font-semibold leading-[16px] text-white">New</span>}
+                          {m.isNew && <span className="shrink-0 rounded-[5px] bg-brand px-1.5 text-[10px] font-semibold leading-[16px] text-on-brand">New</span>}
                         </span>
                         <span className="mt-0.5 block truncate text-[12px] text-mute">{m.disabled ? (m.disabledReason ?? "Not available") : m.hint}</span>
                       </span>

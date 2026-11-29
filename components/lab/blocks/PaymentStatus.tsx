@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const OK = "var(--color-brand)";
@@ -17,44 +18,70 @@ export default function PaymentStatus() {
   const [phase, setPhase] = useState<Phase>("processing");
   const [fading, setFading] = useState(false);
   const spinner = useRef<SVGGElement>(null);
-  const spinning = useRef(true);
+  const root = useRef<HTMLButtonElement>(null);
+  const visible = useInView(root);
+  const spin = phase === "processing";
+  const phaseNow = useRef(phase);
+  const angle = useRef({ a: 0, v: 0 });
   useEffect(() => {
-    spinning.current = phase === "processing";
+    phaseNow.current = phase;
   }, [phase]);
 
-  // The arc spins while processing, then glides to rest at 12 o'clock instead of snapping back.
+  // The arc spins while processing, then glides to rest at 12 o'clock instead of snapping back. The loop only runs
+  // while it is spinning or gliding, and stops once it is at rest (or off screen).
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const s = angle.current;
+    const write = () => spinner.current?.setAttribute("transform", `rotate(${(s.a % 360).toFixed(2)} 50 50)`);
+    if (still) {
+      s.a = 0;
+      write();
+      return;
+    }
+    if (!visible || (!spin && s.a === 0)) return;
     let raf = 0;
-    let a = 0;
-    let v = 0;
     let last = performance.now();
     const step = (now: number) => {
       const dt = Math.min(64, now - last) / 1000;
       last = now;
-      if (still) a = 0;
-      else if (spinning.current) {
-        v += (400 - v) * (1 - Math.exp(-dt / 0.25));
-        a += v * dt;
+      if (spin) {
+        s.v += (400 - s.v) * (1 - Math.exp(-dt / 0.25));
+        s.a += s.v * dt;
       } else {
-        const rest = Math.ceil(a / 360) * 360;
-        a += (rest - a) * (1 - Math.exp(-dt / 0.18));
-        v = 0;
-        if (rest - a < 0.05) a = 0;
+        const rest = Math.ceil(s.a / 360) * 360;
+        s.a += (rest - s.a) * (1 - Math.exp(-dt / 0.18));
+        s.v = 0;
+        if (rest - s.a < 0.05) {
+          // At rest: park at 0 and stop.
+          s.a = 0;
+          write();
+          return;
+        }
       }
-      spinner.current?.setAttribute("transform", `rotate(${(a % 360).toFixed(2)} 50 50)`);
+      write();
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [spin, visible]);
 
+  // The story on a timer. Off screen it stops, and picks up again from the start when it is back.
   useEffect(() => {
+    if (!visible) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const end: Phase = run % 3 === 2 ? "declined" : "paid";
+    const resume = !still && phaseNow.current !== "processing";
     const t = still
       ? [setTimeout(() => setPhase(end), 0)]
       : [
+          ...(resume
+            ? [
+                setTimeout(() => {
+                  setFading(false);
+                  setPhase("processing");
+                }, 0),
+              ]
+            : []),
           setTimeout(() => setPhase("verifying"), 1600),
           setTimeout(() => setPhase(end), 3200),
           setTimeout(() => setFading(true), 6000),
@@ -65,7 +92,7 @@ export default function PaymentStatus() {
           }, 6400),
         ];
     return () => t.forEach(clearTimeout);
-  }, [run]);
+  }, [run, visible]);
 
   const done = phase === "paid" || phase === "declined";
   const color = phase === "paid" ? OK : phase === "declined" ? BAD : "var(--color-ink)";
@@ -80,6 +107,7 @@ export default function PaymentStatus() {
   return (
     <button
       type="button"
+      ref={root}
       onClick={replay}
       aria-label={`Payment ${WORD[phase]}. Click to replay`}
       className="lab-ps flex h-full w-full cursor-pointer items-center justify-center px-6 pb-6 pt-12 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50"

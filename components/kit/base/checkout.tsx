@@ -395,7 +395,7 @@ export function Checkout({
       <div className="min-w-0">
         {state === "done" ? (
           <div className="flex h-full min-h-[420px] flex-col items-start justify-center" role="status" style={{ animation: `kit-co-up .5s ${CURVE}` }}>
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-brand text-white" style={{ animation: `kit-co-pop .55s ${CURVE} .1s both` }}>
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `kit-co-pop .55s ${CURVE} .1s both` }}>
               <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="m3.5 8.5 3 3 6-7" />
               </svg>

@@ -12,13 +12,24 @@ export default function GravityPills() {
   useEffect(() => {
     const cv = ref.current!;
     const css = getComputedStyle(cv);
-    const SIG = css.getPropertyValue("--color-signal").trim() || "#c5f82a";
-    const ON = css.getPropertyValue("--color-on-signal").trim() || "#0a0b0a";
+    const SIG = css.getPropertyValue("--color-signal").trim() || css.color;
+    const ON = css.getPropertyValue("--color-on-signal").trim() || css.getPropertyValue("--color-paper").trim() || "transparent";
+    const INK = css.getPropertyValue("--color-ink").trim() || css.color;
+    const DISC = css.getPropertyValue("--color-paper-2").trim() || "transparent";
+    const LINE = css.getPropertyValue("--color-line").trim() || css.color;
     const ctx = cv.getContext("2d")!;
     let w = 0;
     let h = 0;
     let dpr = 1;
     let raf = 0;
+    let seen = true;
+    // Rest check: every 30 frames, how far each disc got since the last check. A settled pile only trembles
+    // in place (well under a pixel), so under 0.5px means asleep.
+    let frame = 0;
+    let snap: number[] = [];
+    let asleep = false;
+    // Reduced motion: the discs land at once instead of falling. Dragging still follows the pointer.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let bodies: Body[] = [];
     let grab: { b: Body; ox: number; oy: number; px: number; py: number } | null = null;
 
@@ -42,6 +53,9 @@ export default function GravityPills() {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       if (!bodies.length) reset();
+      // Resizing clears the canvas: paint the current frame again, then keep simulating if needed.
+      paint();
+      kick();
     };
 
     const step = () => {
@@ -106,8 +120,17 @@ export default function GravityPills() {
       }
     };
 
-    const draw = () => {
-      step();
+    /** True once no disc has moved half a pixel over the last 30 frames. */
+    const rested = () => {
+      if (++frame % 30) return asleep;
+      let moved = snap.length === bodies.length * 2 ? 0 : Infinity;
+      for (let i = 0; i < bodies.length && moved < 0.5; i++) moved = Math.max(moved, Math.abs(bodies[i].x - snap[2 * i]), Math.abs(bodies[i].y - snap[2 * i + 1]));
+      snap = bodies.flatMap((b) => [b.x, b.y]);
+      asleep = moved < 0.5;
+      return asleep;
+    };
+
+    const paint = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.textAlign = "center";
@@ -115,27 +138,56 @@ export default function GravityPills() {
       for (const b of bodies) {
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = b.hot ? SIG : grab?.b === b ? "#e9e9e4" : "#141513";
+        ctx.fillStyle = b.hot ? SIG : grab?.b === b ? INK : DISC;
         ctx.fill();
-        ctx.strokeStyle = b.hot ? SIG : "rgba(233,233,228,.22)";
+        ctx.strokeStyle = b.hot ? SIG : LINE;
         ctx.stroke();
-        ctx.fillStyle = b.hot || grab?.b === b ? ON : "#e9e9e4";
+        ctx.fillStyle = b.hot || grab?.b === b ? ON : INK;
         ctx.font = `500 ${Math.round(b.r * 0.42)}px ui-sans-serif, system-ui`;
         ctx.fillText(b.word, b.x, b.y + 1);
       }
-      raf = requestAnimationFrame(draw);
     };
 
-    const pos = (e: PointerEvent) => {
-      const r = cv.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    /** Runs the physics without drawing until the pile is at rest (reduced motion). */
+    const settle = () => {
+      for (let n = 0; n < 1200; n++) {
+        step();
+        if (rested()) break;
+      }
+      asleep = true;
     };
+
+    const draw = () => {
+      raf = 0;
+      if (still && !grab) {
+        settle();
+        paint();
+        return;
+      }
+      step();
+      paint();
+      // Sleep once the pile is at rest and no disc is held. A grab, a throw or a reset wakes it.
+      if (grab || !rested()) wake();
+    };
+    const wake = () => {
+      if (!raf && seen && !document.hidden) raf = requestAnimationFrame(draw);
+    };
+    const kick = () => {
+      frame = 0;
+      snap = [];
+      asleep = false;
+      wake();
+    };
+
+    // offsetX/Y are relative to the canvas (also while captured), so there is no layout read per event.
+    const pos = (e: PointerEvent) => ({ x: e.offsetX, y: e.offsetY });
     const down = (e: PointerEvent) => {
       const p = pos(e);
       const b = [...bodies].reverse().find((b) => Math.hypot(b.x - p.x, b.y - p.y) < b.r);
       if (!b) return;
       cv.setPointerCapture(e.pointerId);
       grab = { b, ox: b.x - p.x, oy: b.y - p.y, px: p.x, py: p.y };
+      kick();
     };
     const move = (e: PointerEvent) => {
       if (!grab) return;
@@ -149,13 +201,27 @@ export default function GravityPills() {
     };
     const up = () => {
       grab = null;
+      kick();
     };
-    const dbl = () => reset();
+    const dbl = () => {
+      reset();
+      kick();
+    };
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      wake();
+    };
 
     size();
     const ro = new ResizeObserver(size);
     ro.observe(cv);
-    raf = requestAnimationFrame(draw);
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      sync();
+    });
+    io.observe(cv);
+    document.addEventListener("visibilitychange", sync);
     cv.addEventListener("pointerdown", down);
     cv.addEventListener("pointermove", move);
     cv.addEventListener("pointerup", up);
@@ -164,6 +230,8 @@ export default function GravityPills() {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       cv.removeEventListener("pointerdown", down);
       cv.removeEventListener("pointermove", move);
       cv.removeEventListener("pointerup", up);

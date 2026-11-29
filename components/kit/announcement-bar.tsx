@@ -49,8 +49,8 @@ const readFlag = (key?: string) => {
 };
 
 const SURFACE: Record<AnnouncementBarVariant, { bar: string; badge: string; link: string; close: string }> = {
-  ink: { bar: "bg-ink text-paper", badge: "bg-brand text-white", link: "text-paper", close: "text-paper/60 hover:text-paper hover:bg-paper/10" },
-  brand: { bar: "bg-brand text-white", badge: "bg-white/15 text-white", link: "text-white", close: "text-white/70 hover:text-white hover:bg-white/10" },
+  ink: { bar: "bg-ink text-paper", badge: "bg-brand text-on-brand", link: "text-paper", close: "text-paper/60 hover:text-paper hover:bg-paper/10" },
+  brand: { bar: "bg-brand text-on-brand", badge: "bg-on-brand/15 text-on-brand", link: "text-on-brand", close: "text-on-brand/70 hover:text-on-brand hover:bg-on-brand/10" },
   subtle: { bar: "bg-paper-2 text-ink", badge: "bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-brand", link: "text-brand", close: "text-mute hover:text-ink hover:bg-paper" },
 };
 

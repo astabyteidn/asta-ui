@@ -155,6 +155,8 @@ export default function SiteNav() {
   const openRef = useRef<string | null>(null);
   const focusPanel = useRef(false);
   const pill = useRef<HTMLSpanElement>(null);
+  // When hover last opened a menu. A click right after it must not toggle the menu shut again.
+  const hoverAt = useRef(0);
   const shown = open ?? last;
   const order = ITEMS.map((i) => i.key);
 
@@ -193,8 +195,12 @@ export default function SiteNav() {
   const keyEl = (k: string | null) => (k ? root.current?.querySelector(`[data-nav-key="${k}"]`) : null);
   const enter = (k: string) => {
     clearTimeout(timer.current);
-    if (openRef.current === null) timer.current = setTimeout(() => show(k), 70);
-    else show(k);
+    const go = () => {
+      hoverAt.current = performance.now();
+      show(k);
+    };
+    if (openRef.current === null) timer.current = setTimeout(go, 70);
+    else go();
   };
   const leave = () => {
     clearTimeout(timer.current);
@@ -271,7 +277,7 @@ export default function SiteNav() {
         @media (prefers-reduced-motion: reduce) { .ui-nav-panel, .ui-nav-panel * { animation: none !important; transition-duration: 0s !important; } }
       `}</style>
       {/* perf-ok: the pill's width snaps to each trigger; only its transform and opacity are animated */}
-      <span ref={pill} aria-hidden className={`pointer-events-none absolute left-0 top-0 h-8 rounded-md bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] opacity-0 transition-[transform,opacity,width] duration-250 ${EASE}`} />
+      <span ref={pill} aria-hidden className={`pointer-events-none absolute left-0 top-0 h-8 rounded-md bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] opacity-0 transition-[transform,opacity] duration-250 ${EASE}`} />
       {ITEMS.map((it) => {
         const on = current === it.key;
         const cls = `relative flex h-8 items-center gap-1 rounded-md px-3 text-[14px] outline-none transition-colors duration-150 hover:text-ink focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)] ${on || open === it.key ? "text-ink" : "text-mute"}`;
@@ -299,10 +305,15 @@ export default function SiteNav() {
                 pillHere(e);
                 if (e.pointerType === "mouse") enter(it.key);
               }}
-              onClick={() => show(open === it.key ? null : it.key)}
+              onClick={() => {
+                if (open !== it.key) return show(it.key);
+                if (performance.now() - hoverAt.current > 400) show(null);
+              }}
               onKeyDown={(e) => {
                 if (e.key === "ArrowDown" || ((e.key === "Enter" || e.key === " ") && open !== it.key)) {
                   e.preventDefault();
+                  // Already open: nothing re-renders, so focus the first link here instead of in the layout effect.
+                  if (open === it.key) return content.current?.querySelector<HTMLElement>("[data-nav-link]")?.focus();
                   focusPanel.current = true;
                   show(it.key);
                 }
@@ -323,7 +334,7 @@ export default function SiteNav() {
       })}
 
       {/* One shared panel that morphs between menus. */}
-      <div id="ui-nav-panel" onPointerEnter={stay} onPointerLeave={leave} className={`ui-nav-panel absolute left-0 top-[calc(100%+10px)] ${open === null ? "pointer-events-none" : ""}`}>
+      <div id="ui-nav-panel" inert={open === null} onPointerEnter={stay} onPointerLeave={leave} className={`ui-nav-panel absolute left-0 top-[calc(100%+10px)] ${open === null ? "pointer-events-none" : ""}`}>
         {/* perf-ok: the panel morphs its width/height between menus, like the kit Navbar */}
         <div
           className={`overflow-hidden rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_16px_40px_-12px_rgb(0_0_0/0.22)] transition-[width,height,opacity,transform] duration-250 ${EASE} ${

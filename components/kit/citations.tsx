@@ -38,7 +38,7 @@ const KEYFRAMES = `@keyframes asta-cite-in { from { opacity: 0; transform: trans
 @keyframes asta-cite-pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .asta-cite, .asta-cite * { animation: none !important; transition-duration: 0s !important } }`;
 
-const TILES = ["bg-ink text-paper", "bg-brand text-white", "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"];
+const TILES = ["bg-ink text-paper", "bg-brand text-on-brand", "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"];
 
 function Tile({ domain, i, size = "sm" }: { domain: string; i: number; size?: "sm" | "md" }) {
   return (
@@ -150,7 +150,7 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
           className={cx(
             "mx-px inline-grid h-[18px] min-w-[18px] -translate-y-px place-items-center rounded-[5px] px-1 align-middle text-[11px] font-semibold leading-none tabular-nums outline-none",
             "transition-[background-color,color,transform] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-95",
-            open || on ? "bg-brand text-white" : "bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:text-ink",
+            open || on ? "bg-brand text-on-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:text-ink",
           )}
         >
           {n}

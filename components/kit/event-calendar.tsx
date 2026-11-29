@@ -269,7 +269,7 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
                       <span
                         className={cx(
                           "grid h-6 w-6 place-items-center rounded-full text-[12.5px] tabular-nums transition-colors duration-200",
-                          isToday ? "bg-brand font-medium text-white" : out ? "text-mute/60" : "text-ink",
+                          isToday ? "bg-brand font-medium text-on-brand" : out ? "text-mute/60" : "text-ink",
                         )}
                       >
                         {d.getDate()}

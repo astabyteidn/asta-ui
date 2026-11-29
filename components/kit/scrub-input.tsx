@@ -319,7 +319,7 @@ export function ScrubInput({ label, title, value, defaultValue = 0, onChange, mi
         )}
       />
       {scrub !== null && scrub !== 1 ? (
-        <span aria-hidden className="mr-1.5 shrink-0 rounded-[4px] bg-brand px-1 text-[10.5px] font-medium leading-4 tabular-nums text-white">
+        <span aria-hidden className="mr-1.5 shrink-0 rounded-[4px] bg-brand px-1 text-[10.5px] font-medium leading-4 tabular-nums text-on-brand">
           ×{scrub}
         </span>
       ) : (

@@ -15,7 +15,7 @@ export function HasField() {
             <span className="text-[11.5px] text-mute">Work email</span>
             <input type="email" required placeholder="you@astabyte.com" className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-mute" />
           </span>
-          <span className="ok grid h-6 w-6 place-items-center rounded-full bg-brand text-[12px] text-white" aria-hidden>
+          <span className="ok grid h-6 w-6 place-items-center rounded-full bg-brand text-[12px] text-on-brand" aria-hidden>
             ✓
           </span>
         </label>

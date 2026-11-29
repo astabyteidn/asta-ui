@@ -65,7 +65,7 @@ export default function Demo() {
                 <span className="text-[12px] text-mute">14 Nov 2026</span>
               </span>
               <span className="ml-auto flex gap-2">
-                <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-8 items-center rounded-lg bg-brand px-3 text-[13px] font-medium text-white transition-transform duration-300 hover:-translate-y-px active:scale-[.97]">
+                <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-8 items-center rounded-lg bg-brand px-3 text-[13px] font-medium text-on-brand transition-transform duration-300 hover:-translate-y-px active:scale-[.97]">
                   Follow
                 </a>
                 <a href="#" onClick={(e) => e.preventDefault()} className="hidden h-8 items-center rounded-lg bg-paper-2 px-3 text-[13px] font-medium text-ink transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] sm:inline-flex">

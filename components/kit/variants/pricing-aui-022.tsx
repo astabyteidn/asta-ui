@@ -230,7 +230,7 @@ export function SinglePlan({
           <a
             href={cta.href}
             className={cx(
-              "aui-splan-rise group mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-[9px] bg-brand text-[14px] font-medium text-white shadow-[0_10px_24px_-12px_var(--color-brand)] outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-px hover:shadow-[0_14px_28px_-12px_var(--color-brand)] active:translate-y-0 active:scale-[.985] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+              "aui-splan-rise group mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-[9px] bg-brand text-[14px] font-medium text-on-brand shadow-[0_10px_24px_-12px_var(--color-brand)] outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-px hover:shadow-[0_14px_28px_-12px_var(--color-brand)] active:translate-y-0 active:scale-[.985] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
               EASE,
             )}
             style={rise(4)}

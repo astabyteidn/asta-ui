@@ -45,7 +45,7 @@ function Mark({ index, state }: { index: number; state: "done" | "current" | "to
     <span
       className={cx(
         "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-medium tabular-nums transition-[background-color,box-shadow,color] duration-300",
-        done && "bg-brand text-white",
+        done && "bg-brand text-on-brand",
         state === "current" && "bg-paper text-brand shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
         state === "todo" && "bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
       )}

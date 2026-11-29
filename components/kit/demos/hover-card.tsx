@@ -13,7 +13,7 @@ function Profile({ p }: { p: (typeof PEOPLE)["maya"] }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-[13px] font-medium text-white">{p.initials}</span>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-[13px] font-medium text-on-brand">{p.initials}</span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{p.name}</p>
           <p className="truncate text-[12.5px] text-mute">@{p.handle}</p>

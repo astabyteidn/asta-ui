@@ -214,7 +214,7 @@ export function SortableList<T extends { id: string }>({ items, onReorder, rende
                   "flex h-8 w-7 shrink-0 touch-none items-center justify-center rounded-md outline-none transition-colors",
                   "focus-visible:ring-2 focus-visible:ring-brand/50",
                   dragging ? "cursor-grabbing text-ink" : "cursor-grab text-mute hover:bg-paper-2 hover:text-ink",
-                  grabbed === it.id && "bg-brand text-white hover:bg-brand hover:text-white",
+                  grabbed === it.id && "bg-brand text-on-brand hover:bg-brand hover:text-on-brand",
                 )}
               >
                 <Grip />

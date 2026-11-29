@@ -87,7 +87,7 @@ export function Slider({
               return (
                 <span
                   key={i}
-                  className={cx("absolute top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors", at <= k ? "bg-white/80" : "bg-[color-mix(in_srgb,var(--color-ink)_28%,transparent)]")}
+                  className={cx("absolute top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors", at <= k ? "bg-on-brand/80" : "bg-[color-mix(in_srgb,var(--color-ink)_28%,transparent)]")}
                   style={{ left: `${at * 100}%` }}
                 />
               );

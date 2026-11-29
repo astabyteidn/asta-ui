@@ -37,7 +37,7 @@ export default function Demo() {
         </div>
         <div className="mt-5 flex items-center justify-between" style={{ animation: RISE, animationDelay: "180ms" }}>
           <span className="text-[12px] text-mute">Link expires in 7 days</span>
-          <button type="button" className="h-9 rounded-[8px] bg-brand px-4 text-[13px] font-medium text-white outline-none transition-transform duration-200 hover:-translate-y-px active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+          <button type="button" className="h-9 rounded-[8px] bg-brand px-4 text-[13px] font-medium text-on-brand outline-none transition-transform duration-200 hover:-translate-y-px active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
             Send invite
           </button>
         </div>

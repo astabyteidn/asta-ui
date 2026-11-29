@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -75,16 +76,13 @@ const Check = () => (
 /** One focused moment: switching plan glides the ring, rolls the price and diffs the feature list. Loops until you take over. */
 export default function PlanSwitcher() {
   const [s, setS] = useState<State>({ sel: 1, yearly: false, stamp: 0, born: FEATURES.map(() => -1) });
-  const [paused, setPaused] = useState(false);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const radios = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
+  const takeOver = takeOverDemo;
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -119,7 +117,7 @@ export default function PlanSwitcher() {
   const save = (plan.month - plan.year) * 12;
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
       <style href="asta-planswitcher" precedence="asta">{`
         .lab-pl-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: min(6cqw, 32px); align-items: center }
         .lab-pl-note { display: none }

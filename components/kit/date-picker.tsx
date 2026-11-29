@@ -382,7 +382,7 @@ export function DatePicker(props: DatePickerProps) {
                       className={cx(
                         "relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg text-[13px] tabular-nums outline-none transition-colors duration-150",
                         "focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-30",
-                        picked ? "font-medium text-white" : inMonth ? "text-ink hover:bg-paper-2" : "text-mute hover:bg-paper-2",
+                        picked ? "font-medium text-on-brand" : inMonth ? "text-ink hover:bg-paper-2" : "text-mute hover:bg-paper-2",
                       )}
                     >
                       {picked && (
@@ -393,7 +393,7 @@ export function DatePicker(props: DatePickerProps) {
                         />
                       )}
                       <span className="relative">{d.getDate()}</span>
-                      {isToday && <span aria-hidden className={cx("absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full", picked ? "bg-white" : "bg-brand")} />}
+                      {isToday && <span aria-hidden className={cx("absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full", picked ? "bg-on-brand" : "bg-brand")} />}
                     </button>
                   </div>
                 );

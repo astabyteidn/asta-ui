@@ -51,8 +51,10 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     if (!open || !panel.current) return;
     const p = panel.current;
     if (!p.contains(document.activeElement)) opener.current = document.activeElement as HTMLElement | null;
+    // Reopened mid-exit: drop the held exit frame, or the panel stays invisible once the enter ends.
+    for (const el of [p, backdrop.current]) el?.getAnimations().forEach((a) => a.cancel());
     const from = still() ? "none" : fromTrigger();
-    p.animate([{ transform: from, opacity: 0, borderRadius: "999px" }, { transform: "none", opacity: 1, borderRadius: "24px" }], { duration: 520, easing: EASE });
+    p.animate([{ transform: from, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: EASE });
     backdrop.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
   }, [open]);
 
@@ -73,7 +75,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
 
   const layer = (
     <div className={cx(contained ? "absolute" : "fixed", "inset-0 z-50 flex items-center justify-center p-4")}>
-      <D.Overlay forceMount ref={backdrop} className={cx("absolute inset-0 bg-[rgb(10_10_10/0.38)] will-change-[opacity]", contained && "rounded-[inherit]")} />
+      <D.Overlay forceMount ref={backdrop} className={cx("absolute inset-0 bg-[color-mix(in_srgb,var(--color-ink)_38%,transparent)] will-change-[opacity]", contained && "rounded-[inherit]")} />
       <D.Content
         forceMount
         ref={panel}

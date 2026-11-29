@@ -273,7 +273,7 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
             <span className="flex min-w-0 flex-1 items-center gap-2 text-[13.5px]" aria-live="polite">
               {status === "saved" ? (
                 <>
-                  <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-[#30a46c]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-paper" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M3.5 8.5l3 3 6-7" />
                   </svg>
                   Saved

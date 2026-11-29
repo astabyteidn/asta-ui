@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useInView } from "../lab-hooks";
 
 /** A string you can pluck: the midpoint follows the pointer, then springs back with a wobble. */
 export default function ElasticString() {
   const box = useRef<HTMLDivElement>(null);
   const path = useRef<SVGPathElement>(null);
+  const visible = useInView(box);
 
   useEffect(() => {
+    // Off screen or in a hidden tab: no listeners, no frames.
+    if (!visible) return;
     const el = box.current!;
     let w = el.clientWidth;
     let h = el.clientHeight;
@@ -17,6 +21,8 @@ export default function ElasticString() {
     let vy = 0;
     let target: { x: number; y: number } | null = null;
     let raf = 0;
+    // The box's position, measured once and dropped on scroll or resize, so pointermove never reads layout.
+    let rect: DOMRect | null = null;
 
     const draw = () => {
       const left = w * 0.12;
@@ -32,35 +38,61 @@ export default function ElasticString() {
       vy *= target ? 0.6 : 0.86;
       cx += vx;
       cy += vy;
+      // Settled on its target: snap there, draw once more and stop until the pointer moves.
+      if (Math.abs(tx - cx) < 0.05 && Math.abs(ty - cy) < 0.05 && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) {
+        cx = tx;
+        cy = ty;
+        vx = vy = 0;
+        draw();
+        raf = 0;
+        return;
+      }
       draw();
       raf = requestAnimationFrame(loop);
     };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
     const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
+      rect ??= el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
       // Grab only when the pointer is close to the string.
       if (target || Math.abs(y - h / 2) < 40) target = { x, y: h / 2 + (y - h / 2) * 2 };
       if (Math.abs(y - h / 2) > 110) target = null;
+      wake();
     };
     const leave = () => {
       target = null;
+      wake();
+    };
+    const forget = () => {
+      rect = null;
     };
     const ro = new ResizeObserver(() => {
       w = el.clientWidth;
       h = el.clientHeight;
+      rect = null;
+      if (!target) {
+        cx = w / 2;
+        cy = h / 2;
+      }
+      draw();
+      wake();
     });
     ro.observe(el);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
-    raf = requestAnimationFrame(loop);
+    window.addEventListener("scroll", forget, { capture: true, passive: true });
+    draw();
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", forget, { capture: true });
     };
-  }, []);
+  }, [visible]);
 
   return (
     <div ref={box} className="relative h-full w-full [touch-action:none]">

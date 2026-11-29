@@ -65,7 +65,7 @@ export function TagInput({ value, defaultValue = [], onChange, max = 8, placehol
         <label htmlFor={id} className="text-[13px] font-medium text-ink">
           {label}
         </label>
-        <span className={cx("font-mono text-[11px] tabular-nums transition-colors", full ? "text-[#e5484d]" : "text-mute")} aria-live="polite">
+        <span className={cx("font-mono text-[11px] tabular-nums transition-colors", full ? "text-ink" : "text-mute")} aria-live="polite">
           {tags.length}/{max}
         </span>
       </div>
@@ -92,7 +92,7 @@ export function TagInput({ value, defaultValue = [], onChange, max = 8, placehol
                 data-kit-tag
                 className={cx(
                   "flex h-8 items-center gap-1 rounded-md pl-3 pr-1 text-[13px] transition-colors duration-200",
-                  last && armed ? "bg-[#e5484d] text-white" : "bg-paper-2 text-ink",
+                  last && armed ? "bg-ink text-paper" : "bg-paper-2 text-ink",
                 )}
                 style={{ animation: shaking ? "kit-tag-shake .4s ease" : "kit-tag-in .35s cubic-bezier(.16,1,.3,1)" }}
               >
@@ -106,7 +106,7 @@ export function TagInput({ value, defaultValue = [], onChange, max = 8, placehol
                   aria-label={`Remove ${t}`}
                   className={cx(
                     "flex h-6 w-6 items-center justify-center rounded-[5px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/50",
-                    last && armed ? "hover:bg-white/20" : "text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink",
+                    last && armed ? "hover:bg-paper/20" : "text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink",
                   )}
                 >
                   <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -70,25 +71,31 @@ export default function ShipmentTracker() {
   const [s, setS] = useState<State>(START);
   const [fade, setFade] = useState(false);
   const [instant, setInstant] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const stops = useRef<(HTMLButtonElement | null)[]>([]);
 
   const takeOver = () => {
-    setPaused(true);
+    takeOverDemo();
     setFade(false);
     setInstant(false);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
   };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
 
   // Demo loop: one stop every 2.2s, hold on Delivered, fade out, reset unseen, fade back in.
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let alive = true;
-    const later = (ms: number, f: () => void) => t.push(setTimeout(() => alive && f(), ms));
+    const later = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, ms);
+      t.add(id);
+    };
     const run = () => {
       for (let i = 1; i <= LAST; i++) later(i * 2200, () => setS((v) => to(v, i)));
       const end = LAST * 2200 + 2800;
@@ -129,7 +136,7 @@ export default function ShipmentTracker() {
   const move = (ms: number) => (instant ? "none" : `transform ${ms}ms ${EASE}`);
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
       <style href="asta-shipmenttracker" precedence="asta">{`
         @keyframes lab-st-type { from { opacity: 0 } to { opacity: 1 } }
         @keyframes lab-st-swap { from { opacity: 0; transform: translateY(35%) } to { opacity: 1; transform: none } }

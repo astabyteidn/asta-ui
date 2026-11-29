@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 // A small spring: overshoots ~2% then settles.
@@ -72,8 +73,10 @@ export default function VariantPicker() {
   const [prev, setPrev] = useState(0);
   const [size, setSize] = useState(1);
   const [tick, setTick] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const sw = useRef<(HTMLButtonElement | null)[]>([]);
 
   const pick = (i: number) => {
@@ -82,12 +85,7 @@ export default function VariantPicker() {
     setCur(i);
     setTick((t) => t + 1);
   };
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
+  const takeOver = takeOverDemo;
 
   useEffect(() => {
     if (paused) return;
@@ -110,7 +108,7 @@ export default function VariantPicker() {
   const p = FINISHES[prev];
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-[5cqh] px-5 pt-8" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full flex-col items-center justify-center gap-[5cqh] px-5 pt-8" style={{ containerType: "size" }}>
       <style href="asta-variantpicker" precedence="asta">{`
         @keyframes lab-vp-sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0 } to { -webkit-mask-position: 0 0; mask-position: 0 0 } }
         .lab-vp-sweep { -webkit-mask-image: linear-gradient(90deg, #000 38%, transparent 62%); mask-image: linear-gradient(90deg, #000 38%, transparent 62%); -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; will-change: mask-position }

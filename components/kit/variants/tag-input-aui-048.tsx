@@ -123,7 +123,7 @@ export function EmailTagInput({
                 style={{ animation: shaking ? `aui048-shake .42s ${EASE}` : ok ? `aui048-in .45s ${EASE} both` : `aui048-bad .7s ${EASE} both` }}
               >
                 {ok ? (
-                  <span aria-hidden className={cx("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold uppercase", mate ? "bg-brand text-white" : "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]")}>
+                  <span aria-hidden className={cx("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold uppercase", mate ? "bg-brand text-on-brand" : "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]")}>
                     {local[0]}
                   </span>
                 ) : (

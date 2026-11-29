@@ -19,8 +19,8 @@ const LIFT = "shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.
 
 const VARIANT: Record<ButtonVariant, string> = {
   solid: `bg-ink text-paper ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`,
-  accent: `bg-brand text-white ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]`,
-  danger: `bg-[#e5484d] text-white ${LIFT} hover:bg-[#d13d42]`,
+  accent: `bg-brand text-on-brand ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]`,
+  danger: `bg-ink text-paper ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-ink)_86%,var(--color-paper))]`,
   outline:
     "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.05)] " +
     "hover:bg-paper-2 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent),0_1px_2px_rgb(0_0_0/0.05)]",

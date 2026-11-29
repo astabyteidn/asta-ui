@@ -45,7 +45,7 @@ export default function ContextMeterDemo() {
               <button
                 type="button"
                 aria-label="Send message"
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-white outline-none transition-transform duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-on-brand outline-none transition-transform duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
               >
                 <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />

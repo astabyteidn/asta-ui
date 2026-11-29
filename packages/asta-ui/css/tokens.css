@@ -16,6 +16,7 @@
   --color-signal: var(--signal);
   --color-brand: var(--brand);
   --color-on-signal: var(--on-signal);
+  --color-on-brand: var(--on-brand);
   --color-line: var(--line);
   --color-line-inv: var(--line-inv);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -31,6 +32,7 @@
   --signal: #0a0a0a;
   --brand: #2f54eb;
   --on-signal: #ffffff;
+  --on-brand: #ffffff;
   --line: rgb(10 10 10 / 0.1);
   --line-inv: rgb(10 11 10 / 0.14);
 }
@@ -44,6 +46,7 @@
   --signal: #f2f2f0;
   --brand: #8aa4ff;
   --on-signal: #0b0b0c;
+  --on-brand: #0b0b0c;
   --line: rgb(242 242 240 / 0.12);
   --line-inv: rgb(10 11 10 / 0.14);
 }

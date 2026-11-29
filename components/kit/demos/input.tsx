@@ -47,7 +47,7 @@ export default function InputDemo() {
             aria-label="Email"
             aria-describedby="email-hint"
           />
-          <p id="email-hint" className={`text-[12.5px] ${wrong ? "text-[#e5484d]" : "text-mute"}`}>
+          <p id="email-hint" className={`text-[12.5px] ${wrong ? "text-ink" : "text-mute"}`}>
             {wrong ? "Enter an email like name@company.com." : valid ? "Looks good." : "We’ll never share it."}
           </p>
         </div>
