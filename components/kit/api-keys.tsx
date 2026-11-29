@@ -370,7 +370,7 @@ export function ApiKeys({
                       onChange={() => toggleScope(s.value)}
                       className="peer col-start-1 row-start-1 h-[18px] w-[18px] cursor-pointer appearance-none rounded-[6px] bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] outline-none transition-[background-color,box-shadow] duration-200 checked:bg-brand checked:shadow-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2"
                     />
-                    <Icon d="m4 8.5 2.5 2.5 5.5-6" className="pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-white opacity-0 transition-[opacity,transform] duration-300 peer-checked:scale-100 peer-checked:opacity-100" />
+                    <Icon d="m4 8.5 2.5 2.5 5.5-6" className="pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-on-brand opacity-0 transition-[opacity,transform] duration-300 peer-checked:scale-100 peer-checked:opacity-100" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[13.5px] leading-[18px] text-ink">{s.label}</span>
@@ -461,7 +461,7 @@ export function ApiKeys({
                   <li key={k.id} className="rounded-[12px] bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))] p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_35%,transparent)] sm:p-5" style={{ animation: `kit-ak-in .4s ${CURVE}` }}>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="min-w-0 break-words text-[14px] font-medium">{k.name}</p>
-                      <span className="rounded-[5px] bg-brand px-1.5 text-[11px] font-medium leading-5 text-white">New</span>
+                      <span className="rounded-[5px] bg-brand px-1.5 text-[11px] font-medium leading-5 text-on-brand">New</span>
                     </div>
                     <p className="mt-1 text-[12.5px] text-ink-2">Copy this key and store it somewhere safe, like a secrets manager.</p>
                     <div className="mt-3 flex flex-col gap-2 @min-[480px]:flex-row">

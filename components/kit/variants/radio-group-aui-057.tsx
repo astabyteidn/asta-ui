@@ -28,8 +28,8 @@ const SWATCHES: SwatchOption[] = [
   { value: "ink", name: "Ink", color: "var(--color-ink)", on: "var(--color-paper)" },
   { value: "graphite", name: "Graphite", color: mix("ink", 62, "paper"), on: "var(--color-paper)" },
   { value: "fog", name: "Fog", color: mix("ink", 9, "paper"), on: "var(--color-ink)" },
-  { value: "cobalt", name: "Cobalt", color: "var(--color-brand)", on: "#fff" },
-  { value: "midnight", name: "Midnight", color: mix("brand", 45, "ink"), on: "#fff" },
+  { value: "cobalt", name: "Cobalt", color: "var(--color-brand)", on: "var(--color-on-brand)" },
+  { value: "midnight", name: "Midnight", color: mix("brand", 45, "ink"), on: "var(--color-on-brand)" },
   { value: "ice", name: "Ice", color: mix("brand", 16, "paper"), on: "var(--color-brand)" },
 ];
 

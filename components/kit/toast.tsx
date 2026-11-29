@@ -105,10 +105,10 @@ export function Toaster({ children, max = 3, contained = false }: ToasterProps) 
   );
 }
 
-const TONE: Record<ToastTone, { color: string; path: string } | null> = {
+const TONE: Record<ToastTone, { color: string; on: string; path: string } | null> = {
   default: null,
-  success: { color: "#30a46c", path: "M4.5 8.5l2.2 2.2L11.5 5.5" },
-  error: { color: "#e5484d", path: "M8 4.5v4M8 11h.01" },
+  success: { color: "var(--color-brand)", on: "var(--color-on-brand)", path: "M4.5 8.5l2.2 2.2L11.5 5.5" },
+  error: { color: "var(--color-ink)", on: "var(--color-paper)", path: "M8 4.5v4M8 11h.01" },
 };
 
 function Toast({
@@ -200,7 +200,7 @@ function Toast({
     >
       <div ref={inner} className={cx("flex items-start gap-3 p-3.5 pr-3", clamp !== undefined && "opacity-0 transition-opacity")}>
         {tone && (
-          <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white" style={{ background: tone.color }}>
+          <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: tone.color, color: tone.on }}>
             <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={tone.path} />
             </svg>

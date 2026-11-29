@@ -133,7 +133,7 @@ export function TreeCheckbox({
               onClick={() => set(p.ids)}
               className={cx(
                 "relative h-8 flex-1 rounded-[8px] text-[13px] font-medium outline-none transition-transform duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50",
-                on ? "text-white" : "text-ink",
+                on ? "text-paper" : "text-ink",
               )}
             >
               <span aria-hidden className="absolute inset-0 rounded-[8px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" />
@@ -221,10 +221,10 @@ function TriBox({ id, state, onToggle, small }: { id: string; state: boolean | "
         className="absolute inset-0 rounded-[5px] bg-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)] transition-[transform,opacity] duration-300"
         style={{ opacity: filled ? 1 : 0, transform: filled ? "scale(1)" : "scale(0.6)", transitionTimingFunction: SPRING }}
       />
-      <svg aria-hidden viewBox="0 0 16 16" className={cx("relative text-white", small ? "h-2.5 w-2.5" : "h-3 w-3")} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden viewBox="0 0 16 16" className={cx("relative text-on-brand", small ? "h-2.5 w-2.5" : "h-3 w-3")} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3.5 8.5l3 3 6-7" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset]" style={{ strokeDashoffset: on ? 0 : 1, transitionDuration: on ? "380ms" : "120ms", transitionTimingFunction: EASE }} />
       </svg>
-      <span aria-hidden className="absolute h-[2.2px] w-2 rounded-full bg-white transition-transform duration-300" style={{ transform: `scaleX(${mixed ? 1 : 0})`, transitionTimingFunction: EASE }} />
+      <span aria-hidden className="absolute h-[2.2px] w-2 rounded-full bg-on-brand transition-transform duration-300" style={{ transform: `scaleX(${mixed ? 1 : 0})`, transitionTimingFunction: EASE }} />
     </span>
   );
 }

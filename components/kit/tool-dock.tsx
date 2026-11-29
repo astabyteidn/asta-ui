@@ -135,7 +135,7 @@ export function ToolDock({ tools, value, defaultValue, onChange, hotkeys = true,
               className={cx(
                 "relative grid h-9 w-9 cursor-pointer place-items-center rounded-[8px] outline-none transition-colors duration-150",
                 "focus-visible:shadow-[0_0_0_2px_var(--color-paper),0_0_0_4px_var(--color-brand)] disabled:cursor-not-allowed disabled:opacity-35",
-                current === t.id ? "text-white" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink",
+                current === t.id ? "text-on-brand" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink",
               )}
             >
               <span className="h-[18px] w-[18px] [&>svg]:h-full [&>svg]:w-full">{t.icon}</span>

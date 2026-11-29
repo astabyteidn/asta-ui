@@ -32,7 +32,7 @@ export default function Demo() {
             </span>
             Medium priority
           </span>
-          <button type="button" className="h-8 rounded-[8px] bg-brand px-3.5 text-[13px] font-medium text-white outline-none transition-transform duration-200 hover:-translate-y-px active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+          <button type="button" className="h-8 rounded-[8px] bg-brand px-3.5 text-[13px] font-medium text-on-brand outline-none transition-transform duration-200 hover:-translate-y-px active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
             Create issue
           </button>
         </div>

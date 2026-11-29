@@ -217,7 +217,7 @@ export function PricingTiers({
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 text-[14.5px] font-medium tracking-[-0.01em]">
                   {t.name}
-                  {t.tag && <span className="rounded-[4px] bg-brand px-1.5 text-[10.5px] font-medium leading-[18px] text-white">{t.tag}</span>}
+                  {t.tag && <span className="rounded-[4px] bg-brand px-1.5 text-[10.5px] font-medium leading-[18px] text-on-brand">{t.tag}</span>}
                 </span>
                 <span className="mt-0.5 block truncate text-[13px] text-mute">{t.description}</span>
               </span>
@@ -253,7 +253,7 @@ export function PricingTiers({
           type="button"
           onClick={() => current && onContinue?.(current.id)}
           className={cx(
-            "group inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[8px] bg-brand px-4 text-[13.5px] font-medium text-white shadow-[0_10px_24px_-12px_var(--color-brand)] outline-none transition-transform duration-300 hover:-translate-y-px active:translate-y-0 active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
+            "group inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[8px] bg-brand px-4 text-[13.5px] font-medium text-on-brand shadow-[0_10px_24px_-12px_var(--color-brand)] outline-none transition-transform duration-300 hover:-translate-y-px active:translate-y-0 active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
             EASE,
           )}
         >

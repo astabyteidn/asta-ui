@@ -50,7 +50,7 @@ function Mark({ done, current }: { done: boolean; current: boolean }) {
       />
       <span
         className={cx(
-          "absolute inset-0 flex items-center justify-center rounded-full bg-brand text-white transition-[opacity,transform] duration-500",
+          "absolute inset-0 flex items-center justify-center rounded-full bg-brand text-on-brand transition-[opacity,transform] duration-500",
           EASE,
           done ? "scale-100 opacity-100" : "scale-50 opacity-0",
         )}
@@ -117,7 +117,7 @@ export function Onboarding({ title = "Get set up", subtitle, steps, defaultCompl
 
       {finished ? (
         <div className="flex flex-col items-center px-8 py-12 text-center" style={{ animation: `kit-ob-in .5s ${CURVE} both` }}>
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white" style={{ animation: `kit-ob-pop .6s ${CURVE} .1s both` }}>
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-on-brand" style={{ animation: `kit-ob-pop .6s ${CURVE} .1s both` }}>
             <Check className="h-6 w-6" />
           </span>
           <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] text-ink">You are all set</h3>

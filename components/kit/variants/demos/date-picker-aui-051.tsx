@@ -19,7 +19,7 @@ export default function Demo() {
         <div className="relative z-10 mt-3 flex flex-wrap items-center gap-2" style={{ animation: RISE, animationDelay: "120ms" }}>
           <PresetDatePicker defaultOpen />
           <span className="flex h-10 items-center gap-2 rounded-[9px] px-3 text-[13px] text-[color-mix(in_srgb,var(--color-paper)_70%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-paper)_12%,transparent)]">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">L</span>
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-on-brand">L</span>
             Lena
           </span>
         </div>

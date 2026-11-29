@@ -107,7 +107,7 @@ export default function DataTableDemo() {
                 <button type="button" className={`${btn} text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2`}>
                   Export {rows.length}
                 </button>
-                <button type="button" className={`${btn} bg-brand text-white hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]`}>
+                <button type="button" className={`${btn} bg-brand text-on-brand hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]`}>
                   Mark paid
                 </button>
               </>

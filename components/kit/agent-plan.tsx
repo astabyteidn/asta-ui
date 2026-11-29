@@ -94,7 +94,7 @@ function StatusIcon({ status, small }: { status: PlanStepStatus; small?: boolean
     );
   if (status === "done")
     return (
-      <span className={cx(box, "asta-plan-a grid shrink-0 place-items-center rounded-full bg-brand text-white animate-[asta-plan-pop_.35s_cubic-bezier(.16,1,.3,1)_both]")} aria-hidden>
+      <span className={cx(box, "asta-plan-a grid shrink-0 place-items-center rounded-full bg-brand text-on-brand animate-[asta-plan-pop_.35s_cubic-bezier(.16,1,.3,1)_both]")} aria-hidden>
         <svg viewBox="0 0 16 16" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m3.5 8.5 3 3 6-7" pathLength={1} strokeDasharray={1} className="asta-plan-a animate-[asta-plan-draw_.45s_cubic-bezier(.16,1,.3,1)_.1s_both]" />
         </svg>

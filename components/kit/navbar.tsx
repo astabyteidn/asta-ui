@@ -183,12 +183,12 @@ function Panel({ menu }: { menu: NavMenu }) {
             <a
               href={menu.feature.href}
               data-kit-nav-link
-              className="group/feat relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-[10px] bg-brand p-4 text-white outline-none transition-opacity duration-300 group-has-[a:hover]/menu:opacity-70 hover:!opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+              className="group/feat relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-[10px] bg-brand p-4 text-on-brand outline-none transition-opacity duration-300 group-has-[a:hover]/menu:opacity-70 hover:!opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
-              <span aria-hidden className={cx("absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 transition-transform duration-700 group-hover/feat:scale-125", EASE)} />
-              <span aria-hidden className={cx("absolute -right-2 top-12 h-20 w-20 rounded-full bg-white/10 transition-transform duration-700 group-hover/feat:-translate-x-3", EASE)} />
+              <span aria-hidden className={cx("absolute -right-10 -top-10 h-40 w-40 rounded-full bg-on-brand/15 transition-transform duration-700 group-hover/feat:scale-125", EASE)} />
+              <span aria-hidden className={cx("absolute -right-2 top-12 h-20 w-20 rounded-full bg-on-brand/10 transition-transform duration-700 group-hover/feat:-translate-x-3", EASE)} />
               <span className="relative text-[15px] font-medium tracking-[-0.01em]">{menu.feature.title}</span>
-              <span className="relative mt-1 text-[12.5px] leading-snug text-white/80">{menu.feature.description}</span>
+              <span className="relative mt-1 text-[12.5px] leading-snug text-on-brand/80">{menu.feature.description}</span>
               <span className="relative mt-3 flex items-center gap-1 text-[13px] font-medium">
                 {menu.feature.cta}
                 <Chevron className={cx("transition-transform duration-300 group-hover/feat:translate-x-0.5", EASE)} />

@@ -38,7 +38,7 @@ export default function DialogDemo() {
             Restore
           </Button>
         ) : (
-          <Button size="sm" variant="outline" className="text-[#e5484d]" onClick={() => setOpen(true)}>
+          <Button size="sm" variant="outline" className="text-ink" onClick={() => setOpen(true)}>
             Delete
           </Button>
         )}

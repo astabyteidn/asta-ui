@@ -11,7 +11,7 @@ export default function InkTrail() {
   useEffect(() => {
     const canvas = ref.current!;
     const css = getComputedStyle(canvas);
-    const SIG = css.getPropertyValue("--color-signal").trim() || "#c5f82a";
+    const SIG = css.getPropertyValue("--color-signal").trim() || css.color;
     const ctx = canvas.getContext("2d")!;
     const pts: P[] = [];
     let raf = 0;

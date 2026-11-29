@@ -573,7 +573,7 @@ export function PromptComposer({
               type="submit"
               disabled={!canSend || disabled}
               aria-label="Send message"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-white outline-none transition-[opacity,transform] duration-150 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-on-brand outline-none transition-[opacity,transform] duration-150 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
               style={{ animation: `asta-pc-chip .22s ${EASE}` }}
             >
               <Icon d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />

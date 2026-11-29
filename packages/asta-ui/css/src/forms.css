@@ -518,7 +518,7 @@
 .asta-password-tick {
   @apply relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_20%,transparent)] transition-[background-color,box-shadow] duration-300;
   [data-on] > & {
-    @apply bg-brand text-white shadow-none;
+    @apply bg-brand text-on-brand shadow-none;
   }
   & > svg {
     @apply h-2.5 w-2.5;
@@ -556,7 +556,7 @@
   @apply contents;
 }
 .asta-tag-input-tag {
-  @apply flex h-8 items-center gap-1 rounded-md bg-paper-2 pl-3 pr-1 text-[13px] text-ink transition-colors duration-200 data-[armed]:bg-[#e5484d] data-[armed]:text-white;
+  @apply flex h-8 items-center gap-1 rounded-md bg-paper-2 pl-3 pr-1 text-[13px] text-ink transition-colors duration-200 data-[armed]:bg-ink data-[armed]:text-paper;
 }
 .asta-tag-input-remove {
   @apply flex h-6 w-6 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
@@ -564,7 +564,7 @@
     @apply h-3 w-3;
   }
   [data-armed] > & {
-    @apply text-white hover:bg-white/20;
+    @apply text-paper hover:bg-paper/20;
   }
 }
 .asta-tag-input-field {

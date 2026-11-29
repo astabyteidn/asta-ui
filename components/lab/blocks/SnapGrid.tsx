@@ -46,7 +46,7 @@ export default function SnapGrid() {
         ref={area}
         className="relative h-[176px] w-[264px] border border-line"
         style={{
-          backgroundImage: "linear-gradient(rgba(233,233,228,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(233,233,228,.08) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(color-mix(in srgb, var(--color-ink) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 8%, transparent) 1px, transparent 1px)",
           backgroundSize: `${CELL}px ${CELL}px`,
           backgroundPosition: "-1px -1px",
           backgroundColor: "transparent",

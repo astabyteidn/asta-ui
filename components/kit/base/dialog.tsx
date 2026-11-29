@@ -74,7 +74,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
       <D.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
         <D.Portal container={contained ? host : undefined}>
           <div className={cx(contained ? "absolute" : "fixed", "inset-0 z-50 flex items-center justify-center p-4")}>
-            <D.Backdrop ref={backdrop} className={cx("absolute inset-0 bg-[rgb(10_10_10/0.38)] will-change-[opacity]", contained && "rounded-[inherit]")} />
+            <D.Backdrop ref={backdrop} className={cx("absolute inset-0 bg-[color-mix(in_srgb,var(--color-ink)_38%,transparent)] will-change-[opacity]", contained && "rounded-[inherit]")} />
             <D.Popup
               ref={attach}
               initialFocus={() => {

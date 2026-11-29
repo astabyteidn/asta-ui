@@ -123,7 +123,7 @@ export function PromptBox({ models, defaultModel, placeholder = "Ask anything…
         </Menu.Root>
 
         <div className="flex items-center gap-3">
-          <span className={cx("text-[11.5px] tabular-nums transition-colors duration-300", over ? "text-[#e5484d]" : "text-mute")} aria-live="polite">
+          <span className={cx("text-[11.5px] tabular-nums transition-colors duration-300", over ? "text-ink" : "text-mute")} aria-live="polite">
             {tokens.toLocaleString()} / {maxTokens.toLocaleString()} tokens
           </span>
           <button

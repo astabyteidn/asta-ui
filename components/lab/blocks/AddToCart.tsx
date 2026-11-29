@@ -175,7 +175,7 @@ export default function AddToCart({
       <div className="flex h-full w-full items-center justify-center px-5 pt-10">
         <div className="flex w-full max-w-[460px] items-center gap-[5cqw]">
           {/* Product tile */}
-          <div className={`relative shrink-0 overflow-hidden rounded-[12px] bg-[#f4f4f4] ${RING}`} style={{ width: "min(38cqw, 62cqh)", aspectRatio: "1" }}>
+          <div className={`relative shrink-0 overflow-hidden rounded-[12px] bg-paper-2 ${RING}`} style={{ width: "min(38cqw, 62cqh)", aspectRatio: "1" }}>
             {/* Photo: Unsplash (free licence), self-hosted. */}
             <img src={image} alt={imageAlt} width={480} height={480} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 h-full w-full object-cover grayscale" />
             <span className="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-black/45">Nº 04</span>

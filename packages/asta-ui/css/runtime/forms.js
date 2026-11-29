@@ -421,7 +421,7 @@
     const full = n >= max;
     const count = root.querySelector("[data-asta-tags-count]");
     count.textContent = `${n}/${max}`;
-    count.classList.toggle("text-[#e5484d]", full);
+    count.classList.toggle("text-ink", full);
     count.classList.toggle("text-mute", !full);
     input.disabled = full && !input.value;
     input.placeholder = full ? "Limit reached" : n ? "" : root.dataset.placeholder || "";
@@ -1006,7 +1006,7 @@
       cell.setAttribute("aria-selected", String(picked || inBand));
       const inMonth = d.getMonth() === s.view.getMonth();
       b.classList.toggle("font-medium", picked);
-      b.classList.toggle("text-white", picked);
+      b.classList.toggle("text-on-brand", picked);
       b.classList.toggle("text-ink", !picked && inMonth);
       b.classList.toggle("text-mute", !picked && !inMonth);
       b.classList.toggle("hover:bg-paper-2", !picked);
