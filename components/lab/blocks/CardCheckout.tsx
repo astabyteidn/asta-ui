@@ -5,7 +5,7 @@ import { useInView } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const DEMO = { number: "4242424242424242", name: "ALEX MORGAN", exp: "1229", cvc: "123" };
-const INK = "#111113";
+const INK = "var(--color-ink)";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -167,15 +167,15 @@ export default function CardCheckout() {
           <div className="absolute inset-0 will-change-transform" style={move(back ? "translate(3%, -3%) rotate(-3deg) scale(1.04)" : "translate(15%, -11%) rotate(-7deg)")}>
             <div
               className="absolute inset-0 overflow-hidden rounded-[6%/9.5%] text-left"
-              style={{ containerType: "inline-size", background: "linear-gradient(160deg, #f5f5f3, #e6e6e3)", boxShadow: shadow, color: INK }}
+              style={{ containerType: "inline-size", background: "linear-gradient(160deg, var(--color-paper-2), color-mix(in srgb, var(--color-ink) 9%, var(--color-paper-2)))", boxShadow: shadow, color: INK }}
             >
-              <div className="absolute inset-x-0 top-[11%] h-[18%] bg-[#b9b9b6]" />
+              <div className="absolute inset-x-0 top-[11%] h-[18%] bg-[color-mix(in_srgb,var(--color-ink)_28%,var(--color-paper))]" />
               <svg viewBox="0 0 24 24" className="absolute right-[8%] top-[38%] h-[7cqw] w-[7cqw] opacity-50" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
                 <path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M5 10a2.5 2.5 0 0 1 0 4" />
               </svg>
               <div className="absolute left-[8%] top-[40%] flex items-center gap-[2.5cqw]">
                 <div className="h-[9cqw] w-[38cqw] rounded-[1cqw] bg-[repeating-linear-gradient(90deg,rgb(0_0_0/0.07)_0_5px,rgb(0_0_0/0.03)_5px_10px)]" />
-                <div className="grid h-[9cqw] w-[16cqw] place-items-center rounded-[1cqw] bg-white font-mono text-[4.6cqw] tabular-nums shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]">
+                <div className="grid h-[9cqw] w-[16cqw] place-items-center rounded-[1cqw] bg-paper font-mono text-[4.6cqw] tabular-nums shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]">
                   <span className="flex">
                     {[0, 1, 2].map((i) => (
                       <span key={`${i}-${cvc[i] ?? "_"}`} className={cvc[i] ? "lab-cc-in" : "opacity-25"}>
@@ -197,7 +197,7 @@ export default function CardCheckout() {
           <div className="absolute inset-0 will-change-transform" style={move(back ? "translate(-28%, 24%) rotate(-13deg)" : "translate(-4%, 6%) rotate(-6deg)")}>
             <div
               className="absolute inset-0 overflow-hidden rounded-[6%/9.5%] text-left"
-              style={{ containerType: "inline-size", background: "linear-gradient(165deg, #ffffff, #f2f2f0)", boxShadow: shadow, color: INK }}
+              style={{ containerType: "inline-size", background: "linear-gradient(165deg, var(--color-paper), var(--color-paper-2))", boxShadow: shadow, color: INK }}
             >
               <svg viewBox="0 0 100 63" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 {DOODLES.map((o, i) => (
@@ -207,7 +207,7 @@ export default function CardCheckout() {
                 ))}
               </svg>
               <div className="absolute right-[7%] top-[7%] text-[3.6cqw] tracking-[0.04em] text-black/55">Astabyte</div>
-              <div className="absolute left-[8%] top-[34%] h-[11cqw] w-[15cqw] rounded-[2cqw] bg-gradient-to-br from-[#ececea] to-[#cdcdc9] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]">
+              <div className="absolute left-[8%] top-[34%] h-[11cqw] w-[15cqw] rounded-[2cqw] bg-gradient-to-br from-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-paper))] to-[color-mix(in_srgb,var(--color-ink)_20%,var(--color-paper))] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]">
                 <span className="absolute inset-x-[32%] inset-y-0 border-x border-black/15" />
                 <span className="absolute inset-x-0 top-1/2 border-t border-black/15" />
               </div>

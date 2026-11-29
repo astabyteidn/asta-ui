@@ -27,7 +27,7 @@ export default function Demo() {
                   key={g}
                   className={
                     "flex h-7 w-7 items-center justify-center rounded-full text-[10.5px] font-semibold shadow-[0_0_0_2px_var(--color-paper)] " +
-                    (i === 0 ? "bg-brand text-white" : i === 1 ? "bg-ink text-paper" : "bg-paper-2 text-ink")
+                    (i === 0 ? "bg-brand text-on-brand" : i === 1 ? "bg-ink text-paper" : "bg-paper-2 text-ink")
                   }
                 >
                   {g}

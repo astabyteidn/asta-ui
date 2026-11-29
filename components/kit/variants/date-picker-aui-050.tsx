@@ -223,7 +223,7 @@ export function RangeDatePicker({
                   className={cx(
                     "relative mx-auto flex h-8 w-8 items-center justify-center rounded-[8px] text-[13px] tabular-nums outline-none transition-colors duration-150",
                     "focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:text-mute disabled:opacity-40",
-                    isStart || isEnd ? "font-medium text-white" : inBand ? "text-ink" : "text-ink hover:bg-paper-2",
+                    isStart || isEnd ? "font-medium text-on-brand" : inBand ? "text-ink" : "text-ink hover:bg-paper-2",
                     ghostEnd && "shadow-[inset_0_0_0_1.5px_var(--color-brand)]",
                   )}
                 >
@@ -231,7 +231,7 @@ export function RangeDatePicker({
                     <span aria-hidden className="absolute inset-0 rounded-[8px] bg-brand shadow-[0_6px_14px_-6px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]" style={{ animation: `aui050-pop .4s ${EASE} both` }} />
                   )}
                   <span className="relative">{d.getDate()}</span>
-                  {isToday && <span aria-hidden className={cx("absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full", isStart || isEnd ? "bg-white" : "bg-brand")} />}
+                  {isToday && <span aria-hidden className={cx("absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full", isStart || isEnd ? "bg-on-brand" : "bg-brand")} />}
                 </button>
                 {ghostEnd && countText && (
                   <span

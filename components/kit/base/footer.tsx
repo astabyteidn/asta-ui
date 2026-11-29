@@ -57,7 +57,7 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
           "flex h-11 items-center gap-1 rounded-[10px] bg-paper/10 p-1 pl-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-paper)_14%,transparent)] transition-[opacity,transform,box-shadow] duration-500 focus-within:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-paper)_45%,transparent)]",
           EASE,
           state === "done" && "pointer-events-none -translate-y-2 opacity-0",
-          state === "error" && "shadow-[inset_0_0_0_1px_#e5484d]",
+          state === "error" && "shadow-[inset_0_0_0_1.5px_var(--color-paper)]",
         )}
       >
         <label htmlFor="kit-footer-email" className="sr-only">
@@ -95,14 +95,14 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
         )}
         aria-hidden={state !== "done"}
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-on-brand">
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m3.5 8.5 3 3 6-7" strokeDasharray="16" style={{ strokeDashoffset: state === "done" ? 0 : 16, transition: "stroke-dashoffset .5s .2s" }} />
           </svg>
         </span>
         You&apos;re in. First letter lands next week.
       </p>
-      <p id="kit-footer-msg" role="status" className="mt-2 h-4 text-[12px] text-[#ff8a8d]">
+      <p id="kit-footer-msg" role="status" className="mt-2 h-4 text-[12px] text-paper">
         {state === "error" ? msg : ""}
       </p>
     </div>

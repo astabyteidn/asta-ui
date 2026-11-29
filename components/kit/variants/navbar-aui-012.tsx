@@ -580,7 +580,7 @@ export function AppNavbar({
           >
             <Bell />
             Notifications
-            {unread > 0 && <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[11.5px] font-medium text-white">{unread} new</span>}
+            {unread > 0 && <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[11.5px] font-medium text-on-brand">{unread} new</span>}
           </button>
           <div className="mt-1 flex items-center gap-3 rounded-[10px] bg-paper-2 px-3 py-3">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-[12px] font-semibold text-paper">{initials(user.name)}</span>

@@ -9,7 +9,8 @@ export default function NeedleField() {
   useEffect(() => {
     const cv = ref.current!;
     const css = getComputedStyle(cv);
-    const SIG = css.getPropertyValue("--color-signal").trim() || "#c5f82a";
+    const SIG = css.getPropertyValue("--color-signal").trim() || css.color;
+    const INK = css.getPropertyValue("--color-ink").trim() || css.color;
     const ctx = cv.getContext("2d")!;
     let w = 0;
     let h = 0;
@@ -54,7 +55,8 @@ export default function NeedleField() {
           const d = Math.hypot(cur.x - x, cur.y - y);
           const k = Math.max(0, 1 - d / 120);
           const len = 5 + k * 6;
-          ctx.strokeStyle = k > 0.35 ? SIG : `rgba(233,233,228,${0.25 + k})`;
+          ctx.strokeStyle = k > 0.35 ? SIG : INK;
+          ctx.globalAlpha = k > 0.35 ? 1 : Math.min(1, 0.25 + k);
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(x - Math.cos(a) * len, y - Math.sin(a) * len);

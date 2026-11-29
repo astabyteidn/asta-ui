@@ -24,6 +24,7 @@ export default function PixelReveal() {
     let raf = 0;
     let last = 0;
     let seen = true;
+    let cover = "";
 
     /** Repaints one cell inside its own square, so a change costs O(1) instead of a full redraw. */
     const paint = (i: number) => {
@@ -33,8 +34,8 @@ export default function PixelReveal() {
       const v = cells[i];
       if (v <= 0.02) return;
       const s = PX * v;
-      const shade = 20 + ((i * 7919) % 9);
-      ctx.fillStyle = `rgb(${shade} ${shade + 1} ${shade - 1})`;
+      ctx.globalAlpha = 0.82 + ((i * 7919) % 9) / 50;
+      ctx.fillStyle = cover;
       ctx.fillRect(x + (PX - s) / 2, y + (PX - s) / 2, s, s);
     };
 
@@ -49,6 +50,8 @@ export default function PixelReveal() {
       rows = Math.ceil(h / PX);
       cells = new Float32Array(cols * rows).fill(1);
       idle = new Float32Array(cols * rows);
+      const cs = getComputedStyle(cv);
+      cover = cs.getPropertyValue("--color-paper-2").trim() || cs.color;
       isOpen = new Uint8Array(cols * rows);
       open = [];
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

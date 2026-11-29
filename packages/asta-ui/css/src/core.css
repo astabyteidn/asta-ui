@@ -14,10 +14,10 @@
   @apply bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.16),0_6px_14px_-8px_rgb(0_0_0/0.45)] hover:bg-[color-mix(in_srgb,var(--ink)_84%,var(--paper))];
 }
 .asta-btn-accent {
-  @apply bg-brand text-white hover:bg-[color-mix(in_srgb,var(--brand)_88%,black)];
+  @apply bg-brand text-on-brand hover:bg-[color-mix(in_srgb,var(--brand)_88%,black)];
 }
 .asta-btn-danger {
-  @apply bg-[#e5484d] text-white hover:bg-[#d13d42];
+  @apply bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--ink)_86%,var(--paper))];
 }
 .asta-btn-outline {
   @apply bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.05)];
@@ -95,10 +95,10 @@
 }
 .asta-input-error,
 .asta-input:has(> input[aria-invalid="true"]) {
-  @apply shadow-[inset_0_0_0_1px_#e5484d] hover:shadow-[inset_0_0_0_1px_#e5484d] focus-within:!shadow-[inset_0_0_0_1px_#e5484d,0_0_0_4px_rgb(229_72_77/0.16)];
+  @apply shadow-[inset_0_0_0_1.5px_var(--ink)] hover:shadow-[inset_0_0_0_1.5px_var(--ink)] focus-within:!shadow-[inset_0_0_0_1.5px_var(--ink),0_0_0_4px_color-mix(in_srgb,var(--ink)_12%,transparent)];
 }
 .asta-input-success {
-  @apply shadow-[inset_0_0_0_1px_#30a46c] hover:shadow-[inset_0_0_0_1px_#30a46c] focus-within:!shadow-[inset_0_0_0_1px_#30a46c,0_0_0_4px_rgb(48_164_108/0.16)];
+  @apply shadow-[inset_0_0_0_1px_var(--brand)] hover:shadow-[inset_0_0_0_1px_var(--brand)] focus-within:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_srgb,var(--brand)_16%,transparent)];
 }
 .asta-input-control {
   @apply h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-mute [&::-webkit-search-cancel-button]:hidden;
@@ -114,9 +114,9 @@
 }
 /* The error or success icon at the end of the field. */
 .asta-input-status {
-  @apply h-4 w-4 shrink-0 text-[#e5484d];
+  @apply h-4 w-4 shrink-0 text-ink;
   .asta-input-success > & {
-    @apply text-[#30a46c];
+    @apply text-brand;
   }
 }
 
@@ -134,13 +134,13 @@
   @apply text-[13px] font-medium tracking-[-0.01em] text-ink;
 }
 .asta-label-required {
-  @apply ml-0.5 text-[#e5484d];
+  @apply ml-0.5 text-ink;
 }
 .asta-counter {
   @apply text-[12px] tabular-nums text-mute;
 }
 .asta-error {
-  @apply flex items-start gap-1.5 text-[12.5px] leading-snug text-[#e5484d] animate-[asta-field-in_.3s_cubic-bezier(.16,1,.3,1)_both];
+  @apply flex items-start gap-1.5 text-[12.5px] leading-snug text-ink animate-[asta-field-in_.3s_cubic-bezier(.16,1,.3,1)_both];
   & > svg {
     @apply mt-px h-3.5 w-3.5 shrink-0;
   }
@@ -160,7 +160,7 @@
 }
 .asta-textarea-error,
 .asta-textarea:has(> textarea[aria-invalid="true"]) {
-  @apply shadow-[inset_0_0_0_1px_#e5484d] hover:shadow-[inset_0_0_0_1px_#e5484d] focus-within:!shadow-[inset_0_0_0_1px_#e5484d,0_0_0_4px_rgb(229_72_77/0.16)];
+  @apply shadow-[inset_0_0_0_1.5px_var(--ink)] hover:shadow-[inset_0_0_0_1.5px_var(--ink)] focus-within:!shadow-[inset_0_0_0_1.5px_var(--ink),0_0_0_4px_color-mix(in_srgb,var(--ink)_12%,transparent)];
 }
 .asta-textarea-control {
   @apply block w-full resize-none bg-transparent px-3.5 py-3 text-[16px] sm:text-[14px] leading-[1.55] outline-none placeholder:text-mute disabled:cursor-not-allowed;
@@ -187,7 +187,7 @@
   }
   .asta-select-error > &,
   &[aria-invalid="true"] {
-    @apply shadow-[inset_0_0_0_1px_#e5484d] hover:shadow-[inset_0_0_0_1px_#e5484d] focus:!shadow-[inset_0_0_0_1px_#e5484d,0_0_0_3px_rgb(229_72_77/0.16)];
+    @apply shadow-[inset_0_0_0_1.5px_var(--ink)] hover:shadow-[inset_0_0_0_1.5px_var(--ink)] focus:!shadow-[inset_0_0_0_1.5px_var(--ink),0_0_0_3px_color-mix(in_srgb,var(--ink)_12%,transparent)];
   }
 }
 .asta-select-icon {
@@ -227,13 +227,13 @@
   @apply disabled:cursor-not-allowed disabled:opacity-45;
 }
 .asta-checkbox-check {
-  @apply pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-white opacity-0 transition-[opacity,scale] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+  @apply pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-on-brand opacity-0 transition-[opacity,scale] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   input:checked ~ & {
     @apply scale-100 opacity-100;
   }
 }
 .asta-checkbox-dash {
-  @apply pointer-events-none col-start-1 row-start-1 h-[2.2px] w-2 scale-x-0 rounded-full bg-white transition-[scale] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+  @apply pointer-events-none col-start-1 row-start-1 h-[2.2px] w-2 scale-x-0 rounded-full bg-on-brand transition-[scale] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   input[data-indeterminate] ~ & {
     @apply scale-x-100;
   }
@@ -290,7 +290,7 @@
   }
 }
 .asta-radio-mark {
-  @apply pointer-events-none absolute inset-0 m-auto h-1.5 w-1.5 scale-0 rounded-full bg-white transition-[scale] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+  @apply pointer-events-none absolute inset-0 m-auto h-1.5 w-1.5 scale-0 rounded-full bg-on-brand transition-[scale] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   input:checked ~ & {
     @apply scale-100;
   }
@@ -403,19 +403,19 @@
 }
 .asta-badge-accent {
   --kit-badge: var(--brand);
-  --kit-badge-on: #fff;
+  --kit-badge-on: var(--on-brand);
 }
 .asta-badge-success {
-  --kit-badge: #30a46c;
-  --kit-badge-on: #fff;
+  --kit-badge: var(--brand);
+  --kit-badge-on: var(--on-brand);
 }
 .asta-badge-warning {
-  --kit-badge: #f5a524;
-  --kit-badge-on: #1a1300;
+  --kit-badge: var(--ink-2);
+  --kit-badge-on: var(--paper);
 }
 .asta-badge-danger {
-  --kit-badge: #e5484d;
-  --kit-badge-on: #fff;
+  --kit-badge: var(--ink);
+  --kit-badge-on: var(--paper);
 }
 .asta-badge-solid {
   @apply bg-[var(--kit-badge)] text-[var(--kit-badge-on)];
@@ -451,7 +451,7 @@
   }
 }
 .asta-count {
-  @apply inline-flex h-[18px] min-w-[18px] animate-[asta-pop_.4s_cubic-bezier(.16,1,.3,1)] items-center justify-center rounded-[5px] bg-[#e5484d] px-1 text-[10.5px] font-semibold tabular-nums leading-none text-white shadow-[0_0_0_2px_var(--paper)] motion-reduce:animate-none;
+  @apply inline-flex h-[18px] min-w-[18px] animate-[asta-pop_.4s_cubic-bezier(.16,1,.3,1)] items-center justify-center rounded-[5px] bg-ink px-1 text-[10.5px] font-semibold tabular-nums leading-none text-white shadow-[0_0_0_2px_var(--paper)] motion-reduce:animate-none;
 }
 
 /* ---- Dialog ----
@@ -521,7 +521,7 @@
   @apply text-ink hover:bg-paper-2 focus:bg-paper-2;
 }
 .asta-menu-item-danger {
-  @apply text-[#e5484d] hover:bg-[#e5484d]/10 focus:bg-[#e5484d]/10;
+  @apply text-ink hover:bg-paper-2 focus:bg-paper-2;
 }
 .asta-menu-item-icon {
   @apply inline-flex h-4 w-4 shrink-0 text-mute [&_svg]:h-4 [&_svg]:w-4;
@@ -574,7 +574,7 @@
 .asta-tab-count {
   @apply rounded-[5px] bg-[color-mix(in_srgb,var(--ink)_7%,transparent)] px-1.5 text-[11px] leading-[18px] tabular-nums text-mute transition-colors duration-300;
   .asta-tab[aria-selected="true"] > & {
-    @apply bg-brand text-white;
+    @apply bg-brand text-on-brand;
   }
 }
 .asta-tabs-panel {

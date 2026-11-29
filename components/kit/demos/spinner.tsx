@@ -33,7 +33,7 @@ export default function SpinnerDemo() {
             <Spinner variant="dots" className="w-[1.4em] text-mute" /> Typing
           </span>
           <span className="flex items-center gap-2">
-            <Spinner variant="bars" className="text-[#30a46c]" /> Listening
+            <Spinner variant="bars" className="text-brand" /> Listening
           </span>
         </div>
         <div className="flex flex-col gap-5">

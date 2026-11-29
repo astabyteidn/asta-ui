@@ -163,7 +163,7 @@ export function MentionTextarea({ suggestions, value: valueProp, defaultValue = 
             onMouseEnter={() => setActive(i)}
             className={cx("flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors duration-150", i === active ? "bg-paper-2" : "")}
           >
-            <span className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-md text-[11px] font-medium", i === active ? "bg-brand text-white" : "bg-paper-2 text-ink-2")}>
+            <span className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-md text-[11px] font-medium", i === active ? "bg-brand text-on-brand" : "bg-paper-2 text-ink-2")}>
               {query?.trigger === "@" ? s.label[0] : query?.trigger}
             </span>
             <span className="min-w-0">

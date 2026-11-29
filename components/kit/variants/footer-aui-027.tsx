@@ -160,7 +160,7 @@ export function CtaFooter({
             <a
               href={primary.href}
               className={cx(
-                "group/cta inline-flex h-10 items-center gap-2 rounded-[8px] bg-brand px-4 text-[13.5px] font-medium text-white shadow-[0_1px_2px_rgb(0_0_0/0.1),0_10px_24px_-10px_color-mix(in_srgb,var(--color-brand)_80%,transparent)] transition-transform duration-300 hover:-translate-y-px active:scale-[.97] motion-reduce:transition-none",
+                "group/cta inline-flex h-10 items-center gap-2 rounded-[8px] bg-brand px-4 text-[13.5px] font-medium text-on-brand shadow-[0_1px_2px_rgb(0_0_0/0.1),0_10px_24px_-10px_color-mix(in_srgb,var(--color-brand)_80%,transparent)] transition-transform duration-300 hover:-translate-y-px active:scale-[.97] motion-reduce:transition-none",
                 EASE,
                 ring,
               )}

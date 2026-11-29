@@ -17,8 +17,8 @@ const RING: Record<InputState, string> = {
   default:
     "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] " +
     "focus-within:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]",
-  error: "shadow-[inset_0_0_0_1px_#e5484d] focus-within:shadow-[inset_0_0_0_1px_#e5484d,0_0_0_4px_rgb(229_72_77/0.16)]",
-  success: "shadow-[inset_0_0_0_1px_#30a46c] focus-within:shadow-[inset_0_0_0_1px_#30a46c,0_0_0_4px_rgb(48_164_108/0.16)]",
+  error: "shadow-[inset_0_0_0_1.5px_var(--color-ink)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-ink),0_0_0_4px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
+  success: "shadow-[inset_0_0_0_1px_var(--color-brand)] focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]",
 };
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
@@ -35,12 +35,12 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 
 const StateIcon = ({ state }: { state: InputState }) =>
   state === "error" ? (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-[#e5484d]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
       <circle cx="8" cy="8" r="6" />
       <path d="M8 5v3.5M8 11h.01" />
     </svg>
   ) : state === "success" ? (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-[#30a46c]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M3.5 8.5l3 3 6-7" />
     </svg>
   ) : null;

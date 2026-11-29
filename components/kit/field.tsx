@@ -53,7 +53,7 @@ export function Field({ label, hint, error, required, aside, className, children
         <label htmlFor={inputId} className="text-[13px] font-medium tracking-[-0.01em] text-ink">
           {label}
           {required && (
-            <span aria-hidden className="ml-0.5 text-[#e5484d]">
+            <span aria-hidden className="ml-0.5 text-ink">
               *
             </span>
           )}
@@ -63,7 +63,7 @@ export function Field({ label, hint, error, required, aside, className, children
       <div ref={wrap}>{input}</div>
       <div className="grid text-[12.5px] leading-snug">
         {error ? (
-          <p id={`${id}-error`} role="alert" className="flex items-start gap-1.5 text-[#e5484d] animate-[kit-field-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
+          <p id={`${id}-error`} role="alert" className="flex items-start gap-1.5 text-ink animate-[kit-field-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
             <svg viewBox="0 0 16 16" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
               <circle cx="8" cy="8" r="6" />
               <path d="M8 5v3.5M8 11h0" />
@@ -87,6 +87,6 @@ export const fieldInputClass =
   "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-shadow duration-200 " +
   "hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] " +
   "focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] " +
-  "aria-[invalid=true]:shadow-[inset_0_0_0_1px_#e5484d,0_0_0_3px_rgb(229_72_77/0.14)]";
+  "aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--color-ink),0_0_0_3px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]";
 
 export default Field;

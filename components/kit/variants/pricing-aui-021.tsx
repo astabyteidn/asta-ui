@@ -69,7 +69,7 @@ function Cell({ v, on }: { v: boolean | string; on: boolean }) {
           className={cx(
             "mx-auto grid h-5 w-5 place-items-center rounded-full transition-[background-color,color,transform] duration-500",
             EASE,
-            on ? "scale-110 bg-brand text-white" : "bg-ink/[0.06] text-ink",
+            on ? "scale-110 bg-brand text-on-brand" : "bg-ink/[0.06] text-ink",
           )}
         >
           <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -189,7 +189,7 @@ export function PricingTable({ plans = PLANS, groups = GROUPS, currency = "$", m
                       <div className="aui-ptable-rise flex flex-col" style={{ animationDelay: `${80 + i * 60}ms` }}>
                         <span className="flex h-5 items-center gap-2 text-[14px] font-medium">
                           {p.name}
-                          {p.recommended && <span className="rounded-[4px] bg-brand px-1.5 text-[10.5px] font-medium leading-[18px] text-white">Popular</span>}
+                          {p.recommended && <span className="rounded-[4px] bg-brand px-1.5 text-[10.5px] font-medium leading-[18px] text-on-brand">Popular</span>}
                         </span>
                         <span className="mt-3 flex items-start font-medium leading-none tracking-[-0.04em]">
                           <span className="mr-0.5 mt-0.5 text-[15px]">{currency}</span>
@@ -203,7 +203,7 @@ export function PricingTable({ plans = PLANS, groups = GROUPS, currency = "$", m
                               "group mt-4 inline-flex h-9 items-center whitespace-nowrap justify-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium outline-none transition-[background-color,color,box-shadow,transform] duration-500 hover:-translate-y-px active:translate-y-0 active:scale-[.98] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
                               EASE,
                               on
-                                ? "bg-brand text-white shadow-[0_8px_20px_-10px_var(--color-brand)]"
+                                ? "bg-brand text-on-brand shadow-[0_8px_20px_-10px_var(--color-brand)]"
                                 : "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]",
                             )}
                           >

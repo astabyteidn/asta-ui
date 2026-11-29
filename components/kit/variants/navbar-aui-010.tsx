@@ -233,7 +233,7 @@ export function FloatingNavbar({
                 href={cta.href}
                 style={at(links.length + 2)}
                 className={cx(
-                  "aui-010-in group/cta hidden h-8 items-center gap-1 rounded-lg bg-brand pl-3 pr-2.5 text-[13px] font-medium text-white transition-transform duration-300 hover:-translate-y-px active:translate-y-0 active:scale-[.97] @min-[640px]:inline-flex",
+                  "aui-010-in group/cta hidden h-8 items-center gap-1 rounded-lg bg-brand pl-3 pr-2.5 text-[13px] font-medium text-on-brand transition-transform duration-300 hover:-translate-y-px active:translate-y-0 active:scale-[.97] @min-[640px]:inline-flex",
                   "shadow-[0_1px_2px_rgb(0_0_0/0.15),0_10px_24px_-10px_color-mix(in_srgb,var(--color-brand)_90%,transparent)] focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
                   TW_EASE,
                   FOCUS,
@@ -284,7 +284,7 @@ export function FloatingNavbar({
                     {secondary.label}
                   </a>
                 )}
-                <a href={cta.href} className={cx("flex h-11 items-center justify-center rounded-[9px] bg-brand text-[14px] font-medium text-white", FOCUS, !secondary && "col-span-2")}>
+                <a href={cta.href} className={cx("flex h-11 items-center justify-center rounded-[9px] bg-brand text-[14px] font-medium text-on-brand", FOCUS, !secondary && "col-span-2")}>
                   {cta.label}
                 </a>
               </div>

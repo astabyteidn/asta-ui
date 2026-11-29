@@ -81,7 +81,7 @@ function Field({ label, type, value, onChange, onBlur, error, shake, name, autoC
             "h-10 w-full rounded-lg bg-paper px-3 text-[16px] sm:text-[14px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute",
             !!end && "pr-11",
             error
-              ? "shadow-[inset_0_0_0_1px_#e5484d] focus-visible:ring-2 focus-visible:ring-[#e5484d]/30"
+              ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)] focus-visible:ring-2 focus-visible:ring-ink/30"
               : `${RING} focus-visible:ring-2 focus-visible:ring-brand/50`,
           )}
         />
@@ -90,7 +90,7 @@ function Field({ label, type, value, onChange, onBlur, error, shake, name, autoC
       <p
         id={`${id}-err`}
         role={error ? "alert" : undefined}
-        className={cx("grid text-[12.5px] text-[#e5484d] transition-[grid-template-rows,opacity] duration-300", EASE, error ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
+        className={cx("grid text-[12.5px] text-ink transition-[grid-template-rows,opacity] duration-300", EASE, error ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
       >
         <span className="overflow-hidden">{error}</span>
       </p>
@@ -168,7 +168,7 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
       <style href="asta-sign-in" precedence="asta">{CSS}</style>
       {state === "done" ? (
         <div className="flex min-h-[380px] flex-col items-center justify-center text-center" style={{ animation: "kit-signin-pop .5s cubic-bezier(.16,1,.3,1) both" }} role="status">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#30a46c] text-white">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-on-brand">
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray="24" style={{ animation: "kit-signin-draw .5s .15s cubic-bezier(.16,1,.3,1) both" }} />
             </svg>
@@ -255,7 +255,7 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
           </div>
 
           {formError && (
-            <p role="alert" className="mt-4 rounded-lg bg-[#e5484d]/10 px-3 py-2 text-[13px] text-[#e5484d]">
+            <p role="alert" className="mt-4 rounded-lg bg-paper-2 px-3 py-2 text-[13px] text-ink">
               {formError}
             </p>
           )}

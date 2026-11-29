@@ -45,19 +45,31 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
   }, []);
 
   // Remember the opener before Base UI moves focus into the dialog.
+  const enter = useCallback(
+    (el: HTMLElement) => {
+      el.animate([{ transform: still() ? "none" : fromTrigger(), opacity: 0 }, { transform: "none", opacity: 1 }], { duration: still() ? 160 : 520, easing: EASE });
+      backdrop.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+    },
+    [fromTrigger],
+  );
+
   useLayoutEffect(() => {
     if (open && !panel.current?.contains(document.activeElement)) opener.current = document.activeElement as HTMLElement | null;
-  }, [open]);
+    // Reopened mid-exit: the popup is still mounted with the exit frame held. Drop it and play the enter again.
+    const p = panel.current;
+    if (!open || !p || !p.getAnimations().some((a) => a.effect?.getTiming().fill === "forwards")) return;
+    for (const el of [p, backdrop.current]) el?.getAnimations().forEach((a) => a.cancel());
+    enter(p);
+  }, [open, enter]);
 
   // Enter: grow out of the trigger as soon as the popup is in the DOM.
   const attach = useCallback(
     (el: HTMLDivElement | null) => {
       panel.current = el;
       if (!el || !el.hasAttribute("data-open")) return;
-      el.animate([{ transform: still() ? "none" : fromTrigger(), opacity: 0, borderRadius: still() ? "24px" : "999px" }, { transform: "none", opacity: 1, borderRadius: "24px" }], { duration: still() ? 160 : 520, easing: EASE });
-      backdrop.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+      enter(el);
     },
-    [fromTrigger],
+    [enter],
   );
 
   // Exit: shrink back into the trigger. Base UI waits for this animation before it unmounts the popup.
@@ -74,7 +86,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
       <D.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
         <D.Portal container={contained ? host : undefined}>
           <div className={cx(contained ? "absolute" : "fixed", "inset-0 z-50 flex items-center justify-center p-4")}>
-            <D.Backdrop ref={backdrop} className={cx("absolute inset-0 bg-[rgb(10_10_10/0.38)] will-change-[opacity]", contained && "rounded-[inherit]")} />
+            <D.Backdrop ref={backdrop} className={cx("absolute inset-0 bg-[color-mix(in_srgb,var(--color-ink)_38%,transparent)] will-change-[opacity]", contained && "rounded-[inherit]")} />
             <D.Popup
               ref={attach}
               initialFocus={() => {

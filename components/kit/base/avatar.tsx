@@ -18,16 +18,16 @@ const SIZE: Record<AvatarSize, { box: string; text: string; dot: string }> = {
 // Each status has its own shape too, so it reads without the colour: online solid, away a crescent, busy a bar, offline a ring.
 const PAPER = "var(--color-paper)";
 const STATUS: Record<AvatarStatus, string> = {
-  online: "#30a46c",
-  away: `radial-gradient(closest-side at 30% 30%, ${PAPER} 92%, #f5a524 100%)`,
-  busy: `linear-gradient(${PAPER}, ${PAPER}) center / 60% 20% no-repeat, #e5484d`,
+  online: "var(--color-brand)",
+  away: `radial-gradient(closest-side at 30% 30%, ${PAPER} 92%, var(--color-ink-2) 100%)`,
+  busy: `linear-gradient(${PAPER}, ${PAPER}) center / 60% 20% no-repeat, var(--color-ink)`,
   offline: `radial-gradient(closest-side, ${PAPER} 48%, var(--color-mute) 56%)`,
 };
 
 // Fallback fills: the name picks one, so the same person always gets the same colour.
 const FILLS = [
   "bg-ink text-paper",
-  "bg-brand text-white",
+  "bg-brand text-on-brand",
   "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]",
   "bg-[color-mix(in_srgb,var(--color-brand)_14%,var(--color-paper))] text-brand",
   "bg-[color-mix(in_srgb,var(--color-ink)_70%,var(--color-paper))] text-paper",

@@ -15,7 +15,7 @@ export default function InkTrail() {
     if (!visible) return;
     const canvas = ref.current!;
     const css = getComputedStyle(canvas);
-    const SIG = css.getPropertyValue("--color-signal").trim() || "#c5f82a";
+    const SIG = css.getPropertyValue("--color-signal").trim() || css.color;
     const ctx = canvas.getContext("2d")!;
     const pts: P[] = [];
     let head = 0; // index of the oldest live point, so expiring is O(1) instead of shift()

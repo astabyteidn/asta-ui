@@ -12,8 +12,11 @@ export default function GravityPills() {
   useEffect(() => {
     const cv = ref.current!;
     const css = getComputedStyle(cv);
-    const SIG = css.getPropertyValue("--color-signal").trim() || "#c5f82a";
-    const ON = css.getPropertyValue("--color-on-signal").trim() || "#0a0b0a";
+    const SIG = css.getPropertyValue("--color-signal").trim() || css.color;
+    const ON = css.getPropertyValue("--color-on-signal").trim() || css.getPropertyValue("--color-paper").trim() || "transparent";
+    const INK = css.getPropertyValue("--color-ink").trim() || css.color;
+    const DISC = css.getPropertyValue("--color-paper-2").trim() || "transparent";
+    const LINE = css.getPropertyValue("--color-line").trim() || css.color;
     const ctx = cv.getContext("2d")!;
     let w = 0;
     let h = 0;
@@ -135,11 +138,11 @@ export default function GravityPills() {
       for (const b of bodies) {
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = b.hot ? SIG : grab?.b === b ? "#e9e9e4" : "#141513";
+        ctx.fillStyle = b.hot ? SIG : grab?.b === b ? INK : DISC;
         ctx.fill();
-        ctx.strokeStyle = b.hot ? SIG : "rgba(233,233,228,.22)";
+        ctx.strokeStyle = b.hot ? SIG : LINE;
         ctx.stroke();
-        ctx.fillStyle = b.hot || grab?.b === b ? ON : "#e9e9e4";
+        ctx.fillStyle = b.hot || grab?.b === b ? ON : INK;
         ctx.font = `500 ${Math.round(b.r * 0.42)}px ui-sans-serif, system-ui`;
         ctx.fillText(b.word, b.x, b.y + 1);
       }
