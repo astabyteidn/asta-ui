@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type MutableRefObject, type ReactNode, type RefObject } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -68,6 +68,7 @@ const Arrow = ({ className = "" }: { className?: string }) => (
 /** One digit as a vertical strip of 0–9 that slides to the right place. */
 function Digit({ d, show = true }: { d: number; show?: boolean }) {
   return (
+    // perf-ok: the slot opens or closes only when the digit count changes (at 10% and 100%), inside an absolute layer.
     <span className={cx("relative inline-block h-[1.2em] overflow-hidden transition-[width,opacity] duration-500", TW_EASE, show ? "w-[0.62em] opacity-100" : "w-0 opacity-0")}>
       <span className={cx("absolute inset-x-0 top-0 flex flex-col transition-transform duration-500", TW_EASE)} style={{ transform: `translateY(${-d * 1.2}em)` }}>
         {Array.from({ length: 10 }, (_, n) => (
@@ -80,7 +81,18 @@ function Digit({ d, show = true }: { d: number; show?: boolean }) {
   );
 }
 
-function Percent({ value }: { value: number }) {
+/**
+ * The rolling percentage. It owns its state: the navbar feeds it through `feedRef` from the scroll handler, so a
+ * new percentage re-renders these three digits, not the whole header.
+ */
+function Percent({ feedRef }: { feedRef: MutableRefObject<((n: number) => void) | null> }) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    feedRef.current = setValue;
+    return () => {
+      feedRef.current = null;
+    };
+  }, [feedRef]);
   const v = Math.max(0, Math.min(100, value));
   return (
     <span className="inline-flex items-center font-mono text-[12px] tabular-nums" aria-label={`${v}% read`}>
@@ -112,7 +124,8 @@ export function AutoHideNavbar({
 }: AutoHideNavbarProps) {
   const [hidden, setHidden] = useState(false);
   const [reading, setReading] = useState(false);
-  const [pct, setPct] = useState(0);
+  const pct = useRef<((n: number) => void) | null>(null);
+  const hasTitle = Boolean(title);
   const [sheet, setSheet] = useState(false);
   const [focused, setFocused] = useState(false);
   const root = useRef<HTMLElement>(null);
@@ -127,20 +140,34 @@ export function AutoHideNavbar({
     const max = () => (el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - window.innerHeight);
     let prev = pos();
     let frame = 0;
+    // Last values handed to React: state is only touched when one of them actually changes.
+    let wasHidden = false;
+    let wasReading: boolean | null = null;
+    let lastPct = -1;
+    let fed: ((n: number) => void) | null = null;
     const update = () => {
       frame = 0;
       const y = pos();
       const dy = y - prev;
+      let hide = wasHidden;
       // A few px of slack so trackpad jitter doesn't flicker the header.
       if (Math.abs(dy) > 4) {
-        setHidden(dy > 0 && y > offset);
+        hide = dy > 0 && y > offset;
         prev = y;
       }
-      if (y <= offset) setHidden(false);
-      setReading(y > titleAt);
+      if (y <= offset) hide = false;
+      if (hide !== wasHidden) setHidden((wasHidden = hide));
+      const read = y > titleAt;
+      if (read !== wasReading) setReading((wasReading = read));
       const m = max();
       const p = m > 0 ? Math.min(1, Math.max(0, y / m)) : 0;
-      setPct(Math.round(p * 100));
+      const n = Math.round(p * 100);
+      // A Percent that just mounted (the title arrived later) gets the current value too.
+      if ((n !== lastPct || pct.current !== fed) && pct.current) {
+        lastPct = n;
+        fed = pct.current;
+        fed(n);
+      }
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
     };
     const onScroll = () => {
@@ -152,7 +179,7 @@ export function AutoHideNavbar({
       target.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [scrollRoot, offset, titleAt]);
+  }, [scrollRoot, offset, titleAt, hasTitle]);
 
   const close = useCallback((focus: boolean) => {
     setSheet(false);
@@ -231,7 +258,7 @@ export function AutoHideNavbar({
               <span className="hidden shrink-0 font-mono text-[10.5px] uppercase tracking-[0.08em] text-mute @min-[480px]:inline">Reading</span>
               <span className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{title}</span>
               <span className="ml-auto shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-ink-2 @min-[640px]:ml-0">
-                <Percent value={pct} />
+                <Percent feedRef={pct} />
               </span>
             </div>
           )}

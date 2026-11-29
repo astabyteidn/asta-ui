@@ -66,18 +66,29 @@ export function RollingNumber({ value, className = "" }: { value: number; classN
 /** Two options with a pill that slides between them. */
 export function BillingSwitch({ value, onChange, saving }: { value: Billing; onChange: (b: Billing) => void; saving?: string }) {
   const refs = useRef<Record<Billing, HTMLButtonElement | null>>({ monthly: null, yearly: null });
-  const [pill, setPill] = useState({ x: 0, w: 0 });
+  const box = useRef<HTMLDivElement>(null);
+  // Null until measured, so the pill never flashes at 0,0. Re-measured when the switch resizes (fonts, container).
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   useLayoutEffect(() => {
-    const el = refs.current[value];
-    if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
+    const measure = () => {
+      const el = refs.current[value];
+      if (el) setPill((p) => (p && p.x === el.offsetLeft && p.w === el.offsetWidth ? p : { x: el.offsetLeft, w: el.offsetWidth }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (box.current) ro.observe(box.current);
+    return () => ro.disconnect();
   }, [value]);
   return (
-    <div role="radiogroup" aria-label="Billing period" className="relative inline-flex rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
-      <span
-        aria-hidden
-        className={cx("absolute bottom-1 top-1 rounded-[7px] bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.12),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[transform,width] duration-500", EASE)}
-        style={{ transform: `translateX(${pill.x - 4}px)`, width: pill.w, left: 4 }}
-      />
+    <div ref={box} role="radiogroup" aria-label="Billing period" className="relative inline-flex rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+      {pill && (
+        <span
+          aria-hidden
+          // perf-ok: a small pill; its width follows the label it sits under, once per click.
+          className={cx("absolute bottom-1 top-1 rounded-[7px] bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.12),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[transform,width] duration-500", EASE)}
+          style={{ transform: `translateX(${pill.x - 4}px)`, width: pill.w, left: 4 }}
+        />
+      )}
       {(["monthly", "yearly"] as const).map((b) => (
         <button
           key={b}

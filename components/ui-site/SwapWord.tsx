@@ -15,6 +15,16 @@ export default function SwapWord({ words, className = "" }: { words: string[]; c
   const raf = useRef(0);
   const touched = useRef(false);
   const paused = useMotionPaused();
+  const btn = useRef<HTMLButtonElement>(null);
+  // The cycle only runs while the word is on screen.
+  const [onScreen, setOnScreen] = useState(false);
+  useEffect(() => {
+    const el = btn.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const go = (next: number) => {
     const to = words[next];
@@ -41,19 +51,20 @@ export default function SwapWord({ words, className = "" }: { words: string[]; c
   };
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !onScreen) return;
     const id = setInterval(() => {
       if (!touched.current && !document.hidden) go((i + 1) % words.length);
     }, 2600);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, paused]);
+  }, [i, paused, onScreen]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const handle = "absolute h-[0.11em] w-[0.11em] min-h-[7px] min-w-[7px] border-[1.5px] border-accent bg-paper";
 
   return (
     <button
+      ref={btn}
       type="button"
       onClick={() => {
         touched.current = true;

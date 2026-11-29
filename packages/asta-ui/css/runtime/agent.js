@@ -16,7 +16,24 @@
 
   const seen = new WeakSet();
   const onScreen = new Set();
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target))) : null;
+  // The timer only runs while at least one timer is on screen and the tab is visible. New timers are picked up
+  // at boot and after every htmx swap, so a tick paints the visible ones and never queries the document.
+  let timer = 0;
+  const stop = () => {
+    clearInterval(timer);
+    timer = 0;
+  };
+  const start = () => {
+    if (!timer && onScreen.size && !document.hidden) timer = setInterval(tick, 500);
+  };
+  const io =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => {
+          es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target));
+          if (onScreen.size) start();
+          else stop();
+        })
+      : null;
   const fmt = (ms, tenths) => {
     const s = Math.max(0, ms) / 1000;
     if (tenths && s < 10) return `${s.toFixed(1)}s`;
@@ -30,6 +47,15 @@
     const next = fmt(Date.now() - from, !!node.closest(".asta-agent-plan"));
     if (node.textContent !== next) node.textContent = next;
   }
+  function tick() {
+    onScreen.forEach((n) => {
+      if (n.isConnected && n.hasAttribute("data-asta-elapsed")) return paint(n);
+      onScreen.delete(n);
+      seen.delete(n);
+      io?.unobserve(n);
+    });
+    if (!onScreen.size) stop();
+  }
   function scan() {
     document.querySelectorAll("[data-asta-elapsed]").forEach((n) => {
       if (seen.has(n)) return;
@@ -38,20 +64,15 @@
       else onScreen.add(n);
       paint(n);
     });
-    onScreen.forEach((n) => {
-      if (n.isConnected && n.hasAttribute("data-asta-elapsed")) return paint(n);
-      onScreen.delete(n);
-      seen.delete(n);
-      io?.unobserve(n);
-    });
+    tick();
+    start();
   }
-  let timer = 0;
   const run = () => {
-    clearInterval(timer);
-    if (!document.hidden) timer = setInterval(scan, 500);
+    stop();
     scan();
   };
   document.addEventListener("visibilitychange", run);
+  document.addEventListener("htmx:afterSettle", scan);
 
   /* ---------- Tool approval ---------- */
 

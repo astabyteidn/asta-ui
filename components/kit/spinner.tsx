@@ -77,7 +77,7 @@ export function Progress({ value, label, showValue, className }: { value?: numbe
         <style href="asta-spinner-2" precedence="asta">{KEYFRAMES}</style>
         {v === undefined ? (
           <span className="absolute inset-y-0 left-0 w-[40%] rounded-full bg-brand" style={{ animation: "kit-indet 1.3s cubic-bezier(.65,0,.35,1) infinite" }} />
-        ) : (
+        ) : ( // perf-ok: a thin progress bar, width updates only when the value changes.
           <span className="absolute inset-y-0 left-0 rounded-full bg-brand transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]" style={{ width: `${v}%` }} />
         )}
       </div>

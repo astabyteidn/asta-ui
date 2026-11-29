@@ -14,25 +14,27 @@ const noop = () => () => {};
  * Mounts a live component while it's near the viewport and unmounts it once it's well out of view, so only the demos
  * you can see are animating. It remembers the height it rendered at and keeps that space while unmounted, so scrolling
  * past a demo never collapses it and the page never jumps. `eager` mounts it as soon as the page hydrates (component
- * pages); `ssr` renders it on the server too. Either way the placeholder crossfades into the component, and items with
+ * pages) without waiting for the first observer callback, and still unmounts it once it scrolls well away; `ssr`
+ * renders it on the server too. Either way the placeholder crossfades into the component, and items with
  * a Base UI build swap to it when Base UI is the picked primitive (same crossfade, same size). While motion is paused
  * the demo is shown as a still (useFreeze).
  */
 function useNearMount(eager: boolean, ssr: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
+  // null until the observer has reported once.
+  const [near, setNear] = useState<boolean | null>(null);
   const [held, setHeld] = useState<number | null>(null);
   // false on the server and during hydration, true right after: no hydration mismatch, no effect-driven state.
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   useEffect(() => {
     const el = ref.current;
-    if (!el || eager || ssr) return;
+    if (!el || ssr) return;
     const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "900px 0px" });
     io.observe(el);
     return () => io.disconnect();
-  }, [eager, ssr]);
-  const on = ssr || (eager ? hydrated : near);
+  }, [ssr]);
+  const on = ssr || (eager ? hydrated && near !== false : near === true);
   // Remember the rendered height, so the slot keeps its size after the demo unmounts.
   useEffect(() => {
     const el = inner.current;
@@ -202,22 +204,66 @@ export function LiveSlot({ children }: { children: ReactNode }) {
   );
 }
 
-/** A surface with a soft blue light that follows the pointer. */
+// One shared scroll/resize listener for every Spot: it only bumps a counter (O(1) per event), and a card whose
+// cached rect is older than the counter measures again on its next pointer move.
+let layoutEpoch = 0;
+let watchers = 0;
+const bump = () => void layoutEpoch++;
+function watchLayout() {
+  if (watchers++ === 0) {
+    window.addEventListener("scroll", bump, { capture: true, passive: true });
+    window.addEventListener("resize", bump);
+  }
+  return () => {
+    if (--watchers === 0) {
+      window.removeEventListener("scroll", bump, true);
+      window.removeEventListener("resize", bump);
+    }
+  };
+}
+
+/**
+ * A surface with a soft blue light that follows the pointer. The card is measured on enter (and again after a
+ * scroll or resize), and the position goes to the light element alone, once per frame.
+ */
 export function Spot({ className = "", style, children }: { className?: string; style?: CSSProperties; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const light = useRef<HTMLSpanElement>(null);
+  const s = useRef({ rect: null as { left: number; top: number } | null, at: -1, x: 0, y: 0, f: 0 });
+  useEffect(() => {
+    const st = s.current;
+    const off = watchLayout();
+    return () => {
+      off();
+      cancelAnimationFrame(st.f);
+    };
+  }, []);
+  const paint = () => {
+    const st = s.current;
+    st.f = 0;
+    light.current?.style.setProperty("--sx", `${st.x}px`);
+    light.current?.style.setProperty("--sy", `${st.y}px`);
+  };
   return (
     <div
       ref={ref}
+      onPointerEnter={() => (s.current.rect = null)}
       onPointerMove={(e) => {
-        const el = ref.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--sx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--sy", `${e.clientY - r.top}px`);
+        const st = s.current;
+        if (!st.rect || st.at !== layoutEpoch) {
+          const r = ref.current?.getBoundingClientRect();
+          if (!r) return;
+          st.rect = { left: r.left, top: r.top };
+          st.at = layoutEpoch;
+        }
+        st.x = e.clientX - st.rect.left;
+        st.y = e.clientY - st.rect.top;
+        if (!st.f) st.f = requestAnimationFrame(paint);
       }}
       style={style}
       className={`spot group relative overflow-hidden rounded-xl bg-paper-2 ${className}`}
     >
+      <span ref={light} aria-hidden className="spot-light" />
       {children}
     </div>
   );

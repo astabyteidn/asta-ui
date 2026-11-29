@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
@@ -59,6 +59,13 @@ const minutesOf = (e: EventCalendarItem) => {
   return h * 60 + Number(m[2] ?? 0);
 };
 
+// "Today" is only known in the browser (the server may sit in another time zone). The server snapshot is
+// null and the client fills it in after hydration, so the markup always matches. Read once per day key.
+const noop = () => () => {};
+const todayStamp = () => day0(new Date()).getTime();
+/** Stand-in month for the first render before today is known. The grid keeps its size but stays hidden. */
+const PLACEHOLDER = new Date(2000, 0, 1);
+
 function Arrow({ dir }: { dir: 1 | -1 }) {
   return (
     <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -76,22 +83,32 @@ const navBtn =
  * Down change the month, and Enter selects.
  */
 export function EventCalendar({ events, selected, defaultSelected, onSelect, today: todayProp, locale, weekStartsOn = 1, onEventClick, className }: EventCalendarProps) {
-  const [now] = useState(() => day0(new Date()));
+  const stamp = useSyncExternalStore(noop, todayStamp, () => null);
+  const now = stamp === null ? null : new Date(stamp);
   const today = todayProp ? day0(todayProp) : now;
-  const [inner, setInner] = useState(() => day0(defaultSelected ?? todayProp ?? new Date()));
-  const sel = selected ? day0(selected) : inner;
-  const [view, setView] = useState(() => month0(sel));
-  const [focusDay, setFocusDay] = useState(sel);
+  const [inner, setInner] = useState<Date | null>(() => {
+    const d = defaultSelected ?? todayProp;
+    return d ? day0(d) : null;
+  });
+  // Null only on the server and the first client render when nothing pins a date.
+  const known = selected ? day0(selected) : (inner ?? today);
+  const ready = known !== null;
+  const sel = known ?? PLACEHOLDER;
+  const [viewState, setView] = useState<Date | null>(() => (known ? month0(known) : null));
+  const view = viewState ?? month0(sel);
+  const [focusState, setFocusDay] = useState<Date | null>(null);
+  const focusDay = focusState ?? sel;
   const [dir, setDir] = useState<1 | -1 | 0>(0);
   const grid = useRef<HTMLDivElement>(null);
   const wantFocus = useRef(false);
 
   // A controlled `selected` that lands in another month brings that month into view.
-  const [seen, setSeen] = useState(keyOf(sel));
-  if (seen !== keyOf(sel)) {
+  const [seen, setSeen] = useState(ready ? keyOf(sel) : "");
+  if (ready && seen !== keyOf(sel)) {
     setSeen(keyOf(sel));
     setFocusDay(sel);
-    if (!sameMonth(sel, view)) {
+    if (!viewState) setView(month0(sel));
+    else if (!sameMonth(sel, viewState)) {
       setDir(sel > view ? 1 : -1);
       setView(month0(sel));
     }
@@ -133,7 +150,7 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
 
   const goMonth = (n: number) => {
     setDir(n > 0 ? 1 : -1);
-    setView((v) => addMonths(v, n));
+    setView(addMonths(view, n));
   };
 
   const pick = (d: Date, focus = true) => {
@@ -182,7 +199,7 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
   const rows = Array.from({ length: 6 }, (_, r) => days.slice(r * 7, r * 7 + 7));
 
   return (
-    <div className={cx("kit-ec grid w-full gap-6 md:grid-cols-[minmax(0,1fr)_240px]", className)}>
+    <div className={cx("kit-ec grid w-full gap-6 md:grid-cols-[minmax(0,1fr)_240px]", !ready && "invisible", className)} aria-hidden={!ready || undefined}>
       <style href="asta-event-calendar" precedence="asta">{KEYFRAMES}</style>
 
       <div className="min-w-0">
@@ -192,7 +209,7 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
           </h3>
           <button
             type="button"
-            onClick={() => pick(today, false)}
+            onClick={() => today && pick(today, false)}
             className="h-8 rounded-md px-3 text-[13px] text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Today
@@ -226,7 +243,7 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
                   const k = keyOf(d);
                   const list = byDay.get(k) ?? [];
                   const out = !sameMonth(d, view);
-                  const isToday = k === keyOf(today);
+                  const isToday = !!today && k === keyOf(today);
                   const isSel = k === keyOf(sel);
                   const label = `${fmt.long.format(d)}${isToday ? ", today" : ""}, ${list.length ? `${list.length} event${list.length > 1 ? "s" : ""}` : "no events"}`;
                   return (
@@ -291,7 +308,7 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
 
       <aside aria-label="Selected day" className="min-w-0 md:pt-12">
         <div key={keyOf(sel)} style={{ animation: `kit-ec-up .4s ${CURVE}` }}>
-          <p className="text-[12px] font-medium text-mute">{keyOf(sel) === keyOf(today) ? "Today" : "Selected"}</p>
+          <p className="text-[12px] font-medium text-mute">{today && keyOf(sel) === keyOf(today) ? "Today" : "Selected"}</p>
           <h4 className="mt-1 text-[15px] font-medium tracking-[-0.01em] text-ink">{fmt.head.format(sel)}</h4>
           {dayEvents.length ? (
             <ul className="mt-4 flex flex-col gap-1">

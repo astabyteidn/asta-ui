@@ -131,6 +131,7 @@ export function PromptBox({ models, defaultModel, placeholder = "Ask anything…
             onClick={submit}
             disabled={!busy && !ready}
             className={cx(
+              // perf-ok: the fill grows inside one button; nothing outside it reflows.
               "relative flex h-8 items-center gap-1.5 overflow-hidden rounded-full px-3.5 text-[13px] font-medium transition-[background-color,color,transform,width] duration-300 ease-[cubic-bezier(.16,1,.3,1)] active:scale-95 motion-reduce:transition-none",
               busy ? "bg-paper-2 text-ink" : ready ? "bg-ink text-paper" : "bg-paper-2 text-mute",
             )}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Fit } from "@/components/ui-site/KitGrid";
+import { Fit, layerTabKeys } from "@/components/ui-site/KitGrid";
 import { Live, Spot } from "@/components/ui-site/Live";
 import { kitId, kitItems, LAYERS, type Layer } from "@/lib/kit";
 
@@ -88,7 +88,9 @@ function KitIndex() {
               type="button"
               role="tab"
               aria-selected={layer === l}
+              tabIndex={layer === l ? 0 : -1}
               onClick={() => setLayer(l)}
+              onKeyDown={(e) => layerTabKeys(e, layer, setLayer)}
               className={`flex h-8 shrink-0 items-center gap-2 rounded-[6px] px-3 text-[14px] font-medium transition-colors duration-200 ${layer === l ? "bg-ink text-paper" : "text-mute hover:text-ink"}`}
             >
               {l}

@@ -47,7 +47,7 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
   const panel = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const drag = useRef<{ y: number; t: number; dy: number; v: number } | null>(null);
+  const drag = useRef<{ y: number; t: number; dy: number; v: number; h: number } | null>(null);
 
   // Enter: slide in and take focus. Layout effect, so the active element is still the opener.
   useLayoutEffect(() => {
@@ -120,7 +120,8 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
   const onDragStart = (e: PointerEvent<HTMLDivElement>) => {
     if (!canDrag || e.button !== 0 || !open) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { y: e.clientY, t: e.timeStamp, dy: 0, v: 0 };
+    // Measure the sheet once per drag; moves only write transform and opacity.
+    drag.current = { y: e.clientY, t: e.timeStamp, dy: 0, v: 0, h: panel.current?.offsetHeight || 1 };
     panel.current?.getAnimations().forEach((a) => a.cancel());
   };
   const onDragMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -134,14 +135,14 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
     d.t = e.timeStamp;
     d.dy = dy;
     p.style.transform = `translateY(${dy}px)`;
-    if (overlay.current) overlay.current.style.opacity = String(Math.max(0, 1 - Math.max(0, dy) / p.offsetHeight));
+    if (overlay.current) overlay.current.style.opacity = String(Math.max(0, 1 - Math.max(0, dy) / d.h));
   };
   const onDragEnd = () => {
     const d = drag.current;
     const p = panel.current;
     drag.current = null;
     if (!d || !p) return;
-    if (d.dy > p.offsetHeight * 0.3 || d.v > 0.6) return onOpenChange(false);
+    if (d.dy > d.h * 0.3 || d.v > 0.6) return onOpenChange(false);
     const from = p.style.transform;
     p.style.transform = "";
     if (overlay.current) overlay.current.style.opacity = "";

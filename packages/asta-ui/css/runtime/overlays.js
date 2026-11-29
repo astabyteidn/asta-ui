@@ -924,9 +924,25 @@
       if ((root._astaOpen ?? null) !== null && next?.matches("[data-asta-nav-trigger]")) navShow(root, Number(next.dataset.astaNavTrigger));
     }
   });
-  const navScrolled = () => {
+  // Navbars are collected once (boot, and after every htmx swap). A scroll event only schedules one frame, and
+  // that frame touches the DOM only when the scrolled state actually flips.
+  let navRoots = [];
+  let navOn = null;
+  let navFrame = 0;
+  const navApply = () => {
+    navFrame = 0;
     const on = scrollY > 40;
-    for (const root of document.querySelectorAll("[data-asta-navbar]")) root.toggleAttribute("data-scrolled", on);
+    if (on === navOn) return;
+    navOn = on;
+    for (const root of navRoots) root.toggleAttribute("data-scrolled", on);
+  };
+  const navCollect = () => {
+    navRoots = [...document.querySelectorAll("[data-asta-navbar]")];
+    navOn = null;
+    navApply();
+  };
+  const navScrolled = () => {
+    if (!navFrame) navFrame = requestAnimationFrame(navApply);
   };
   addEventListener("scroll", navScrolled, { passive: true });
 
@@ -1232,6 +1248,64 @@
 
   /* ---------- Wordmark: letters near the pointer lift ---------- */
 
+  // Letter centres are measured when the pointer enters (and again after the box resizes). A move is then a
+  // binary search for the letters in reach plus a few transform writes, batched into one frame per box.
+  const wmBoxes = new Set();
+  const wmRO = new ResizeObserver((entries) => {
+    for (const en of entries) if (en.target._astaWm) en.target._astaWm.stale = true;
+  });
+  const lowerBound = (a, v) => {
+    let lo = 0;
+    let hi = a.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (a[mid] < v) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+  function wmMeasure(box) {
+    if (!wmBoxes.has(box)) {
+      wmBoxes.add(box);
+      wmRO.observe(box);
+    }
+    const els = [...box.querySelectorAll("span[data-l]")];
+    const c = [];
+    const w = [];
+    let reach = 0;
+    // offsetLeft ignores the current lift, so letters don't chase their own offset.
+    for (const s of els) {
+      const sw = s.offsetWidth;
+      c.push(s.offsetLeft + sw / 2);
+      w.push(sw);
+      reach = Math.max(reach, sw * 2.5);
+    }
+    const prev = box._astaWm;
+    box._astaWm = { els, c, w, reach, left: box.getBoundingClientRect().left, still: reduce(), a: prev?.a ?? 0, b: prev?.b ?? 0, x: null, f: 0, stale: false };
+    return box._astaWm;
+  }
+  function wmFlush(box) {
+    const d = box._astaWm;
+    if (!d) return;
+    d.f = 0;
+    const x = d.x === null || d.still ? null : d.x - d.left;
+    const a = x === null ? 0 : lowerBound(d.c, x - d.reach);
+    const b = x === null ? 0 : lowerBound(d.c, x + d.reach);
+    for (let i = d.a; i < Math.min(d.b, d.els.length); i++) if (i < a || i >= b) d.els[i].style.transform = "";
+    for (let i = a; i < b; i++) d.els[i].style.transform = `translateY(${-Math.max(0, 1 - Math.abs(x - d.c[i]) / (d.w[i] * 2.5)) * 14}%)`;
+    d.a = a;
+    d.b = b;
+  }
+  function wordmark(box, x) {
+    const d = !box._astaWm || box._astaWm.stale ? wmMeasure(box) : box._astaWm;
+    d.x = x;
+    if (!d.f) d.f = requestAnimationFrame(() => wmFlush(box));
+  }
+  document.addEventListener("pointerover", (e) => {
+    const box = elOf(e.target)?.closest("[data-asta-wordmark]");
+    // Entering from outside: measure fresh (the page may have scrolled since the last hover).
+    if (box && !box.contains(elOf(e.relatedTarget)) && box._astaWm) box._astaWm.stale = true;
+  });
   document.addEventListener("pointermove", (e) => {
     const box = elOf(e.target)?.closest("[data-asta-wordmark]");
     if (box) wordmark(box, e.clientX);
@@ -1240,19 +1314,6 @@
     const box = elOf(e.target)?.closest("[data-asta-wordmark]");
     if (box && !box.contains(elOf(e.relatedTarget))) wordmark(box, null);
   });
-  function wordmark(box, x) {
-    if (reduce()) return;
-    for (const s of box.querySelectorAll("span[data-l]")) {
-      if (x === null) {
-        s.style.transform = "";
-        continue;
-      }
-      // Measure without the current lift, so letters don't chase their own offset.
-      const r = s.offsetLeft + s.offsetWidth / 2 + box.getBoundingClientRect().left;
-      const k = Math.max(0, 1 - Math.abs(x - r) / (s.offsetWidth * 2.5));
-      s.style.transform = `translateY(${-k * 14}%)`;
-    }
-  }
 
   /* ---------- Boot and htmx ---------- */
 
@@ -1278,12 +1339,13 @@
   }
   const boot = () => {
     scan(document);
-    navScrolled();
+    navCollect();
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
   document.addEventListener("htmx:afterSettle", (e) => {
     const t = elOf(e.detail?.elt) || document.body;
+    navCollect();
     // A server search answered: refresh its palette.
     const cmd = t.closest?.("dialog[data-asta-command]");
     if (cmd) return cmdRefresh(cmd);
@@ -1297,10 +1359,25 @@
       else if (t.matches("[data-asta-tooldock]")) dockPlace(t, false);
     }
   });
+  const watched = new Set();
   const watch = () => {
+    // Stop observing nodes an htmx swap removed, so they can be collected.
+    for (const el of watched) {
+      if (el.isConnected) continue;
+      resized.unobserve(el);
+      watched.delete(el);
+      el._astaWatched = false;
+    }
+    for (const el of wmBoxes) {
+      if (el.isConnected) continue;
+      wmRO.unobserve(el);
+      wmBoxes.delete(el);
+      el._astaWm = null;
+    }
     for (const el of document.querySelectorAll("[data-asta-sidebar],[data-asta-tooldock]")) {
       if (el._astaWatched) continue;
       el._astaWatched = true;
+      watched.add(el);
       resized.observe(el);
     }
   };

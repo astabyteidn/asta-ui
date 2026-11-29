@@ -97,6 +97,7 @@ export function ArrowButton({ children, className, ...rest }: Btn) {
       <span
         aria-hidden
         className={cx(
+          // perf-ok: the fill grows inside one button; nothing outside it reflows.
           "absolute right-1.5 top-1.5 h-8 w-8 rounded-[7px] bg-brand transition-[width] duration-500 group-hover/mb:w-[calc(100%-12px)] group-focus-visible/mb:w-[calc(100%-12px)]",
           EASE,
         )}

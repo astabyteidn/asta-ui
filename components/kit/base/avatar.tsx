@@ -1,7 +1,7 @@
 "use client";
 
 import { Avatar as A } from "@base-ui/react/avatar";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -83,6 +83,11 @@ export function Avatar({ name, src, size = "md", status, shape = "circle", class
   );
 }
 
+// Fanning out moves each face right by 14px per position (from -10px overlap to a 4px gap) with transform,
+// so hovering never reflows the row.
+const FAN_ONLY = "group-hover/av:[transform:translateX(calc(var(--av-i)*14px))]";
+const FAN = `-ml-2.5 ${FAN_ONLY}`;
+
 /**
  * Overlapping avatars that fan out on hover. Anything past `max` collapses into a "+N" chip.
  */
@@ -97,9 +102,10 @@ export function AvatarGroup({ people, max = 4, size = "md", children }: { people
           key={p.name}
           title={p.name}
           className={cx(
-            "relative rounded-full shadow-[0_0_0_2px_var(--color-paper)] transition-[margin,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:z-10 hover:-translate-y-1",
-            i > 0 && "-ml-2.5 group-hover/av:ml-1",
+            "relative rounded-full shadow-[0_0_0_2px_var(--color-paper)] transition-[transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:z-10 hover:-translate-y-1",
+            i > 0 && FAN,
           )}
+          style={i > 0 ? ({ "--av-i": i } as CSSProperties) : undefined}
         >
           <Avatar name={p.name} src={p.src} size={size} />
         </span>
@@ -107,15 +113,21 @@ export function AvatarGroup({ people, max = 4, size = "md", children }: { people
       {rest > 0 && (
         <span
           className={cx(
-            "relative -ml-2.5 inline-flex items-center justify-center rounded-full bg-paper-2 font-medium tabular-nums text-ink-2 shadow-[0_0_0_2px_var(--color-paper)] transition-[margin] duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover/av:ml-1",
+            "relative inline-flex items-center justify-center rounded-full bg-paper-2 font-medium tabular-nums text-ink-2 shadow-[0_0_0_2px_var(--color-paper)] transition-[transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
+            FAN,
             s.box,
             s.text,
           )}
+          style={{ "--av-i": shown.length } as CSSProperties}
         >
           +{rest}
         </span>
       )}
-      {children}
+      {children && (
+        <span className={cx("inline-flex items-center transition-[transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)]", FAN_ONLY)} style={{ "--av-i": shown.length - 1 + (rest > 0 ? 1 : 0) } as CSSProperties}>
+          {children}
+        </span>
+      )}
     </div>
   );
 }

@@ -85,8 +85,10 @@ export function RangeSlider({
     return next;
   };
 
+  // Track rect, measured once per press so a drag never reads layout per move.
+  const rect = useRef<{ left: number; width: number } | null>(null);
   const fromX = (x: number) => {
-    const r = track.current?.getBoundingClientRect();
+    const r = rect.current;
     if (!r || !r.width) return min;
     return min + Math.min(1, Math.max(0, (x - r.left) / r.width)) * span;
   };
@@ -98,6 +100,8 @@ export function RangeSlider({
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (disabled || e.button !== 0) return;
     e.preventDefault();
+    const tr = track.current?.getBoundingClientRect();
+    rect.current = tr ? { left: tr.left, width: tr.width } : null;
     const v = fromX(e.clientX);
     const [a, b] = latest.current;
     const tie = a === b;

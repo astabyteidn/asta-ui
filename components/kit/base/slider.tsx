@@ -53,7 +53,7 @@ export function Slider({
   const v = value ?? inner;
   const k = (v - min) / (max - min);
   const marks = ticks === true ? Math.round((max - min) / step) + 1 : typeof ticks === "number" ? ticks : 0;
-  // Only glide when the value jumps (a click on the track or a key), not while dragging (Base UI sets data-dragging).
+  // Only glide when the value jumps (a click on the track or a key), not while dragging (Base UI sets data-dragging). perf-ok, a short glide on a jump (click or key), off while dragging; the box is a few px.
   const glide = "transition-[left,inset-inline-start] duration-200 ease-out group-data-[dragging]/sl:transition-none motion-reduce:!transition-none";
 
   return (
@@ -76,6 +76,7 @@ export function Slider({
       >
         <S.Control className="relative flex h-6 cursor-pointer touch-none items-center">
           <S.Track className="relative h-1.5 w-full rounded-full bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]">
+            {/* perf-ok: a short glide on a jump (click or key), off while dragging; the box is a few px. */}
             <S.Indicator className="rounded-full bg-brand transition-[width] duration-200 ease-out group-data-[dragging]/sl:transition-none motion-reduce:!transition-none" />
             {marks > 1 && (
               <div aria-hidden className="pointer-events-none absolute top-1/2 -translate-y-1/2" style={{ left: HALF, right: HALF }}>

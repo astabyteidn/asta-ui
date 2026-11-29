@@ -395,20 +395,62 @@ export function CenteredNavbar({
     };
   }, [sheet, close]);
 
-  // Letters near the pointer lift; the rest settle back.
-  const ripple = (x: number | null) => {
+  // Letters near the pointer lift; the rest settle back. Centres are measured on enter (and after a resize),
+  // so a move is a binary search plus a few writes in one frame.
+  const geo = useRef<{ els: HTMLSpanElement[]; c: number[]; w: number[]; reach: number; left: number; still: boolean } | null>(null);
+  const rip = useRef({ x: null as number | null, f: 0, a: 0, b: 0 });
+  const measure = () => {
     const el = mark.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    for (const s of el.querySelectorAll<HTMLSpanElement>("[data-l]")) {
-      if (x === null) {
-        s.style.transform = "";
-        continue;
-      }
-      const r = s.getBoundingClientRect();
-      const k = Math.max(0, 1 - Math.abs(x - (r.left + r.width / 2)) / (r.width * 2.4));
-      s.style.transform = `translateY(${-k * 24}%)`;
-    }
+    if (!el) return;
+    const left = el.getBoundingClientRect().left;
+    const els = [...el.querySelectorAll<HTMLSpanElement>("[data-l]")];
+    const rs = els.map((s) => s.getBoundingClientRect());
+    const w = rs.map((r) => r.width);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    geo.current = { els, c: rs.map((r) => r.left - left + r.width / 2), w, reach: Math.max(0, ...w) * 2.4, left, still };
   };
+  const lower = (a: number[], v: number) => {
+    let lo = 0;
+    let hi = a.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (a[mid] < v) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+  const flush = () => {
+    const r = rip.current;
+    const g = geo.current;
+    r.f = 0;
+    if (!g) return;
+    const x = r.x === null || g.still ? null : r.x - g.left;
+    const a = x === null ? 0 : lower(g.c, x - g.reach);
+    const b = x === null ? 0 : lower(g.c, x + g.reach);
+    for (let i = r.a; i < r.b; i++) if (i < a || i >= b) g.els[i].style.transform = "";
+    for (let i = a; i < b; i++) g.els[i].style.transform = `translateY(${-Math.max(0, 1 - Math.abs(x! - g.c[i]) / (g.w[i] * 2.4)) * 24}%)`;
+    r.a = a;
+    r.b = b;
+  };
+  const ripple = (x: number | null) => {
+    if (!geo.current) measure();
+    rip.current.x = x;
+    if (!rip.current.f) rip.current.f = requestAnimationFrame(flush);
+  };
+  useEffect(() => {
+    const el = mark.current;
+    if (!el) return;
+    geo.current = null;
+    rip.current.a = rip.current.b = 0;
+    const ro = new ResizeObserver(() => (geo.current = null));
+    ro.observe(el);
+    const r = rip.current;
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(r.f);
+      r.f = 0;
+    };
+  }, [wordmark]);
 
   const pill = (on: boolean) =>
     cx(
@@ -493,6 +535,7 @@ export function CenteredNavbar({
           ref={mark}
           href={brandHref}
           aria-label={wordmark}
+          onPointerEnter={(e) => e.pointerType === "mouse" && measure()}
           onPointerMove={(e) => e.pointerType === "mouse" && ripple(e.clientX)}
           onPointerLeave={() => ripple(null)}
           className={cx("flex select-none items-end overflow-hidden rounded-md px-1 pb-0.5 pt-1 text-[20px] font-semibold leading-none tracking-[-0.06em]", FOCUS)}

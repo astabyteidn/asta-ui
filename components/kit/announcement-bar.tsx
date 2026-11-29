@@ -97,6 +97,16 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
   const count = messages.length;
   const index = count ? cur % count : 0;
   const rotating = count > 1 && !paused && !calm;
+  const rendered = present && count > 0 && !(open === undefined && remembered);
+  // Off screen (scrolled past, or in a hidden panel) the rotation stops; it resumes when the bar comes back.
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = root.current;
+    if (!rendered || !el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [rendered]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -108,13 +118,13 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
 
   // Next message every `interval`, only while the tab is visible.
   useEffect(() => {
-    if (!rotating || !present) return;
+    if (!rotating || !present || !onScreen) return;
     const id = setInterval(() => {
       if (document.hidden) return;
       setTurn((t) => ({ cur: (t.cur + 1) % count, prev: t.cur % count }));
     }, interval);
     return () => clearInterval(id);
-  }, [rotating, present, interval, count]);
+  }, [rotating, present, onScreen, interval, count]);
 
   const dismiss = () => {
     // Focus would be lost with the bar: hand it to the page.
@@ -123,7 +133,7 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
     onDismiss?.();
   };
 
-  if (!present || !count || (open === undefined && remembered)) return null;
+  if (!rendered) return null;
 
   return (
     <div

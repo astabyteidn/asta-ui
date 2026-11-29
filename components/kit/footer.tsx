@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -108,28 +108,103 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
   );
 }
 
-/** Letters near the pointer lift a little and brighten; the rest stay put. */
+/** First index whose value is >= v in a sorted array (binary search). */
+function lowerBound(a: number[], v: number) {
+  let lo = 0;
+  let hi = a.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (a[mid] < v) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+type Letters = { els: HTMLSpanElement[]; c: number[]; w: number[]; reach: number; left: number; still: boolean };
+
+/**
+ * Letters near the pointer lift a little and brighten; the rest stay put. Letter centres are measured
+ * once on enter (and again after a resize), so a pointer move is a binary search plus a few writes in one frame.
+ */
 function Wordmark({ text }: { text: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const move = (x: number | null) => {
+  const cache = useRef<Letters | null>(null);
+  const live = useRef<[number, number]>([0, 0]);
+  const px = useRef<number | null>(null);
+  const raf = useRef(0);
+
+  const measure = () => {
     const el = box.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    for (const s of el.querySelectorAll<HTMLSpanElement>("span[data-l]")) {
-      if (x === null) {
-        s.style.transform = "";
-        s.style.opacity = "";
-        continue;
-      }
+    if (!el) return null;
+    const left = el.getBoundingClientRect().left;
+    const els = [...el.querySelectorAll<HTMLSpanElement>("span[data-l]")];
+    const c: number[] = [];
+    const w: number[] = [];
+    let reach = 0;
+    for (const s of els) {
       const r = s.getBoundingClientRect();
-      const k = Math.max(0, 1 - Math.abs(x - (r.left + r.width / 2)) / (r.width * 2.5));
-      s.style.transform = `translateY(${-k * 14}%)`;
-      s.style.opacity = String(0.22 + k * 0.78);
+      c.push(r.left - left + r.width / 2);
+      w.push(r.width);
+      reach = Math.max(reach, r.width * 2.5);
     }
+    return (cache.current = { els, c, w, reach, left, still: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
   };
+
+  const flush = () => {
+    raf.current = 0;
+    const d = cache.current;
+    if (!d) return;
+    const x = px.current === null ? null : px.current - d.left;
+    const [a0, b0] = live.current;
+    let a = 0;
+    let b = 0;
+    if (x !== null && !d.still) {
+      a = lowerBound(d.c, x - d.reach);
+      b = lowerBound(d.c, x + d.reach);
+    }
+    for (let i = a0; i < b0; i++) {
+      if (i >= a && i < b) continue;
+      d.els[i].style.transform = "";
+      d.els[i].style.opacity = "";
+    }
+    for (let i = a; i < b; i++) {
+      const k = Math.max(0, 1 - Math.abs(x! - d.c[i]) / (d.w[i] * 2.5));
+      d.els[i].style.transform = `translateY(${-k * 14}%)`;
+      d.els[i].style.opacity = String(0.22 + k * 0.78);
+    }
+    live.current = [a, b];
+  };
+
+  const move = (x: number | null) => {
+    if (!cache.current) measure();
+    px.current = x;
+    if (!raf.current) raf.current = requestAnimationFrame(flush);
+  };
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    cache.current = null;
+    live.current = [0, 0];
+    const ro = new ResizeObserver(() => {
+      cache.current = null;
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf.current);
+      raf.current = 0;
+    };
+  }, [text]);
+
   return (
     <div
       ref={box}
       aria-hidden
+      onPointerEnter={(e) => {
+        measure();
+        move(e.clientX);
+      }}
       onPointerMove={(e) => move(e.clientX)}
       onPointerLeave={() => move(null)}
       className="-mb-[0.18em] mt-6 flex select-none justify-center overflow-hidden pt-[0.1em] text-[clamp(3rem,19.5cqw,13rem)] font-semibold leading-[0.9] tracking-[-0.06em]"

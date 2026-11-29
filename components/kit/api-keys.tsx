@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { ClipboardButton } from "@/components/kit/copy-button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -37,7 +37,7 @@ export interface ApiKeysProps {
   defaultKeys?: ApiKey[];
   scopes?: ApiKeyScope[];
   expiryOptions?: { label: string; days: number | null }[];
-  /** Create the key on your server and return it with the full secret. Reject to keep the form and show an error. */
+  /** Create the key on your server and return it with the secret. Reject to show an error. */
   onCreate?: (input: NewApiKey) => Promise<{ key: ApiKey; secret: string }> | { key: ApiKey; secret: string };
   /** Called once the undo window has passed. */
   onRevoke?: (id: string) => void;
@@ -105,6 +105,11 @@ const KEY = "M10.5 2.5a3 3 0 1 1-2.6 4.5L3 11.9V13.5h1.6v-1.2h1.2v-1.2H7l1.1-1.1
 const PLUS = "M8 3.5v9M3.5 8h9";
 const WARN = "M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01";
 
+// Client-only clock: null on the server, so markup matches.
+let firstSeen: number | null = null;
+const noop = () => () => {};
+const clientNow = () => (firstSeen ??= Date.now());
+
 /** Status in words, with a filled dot for active and a ring for expired. */
 function Status({ k, now }: { k: ApiKey; now: Date }) {
   const left = k.expires ? k.expires.getTime() - now.getTime() : Infinity;
@@ -149,7 +154,7 @@ const CELL = "col-span-2 flex min-w-0 items-center gap-2 @2xl:col-span-1 @2xl:ro
 const META = "flex flex-col gap-0.5 text-[12.5px] @2xl:row-start-1";
 
 let seq = 0;
-/** Without `onCreate` the key is made up locally and marked demo, so it can't pass for a real one. */
+/** Without `onCreate` the key is made up locally and marked demo. */
 function demoCreate({ name, scopes, expiresInDays: days }: NewApiKey) {
   const tail = Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 31)]).join("");
   const now = Date.now();
@@ -180,7 +185,7 @@ export function ApiKeys({
   className,
 }: ApiKeysProps) {
   const [keys, setKeys] = useState(defaultKeys);
-  const [mounted] = useState(() => new Date());
+  const seen = useSyncExternalStore(noop, clientNow, () => null);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<{ name?: string; scopes?: string; form?: string }>({});
@@ -195,7 +200,8 @@ export function ApiKeys({
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const id = useId();
 
-  const clock = nowProp ?? mounted;
+  const ready = !!nowProp || seen !== null;
+  const clock = nowProp ?? new Date(seen ?? 0);
 
   useEffect(() => {
     const all = timers.current;
@@ -269,7 +275,7 @@ export function ApiKeys({
       k.id,
       setTimeout(() => {
         timers.current.delete(k.id);
-        // If Undo had focus, hand it to the next row (or the one before, or Create key).
+        // If Undo had focus, hand it to a neighbour row or Create key.
         const btn = document.activeElement;
         if (btn instanceof HTMLElement && btn.dataset.akFocus === `undo-${k.id}`) {
           const li = btn.closest("li");
@@ -452,7 +458,7 @@ export function ApiKeys({
             </div>
           )
         ) : (
-          <ul aria-label={title} className="flex flex-col gap-2 @2xl:gap-0.5">
+          <ul aria-label={title} className={cx("flex flex-col gap-2 @2xl:gap-0.5", !ready && "invisible")}>
             {keys.map((k) => {
               const expired = !!k.expires && k.expires.getTime() <= clock.getTime();
               const warn = reveal?.warned && !reveal.copied;

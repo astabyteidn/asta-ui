@@ -461,7 +461,24 @@
 
   const seen = new WeakSet();
   const onScreen = new Set();
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target))) : null;
+  // The timer only runs while at least one timer is on screen and the tab is visible. New timers are picked up
+  // at boot and after every htmx swap, so a tick paints the visible ones and never queries the document.
+  let timer = 0;
+  const stop = () => {
+    clearInterval(timer);
+    timer = 0;
+  };
+  const start = () => {
+    if (!timer && onScreen.size && !document.hidden) timer = setInterval(tick, 500);
+  };
+  const io =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => {
+          es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target));
+          if (onScreen.size) start();
+          else stop();
+        })
+      : null;
   const fmt = (ms, tenths) => {
     const s = Math.max(0, ms) / 1000;
     if (tenths && s < 10) return `${s.toFixed(1)}s`;
@@ -475,6 +492,15 @@
     const next = fmt(Date.now() - from, !!node.closest(".asta-agent-plan"));
     if (node.textContent !== next) node.textContent = next;
   }
+  function tick() {
+    onScreen.forEach((n) => {
+      if (n.isConnected && n.hasAttribute("data-asta-elapsed")) return paint(n);
+      onScreen.delete(n);
+      seen.delete(n);
+      io?.unobserve(n);
+    });
+    if (!onScreen.size) stop();
+  }
   function scan() {
     document.querySelectorAll("[data-asta-elapsed]").forEach((n) => {
       if (seen.has(n)) return;
@@ -483,20 +509,15 @@
       else onScreen.add(n);
       paint(n);
     });
-    onScreen.forEach((n) => {
-      if (n.isConnected && n.hasAttribute("data-asta-elapsed")) return paint(n);
-      onScreen.delete(n);
-      seen.delete(n);
-      io?.unobserve(n);
-    });
+    tick();
+    start();
   }
-  let timer = 0;
   const run = () => {
-    clearInterval(timer);
-    if (!document.hidden) timer = setInterval(scan, 500);
+    stop();
     scan();
   };
   document.addEventListener("visibilitychange", run);
+  document.addEventListener("htmx:afterSettle", scan);
 
   /* ---------- Tool approval ---------- */
 
@@ -668,7 +689,6 @@
     });
   }
   document.addEventListener("visibilitychange", () => watched.forEach((r) => r.toggleAttribute("data-paused", document.hidden)));
-  window.addEventListener("pagehide", () => io?.disconnect(), { once: true });
 
   /* ---------- Model picker ---------- */
 
@@ -1854,6 +1874,7 @@
     if (!baseline.has(form)) return;
     const on = serial(form) !== baseline.get(form);
     form.toggleAttribute("data-dirty", on);
+    guard();
     if (on) {
       form.removeAttribute("data-saved");
       clearTimeout(form._astaT);
@@ -1889,18 +1910,29 @@
     }
     baseline.set(f, serial(f));
     f.removeAttribute("data-dirty");
+    guard();
     f.setAttribute("data-saved", "");
     barButtons(f, false);
     clearTimeout(f._astaT);
     f._astaT = setTimeout(() => f.removeAttribute("data-saved"), 1400);
   });
-  addEventListener("beforeunload", (e) => {
+  // beforeunload is attached only while a settings form has unsaved changes: a page holding the listener can't
+  // go into the back/forward cache.
+  function onLeave(e) {
     const f = document.querySelector("[data-asta-settings][data-dirty]");
     if (f) {
       shake(f.querySelector("[data-asta-settings-bar] > *"));
       e.preventDefault();
-    }
-  });
+    } else guard();
+  }
+  let guarding = false;
+  function guard() {
+    const on = !!document.querySelector("[data-asta-settings][data-dirty]");
+    if (on === guarding) return;
+    guarding = on;
+    if (on) addEventListener("beforeunload", onLeave);
+    else removeEventListener("beforeunload", onLeave);
+  }
 
   /* ---------- Boot and htmx ---------- */
 
@@ -4921,7 +4953,24 @@
   const pad = (n) => String(n).padStart(2, "0");
   const seen = new WeakSet();
   const onScreen = new Set();
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target))) : null;
+  // The timer only runs while a countdown is on screen and the tab is visible. Countdowns are picked up at boot
+  // and after every htmx swap, so a tick paints the visible ones and never queries the document.
+  let timer = 0;
+  const stop = () => {
+    clearInterval(timer);
+    timer = 0;
+  };
+  const start = () => {
+    if (!timer && onScreen.size && !document.hidden) timer = setInterval(tick, 1000);
+  };
+  const io =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => {
+          es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target));
+          if (onScreen.size) start();
+          else stop();
+        })
+      : null;
   function paint(cd) {
     const end = Date.parse(cd.getAttribute("data-asta-countdown"));
     if (Number.isNaN(end)) return;
@@ -4942,6 +4991,14 @@
       fire(cd, "asta:countdown-done");
     }
   }
+  function tick() {
+    onScreen.forEach((cd) => {
+      if (cd.isConnected) return paint(cd);
+      onScreen.delete(cd);
+      io?.unobserve(cd);
+    });
+    if (!onScreen.size) stop();
+  }
   function scan() {
     document.querySelectorAll("[data-asta-countdown]").forEach((cd) => {
       if (!seen.has(cd)) {
@@ -4951,19 +5008,15 @@
         paint(cd);
       }
     });
-    onScreen.forEach((cd) => {
-      if (cd.isConnected) return paint(cd);
-      onScreen.delete(cd);
-      io?.unobserve(cd);
-    });
+    tick();
+    start();
   }
-  let timer = 0;
   const run = () => {
-    clearInterval(timer);
-    if (!document.hidden) timer = setInterval(scan, 1000);
+    stop();
     scan();
   };
   document.addEventListener("visibilitychange", run);
+  document.addEventListener("htmx:afterSettle", scan);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
   else run();
 
@@ -6069,9 +6122,25 @@
       if ((root._astaOpen ?? null) !== null && next?.matches("[data-asta-nav-trigger]")) navShow(root, Number(next.dataset.astaNavTrigger));
     }
   });
-  const navScrolled = () => {
+  // Navbars are collected once (boot, and after every htmx swap). A scroll event only schedules one frame, and
+  // that frame touches the DOM only when the scrolled state actually flips.
+  let navRoots = [];
+  let navOn = null;
+  let navFrame = 0;
+  const navApply = () => {
+    navFrame = 0;
     const on = scrollY > 40;
-    for (const root of document.querySelectorAll("[data-asta-navbar]")) root.toggleAttribute("data-scrolled", on);
+    if (on === navOn) return;
+    navOn = on;
+    for (const root of navRoots) root.toggleAttribute("data-scrolled", on);
+  };
+  const navCollect = () => {
+    navRoots = [...document.querySelectorAll("[data-asta-navbar]")];
+    navOn = null;
+    navApply();
+  };
+  const navScrolled = () => {
+    if (!navFrame) navFrame = requestAnimationFrame(navApply);
   };
   addEventListener("scroll", navScrolled, { passive: true });
 
@@ -6377,6 +6446,64 @@
 
   /* ---------- Wordmark: letters near the pointer lift ---------- */
 
+  // Letter centres are measured when the pointer enters (and again after the box resizes). A move is then a
+  // binary search for the letters in reach plus a few transform writes, batched into one frame per box.
+  const wmBoxes = new Set();
+  const wmRO = new ResizeObserver((entries) => {
+    for (const en of entries) if (en.target._astaWm) en.target._astaWm.stale = true;
+  });
+  const lowerBound = (a, v) => {
+    let lo = 0;
+    let hi = a.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (a[mid] < v) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+  function wmMeasure(box) {
+    if (!wmBoxes.has(box)) {
+      wmBoxes.add(box);
+      wmRO.observe(box);
+    }
+    const els = [...box.querySelectorAll("span[data-l]")];
+    const c = [];
+    const w = [];
+    let reach = 0;
+    // offsetLeft ignores the current lift, so letters don't chase their own offset.
+    for (const s of els) {
+      const sw = s.offsetWidth;
+      c.push(s.offsetLeft + sw / 2);
+      w.push(sw);
+      reach = Math.max(reach, sw * 2.5);
+    }
+    const prev = box._astaWm;
+    box._astaWm = { els, c, w, reach, left: box.getBoundingClientRect().left, still: reduce(), a: prev?.a ?? 0, b: prev?.b ?? 0, x: null, f: 0, stale: false };
+    return box._astaWm;
+  }
+  function wmFlush(box) {
+    const d = box._astaWm;
+    if (!d) return;
+    d.f = 0;
+    const x = d.x === null || d.still ? null : d.x - d.left;
+    const a = x === null ? 0 : lowerBound(d.c, x - d.reach);
+    const b = x === null ? 0 : lowerBound(d.c, x + d.reach);
+    for (let i = d.a; i < Math.min(d.b, d.els.length); i++) if (i < a || i >= b) d.els[i].style.transform = "";
+    for (let i = a; i < b; i++) d.els[i].style.transform = `translateY(${-Math.max(0, 1 - Math.abs(x - d.c[i]) / (d.w[i] * 2.5)) * 14}%)`;
+    d.a = a;
+    d.b = b;
+  }
+  function wordmark(box, x) {
+    const d = !box._astaWm || box._astaWm.stale ? wmMeasure(box) : box._astaWm;
+    d.x = x;
+    if (!d.f) d.f = requestAnimationFrame(() => wmFlush(box));
+  }
+  document.addEventListener("pointerover", (e) => {
+    const box = elOf(e.target)?.closest("[data-asta-wordmark]");
+    // Entering from outside: measure fresh (the page may have scrolled since the last hover).
+    if (box && !box.contains(elOf(e.relatedTarget)) && box._astaWm) box._astaWm.stale = true;
+  });
   document.addEventListener("pointermove", (e) => {
     const box = elOf(e.target)?.closest("[data-asta-wordmark]");
     if (box) wordmark(box, e.clientX);
@@ -6385,19 +6512,6 @@
     const box = elOf(e.target)?.closest("[data-asta-wordmark]");
     if (box && !box.contains(elOf(e.relatedTarget))) wordmark(box, null);
   });
-  function wordmark(box, x) {
-    if (reduce()) return;
-    for (const s of box.querySelectorAll("span[data-l]")) {
-      if (x === null) {
-        s.style.transform = "";
-        continue;
-      }
-      // Measure without the current lift, so letters don't chase their own offset.
-      const r = s.offsetLeft + s.offsetWidth / 2 + box.getBoundingClientRect().left;
-      const k = Math.max(0, 1 - Math.abs(x - r) / (s.offsetWidth * 2.5));
-      s.style.transform = `translateY(${-k * 14}%)`;
-    }
-  }
 
   /* ---------- Boot and htmx ---------- */
 
@@ -6423,12 +6537,13 @@
   }
   const boot = () => {
     scan(document);
-    navScrolled();
+    navCollect();
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
   document.addEventListener("htmx:afterSettle", (e) => {
     const t = elOf(e.detail?.elt) || document.body;
+    navCollect();
     // A server search answered: refresh its palette.
     const cmd = t.closest?.("dialog[data-asta-command]");
     if (cmd) return cmdRefresh(cmd);
@@ -6442,10 +6557,25 @@
       else if (t.matches("[data-asta-tooldock]")) dockPlace(t, false);
     }
   });
+  const watched = new Set();
   const watch = () => {
+    // Stop observing nodes an htmx swap removed, so they can be collected.
+    for (const el of watched) {
+      if (el.isConnected) continue;
+      resized.unobserve(el);
+      watched.delete(el);
+      el._astaWatched = false;
+    }
+    for (const el of wmBoxes) {
+      if (el.isConnected) continue;
+      wmRO.unobserve(el);
+      wmBoxes.delete(el);
+      el._astaWm = null;
+    }
     for (const el of document.querySelectorAll("[data-asta-sidebar],[data-asta-tooldock]")) {
       if (el._astaWatched) continue;
       el._astaWatched = true;
+      watched.add(el);
       resized.observe(el);
     }
   };

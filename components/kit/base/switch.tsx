@@ -70,6 +70,7 @@ export function Switch({ checked, defaultChecked = false, onCheckedChange, size 
       style={{ width: w, height: h, padding: pad }}
     >
       <Sw.Thumb
+        // perf-ok: the thumb stretches a few px on press, a tiny element that only moves on interaction.
         className="block rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.2),0_2px_6px_-1px_rgb(0_0_0/0.18)] transition-[transform,width] duration-[450ms] ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none"
         style={{ width: t + stretch, height: t, transform: `translateX(${x}px)` }}
       />

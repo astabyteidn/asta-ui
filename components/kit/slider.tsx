@@ -54,7 +54,7 @@ export function Slider({
   const v = value ?? inner;
   const k = (v - min) / (max - min);
   const marks = ticks === true ? Math.round((max - min) / step) + 1 : typeof ticks === "number" ? ticks : 0;
-  // Only glide when the value jumps (a click on the track or a key), not while dragging.
+  // Only glide when the value jumps (a click on the track or a key), not while dragging. perf-ok, a short glide on a jump (click or key), off while dragging; the box is a few px.
   const glide = !drag && "[&>span:has(>[role=slider])]:transition-[left] [&>span:has(>[role=slider])]:duration-200 [&>span:has(>[role=slider])]:ease-out";
 
   return (
@@ -77,6 +77,7 @@ export function Slider({
         className={cx("group/sl relative flex h-6 cursor-pointer touch-none items-center data-[disabled]:pointer-events-none data-[disabled]:opacity-45", glide, "motion-reduce:[&>span]:!transition-none")}
       >
         <S.Track className="relative h-1.5 grow overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]">
+          {/* perf-ok: a short glide on a jump (click or key), off while dragging; the box is a few px. */}
           <S.Range className={cx("absolute h-full rounded-full bg-brand", !drag && "transition-[right] duration-200 ease-out motion-reduce:transition-none")} />
         </S.Track>
         {marks > 1 && (

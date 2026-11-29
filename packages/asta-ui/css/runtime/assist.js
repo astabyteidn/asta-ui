@@ -48,7 +48,6 @@
     });
   }
   document.addEventListener("visibilitychange", () => watched.forEach((r) => r.toggleAttribute("data-paused", document.hidden)));
-  window.addEventListener("pagehide", () => io?.disconnect(), { once: true });
 
   /* ---------- Model picker ---------- */
 
