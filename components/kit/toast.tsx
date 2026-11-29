@@ -140,9 +140,19 @@ function Toast({
   const drag = useRef<{ x: number; t: number } | null>(null);
   const left = useRef(data.duration ?? 4000);
 
+  // Report the height when it actually changes, not on every render (a swipe re-renders per move).
+  const heightCb = useRef(onHeight);
   useLayoutEffect(() => {
-    if (inner.current) onHeight(inner.current.offsetHeight);
+    heightCb.current = onHeight;
   });
+  useLayoutEffect(() => {
+    const el = inner.current;
+    if (!el) return;
+    heightCb.current(el.offsetHeight);
+    const ro = new ResizeObserver(() => heightCb.current(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const r = requestAnimationFrame(() => setShown(true));
     return () => cancelAnimationFrame(r);

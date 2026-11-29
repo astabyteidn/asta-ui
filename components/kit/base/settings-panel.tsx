@@ -39,6 +39,7 @@ function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange
       >
         <span
           className={cx(
+            // perf-ok: the thumb stretches a few px on press, a tiny element that only moves on interaction.
             "absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-[transform,width] duration-300 group-active:w-6",
             EASE,
             checked ? "translate-x-4 group-active:translate-x-3" : "translate-x-0",

@@ -57,6 +57,7 @@ export function AutoGrowTextarea({ minRows = 2, maxRows = 8, className, ...rest 
         }}
         className={cx(
           text,
+          // perf-ok: auto-grow follows the text one line at a time, a short height change on a small field.
           "resize-none rounded-xl bg-paper text-ink outline-none placeholder:text-mute transition-[height,box-shadow] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none",
           "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] focus:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]",
         )}

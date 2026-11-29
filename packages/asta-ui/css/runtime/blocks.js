@@ -433,6 +433,7 @@
     if (!baseline.has(form)) return;
     const on = serial(form) !== baseline.get(form);
     form.toggleAttribute("data-dirty", on);
+    guard();
     if (on) {
       form.removeAttribute("data-saved");
       clearTimeout(form._astaT);
@@ -468,18 +469,29 @@
     }
     baseline.set(f, serial(f));
     f.removeAttribute("data-dirty");
+    guard();
     f.setAttribute("data-saved", "");
     barButtons(f, false);
     clearTimeout(f._astaT);
     f._astaT = setTimeout(() => f.removeAttribute("data-saved"), 1400);
   });
-  addEventListener("beforeunload", (e) => {
+  // beforeunload is attached only while a settings form has unsaved changes: a page holding the listener can't
+  // go into the back/forward cache.
+  function onLeave(e) {
     const f = document.querySelector("[data-asta-settings][data-dirty]");
     if (f) {
       shake(f.querySelector("[data-asta-settings-bar] > *"));
       e.preventDefault();
-    }
-  });
+    } else guard();
+  }
+  let guarding = false;
+  function guard() {
+    const on = !!document.querySelector("[data-asta-settings][data-dirty]");
+    if (on === guarding) return;
+    guarding = on;
+    if (on) addEventListener("beforeunload", onLeave);
+    else removeEventListener("beforeunload", onLeave);
+  }
 
   /* ---------- Boot and htmx ---------- */
 

@@ -253,6 +253,7 @@ export function Sidebar({
       aria-label="Sidebar"
       data-collapsed={collapsed || undefined}
       className={cx(
+        // perf-ok: the width glide is deliberate. It runs once per click, and the page beside the sidebar has to follow it; a transform would leave a gap or overlap the content.
         "relative flex h-full shrink-0 flex-col bg-paper-2 px-3 py-3 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[width] duration-500",
         EASE,
         collapsed ? "w-16" : "w-[248px]",

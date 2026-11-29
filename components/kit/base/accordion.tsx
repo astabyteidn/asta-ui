@@ -57,6 +57,7 @@ export function Accordion({ items, type = "single", defaultOpen = [], className 
           </span>
         </A.Trigger>
       </A.Header>
+      {/* perf-ok: an accordion panel opens to its content height, once per toggle. */}
       <A.Panel className="h-[var(--accordion-panel-height)] overflow-hidden transition-[height,opacity] duration-[450ms] ease-[cubic-bezier(.16,1,.3,1)] data-[ending-style]:duration-300 data-[ending-style]:h-0 data-[ending-style]:opacity-0 data-[starting-style]:h-0 data-[starting-style]:opacity-0 motion-reduce:!transition-none">
         <div className="px-4 pb-4 text-[14px] leading-relaxed text-ink-2">{it.content}</div>
       </A.Panel>

@@ -23,7 +23,24 @@
   const pad = (n) => String(n).padStart(2, "0");
   const seen = new WeakSet();
   const onScreen = new Set();
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target))) : null;
+  // The timer only runs while a countdown is on screen and the tab is visible. Countdowns are picked up at boot
+  // and after every htmx swap, so a tick paints the visible ones and never queries the document.
+  let timer = 0;
+  const stop = () => {
+    clearInterval(timer);
+    timer = 0;
+  };
+  const start = () => {
+    if (!timer && onScreen.size && !document.hidden) timer = setInterval(tick, 1000);
+  };
+  const io =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => {
+          es.forEach((e) => onScreen[e.isIntersecting ? "add" : "delete"](e.target));
+          if (onScreen.size) start();
+          else stop();
+        })
+      : null;
   function paint(cd) {
     const end = Date.parse(cd.getAttribute("data-asta-countdown"));
     if (Number.isNaN(end)) return;
@@ -44,6 +61,14 @@
       fire(cd, "asta:countdown-done");
     }
   }
+  function tick() {
+    onScreen.forEach((cd) => {
+      if (cd.isConnected) return paint(cd);
+      onScreen.delete(cd);
+      io?.unobserve(cd);
+    });
+    if (!onScreen.size) stop();
+  }
   function scan() {
     document.querySelectorAll("[data-asta-countdown]").forEach((cd) => {
       if (!seen.has(cd)) {
@@ -53,19 +78,15 @@
         paint(cd);
       }
     });
-    onScreen.forEach((cd) => {
-      if (cd.isConnected) return paint(cd);
-      onScreen.delete(cd);
-      io?.unobserve(cd);
-    });
+    tick();
+    start();
   }
-  let timer = 0;
   const run = () => {
-    clearInterval(timer);
-    if (!document.hidden) timer = setInterval(scan, 1000);
+    stop();
     scan();
   };
   document.addEventListener("visibilitychange", run);
+  document.addEventListener("htmx:afterSettle", scan);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
   else run();
 

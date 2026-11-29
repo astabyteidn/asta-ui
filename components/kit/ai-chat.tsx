@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
@@ -69,6 +69,86 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
 
 const svg = { viewBox: "0 0 16 16", className: "h-3.5 w-3.5", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
+/** The tokens that arrived in one frame. Batches never change once added, so old ones skip re-rendering. */
+const Batch = memo(function Batch({ tokens }: { tokens: string[] }) {
+  return tokens.map((t, i) => (
+    <span key={i} style={{ animation: `kit-ac-tok .5s ${CURVE}` }}>
+      {t}
+    </span>
+  ));
+});
+
+interface MessageProps {
+  m: AiChatMessage;
+  live: boolean;
+  waiting: boolean;
+  parts?: string[][];
+  isLast: boolean;
+  copied: boolean;
+  onCopy: (m: AiChatMessage) => void;
+  onRegenerate: () => void;
+}
+
+/** One message. Memoised, so a streamed token re-renders only the reply it belongs to. */
+const Message = memo(function Message({ m, live, waiting, parts, isLast, copied, onCopy, onRegenerate }: MessageProps) {
+  if (m.role === "user") {
+    return (
+      <li className="flex justify-end" style={{ animation: `kit-ac-in .4s ${CURVE}` }}>
+        <p className="max-w-[80%] whitespace-pre-wrap rounded-xl bg-paper-2 px-3.5 py-2.5 text-[14px] leading-relaxed text-ink">{m.content}</p>
+      </li>
+    );
+  }
+  return (
+    <li className="group flex gap-3">
+      <Mark />
+      <div className="min-w-0 flex-1 pt-0.5">
+        {live && waiting ? (
+          <span role="img" className="inline-flex h-6 items-center gap-1" aria-label="Thinking">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-1.5 w-1.5 rounded-full bg-mute" style={{ animation: `kit-ac-dot 1.1s ${CURVE} ${i * 140}ms infinite` }} />
+            ))}
+          </span>
+        ) : (
+          <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-ink">
+            {parts && parts.length ? parts.map((b, i) => <Batch key={i} tokens={b} />) : m.content}
+          </p>
+        )}
+        {!live && (m.stopped || m.failed) && <p className="mt-1.5 text-[12.5px] text-mute">{m.failed ? "Something went wrong. Try again." : "Stopped."}</p>}
+        {!live && (
+          <div
+            className={cx(
+              "mt-1.5 -ml-1.5 flex items-center gap-0.5 transition-opacity duration-300",
+              isLast ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-within:opacity-100",
+            )}
+          >
+            {m.content && (
+              <IconButton label={copied ? "Copied" : "Copy"} onClick={() => onCopy(m)}>
+                {copied ? (
+                  <svg {...svg} key="ok" style={{ animation: `kit-ac-pop .3s ${CURVE}` }}>
+                    <path d="m3.5 8.5 3 3 6-7" />
+                  </svg>
+                ) : (
+                  <svg {...svg} key="copy">
+                    <rect x="5.5" y="5.5" width="8" height="8" rx="1.8" />
+                    <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
+                  </svg>
+                )}
+              </IconButton>
+            )}
+            {isLast && (
+              <IconButton label="Regenerate" onClick={onRegenerate}>
+                <svg {...svg}>
+                  <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5" />
+                </svg>
+              </IconButton>
+            )}
+          </div>
+        )}
+      </div>
+    </li>
+  );
+});
+
 /**
  * An assistant chat panel. Replies stream in token by token and each token fades in. Suggested prompts
  * fill the empty state. Enter sends, Shift + Enter adds a line, and the send button turns into Stop
@@ -86,7 +166,8 @@ export function AiChat({
 }: AiChatProps) {
   const [messages, setMessages] = useState(defaultMessages);
   // Chunks of the latest streamed reply, so each token can fade in on its own. The next run drops them.
-  const [chunks, setChunks] = useState<Record<string, string[]>>({});
+  // Tokens are grouped per animation frame, so a fast stream costs one render per frame, not per token.
+  const [chunks, setChunks] = useState<Record<string, string[][]>>({});
   const [streaming, setStreaming] = useState<string | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [text, setText] = useState("");
@@ -99,6 +180,8 @@ export function AiChat({
   const area = useRef<HTMLTextAreaElement>(null);
   const pinned = useRef(true);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Tokens waiting for the next frame, and the full text of the reply so far.
+  const pending = useRef<{ id: string; tokens: string[]; frame: number; text: string }>({ id: "", tokens: [], frame: 0, text: "" });
   const notify = useRef(onMessagesChange);
   useEffect(() => {
     notify.current = onMessagesChange;
@@ -110,9 +193,23 @@ export function AiChat({
       ctrl.current?.abort();
       ctrl.current = null;
       clearTimeout(copyTimer.current);
+      cancelAnimationFrame(pending.current.frame);
     },
     [],
   );
+
+  // Move the tokens that arrived since the last frame into state in one go.
+  const flush = () => {
+    const p = pending.current;
+    cancelAnimationFrame(p.frame);
+    p.frame = 0;
+    if (!p.tokens.length) return;
+    const batch = p.tokens;
+    const id = p.id;
+    p.tokens = [];
+    setWaiting(false);
+    setChunks((all) => ({ ...all, [id]: [...(all[id] ?? []), batch] }));
+  };
 
   // Follow the reply as it grows, unless the reader scrolled up.
   useLayoutEffect(() => {
@@ -140,12 +237,16 @@ export function AiChat({
     // Only the newest reply keeps its chunks (its last tokens may still be fading). Older ones render from content.
     setChunks({ [id]: [] });
     setStatus("Assistant is replying.");
+    cancelAnimationFrame(pending.current.frame);
+    pending.current = { id, tokens: [], frame: 0, text: "" };
 
     const push = (t: string) => {
-      if (!t) return;
+      if (!t || ctrl.current !== c) return;
       reply += t;
-      setWaiting(false);
-      setChunks((all) => ({ ...all, [id]: [...(all[id] ?? []), t] }));
+      const p = pending.current;
+      p.text = reply;
+      p.tokens.push(t);
+      if (!p.frame) p.frame = requestAnimationFrame(flush);
     };
 
     try {
@@ -166,6 +267,7 @@ export function AiChat({
     // Stopped (stop() already settled), unmounted, or a newer reply took over: leave state alone.
     if (ctrl.current !== c) return;
     ctrl.current = null;
+    flush();
     const msg: AiChatMessage = { id, role: "assistant", content: reply, ...(failed && { failed: true }) };
     commit([...history, msg]);
     setStreaming(null);
@@ -188,7 +290,8 @@ export function AiChat({
     // Settle right away even if the producer ignores the signal.
     ctrl.current = null;
     const id = streaming!;
-    const reply = (chunks[id] ?? []).join("");
+    flush();
+    const reply = pending.current.id === id ? pending.current.text : "";
     commit([...messages, { id, role: "assistant", content: reply, stopped: true }]);
     setStreaming(null);
     setWaiting(false);
@@ -213,6 +316,14 @@ export function AiChat({
       setStatus("Couldn't copy.");
     }
   };
+
+  // Stable handlers for the memoised messages; they call the latest copy/regenerate.
+  const actions = useRef({ copy, regenerate });
+  useLayoutEffect(() => {
+    actions.current = { copy, regenerate };
+  });
+  const onCopy = useCallback((m: AiChatMessage) => actions.current.copy(m), []);
+  const onRegenerate = useCallback(() => actions.current.regenerate(), []);
 
   const shown: AiChatMessage[] = streaming ? [...messages, { id: streaming, role: "assistant", content: "" }] : messages;
   const empty = shown.length === 0;
@@ -268,75 +379,19 @@ export function AiChat({
           </div>
         ) : (
           <ol className="flex flex-col gap-6 py-2">
-            {shown.map((m) => {
-              const live = m.id === streaming;
-              const parts = chunks[m.id];
-              if (m.role === "user") {
-                return (
-                  <li key={m.id} className="flex justify-end" style={{ animation: `kit-ac-in .4s ${CURVE}` }}>
-                    <p className="max-w-[80%] whitespace-pre-wrap rounded-xl bg-paper-2 px-3.5 py-2.5 text-[14px] leading-relaxed text-ink">{m.content}</p>
-                  </li>
-                );
-              }
-              const isLast = m.id === lastId;
-              return (
-                <li key={m.id} className="group flex gap-3">
-                  <Mark />
-                  <div className="min-w-0 flex-1 pt-0.5">
-                    {live && waiting ? (
-                      <span role="img" className="inline-flex h-6 items-center gap-1" aria-label="Thinking">
-                        {[0, 1, 2].map((i) => (
-                          <span key={i} className="h-1.5 w-1.5 rounded-full bg-mute" style={{ animation: `kit-ac-dot 1.1s ${CURVE} ${i * 140}ms infinite` }} />
-                        ))}
-                      </span>
-                    ) : (
-                      <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-ink">
-                        {parts && parts.length
-                          ? parts.map((t, i) => (
-                              <span key={i} style={{ animation: `kit-ac-tok .5s ${CURVE}` }}>
-                                {t}
-                              </span>
-                            ))
-                          : m.content}
-                      </p>
-                    )}
-                    {!live && (m.stopped || m.failed) && (
-                      <p className="mt-1.5 text-[12.5px] text-mute">{m.failed ? "Something went wrong. Try again." : "Stopped."}</p>
-                    )}
-                    {!live && (
-                      <div
-                        className={cx(
-                          "mt-1.5 -ml-1.5 flex items-center gap-0.5 transition-opacity duration-300",
-                          isLast ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-within:opacity-100",
-                        )}
-                      >
-                        {m.content && (
-                          <IconButton label={copied === m.id ? "Copied" : "Copy"} onClick={() => copy(m)}>
-                            {copied === m.id ? (
-                              <svg {...svg} key="ok" style={{ animation: `kit-ac-pop .3s ${CURVE}` }}>
-                                <path d="m3.5 8.5 3 3 6-7" />
-                              </svg>
-                            ) : (
-                              <svg {...svg} key="copy">
-                                <rect x="5.5" y="5.5" width="8" height="8" rx="1.8" />
-                                <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
-                              </svg>
-                            )}
-                          </IconButton>
-                        )}
-                        {isLast && (
-                          <IconButton label="Regenerate" onClick={regenerate}>
-                            <svg {...svg}>
-                              <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5" />
-                            </svg>
-                          </IconButton>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
+            {shown.map((m) => (
+              <Message
+                key={m.id}
+                m={m}
+                live={m.id === streaming}
+                waiting={m.id === streaming && waiting}
+                parts={chunks[m.id]}
+                isLast={m.id === lastId}
+                copied={copied === m.id}
+                onCopy={onCopy}
+                onRegenerate={onRegenerate}
+              />
+            ))}
           </ol>
         )}
       </div>

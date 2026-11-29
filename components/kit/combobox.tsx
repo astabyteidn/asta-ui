@@ -294,7 +294,7 @@ export function Combobox(props: ComboboxProps) {
           aria-multiselectable={multi || undefined}
           onPointerDown={(e) => e.preventDefault()}
           className={cx(
-            "absolute inset-x-0 top-full z-50 mt-1.5 max-h-64 origin-top overflow-y-auto rounded-xl bg-paper p-1 outline-none [scrollbar-width:thin]",
+            "absolute inset-x-0 top-full z-50 mt-1.5 max-h-64 origin-top overflow-y-auto overscroll-contain rounded-xl bg-paper p-1 outline-none [scrollbar-width:thin]",
             "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-8px_rgb(0_0_0/0.22),0_4px_8px_-4px_rgb(0_0_0/0.08)]",
             "animate-[kit-combo-in_.22s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none",
           )}

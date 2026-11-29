@@ -56,7 +56,7 @@ export function Tooltip({ content, side = "top", delay = 500, shortcut, children
       <Tip.Root open={open} onOpenChange={onOpenChange}>
         {/* Outside the content: Radix copies the content into a hidden role="tooltip" node for screen readers.
             React 19 dedupes it by href, so a page of tooltips adds it once. */}
-        <style href="kit-tooltip" precedence="default">
+        <style href="asta-tooltip" precedence="asta">
           {KEYFRAMES}
         </style>
         {/* Radix doesn't report a close for a tooltip that never opened, so drop a pending open here. */}

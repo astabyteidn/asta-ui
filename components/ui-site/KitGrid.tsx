@@ -1,9 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Live, Spot } from "@/components/ui-site/Live";
 import { kitId, kitItems, LAYERS, type Layer } from "@/lib/kit";
+
+/** Arrow keys (and Home/End) move between the layer tabs and select them; only the selected tab is a tab stop. */
+export function layerTabKeys(e: KeyboardEvent<HTMLElement>, layer: Layer, setLayer: (l: Layer) => void) {
+  const i = LAYERS.indexOf(layer);
+  const n = ({ ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: LAYERS.length - 1 } as Record<string, number>)[e.key];
+  if (n === undefined) return;
+  e.preventDefault();
+  const j = (n + LAYERS.length) % LAYERS.length;
+  setLayer(LAYERS[j]);
+  e.currentTarget.parentElement?.querySelectorAll<HTMLElement>('[role="tab"]')[j]?.focus();
+}
 
 /** Renders a demo at a fixed design width and scales it down to the card, so big demos still read as thumbnails. */
 export function Fit({ width, children }: { width: number; children: ReactNode }) {
@@ -52,7 +63,9 @@ export default function KitGrid() {
               type="button"
               role="tab"
               aria-selected={layer === l}
+              tabIndex={layer === l ? 0 : -1}
               onClick={() => setLayer(l)}
+              onKeyDown={(e) => layerTabKeys(e, layer, setLayer)}
               className={`flex h-9 shrink-0 items-center gap-2 rounded-[7px] px-4 text-[15px] font-medium transition-colors duration-300 ${layer === l ? "bg-ink text-paper" : "text-mute hover:text-ink"}`}
             >
               <span className={`font-mono text-[11.5px] ${layer === l ? "text-paper/55" : "text-mute"}`}>0{i + 1}</span>

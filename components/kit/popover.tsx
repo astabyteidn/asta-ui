@@ -142,14 +142,24 @@ export function Popover({ trigger, children, open, defaultOpen = false, onOpenCh
       }
     };
     place();
-    const ro = new ResizeObserver(place);
+    // Scroll and resize fire many times a frame: coalesce them into one place() per frame.
+    let frame = 0;
+    const schedule = () => {
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          place();
+        });
+    };
+    const ro = new ResizeObserver(schedule);
     ro.observe(panel.current!);
-    window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, { capture: true, passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       ro.disconnect();
-      window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule, true);
     };
   }, [present, anchor, side, align, offset]);
 

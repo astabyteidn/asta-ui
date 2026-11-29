@@ -5,9 +5,16 @@ import type { CSSProperties } from "react";
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const SHIMMER = `
-@keyframes kit-shimmer { from { background-position: 150% 0 } to { background-position: -50% 0 } }
-@media (prefers-reduced-motion: reduce) { .kit-skel { animation: none !important } }
+.kit-skel::after {
+  content: ""; position: absolute; inset-block: 0; left: 0; width: 250%; pointer-events: none;
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--color-paper) 70%, transparent) 50%, transparent 70%);
+  animation: kit-shimmer 1.6s cubic-bezier(.16,1,.3,1) infinite;
+}
+@keyframes kit-shimmer { from { transform: translateX(-90%) } to { transform: translateX(30%) } }
+@media (prefers-reduced-motion: reduce) { .kit-skel::after { animation: none !important } }
 `;
+// The sweep is a pseudo-element moved with transform (compositor only). Its 250% width and travel
+// match the old background-position sweep exactly: the highlight crosses from -100% to 200%.
 
 export interface SkeletonProps {
   /** `line` (text), `circle` (avatar) or `block` (image, card). */
@@ -23,7 +30,7 @@ export function Skeleton({ shape = "line", width, height, className }: SkeletonP
     <span
       aria-hidden
       className={cx(
-        "kit-skel block",
+        "kit-skel relative block overflow-hidden",
         shape === "line" && "h-3 rounded-full",
         shape === "circle" && "aspect-square shrink-0 self-start rounded-full",
         shape === "block" && "rounded-[10px]",
@@ -33,9 +40,6 @@ export function Skeleton({ shape = "line", width, height, className }: SkeletonP
         width,
         height: height ?? (shape === "circle" ? width : undefined),
         backgroundColor: "color-mix(in srgb, var(--color-ink) 7%, transparent)",
-        backgroundImage: "linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--color-paper) 70%, transparent) 50%, transparent 70%)",
-        backgroundSize: "250% 100%",
-        animation: "kit-shimmer 1.6s cubic-bezier(.4,0,.2,1) infinite",
       }}
     >
       <style href="asta-skeleton" precedence="asta">{SHIMMER}</style>

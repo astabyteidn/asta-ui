@@ -78,6 +78,7 @@ export function Tabs({ tabs, value, defaultValue, onChange, variant = "underline
               "absolute motion-reduce:!transition-none",
               pill ? "top-1 bottom-1 rounded-[7px] bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" : "bottom-0 h-0.5 rounded-full bg-ink",
             )}
+            // perf-ok: a 2px indicator bar; left/right animate so its ends move at different speeds, once per change.
             style={{ left: bar.l, right: bar.r, transition: `left ${bar.dir === 1 ? slow : fast}, right ${bar.dir === 1 ? fast : slow}` }}
           />
         )}
@@ -102,7 +103,7 @@ export function Tabs({ tabs, value, defaultValue, onChange, variant = "underline
           </T.Trigger>
         ))}
       </T.List>
-      <style href="asta-tabs" precedence="asta">{`@keyframes kit-tab-in { from { opacity: 0; transform: translateY(6px); filter: blur(2px) } to { opacity: 1; transform: none; filter: none } }`}</style>
+      <style href="asta-tabs" precedence="asta">{`@keyframes kit-tab-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }`}</style>
       {tabs.map((t) => (
         <T.Content key={t.value} value={t.value} className="pt-5 outline-none animate-[kit-tab-in_.45s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none">
           {t.content}

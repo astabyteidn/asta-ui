@@ -71,6 +71,7 @@ export function RadioGroup({ options, value, defaultValue, onChange, variant = "
       {variant === "cards" && glide && (
         <span
           aria-hidden
+          // perf-ok: a small indicator whose size follows the item under it, once per change.
           className="pointer-events-none absolute left-0 top-0 z-10 rounded-xl shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] transition-[transform,width,height] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
           style={{ transform: `translate(${glide.x}px, ${glide.y}px)`, width: glide.w, height: glide.h }}
         />

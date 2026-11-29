@@ -35,12 +35,12 @@ interface ColGeo {
   top: number;
   ids: string[];
   box: Record<string, { top: number; h: number }>;
+  /** Midpoints of the cards left in this column once the dragged one is lifted, top to bottom. */
+  mids: number[];
 }
 interface Drag {
   id: string;
   from: string;
-  x: number;
-  y: number;
   w: number;
   h: number;
   ox: number;
@@ -48,6 +48,18 @@ interface Drag {
   target: { col: string; index: number };
   geo: ColGeo[];
   dropping?: boolean;
+}
+
+/** First index whose value is greater than v in a sorted array (binary search). */
+function upperBound(a: number[], v: number) {
+  let lo = 0;
+  let hi = a.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (a[mid] <= v) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
 }
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,10 +134,49 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
   const press = useRef<{ id: string; sx: number; sy: number } | null>(null);
   const flip = useRef<Map<string, DOMRect> | null>(null);
   const refocus = useRef<string | null>(null);
+  // Pointer drags: everything is measured once at pick-up and the floating card moves through CSS variables.
+  const floating = useRef<HTMLDivElement>(null);
+  const pos = useRef({ x: 0, y: 0 });
+  const board = useRef({ left: 0, top: 0 });
+  const frame = useRef(0);
+  const landing = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pickedRef = useRef(picked);
   useEffect(() => {
     pickedRef.current = picked;
   }, [picked]);
+  useEffect(
+    () => () => {
+      clearTimeout(landing.current);
+      cancelAnimationFrame(frame.current);
+    },
+    [],
+  );
+
+  const paint = () => {
+    frame.current = 0;
+    const el = floating.current;
+    if (!el) return;
+    el.style.setProperty("--kx", `${pos.current.x}px`);
+    el.style.setProperty("--ky", `${pos.current.y}px`);
+  };
+
+  // Place the floating card before the first paint of a drag, and again when it starts to land.
+  const dragId = drag?.id;
+  const dropping = drag?.dropping;
+  useLayoutEffect(() => {
+    if (dragId) paint();
+  }, [dragId, dropping]);
+
+  // The board moves under a still pointer when the page or the board scrolls: re-read it then, not per move.
+  useEffect(() => {
+    if (!dragId) return;
+    const onScroll = () => {
+      const r = root.current?.getBoundingClientRect();
+      if (r) board.current = { left: r.left, top: r.top };
+    };
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => window.removeEventListener("scroll", onScroll, { capture: true });
+  }, [dragId]);
 
   const inCol = (list: KanbanCard[], col: string) => list.filter((c) => c.column === col);
   const titleOf = (col: string) => columns.find((c) => c.id === col)?.title ?? col;
@@ -158,20 +209,24 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
   /* ---------- pointer ---------- */
 
   const start = (e: PointerEvent, card: KanbanCard) => {
-    const board = root.current!.getBoundingClientRect();
+    const b = root.current!.getBoundingClientRect();
+    board.current = { left: b.left, top: b.top };
+    const r = els.current.get(card.id)!.getBoundingClientRect();
+    const D = r.height + GAP;
     const geo = columns.map((c) => {
-      const r = lists.current.get(c.id)!.getBoundingClientRect();
+      const lr = lists.current.get(c.id)!.getBoundingClientRect();
       const ids = inCol(cards, c.id).map((k) => k.id);
       const box = Object.fromEntries(ids.map((id) => [id, { top: els.current.get(id)!.offsetTop, h: els.current.get(id)!.offsetHeight }]));
-      return { id: c.id, left: r.left - board.left, right: r.right - board.left, top: r.top - board.top, ids, box };
+      // Cards below the lifted one close its hole, so their midpoints move up by one card.
+      const src = c.id === card.column ? ids.indexOf(card.id) : -1;
+      const mids = ids.flatMap((id, i) => (i === src ? [] : [box[id].top + (src >= 0 && i > src ? -D : 0) + box[id].h / 2]));
+      return { id: c.id, left: lr.left - b.left, right: lr.right - b.left, top: lr.top - b.top, ids, box, mids };
     });
-    const r = els.current.get(card.id)!.getBoundingClientRect();
     const index = geo.find((g) => g.id === card.column)!.ids.indexOf(card.id);
+    pos.current = { x: r.left - b.left, y: r.top - b.top };
     setDrag({
       id: card.id,
       from: card.column,
-      x: r.left - board.left,
-      y: r.top - board.top,
       w: r.width,
       h: r.height,
       ox: e.clientX - r.left,
@@ -181,28 +236,32 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
     });
   };
 
-  const move = (e: PointerEvent, d: Drag) => {
-    const board = root.current!.getBoundingClientRect();
-    const x = e.clientX - board.left - d.ox;
-    const y = e.clientY - board.top - d.oy;
-    const px = e.clientX - board.left;
-    const g =
-      d.geo.find((c) => px >= c.left && px <= c.right) ??
-      d.geo.reduce((a, b) => (Math.abs((a.left + a.right) / 2 - px) < Math.abs((b.left + b.right) / 2 - px) ? a : b));
-    // Compare the card's centre with the midpoints of the cards left in that column.
-    const cy = y + d.h / 2 - g.top;
-    const closing: Drag = { ...d, target: { col: "", index: 0 } }; // only the shift that closes the hole
-    const compact = g.ids.filter((id) => id !== d.id);
-    let index = compact.length;
-    for (let i = 0; i < compact.length; i++) {
-      const b = g.box[compact[i]];
-      const top = b.top + shiftOf(closing, g, compact[i]);
-      if (cy < top + b.h / 2) {
-        index = i;
-        break;
-      }
+  // Columns sit left to right: find the one under the pointer (or the nearest) by binary search.
+  const columnAt = (geo: ColGeo[], px: number) => {
+    let lo = 0;
+    let hi = geo.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (geo[mid].right < px) lo = mid + 1;
+      else hi = mid;
     }
-    setDrag({ ...d, x, y, target: { col: g.id, index } });
+    const g = geo[lo];
+    if (px >= g.left || lo === 0) return g;
+    const p = geo[lo - 1];
+    return Math.abs((p.left + p.right) / 2 - px) < Math.abs((g.left + g.right) / 2 - px) ? p : g;
+  };
+
+  // Per move: one rAF write for the floating card, and a re-render only when the drop target changes.
+  const move = (e: PointerEvent, d: Drag) => {
+    const x = e.clientX - board.current.left - d.ox;
+    const y = e.clientY - board.current.top - d.oy;
+    pos.current = { x, y };
+    if (!frame.current) frame.current = requestAnimationFrame(paint);
+    const g = columnAt(d.geo, e.clientX - board.current.left);
+    // Compare the card's centre with the midpoints of the cards left in that column.
+    const index = upperBound(g.mids, y + d.h / 2 - g.top);
+    if (g.id === d.target.col && index === d.target.index) return;
+    setDrag((cur) => (cur && cur.id === d.id && !cur.dropping ? { ...cur, target: { col: g.id, index } } : cur));
   };
 
   const commit = (d: Drag) => {
@@ -217,8 +276,12 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
   const drop = (d: Drag) => {
     if (reduced()) return commit(d);
     const g = d.geo.find((c) => c.id === d.target.col)!;
-    setDrag({ ...d, x: g.left, y: g.top + gapTop(d, g), dropping: true });
-    setTimeout(() => commit(d), 260);
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+    pos.current = { x: g.left, y: g.top + gapTop(d, g) };
+    setDrag({ ...d, dropping: true });
+    clearTimeout(landing.current);
+    landing.current = setTimeout(() => commit(d), 260);
   };
 
   // Put a keyboard pick-up back where it started, like Escape.
@@ -313,11 +376,16 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
   return (
     <div className={cx("w-full overflow-x-auto", className)}>
       <style href="asta-kanban" precedence="asta">{`
-        @keyframes kit-kb-lift { to { transform: rotate(1.5deg) scale(1.03); box-shadow: 0 18px 36px -14px rgb(0 0 0 / .28); } }
-        @keyframes kit-kb-land { from { transform: rotate(1.5deg) scale(1.03); box-shadow: 0 18px 36px -14px rgb(0 0 0 / .28); } }
+        @keyframes kit-kb-lift { to { transform: rotate(1.5deg) scale(1.03); } }
+        @keyframes kit-kb-land { from { transform: rotate(1.5deg) scale(1.03); } }
         @keyframes kit-kb-fade { from { opacity: 0; } }
+        @keyframes kit-kb-out { to { opacity: 0; } }
         @keyframes kit-kb-count { from { opacity: 0; transform: translateY(4px); } }
-        @media (prefers-reduced-motion: reduce) { .kit-kb, .kit-kb * { animation: none !important; transition-duration: 0s !important; } }
+        .kit-kb-float { position: relative; animation: kit-kb-lift .22s ${CURVE} both; }
+        .kit-kb-float::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 18px 36px -14px rgb(0 0 0 / .28); animation: kit-kb-fade .22s ${CURVE} both; }
+        .kit-kb-float[data-dropping] { animation: kit-kb-land .26s ${CURVE} both; }
+        .kit-kb-float[data-dropping]::after { animation: kit-kb-out .26s ${CURVE} both; }
+        @media (prefers-reduced-motion: reduce) { .kit-kb, .kit-kb * { animation: none !important; transition-duration: 0s !important; } .kit-kb-float::after { opacity: 0; } }
       `}</style>
       <p id={hintId} className="sr-only">
         Press Space to pick up a card. Use the arrow keys to move it, Space to drop, Escape to cancel.
@@ -402,18 +470,16 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
         {/* The card under the pointer. */}
         {drag && dragged && (
           <div
+            ref={floating}
             aria-hidden
             className="pointer-events-none absolute left-0 top-0 z-30"
             style={{
               width: drag.w,
-              transform: `translate3d(${drag.x}px, ${drag.y}px, 0)`,
+              transform: "translate3d(var(--kx, 0px), var(--ky, 0px), 0)",
               transition: drag.dropping ? `transform .26s ${CURVE}` : "none",
             }}
           >
-            <div
-              className={cx(cardCls, "cursor-grabbing")}
-              style={{ animation: drag.dropping ? `kit-kb-land .26s ${CURVE} both` : `kit-kb-lift .22s ${CURVE} both` }}
-            >
+            <div className={cx(cardCls, "kit-kb-float cursor-grabbing")} data-dropping={drag.dropping || undefined}>
               <CardBody card={dragged} />
             </div>
           </div>

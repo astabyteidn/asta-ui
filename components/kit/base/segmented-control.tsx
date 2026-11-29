@@ -73,6 +73,7 @@ export function SegmentedControl({ segments, value, defaultValue, onChange, size
       {pill && (
         <span
           aria-hidden
+          // perf-ok: a small indicator whose size follows the item under it, once per change.
           className="absolute left-0 top-1 bottom-1 rounded-[7px] bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.08),0_3px_10px_-4px_rgb(0_0_0/0.18),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[transform,width] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
           style={{ transform: `translateX(${pill.x}px) scaleY(${squash ? 0.86 : 1})`, width: pill.w }}
         />
