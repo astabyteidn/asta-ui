@@ -51,7 +51,7 @@ export function Checkbox({ checked, defaultChecked = false, onCheckedChange, dis
           : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] hover:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_40%,transparent)]",
       )}
     >
-      <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 h-3 w-3 text-on-brand" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path
           d="M3.5 8.5l3 3 6-7"
           pathLength={1}
@@ -62,7 +62,7 @@ export function Checkbox({ checked, defaultChecked = false, onCheckedChange, dis
       </svg>
       <span
         aria-hidden
-        className={cx("col-start-1 row-start-1 h-[2.2px] w-2 rounded-full bg-white transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", mixed ? "scale-x-100" : "scale-x-0")}
+        className={cx("col-start-1 row-start-1 h-[2.2px] w-2 rounded-full bg-on-brand transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", mixed ? "scale-x-100" : "scale-x-0")}
       />
     </C.Root>
   );

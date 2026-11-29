@@ -231,7 +231,7 @@ export function VerifyOtp({
           {done && (
             <span className="absolute inset-0 grid place-items-center" aria-hidden>
               <span className="absolute h-14 w-14 rounded-full bg-brand" style={{ animation: `aui042-ring 1s ${EASE} .35s both` }} />
-              <span className="relative grid h-14 w-14 place-items-center rounded-full bg-brand text-white" style={{ animation: `aui042-badge .55s ${EASE} .2s both` }}>
+              <span className="relative grid h-14 w-14 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `aui042-badge .55s ${EASE} .2s both` }}>
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>

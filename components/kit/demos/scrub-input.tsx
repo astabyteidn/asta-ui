@@ -58,7 +58,7 @@ export default function ScrubInputDemo() {
                 {["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"].map((p) => (
                   <span key={p} className={`absolute h-2 w-2 bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand)] ${p}`} />
                 ))}
-                <span className="absolute left-1/2 top-[calc(100%+8px)] -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-brand px-1.5 text-[11px] leading-[18px] tabular-nums text-white">
+                <span className="absolute left-1/2 top-[calc(100%+8px)] -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-brand px-1.5 text-[11px] leading-[18px] tabular-nums text-on-brand">
                   {Math.round(f.w)} × {Math.round(f.h)}
                 </span>
               </div>

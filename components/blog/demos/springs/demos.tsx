@@ -315,7 +315,7 @@ export function SpringToast() {
       </div>
       <div className="relative flex min-h-[150px] items-end justify-center overflow-hidden rounded-[10px] bg-paper-2 p-4">
         <div className={`toast flex w-full max-w-[280px] items-center gap-3 rounded-[10px] bg-paper px-3.5 py-3 ${ring}`} aria-hidden={!open}>
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-white">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-on-brand">
             <Icon name="check" className="h-3.5 w-3.5" strokeWidth={2.25} />
           </span>
           <div className="min-w-0">

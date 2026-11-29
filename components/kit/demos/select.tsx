@@ -35,11 +35,11 @@ export default function SelectDemo() {
             value={status}
             onChange={setStatus}
             options={[
-              { value: "backlog", label: "Backlog", icon: <Dot c="#a1a1a0" /> },
-              { value: "progress", label: "In progress", icon: <Dot c="#f5a524" /> },
-              { value: "review", label: "In review", icon: <Dot c="#2f54eb" /> },
-              { value: "done", label: "Done", icon: <Dot c="#30a46c" /> },
-              { value: "cancelled", label: "Cancelled", icon: <Dot c="#e5484d" />, disabled: true },
+              { value: "backlog", label: "Backlog", icon: <Dot c="color-mix(in srgb, var(--color-ink) 30%, transparent)" /> },
+              { value: "progress", label: "In progress", icon: <Dot c="var(--color-ink-2)" /> },
+              { value: "review", label: "In review", icon: <Dot c="var(--color-brand)" /> },
+              { value: "done", label: "Done", icon: <Dot c="var(--color-ink)" /> },
+              { value: "cancelled", label: "Cancelled", icon: <Dot c="var(--color-mute)" />, disabled: true },
             ]}
           />
           <span className="text-[12.5px] text-mute">Focus it and type to jump.</span>

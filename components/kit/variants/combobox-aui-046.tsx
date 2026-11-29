@@ -47,12 +47,12 @@ const TEAM: AssignPerson[] = [
 ];
 
 const TONES = [
-  "bg-brand text-white",
+  "bg-brand text-on-brand",
   "bg-ink text-paper",
   "bg-[color-mix(in_srgb,var(--color-brand)_16%,var(--color-paper))] text-brand",
   "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
   "bg-[color-mix(in_srgb,var(--color-ink)_70%,var(--color-paper))] text-paper",
-  "bg-[color-mix(in_srgb,var(--color-brand)_55%,var(--color-ink))] text-white",
+  "bg-[color-mix(in_srgb,var(--color-brand)_55%,var(--color-ink))] text-on-brand",
 ];
 const initials = (n: string) =>
   n
@@ -288,7 +288,7 @@ export function AssignCombobox({ people = TEAM, value, defaultValue = ["lena", "
                     aria-hidden
                     className={cx(
                       "flex h-[18px] w-[18px] items-center justify-center rounded-[5px] transition-[background-color,box-shadow,transform] duration-300",
-                      on ? "scale-100 bg-brand text-white" : "scale-90 shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+                      on ? "scale-100 bg-brand text-on-brand" : "scale-90 shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
                     )}
                   >
                     {on && (

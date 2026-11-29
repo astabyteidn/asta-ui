@@ -322,7 +322,7 @@ export function NotificationCenter({
             {unread > 0 && (
               <span
                 aria-hidden
-                className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center overflow-hidden rounded-full bg-brand px-1 text-[10.5px] font-medium tabular-nums text-white shadow-[0_0_0_2px_var(--color-paper)]"
+                className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center overflow-hidden rounded-full bg-brand px-1 text-[10.5px] font-medium tabular-nums text-on-brand shadow-[0_0_0_2px_var(--color-paper)]"
                 style={{ animation: `kit-nc-badge .35s ${CURVE}` }}
               >
                 <span key={unread} className="block" style={{ animation: `kit-nc-count .35s ${CURVE}` }}>

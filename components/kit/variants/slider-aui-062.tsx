@@ -175,7 +175,7 @@ export function StepSlider({ steps = STEPS, value, defaultValue = 3, onValueChan
             {steps.map((s, i) => (
               <span key={s.label} className="absolute top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: `${(i / last) * 100}%` }}>
                 <span className="absolute inset-0 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_28%,transparent)]" />
-                <span className="absolute inset-0 rounded-full bg-white transition-opacity duration-200" style={{ opacity: i <= p ? 0.9 : 0 }} />
+                <span className="absolute inset-0 rounded-full bg-on-brand transition-opacity duration-200" style={{ opacity: i <= p ? 0.9 : 0 }} />
               </span>
             ))}
           </div>

@@ -11,9 +11,9 @@ export type BadgeTone = "neutral" | "accent" | "success" | "warning" | "danger";
 const TONE: Record<BadgeTone, string> = {
   neutral: "var(--color-ink)",
   accent: "var(--color-brand)",
-  success: "#30a46c",
-  warning: "#f5a524",
-  danger: "#e5484d",
+  success: "var(--color-brand)",
+  warning: "var(--color-ink-2)",
+  danger: "var(--color-ink)",
 };
 
 const VARIANT: Record<BadgeVariant, string> = {
@@ -37,7 +37,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, "child
 }
 
 export function Badge({ variant = "soft", tone = "neutral", dot, pulse, onRemove, size = "md", className, style, children, ...rest }: BadgeProps) {
-  const on = tone === "neutral" ? "var(--color-paper)" : tone === "warning" ? "#1a1300" : "#fff";
+  const on = tone === "accent" || tone === "success" ? "var(--color-on-brand)" : "var(--color-paper)";
   return (
     <span
       {...rest}
@@ -84,7 +84,7 @@ export function CountBadge({ count, max = 99, className }: { count: number; max?
     <span
       key={count}
       className={cx(
-        "inline-flex h-[18px] min-w-[18px] animate-[kit-badge-pop_.4s_cubic-bezier(.16,1,.3,1)] items-center justify-center rounded-[5px] bg-[#e5484d] px-1 text-[10.5px] font-semibold tabular-nums leading-none text-white shadow-[0_0_0_2px_var(--color-paper)] motion-reduce:animate-none",
+        "inline-flex h-[18px] min-w-[18px] animate-[kit-badge-pop_.4s_cubic-bezier(.16,1,.3,1)] items-center justify-center rounded-[5px] bg-ink px-1 text-[10.5px] font-semibold tabular-nums leading-none text-white shadow-[0_0_0_2px_var(--color-paper)] motion-reduce:animate-none",
         className,
       )}
     >

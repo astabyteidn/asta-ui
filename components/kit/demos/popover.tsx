@@ -116,14 +116,14 @@ export default function PopoverDemo() {
                     {...props}
                     type="button"
                     aria-label={p.name}
-                    className={`grid h-9 w-9 place-items-center rounded-full text-[12px] font-medium outline-none transition-[transform,background-color] duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${open ? "bg-brand text-white" : "bg-paper-2 text-ink"}`}
+                    className={`grid h-9 w-9 place-items-center rounded-full text-[12px] font-medium outline-none transition-[transform,background-color] duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${open ? "bg-brand text-on-brand" : "bg-paper-2 text-ink"}`}
                   >
                     {p.initials}
                   </button>
                 )}
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-[13px] font-medium text-white">{p.initials}</span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-[13px] font-medium text-on-brand">{p.initials}</span>
                   <div className="min-w-0">
                     <p className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{p.name}</p>
                     <p className="truncate text-[12.5px] text-mute">

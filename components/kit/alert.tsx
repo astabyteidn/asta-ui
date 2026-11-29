@@ -42,7 +42,7 @@ function ToneIcon({ tone }: { tone: AlertTone }) {
     return (
       <svg {...common}>
         <circle cx="10" cy="10" r="8" className="fill-brand" />
-        <path d="m6.6 10.2 2.3 2.3 4.5-5" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="m6.6 10.2 2.3 2.3 4.5-5" fill="none" stroke="var(--color-on-brand)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   if (tone === "warning")

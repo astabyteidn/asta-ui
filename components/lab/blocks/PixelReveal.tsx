@@ -21,6 +21,7 @@ export default function PixelReveal() {
     let raf = 0;
     let last = performance.now();
     let visible = true;
+    let cover = "";
 
     const size = () => {
       const r = cv.getBoundingClientRect();
@@ -33,6 +34,8 @@ export default function PixelReveal() {
       rows = Math.ceil(h / PX);
       cells = new Float32Array(cols * rows).fill(1);
       idle = new Float32Array(cols * rows);
+      const cs = getComputedStyle(cv);
+      cover = cs.getPropertyValue("--color-paper-2").trim() || cs.color;
     };
 
     const draw = (t: number) => {
@@ -50,8 +53,8 @@ export default function PixelReveal() {
         const x = (i % cols) * PX;
         const y = Math.floor(i / cols) * PX;
         const s = PX * v;
-        const shade = 20 + ((i * 7919) % 9);
-        ctx.fillStyle = `rgb(${shade} ${shade + 1} ${shade - 1})`;
+        ctx.globalAlpha = 0.82 + ((i * 7919) % 9) / 50;
+        ctx.fillStyle = cover;
         ctx.fillRect(x + (PX - s) / 2, y + (PX - s) / 2, s, s);
       }
       if (visible) raf = requestAnimationFrame(draw);

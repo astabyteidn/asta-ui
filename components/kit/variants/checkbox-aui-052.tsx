@@ -170,7 +170,7 @@ export function CheckboxCard({
               <span className="relative flex items-start justify-between">
                 <span className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-[8px] bg-paper-2 text-ink">
                   <span aria-hidden className="absolute inset-0 bg-brand transition-opacity duration-300" style={{ opacity: on ? 1 : 0 }} />
-                  <span className={cx("relative transition-colors duration-300", on && "text-white")}>{it.icon}</span>
+                  <span className={cx("relative transition-colors duration-300", on && "text-on-brand")}>{it.icon}</span>
                 </span>
                 <Check on={on} />
               </span>
@@ -205,7 +205,7 @@ function Check({ on }: { on: boolean }) {
         className="absolute inset-0 rounded-full bg-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_6px_-1px_color-mix(in_srgb,var(--color-brand)_60%,transparent)] transition-[transform,opacity] duration-500"
         style={{ transform: on ? "scale(1)" : "scale(0.4)", opacity: on ? 1 : 0, transitionTimingFunction: SPRING }}
       />
-      <svg viewBox="0 0 16 16" className="relative h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 16 16" className="relative h-3 w-3 text-on-brand" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <path
           d="M3.5 8.5l3 3 6-7"
           pathLength={1}

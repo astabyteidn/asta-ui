@@ -102,7 +102,7 @@ export function BillingSwitch({ value, onChange, saving }: { value: Billing; onC
           )}
         >
           {b}
-          {b === "yearly" && saving && <span className="rounded-[4px] bg-brand px-1.5 text-[10.5px] leading-[18px] text-white">{saving}</span>}
+          {b === "yearly" && saving && <span className="rounded-[4px] bg-brand px-1.5 text-[10.5px] leading-[18px] text-on-brand">{saving}</span>}
         </button>
       ))}
     </div>
@@ -140,7 +140,7 @@ export function Pricing({ plans, currency = "$", saving, defaultBilling = "month
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-[15px] font-medium tracking-[-0.01em]">{p.name}</h3>
-                {hi && <span className="rounded-[5px] bg-brand px-2 py-0.5 text-[11px] font-medium text-white">{p.highlight}</span>}
+                {hi && <span className="rounded-[5px] bg-brand px-2 py-0.5 text-[11px] font-medium text-on-brand">{p.highlight}</span>}
               </div>
               <p className={cx("mt-1 text-[12.5px] leading-snug", hi ? "text-paper/60" : "text-mute")}>{p.description}</p>
               <div className="mt-5 flex items-end gap-1">

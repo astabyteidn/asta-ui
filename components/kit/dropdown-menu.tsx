@@ -83,7 +83,7 @@ export function DropdownMenu({ children, groups, align = "start", variant = "out
                   className={cx(
                     "group/item flex h-9 w-full cursor-pointer select-none items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] outline-none transition-colors duration-150",
                     "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40",
-                    it.danger ? "text-[#e5484d] data-[highlighted]:bg-[#e5484d]/10" : "text-ink data-[highlighted]:bg-paper-2",
+                    it.danger ? "text-ink data-[highlighted]:bg-paper-2" : "text-ink data-[highlighted]:bg-paper-2",
                   )}
                 >
                   {it.icon && (

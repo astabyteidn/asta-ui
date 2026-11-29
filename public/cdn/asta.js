@@ -72,8 +72,8 @@
   /* ---------- Toast ---------- */
 
   const TONE = {
-    success: { color: "#30a46c", path: "M4.5 8.5l2.2 2.2L11.5 5.5" },
-    error: { color: "#e5484d", path: "M8 4.5v4M8 11h.01" },
+    success: { color: "var(--brand)", on: "var(--on-brand)", path: "M4.5 8.5l2.2 2.2L11.5 5.5" },
+    error: { color: "var(--ink)", on: "var(--paper)", path: "M8 4.5v4M8 11h.01" },
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -161,7 +161,7 @@
       : `<button type="button" data-asta-toast-close aria-label="Dismiss" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"><svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"/></svg></button>`;
     li.innerHTML = `<div class="flex items-start gap-3 p-3.5 pr-3 transition-opacity">${
       tone
-        ? `<span class="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white" style="background:${tone.color}"><svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${tone.path}"/></svg></span>`
+        ? `<span class="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style="background:${tone.color};color:${tone.on}"><svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${tone.path}"/></svg></span>`
         : ""
     }<div class="min-w-0 flex-1"><p class="text-[13.5px] font-medium leading-5 tracking-[-0.01em] text-ink">${esc(t.title)}</p>${
       t.description ? `<p class="mt-0.5 text-[12.5px] leading-snug text-mute">${esc(t.description)}</p>` : ""
@@ -3858,7 +3858,7 @@
     const full = n >= max;
     const count = root.querySelector("[data-asta-tags-count]");
     count.textContent = `${n}/${max}`;
-    count.classList.toggle("text-[#e5484d]", full);
+    count.classList.toggle("text-ink", full);
     count.classList.toggle("text-mute", !full);
     input.disabled = full && !input.value;
     input.placeholder = full ? "Limit reached" : n ? "" : root.dataset.placeholder || "";
@@ -4443,7 +4443,7 @@
       cell.setAttribute("aria-selected", String(picked || inBand));
       const inMonth = d.getMonth() === s.view.getMonth();
       b.classList.toggle("font-medium", picked);
-      b.classList.toggle("text-white", picked);
+      b.classList.toggle("text-on-brand", picked);
       b.classList.toggle("text-ink", !picked && inMonth);
       b.classList.toggle("text-mute", !picked && !inMonth);
       b.classList.toggle("hover:bg-paper-2", !picked);

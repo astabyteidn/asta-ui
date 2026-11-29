@@ -308,12 +308,12 @@ export function PresetDatePicker({ value, defaultValue, onChange, presets = PRES
                       onClick={() => commit(d, true)}
                       className={cx(
                         "group/p flex h-[30px] w-full items-center gap-2.5 whitespace-nowrap rounded-[8px] px-2.5 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand/70",
-                        on ? "bg-brand text-white" : "text-[color-mix(in_srgb,var(--color-paper)_82%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)] hover:text-paper focus-visible:bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)]",
+                        on ? "bg-brand text-on-brand" : "text-[color-mix(in_srgb,var(--color-paper)_82%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)] hover:text-paper focus-visible:bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)]",
                       )}
                     >
                       <span className="flex-1">{p.label}</span>
-                      <span className={cx("hidden font-mono text-[10.5px] tabular-nums @min-[400px]:inline", on ? "text-white/75" : "text-[color-mix(in_srgb,var(--color-paper)_42%,transparent)]")}>{d ? hintFmt.format(d) : "—"}</span>
-                      <kbd className={cx("hidden h-4 min-w-4 items-center justify-center rounded-[4px] px-1 font-mono text-[9.5px] @min-[400px]:flex", on ? "bg-white/20 text-white" : "bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)] text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)]")}>{i + 1}</kbd>
+                      <span className={cx("hidden font-mono text-[10.5px] tabular-nums @min-[400px]:inline", on ? "text-on-brand/75" : "text-[color-mix(in_srgb,var(--color-paper)_42%,transparent)]")}>{d ? hintFmt.format(d) : "—"}</span>
+                      <kbd className={cx("hidden h-4 min-w-4 items-center justify-center rounded-[4px] px-1 font-mono text-[9.5px] @min-[400px]:flex", on ? "bg-on-brand/20 text-on-brand" : "bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)] text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)]")}>{i + 1}</kbd>
                     </button>
                   </li>
                 );
@@ -377,12 +377,12 @@ export function PresetDatePicker({ value, defaultValue, onChange, presets = PRES
                           onFocus={() => !isFocus && setFocus(d)}
                           className={cx(
                             "relative flex h-7 w-8 items-center justify-center rounded-[7px] text-[12.5px] tabular-nums outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand/70",
-                            on ? "font-medium text-white" : inMonth ? "text-paper hover:bg-[color-mix(in_srgb,var(--color-paper)_10%,transparent)]" : "text-[color-mix(in_srgb,var(--color-paper)_32%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)]",
+                            on ? "font-medium text-on-brand" : inMonth ? "text-paper hover:bg-[color-mix(in_srgb,var(--color-paper)_10%,transparent)]" : "text-[color-mix(in_srgb,var(--color-paper)_32%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper)_8%,transparent)]",
                           )}
                         >
                           {on && <span aria-hidden className="absolute inset-0 rounded-[7px] bg-brand shadow-[0_0_18px_-2px_color-mix(in_srgb,var(--color-brand)_75%,transparent)]" style={{ animation: `aui051-dot .42s ${EASE} both` }} />}
                           <span className="relative">{d.getDate()}</span>
-                          {isToday && <span aria-hidden className={cx("absolute bottom-1 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full", on ? "bg-white" : "bg-brand")} />}
+                          {isToday && <span aria-hidden className={cx("absolute bottom-1 left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full", on ? "bg-on-brand" : "bg-brand")} />}
                         </button>
                       </div>
                     );

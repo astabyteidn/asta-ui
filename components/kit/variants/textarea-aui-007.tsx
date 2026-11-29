@@ -46,9 +46,9 @@ export function ValidatedTextarea({ label, rules, value: valueProp, defaultValue
 
   const ring =
     state === "error"
-      ? "shadow-[inset_0_0_0_1px_#e5484d] focus-within:shadow-[inset_0_0_0_1px_#e5484d,0_0_0_4px_rgb(229_72_77/0.14)]"
+      ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-ink),0_0_0_4px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]"
       : state === "success"
-        ? "shadow-[inset_0_0_0_1px_#30a46c] focus-within:shadow-[inset_0_0_0_1px_#30a46c,0_0_0_4px_rgb(48_164_108/0.14)]"
+        ? "shadow-[inset_0_0_0_1px_var(--color-brand)] focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]"
         : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] focus-within:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]";
 
   return (
@@ -81,12 +81,12 @@ export function ValidatedTextarea({ label, rules, value: valueProp, defaultValue
         <div className="overflow-hidden">
           <ul id={`${fid}-rules`} className="flex flex-col gap-1 pt-1" aria-live="polite">
             {state === "success" ? (
-              <li className="flex items-center gap-2 text-[12.5px] text-[#30a46c]">
+              <li className="flex items-center gap-2 text-[12.5px] text-brand">
                 <Check on /> {success}
               </li>
             ) : (
               rules.map((r, i) => (
-                <li key={r.label} className={cx("flex items-center gap-2 text-[12.5px] transition-colors duration-300", results[i] ? "text-mute" : "text-[#e5484d]")}>
+                <li key={r.label} className={cx("flex items-center gap-2 text-[12.5px] transition-colors duration-300", results[i] ? "text-mute" : "text-ink")}>
                   <Check on={results[i]} />
                   <span className={cx("transition-[text-decoration-color] duration-300", results[i] && "line-through decoration-mute/50")}>{r.label}</span>
                 </li>

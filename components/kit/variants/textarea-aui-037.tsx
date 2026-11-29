@@ -245,7 +245,7 @@ export function ReviewTextarea({
           }}
           className={cx(
             "group inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] px-4 text-[13.5px] font-medium outline-none transition-[background-color,color,transform] duration-300 active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2",
-            ready ? "bg-ink text-paper" : sent ? "bg-brand text-white" : "bg-paper-2 text-mute",
+            ready ? "bg-ink text-paper" : sent ? "bg-brand text-on-brand" : "bg-paper-2 text-mute",
           )}
         >
           {sent ? "Posted" : "Post review"}

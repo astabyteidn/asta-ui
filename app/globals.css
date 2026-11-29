@@ -12,6 +12,8 @@
   --color-accent: #c5f82a;
   --color-brand: #c5f82a;
   --color-on-signal: #0a0b0a;
+  /* Text and icons on a solid brand fill. */
+  --color-on-brand: #0a0b0a;
   --color-line: rgb(233 233 228 / 0.12);
   --color-line-inv: rgb(10 11 10 / 0.14);
 
@@ -682,6 +684,8 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
   --color-line: rgb(10 10 10 / 0.1);
   --color-accent: #2f54eb;
   --color-brand: #2f54eb;
+  /* 5.9:1 on brand. */
+  --color-on-brand: #ffffff;
   --color-signal: #0a0a0a;
   --color-on-signal: #ffffff;
   color-scheme: light;
@@ -699,6 +703,8 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
   --color-line: rgb(242 242 240 / 0.12);
   --color-accent: #8aa4ff;
   --color-brand: #8aa4ff;
+  /* 8.3:1 on brand: the light blue needs dark text, white is only 2.4:1. */
+  --color-on-brand: #0b0b0c;
   --color-signal: #f2f2f0;
   --color-on-signal: #0b0b0c;
   color-scheme: dark;
