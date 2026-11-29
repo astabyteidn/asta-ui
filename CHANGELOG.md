@@ -2,6 +2,13 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.9.8 — 2026-11-29
+
+- **Menus behave.** Hovering a header or Navbar menu and then clicking it keeps it open. Closed menus leave the Tab order, and ↓ moves into an open menu. A Dialog reopened while it is closing shows up again.
+- **Readable brand buttons in dark mode.** A new `on-brand` token puts dark text on the brand blue in dark mode (8.3:1) and white in light mode. Red, green and gold are gone: danger and error use ink, success uses the brand blue.
+- **Lab blocks rest.** Motion blocks pause when they scroll offscreen or the tab is hidden, and stop once they settle.
+- **Lighter hot paths.** Wordmarks, kanban, toasts, popovers and the AI chat measure once and look positions up by binary search, with one animation frame per batch of writes.
+
 ## 0.9.7 — 2026-11-27
 
 - **Navbar dropdowns.** The kit Navbar takes plain dropdowns next to the mega menu. A menu with `list` opens a short list with icons right under its trigger. Moving between menus is quicker and slides less.
