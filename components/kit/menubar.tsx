@@ -83,9 +83,13 @@ export function Menubar({ menus, label = "Menu bar", className }: MenubarProps) 
   useLayoutEffect(() => {
     const el = panel.current;
     if (!el) return;
+    // Measure without the shift from the last open, or the clamp flips between fitting and overflowing.
     const r = el.getBoundingClientRect();
-    const over = r.right - (window.innerWidth - 8);
-    setShift(over > 0 ? -Math.min(over, r.left - 8) : 0);
+    const right = r.right - shift;
+    const left = r.left - shift;
+    const over = right - (window.innerWidth - 8);
+    setShift(over > 0 ? -Math.min(over, left - 8) : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- measure once per open, not when the shift itself changes
   }, [open]);
 
   // Move DOM focus to the highlighted item.

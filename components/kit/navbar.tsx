@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -202,7 +202,12 @@ function Panel({ menu }: { menu: NavMenu }) {
 }
 
 /** Every link in a menu, flattened, for the mobile sheet. */
-const flat = (m: NavMenu): NavTile[] => [...(m.list ?? []), ...(m.tiles ?? []), ...(m.columns?.flatMap((c) => c.links) ?? [])];
+const flat = (m: NavMenu): NavTile[] => [
+  ...(m.list ?? []),
+  ...(m.tiles ?? []),
+  ...(m.columns?.flatMap((c) => c.links) ?? []),
+  ...(m.feature ? [{ title: m.feature.title, description: m.feature.description, href: m.feature.href }] : []),
+];
 
 /**
  * Site header with a mega menu. One shared panel sits under the bar and morphs its size between
@@ -228,6 +233,11 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const focusPanel = useRef(false);
+  // When hover last opened a menu. A click right after it must not toggle the menu shut again.
+  const hoverAt = useRef(0);
+  const uid = useId();
+  const panelId = `${uid}-panel`;
+  const sheetId = `${uid}-sheet`;
   const openRef = useRef<number | null>(null);
   const shown = open ?? last;
   useEffect(() => {
@@ -252,8 +262,12 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
   // Hover intent: a short delay before the first open, instant while moving between triggers.
   const enter = (i: number) => {
     clearTimeout(timer.current);
-    if (openRef.current === null) timer.current = setTimeout(() => show(i), 80);
-    else show(i);
+    const go = () => {
+      hoverAt.current = performance.now();
+      show(i);
+    };
+    if (openRef.current === null) timer.current = setTimeout(go, 80);
+    else go();
   };
   const leave = () => {
     clearTimeout(timer.current);
@@ -350,12 +364,17 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
                     }}
                     type="button"
                     aria-expanded={open === i}
-                    aria-controls="kit-nav-panel"
+                    aria-controls={panelId}
                     onPointerEnter={(e) => e.pointerType === "mouse" && enter(i)}
-                    onClick={() => show(open === i ? null : i)}
+                    onClick={() => {
+                      if (open !== i) return show(i);
+                      if (performance.now() - hoverAt.current > 400) show(null);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === "ArrowDown" || ((e.key === "Enter" || e.key === " ") && open !== i)) {
                         e.preventDefault();
+                        // Already open: nothing re-renders, so focus the first link here instead of in the layout effect.
+                        if (open === i) return content.current?.querySelector<HTMLElement>("[data-kit-nav-link]")?.focus();
                         focusPanel.current = true;
                         show(i);
                       } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -403,7 +422,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
             type="button"
             aria-label={sheet ? "Close menu" : "Open menu"}
             aria-expanded={sheet}
-            aria-controls="kit-nav-sheet"
+            aria-controls={sheetId}
             onClick={() => setSheet((v) => !v)}
             className="relative flex h-8 w-8 items-center justify-center rounded-md outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 @min-[560px]:hidden"
           >
@@ -414,7 +433,8 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
 
         {/* Shared panel: one surface that morphs between menus. */}
         <div
-          id="kit-nav-panel"
+          id={panelId}
+          inert={open === null}
           onPointerEnter={stay}
           onPointerLeave={leave}
           className={cx(
@@ -455,7 +475,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
 
       {/* Mobile sheet */}
       <div
-        id="kit-nav-sheet"
+        id={sheetId}
         hidden={!sheet}
         className="kit-nav-motion absolute inset-x-0 top-full max-h-[calc(100svh-3.5rem)] overflow-y-auto overscroll-contain bg-paper px-3 pb-6 pt-2 @min-[560px]:hidden"
         style={{ animation: sheet ? "kit-nav-pop .4s cubic-bezier(.16,1,.3,1) both" : undefined }}
