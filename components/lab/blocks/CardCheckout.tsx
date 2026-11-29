@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const DEMO = { number: "4242424242424242", name: "ALEX MORGAN", exp: "1229", cvc: "123" };
@@ -33,10 +34,26 @@ export default function CardCheckout() {
   const [fade, setFade] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const input = useRef<HTMLInputElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  // The stack's box for the tilt, measured once and dropped on scroll or resize, so pointermove never reads layout.
+  const box = useRef<DOMRect | null>(null);
+  useEffect(() => {
+    const forget = () => {
+      box.current = null;
+    };
+    window.addEventListener("scroll", forget, { capture: true, passive: true });
+    window.addEventListener("resize", forget);
+    return () => {
+      window.removeEventListener("scroll", forget, { capture: true });
+      window.removeEventListener("resize", forget);
+    };
+  }, []);
 
   // Demo loop: number, name and expiry, slide to the back for the CVC, slide back, clear, repeat.
+  // It rests while off screen or in a hidden tab, and starts over when it is back.
   useEffect(() => {
-    if (user) return;
+    if (user || !visible) return;
     let dead = false;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const run = async () => {
@@ -93,10 +110,10 @@ export default function CardCheckout() {
     return () => {
       dead = true;
     };
-  }, [user]);
+  }, [user, visible]);
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
+    const r = (box.current ??= e.currentTarget.getBoundingClientRect());
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
     setTilt({ x: (0.5 - py) * 12, y: (px - 0.5) * 16 });
@@ -123,6 +140,7 @@ export default function CardCheckout() {
 
   return (
     <div
+      ref={root}
       className="flex h-full w-full flex-col items-center justify-center gap-6 px-6 pb-5 pt-12"
       style={{ containerType: "size" }}
       onPointerMove={onMove}

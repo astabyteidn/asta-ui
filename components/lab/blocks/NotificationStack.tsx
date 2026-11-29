@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -32,25 +33,22 @@ export default function NotificationStack() {
   ]);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const [drag, setDrag] = useState<{ id: number; dx: number } | null>(null);
   const seq = useRef(3);
   const list = useRef<Item[]>([]);
   const start = useRef<{ id: number; x: number; moved: boolean } | null>(null);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Only timers still pending: each one removes itself when it fires.
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
 
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
+  const takeOver = takeOverDemo;
   useEffect(
     () => () => {
-      if (idle.current) clearTimeout(idle.current);
       timers.current.forEach(clearTimeout);
     },
     [],
@@ -122,7 +120,7 @@ export default function NotificationStack() {
   };
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
       <style href="asta-notificationstack" precedence="asta">{`
         @keyframes lab-ns-in { from { transform: translateY(-10px) scale(.97); opacity: 0 } to { transform: none; opacity: 1 } }
         @keyframes lab-ns-pop { 0% { transform: scale(.6) } 60% { transform: scale(1.12) } 100% { transform: scale(1) } }

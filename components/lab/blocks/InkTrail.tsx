@@ -1,19 +1,24 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useInView } from "../lab-hooks";
 
 type P = { x: number; y: number; t: number };
 
 /** Pointer leaves a ribbon that thins and fades out. */
 export default function InkTrail() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const visible = useInView(ref);
 
   useEffect(() => {
+    // Off screen or in a hidden tab: no listeners, no frames.
+    if (!visible) return;
     const canvas = ref.current!;
     const css = getComputedStyle(canvas);
     const SIG = css.getPropertyValue("--color-signal").trim() || "#c5f82a";
     const ctx = canvas.getContext("2d")!;
     const pts: P[] = [];
+    let head = 0; // index of the oldest live point, so expiring is O(1) instead of shift()
     let raf = 0;
     let dpr = 1;
     const LIFE = 700;
@@ -26,10 +31,15 @@ export default function InkTrail() {
     const loop = (now: number) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      while (head < pts.length && now - pts[head].t > LIFE) head++;
+      // Compact now and then, so a long scribble doesn't keep every dead point (amortised O(1)).
+      if (head > 256) {
+        pts.splice(0, head);
+        head = 0;
+      }
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      for (let i = 1; i < pts.length; i++) {
+      for (let i = head + 1; i < pts.length; i++) {
         const a = pts[i - 1];
         const b = pts[i];
         const life = 1 - (now - b.t) / LIFE;
@@ -42,23 +52,30 @@ export default function InkTrail() {
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
+      // Every point has faded: drop them and stop until the pointer moves again.
+      if (head >= pts.length) {
+        pts.length = 0;
+        head = 0;
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(loop);
     };
     const move = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+      // offsetX/Y are relative to the canvas itself, so there is no layout read per event.
+      pts.push({ x: e.offsetX, y: e.offsetY, t: performance.now() });
+      if (!raf) raf = requestAnimationFrame(loop);
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     canvas.addEventListener("pointermove", move);
-    raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       canvas.removeEventListener("pointermove", move);
     };
-  }, []);
+  }, [visible]);
 
   return (
     <div className="relative h-full w-full">

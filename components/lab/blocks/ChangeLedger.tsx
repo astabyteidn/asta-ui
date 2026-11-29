@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -47,12 +48,11 @@ export default function ChangeLedger() {
   const [s, setS] = useState<S>(INIT);
   const [fade, setFade] = useState(false);
   const [hover, setHover] = useState(false);
-  const [held, setHeld] = useState(false);
+  const [held, hold] = useTakeOver(9000);
   const [focusIn, setFocusIn] = useState(false);
   const [visible, setVisible] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const k = useRef(0);
   const paused = hover || held || focusIn || !visible;
 
@@ -73,13 +73,19 @@ export default function ChangeLedger() {
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
 
   useEffect(() => {
     if (paused) return;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let alive = true;
-    const later = (ms: number, f: () => void) => t.push(setTimeout(() => alive && f(), ms));
+    const later = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, ms);
+      t.add(id);
+    };
     const step = () => {
       if (k.current >= STEPS.length) {
         setFade(true);
@@ -105,12 +111,7 @@ export default function ChangeLedger() {
     };
   }, [paused]);
 
-  /** Touch and keys pause the idle run for a while, the mouse pauses it while it is over the card. */
-  const hold = () => {
-    setHeld(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setHeld(false), 9000);
-  };
+  // Touch and keys pause the idle run for a while (`hold`), the mouse pauses it while it is over the card.
   const setHot = (id: number | null) => setS((v) => (v.hot === id ? v : { ...v, hot: id }));
   const toggle = (id: number) => {
     hold();

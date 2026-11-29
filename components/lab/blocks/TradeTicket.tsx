@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView } from "../lab-hooks";
 
 const UP = "var(--color-brand)";
 const DOWN = "var(--color-ink)";
@@ -19,33 +20,49 @@ export default function TradeTicket() {
   const [glide, setGlide] = useState(true);
   const [phase, setPhase] = useState<Phase>("idle");
   const touched = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
   const track = useRef<HTMLDivElement>(null);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // The track's box, measured once per drag, so pointermove never reads layout.
+  const trackBox = useRef<DOMRect | null>(null);
+  // Only timers still pending: each one removes itself when it fires.
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  const later = (ms: number, f: () => void) => {
+    const id = setTimeout(() => {
+      timers.current.delete(id);
+      f();
+    }, ms);
+    timers.current.add(id);
+  };
   // The value on screen chases `pct` with a frame-rate independent ease, so the thumb, fill and number move together.
+  // The loop runs only while it is catching up, and stops once it lands.
   const [shown, setShown] = useState(40);
-  const target = useRef({ pct: 40, glide: true });
-  useEffect(() => {
-    target.current = { pct, glide };
-  }, [pct, glide]);
+  const live = useRef(40);
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    if (still || !glide || !visible) {
+      // No glide (dragging, reduced motion, off screen): land on the next frame, like the chase would.
+      raf = requestAnimationFrame(() => {
+        live.current = pct;
+        setShown(pct);
+      });
+      return () => cancelAnimationFrame(raf);
+    }
     let last = performance.now();
-    let v = target.current.pct;
     const step = (now: number) => {
       const dt = Math.min(64, now - last);
       last = now;
-      const t = target.current;
-      if (still || !t.glide) v = t.pct;
-      else v += (t.pct - v) * (1 - Math.exp(-dt / 160));
-      if (Math.abs(t.pct - v) < 0.02) v = t.pct;
-      setShown((o) => (o === v ? o : v));
-      raf = requestAnimationFrame(step);
+      let v = live.current + (pct - live.current) * (1 - Math.exp(-dt / 160));
+      if (Math.abs(pct - v) < 0.02) v = pct;
+      live.current = v;
+      setShown(v);
+      if (v !== pct) raf = requestAnimationFrame(step);
     };
-    raf = requestAnimationFrame(step);
+    if (live.current !== pct) raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [pct, glide, visible]);
 
   const amount = side === "buy" ? ((BALANCE.buy * shown) / 100) / PRICE : (BALANCE.sell * shown) / 100;
   const usd = amount * PRICE;
@@ -54,27 +71,42 @@ export default function TradeTicket() {
   const submit = () => {
     if (phase !== "idle" || pct === 0) return;
     setPhase("sending");
-    timers.current.push(setTimeout(() => setPhase("done"), 900));
-    timers.current.push(setTimeout(() => setPhase("idle"), 2400));
+    later(900, () => setPhase("done"));
+    later(2400, () => setPhase("idle"));
   };
 
-  // Demo loop: glide to a value, place the order, sometimes flip side. Stops for good once touched.
+  // Demo loop: glide to a value, place the order, sometimes flip side. Stops for good once touched, and rests while
+  // off screen or in a hidden tab.
+  const n = useRef(0);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let n = 0;
-    const T = timers.current;
+    if (!visible || touched.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = new Set<ReturnType<typeof setTimeout>>();
+    const at = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (!touched.current) f();
+      }, ms);
+      t.add(id);
+    };
     const loop = () => {
-      if (touched.current) return;
-      n++;
-      if (n % 3 === 0) setSide((s) => (s === "buy" ? "sell" : "buy"));
+      n.current++;
+      if (n.current % 3 === 0) setSide((s) => (s === "buy" ? "sell" : "buy"));
       setGlide(true);
       setPct(DETENTS[1 + Math.floor(Math.random() * 4)]);
-      T.push(setTimeout(() => !touched.current && setPhase("sending"), 1300));
-      T.push(setTimeout(() => !touched.current && setPhase("done"), 2200));
-      T.push(setTimeout(() => !touched.current && setPhase("idle"), 3600));
-      T.push(setTimeout(loop, 4400));
+      at(1300, () => setPhase("sending"));
+      at(2200, () => setPhase("done"));
+      at(3600, () => setPhase("idle"));
+      at(4400, loop);
     };
-    T.push(setTimeout(loop, 900));
+    at(900, loop);
+    return () => {
+      t.forEach(clearTimeout);
+      setPhase("idle");
+    };
+  }, [visible]);
+
+  useEffect(() => {
+    const T = timers.current;
     return () => T.forEach(clearTimeout);
   }, []);
 
@@ -82,12 +114,12 @@ export default function TradeTicket() {
     if (touched.current) return;
     touched.current = true;
     timers.current.forEach(clearTimeout);
-    timers.current = [];
+    timers.current.clear();
     setPhase("idle");
   };
 
   const fromX = (clientX: number) => {
-    const r = track.current!.getBoundingClientRect();
+    const r = (trackBox.current ??= track.current!.getBoundingClientRect());
     let v = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
     const near = DETENTS.find((d) => Math.abs(d - v) < 3);
     if (near !== undefined) v = near;
@@ -144,6 +176,7 @@ export default function TradeTicket() {
             stopDemo();
             setGlide(false);
             e.currentTarget.setPointerCapture(e.pointerId);
+            trackBox.current = null;
             fromX(e.clientX);
           }}
           onPointerMove={(e) => e.buttons && fromX(e.clientX)}

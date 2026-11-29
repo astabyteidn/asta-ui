@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]";
@@ -57,10 +58,12 @@ export default function SeatPicker() {
   const [sel, setSel] = useState<string[]>([]);
   const [taken, setTaken] = useState<string[]>(TAKEN);
   const [focus, setFocus] = useState(SEATS.indexOf("D4"));
-  const [paused, setPaused] = useState(false);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const selRef = useRef<string[]>([]);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const toggle = (s: string) => {
     const next = selRef.current.includes(s) ? selRef.current.filter((x) => x !== s) : [...selRef.current, s];
@@ -68,12 +71,7 @@ export default function SeatPicker() {
     setSel(next);
   };
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
+  const takeOver = takeOverDemo;
 
   // Demo loop: walk the tour, skipping steps that already match what you left behind.
   useEffect(() => {
@@ -97,9 +95,9 @@ export default function SeatPicker() {
     return () => clearTimeout(id);
   }, [paused]);
 
-  // Someone else: grab a free seat, or let one go once a few are held, so the map never fills up.
+  // Someone else: grab a free seat, or let one go once a few are held, so the map never fills up. Rests off screen.
   useEffect(() => {
-    if (still()) return;
+    if (still() || !visible) return;
     const id = setInterval(() => {
       const r = Math.random();
       setTaken((t) => {
@@ -110,7 +108,7 @@ export default function SeatPicker() {
       });
     }, 3400);
     return () => clearInterval(id);
-  }, []);
+  }, [visible]);
 
   const pick = (s: string, i: number) => {
     setFocus(i);
@@ -132,7 +130,7 @@ export default function SeatPicker() {
   const total = sel.length * PRICE;
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
       <style href="asta-seatpicker" precedence="asta">{`
         .lab-sp-map { width: min(100%, 340px, calc(48cqh * 1.55)) }
         .lab-sp-legend { display: none }

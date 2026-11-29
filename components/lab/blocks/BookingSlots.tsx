@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -35,8 +36,10 @@ export default function BookingSlots() {
   const [day, setDay] = useState(0);
   const [slot, setSlot] = useState<number | null>(null);
   const [stage, setStage] = useState<Stage>("pick");
-  const [paused, setPaused] = useState(false);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const slotBtns = useRef<(HTMLButtonElement | null)[]>([]);
   const dayBtns = useRef<(HTMLButtonElement | null)[]>([]);
   // Only timers still pending: each one removes itself when it fires.
@@ -44,14 +47,9 @@ export default function BookingSlots() {
 
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
+  const takeOver = takeOverDemo;
   useEffect(
     () => () => {
-      if (idle.current) clearTimeout(idle.current);
       timers.current.forEach(clearTimeout);
     },
     [],
@@ -132,7 +130,7 @@ export default function BookingSlots() {
   const time = slot !== null ? `${slots[slot]} – ${end(slots[slot])}` : "";
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
       <style href="asta-bookingslots" precedence="asta">{`
         @container (max-height: 330px) { .lab-bk-head { display: none } }
         @keyframes lab-bk-in { from { transform: translateY(6px); opacity: 0 } to { transform: none; opacity: 1 } }

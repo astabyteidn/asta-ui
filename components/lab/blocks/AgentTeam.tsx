@@ -70,9 +70,16 @@ export default function AgentTeam() {
 
   useEffect(() => {
     if (paused) return;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let alive = true;
-    const later = (ms: number, f: () => void) => t.push(setTimeout(() => alive && f(), ms));
+    const later = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, ms);
+      t.add(id);
+    };
     const step = () => {
       if (k.current >= STEPS.length) {
         // Hold on the summary, then fade and start over.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -32,11 +33,12 @@ export default function AddToCart({
 }: AddToCartProps = {}) {
   const [count, setCount] = useState(0);
   const [pressed, setPressed] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [held, takeOverDemo] = useTakeOver(8000);
   const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const from = useRef<HTMLDivElement>(null);
   const cart = useRef<HTMLDivElement>(null);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const badge = useRef<HTMLSpanElement>(null);
 
@@ -112,31 +114,32 @@ export default function AddToCart({
 
   const add = () => fly(() => setCount((c) => c + 1));
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
+  const takeOver = takeOverDemo;
 
   // Demo loop: press, fly, add one more, reset.
   useEffect(() => {
     if (paused) return;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires, so the loop doesn't pile up ids.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let alive = true;
-    const run = () => {
-      t.push(setTimeout(() => setPressed(true), 1100));
-      t.push(
-        setTimeout(() => {
-          setPressed(false);
-          if (alive) add();
-        }, 1280),
-      );
-      t.push(setTimeout(() => alive && add(), 3200));
-      t.push(setTimeout(() => setCount(0), 5600));
-      t.push(setTimeout(() => alive && run(), 6400));
+    const later = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, ms);
+      t.add(id);
     };
-    t.push(setTimeout(() => alive && setCount(0), 0));
+    const run = () => {
+      later(1100, () => setPressed(true));
+      later(1280, () => {
+        setPressed(false);
+        add();
+      });
+      later(3200, add);
+      later(5600, () => setCount(0));
+      later(6400, run);
+    };
+    later(0, () => setCount(0));
     run();
     return () => {
       alive = false;

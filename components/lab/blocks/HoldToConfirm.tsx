@@ -15,23 +15,26 @@ export default function HoldToConfirm() {
   const [done, setDone] = useState(false);
   const [shake, setShake] = useState(0);
   const raf = useRef(0);
+  const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
   const holding = useRef(false);
   const progress = useRef(0);
 
   const loop = (dir: 1 | -1) => {
+    // Reduced motion: the fill still tracks the hold, but the button doesn't tremble.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let last = performance.now();
     const step = (t: number) => {
       const dt = t - last;
       last = t;
       progress.current = Math.max(0, Math.min(1, progress.current + (dir === 1 ? dt / DURATION : -dt / 380)));
       setP(progress.current);
-      setShake(dir === 1 ? Math.sin(t / 22) * progress.current ** 2 * 1.8 : 0);
+      setShake(dir === 1 && !still ? Math.sin(t / 22) * progress.current ** 2 * 1.8 : 0);
       if (dir === 1 && progress.current >= 1) {
         holding.current = false;
         setDone(true);
         setShake(0);
         navigator.vibrate?.(24);
-        setTimeout(() => {
+        reset.current = setTimeout(() => {
           setDone(false);
           progress.current = 0;
           setP(0);
@@ -56,7 +59,17 @@ export default function HoldToConfirm() {
     loop(-1);
   };
 
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  // Let go when the tab is hidden mid-hold. Stop the loop and the reset timer on unmount.
+  useEffect(() => {
+    const hide = () => document.hidden && release();
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      document.removeEventListener("visibilitychange", hide);
+      cancelAnimationFrame(raf.current);
+      clearTimeout(reset.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const label = (
     <>
@@ -106,14 +119,18 @@ export default function HoldToConfirm() {
         </span>
         <style href="asta-holdtoconfirm-2" precedence="asta">{`@keyframes hold-flash { 0% { filter: brightness(1.6) } 100% { filter: none } }`}</style>
       </button>
-      <div className="flex gap-[3px]" aria-hidden>
+      <div className="flex items-start gap-[3px]" aria-hidden>
         {Array.from({ length: TICKS }, (_, i) => {
           const lit = p * TICKS > i;
+          const major = i % 6 === 5;
+          // Full height always, grown with scaleY from the top: no layout work per frame.
+          const full = major ? 14 : 10;
+          const h = lit ? full : major ? 10 : 6;
           return (
             <span
               key={i}
-              className="w-[3px] transition-[height,background-color] duration-150"
-              style={{ height: lit ? (i % 6 === 5 ? 14 : 10) : i % 6 === 5 ? 10 : 6, background: lit ? "var(--color-signal)" : "color-mix(in srgb, var(--color-ink) 18%, transparent)" }}
+              className="w-[3px] origin-top transition-[transform,background-color] duration-150 motion-reduce:transition-none"
+              style={{ height: full, transform: `scaleY(${h / full})`, background: lit ? "var(--color-signal)" : "color-mix(in srgb, var(--color-ink) 18%, transparent)" }}
             />
           );
         })}

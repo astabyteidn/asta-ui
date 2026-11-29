@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const GLYPHS = "!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ01";
 const WORDS = ["Strategy", "Identity", "Interface", "Motion", "Engineering"];
@@ -8,9 +8,12 @@ const WORDS = ["Strategy", "Identity", "Interface", "Motion", "Engineering"];
 function Word({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
+  // Runs once per hover or focus and stops by itself. Skipped for reduced motion and in a hidden tab.
   const run = () => {
     cancelAnimationFrame(raf.current);
+    if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const total = text.length * 3 + 6;
     const step = () => {

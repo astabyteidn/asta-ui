@@ -34,7 +34,7 @@ export default function Candlestick() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const [ohlc, setOhlc] = useState<C | null>(null);
-  const S = useRef({ data: seed(), born: 0, lo: 0, hi: 0, hx: -1, hy: -1, raf: 0, last: 0, prev: 0, target: 0, onScreen: true });
+  const S = useRef({ data: seed(), born: 0, lo: 0, hi: 0, hx: -1, hy: -1, raf: 0, last: 0, prev: 0, target: 0, onScreen: true, rect: null as DOMRect | null });
 
   useEffect(() => {
     const cv = canvas.current!;
@@ -58,17 +58,40 @@ export default function Candlestick() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const cs = getComputedStyle(el);
       colors = { ink: cs.getPropertyValue("--color-ink").trim() || colors.ink, mute: cs.getPropertyValue("--color-mute").trim() || colors.mute, paper: cs.getPropertyValue("--color-paper").trim() || colors.paper, accent: cs.getPropertyValue("--color-brand").trim() || colors.accent };
+      st.rect = r;
+      wake();
+    };
+    // The loop runs only while the chart is on screen in a visible tab. Off screen it schedules nothing.
+    const wake = () => {
+      if (st.raf || !st.onScreen || document.hidden || !w) return;
+      st.prev = 0;
+      st.raf = requestAnimationFrame(draw);
+    };
+    const sync = () => {
+      cancelAnimationFrame(st.raf);
+      st.raf = 0;
+      wake();
+    };
+    // Pointer math uses a cached box: drop it when anything scrolls, measure again on the next move.
+    const forget = () => {
+      st.rect = null;
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
-    const io = new IntersectionObserver(([e]) => (st.onScreen = e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => {
+      st.onScreen = e.isIntersecting;
+      sync();
+    });
     io.observe(el);
-    resize();
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("scroll", forget, { capture: true, passive: true });
     st.born = performance.now();
+    resize();
 
-    const draw = (now: number) => {
-      st.raf = requestAnimationFrame(draw);
+    function draw(now: number) {
+      st.raf = 0;
       if (!st.onScreen || document.hidden || !w) return;
+      st.raf = requestAnimationFrame(draw);
       const d = st.data;
 
       const dt = Math.min(64, now - (st.prev || now));
@@ -194,17 +217,19 @@ export default function Candlestick() {
         const c = vis[Math.max(0, Math.min(vis.length - 1, i))];
         if (c) setOhlc((o) => (o === c ? o : c));
       }
-    };
-    st.raf = requestAnimationFrame(draw);
+    }
     return () => {
       cancelAnimationFrame(st.raf);
+      st.raf = 0;
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("scroll", forget, { capture: true });
     };
   }, []);
 
   const move = (e: React.PointerEvent) => {
-    const r = wrap.current!.getBoundingClientRect();
+    const r = (S.current.rect ??= wrap.current!.getBoundingClientRect());
     S.current.hx = e.clientX - r.left;
     S.current.hy = e.clientY - r.top;
   };

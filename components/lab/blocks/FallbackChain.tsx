@@ -59,10 +59,17 @@ export default function FallbackChain() {
   // One run of the chain. It starts over from the top when it comes back into view.
   useEffect(() => {
     if (!visible) return;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let tick: ReturnType<typeof setInterval> | undefined;
     let alive = true;
-    const later = (at: number, f: () => void) => t.push(setTimeout(() => alive && f(), at));
+    const later = (at: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, at);
+      t.add(id);
+    };
     const fails = plan.current;
     const set = (i: number, s: Status) => setStatus((v) => v.map((x, k) => (k === i ? s : x)));
     const clock = (scale: number) => {

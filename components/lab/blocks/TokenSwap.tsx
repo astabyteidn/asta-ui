@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -71,8 +72,10 @@ export default function TokenSwap() {
   const [delta, setDelta] = useState(0);
   const [secs, setSecs] = useState(REFRESH);
   const [status, setStatus] = useState<Status>("idle");
-  const [paused, setPaused] = useState(false);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   // Only timers still pending: each one removes itself when it fires.
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   const view = useRef({ amt, from, rate });
@@ -83,14 +86,9 @@ export default function TokenSwap() {
 
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
+  const takeOver = takeOverDemo;
   useEffect(
     () => () => {
-      if (idle.current) clearTimeout(idle.current);
       timers.current.forEach(clearTimeout);
     },
     [],
@@ -123,21 +121,22 @@ export default function TokenSwap() {
     later(fast ? 1600 : 2900, () => setStatus("idle"));
   };
 
-  // Rate refresh: the ring empties over ten seconds, then the quote re-rolls.
+  // Rate refresh: the ring empties over ten seconds, then the quote re-rolls. It rests while off screen and picks
+  // up where it left off.
+  const clock = useRef({ n: 0, left: REFRESH });
   useEffect(() => {
-    if (still()) return;
-    let n = 0;
-    let left = REFRESH;
+    if (still() || !visible) return;
+    const c = clock.current;
     const id = setInterval(() => {
-      left = left > 1 ? left - 1 : REFRESH;
-      setSecs(left);
-      if (left !== REFRESH) return;
-      const d = DRIFT[n++ % DRIFT.length];
+      c.left = c.left > 1 ? c.left - 1 : REFRESH;
+      setSecs(c.left);
+      if (c.left !== REFRESH) return;
+      const d = DRIFT[c.n++ % DRIFT.length];
       setDelta(d);
       setRate((r) => Math.round(r * (1 + d) * 10000) / 10000);
     }, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [visible]);
 
   // Demo loop: type, swap, flip, flip back, clear. It ends where it started.
   useEffect(() => {
@@ -175,7 +174,7 @@ export default function TokenSwap() {
   const get = TOKENS[1 - from];
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
       <style href="asta-tokenswap" precedence="asta">{`
         @container (max-height: 330px) { .lab-sw-rate { display: none } }
         @keyframes lab-sw-spin { to { transform: rotate(360deg) } }

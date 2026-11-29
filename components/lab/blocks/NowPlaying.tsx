@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -65,8 +66,10 @@ export default function NowPlaying() {
   const [dir, setDir] = useState(1);
   const [at, setAt] = useState(TRACKS[0].start);
   const [playing, setPlaying] = useState(true);
-  const [demo, setDemo] = useState(true);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, takeOver] = useTakeOver(10000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const demo = !held && visible;
   const bar = useRef<HTMLDivElement>(null);
   const n = useRef(0);
   const curRef = useRef(0);
@@ -83,13 +86,6 @@ export default function NowPlaying() {
     setDir(d);
   };
 
-  const takeOver = () => {
-    setDemo(false);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setDemo(true), 10000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
-
   // Start paused for reduced motion: nothing moves until you press play.
   useEffect(() => {
     if (!still()) return;
@@ -97,12 +93,12 @@ export default function NowPlaying() {
     return () => clearTimeout(id);
   }, []);
 
-  // Playback clock.
+  // Playback clock. It rests while off screen or in a hidden tab.
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !visible) return;
     const id = setInterval(() => setAt((a) => a + 0.25), 250);
     return () => clearInterval(id);
-  }, [playing]);
+  }, [playing, visible]);
 
   // Track end, and the idle tour's skip.
   useEffect(() => {
@@ -165,6 +161,7 @@ export default function NowPlaying() {
 
   return (
     <div
+      ref={root}
       role="group"
       tabIndex={0}
       aria-label={`Music player. ${track.title} by ${track.artist}. ${playing ? "Playing" : "Paused"}. Space to ${playing ? "pause" : "play"}, arrows to seek`}
@@ -225,7 +222,7 @@ export default function NowPlaying() {
                 <span
                   key={i}
                   className="lab-np-eq block h-full w-[2.5px] rounded-[1px] bg-brand"
-                  style={{ ["--d" as string]: `${d * 0.5}s`, animationDelay: `${-i * 0.17}s`, animationPlayState: playing ? "running" : "paused" }}
+                  style={{ ["--d" as string]: `${d * 0.5}s`, animationDelay: `${-i * 0.17}s`, animationPlayState: playing && visible ? "running" : "paused" }}
                 />
               ))}
             </span>
