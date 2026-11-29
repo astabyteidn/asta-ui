@@ -51,8 +51,10 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     if (!open || !panel.current) return;
     const p = panel.current;
     if (!p.contains(document.activeElement)) opener.current = document.activeElement as HTMLElement | null;
+    // Reopened mid-exit: drop the held exit frame, or the panel stays invisible once the enter ends.
+    for (const el of [p, backdrop.current]) el?.getAnimations().forEach((a) => a.cancel());
     const from = still() ? "none" : fromTrigger();
-    p.animate([{ transform: from, opacity: 0, borderRadius: "999px" }, { transform: "none", opacity: 1, borderRadius: "24px" }], { duration: 520, easing: EASE });
+    p.animate([{ transform: from, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: EASE });
     backdrop.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
   }, [open]);
 
