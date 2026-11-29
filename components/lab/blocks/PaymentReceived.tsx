@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -85,14 +86,25 @@ export default function PaymentReceived() {
   const [instant, setInstant] = useState(false);
   const [paused, setPaused] = useState(false);
   const k = useRef(0);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const resting = paused || !visible;
 
-  // Demo loop: a payment every 3s; after the last one, fade out, reset unseen and start again.
+  // Demo loop: a payment every 3s; after the last one, fade out, reset unseen and start again. It also rests while
+  // off screen or in a hidden tab.
   useEffect(() => {
-    if (paused) return;
+    if (resting) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let alive = true;
-    const later = (ms: number, f: () => void) => t.push(setTimeout(() => alive && f(), ms));
+    const later = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, ms);
+      t.add(id);
+    };
     const cycle = () => {
       if (k.current >= INCOMING.length) {
         setFade(true);
@@ -126,7 +138,7 @@ export default function PaymentReceived() {
       setHot(false);
       setFade(false);
     };
-  }, [paused]);
+  }, [resting]);
 
   const got = INCOMING.slice(0, applied);
   const sum = got.reduce((a, b) => a + b.amount, 0);
@@ -150,6 +162,7 @@ export default function PaymentReceived() {
 
   return (
     <div
+      ref={root}
       role="group"
       tabIndex={0}
       aria-label={`Merchant balance ${money(BASE + sum)}. ${paused ? "Paused" : "Live"}. Press space to ${paused ? "resume" : "pause"}`}

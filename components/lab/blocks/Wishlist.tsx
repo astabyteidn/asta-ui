@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const SPRING = "cubic-bezier(.22,1,.36,1)";
@@ -30,14 +31,15 @@ export default function Wishlist() {
   const [saved, setSaved] = useState<boolean[]>(() => ITEMS.map(() => false));
   const [count, setCount] = useState(0);
   const [burst, setBurst] = useState<number[]>(() => ITEMS.map(() => 0));
-  const [paused, setPaused] = useState(false);
+  const [held, takeOverDemo] = useTakeOver(8000);
   const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const tray = useRef<HTMLSpanElement>(null);
   const badge = useRef<HTMLSpanElement>(null);
   const hearts = useRef<(HTMLButtonElement | null)[]>([]);
   const state = useRef<boolean[]>(ITEMS.map(() => false));
   const busy = useRef<Set<number>>(new Set());
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -127,12 +129,7 @@ export default function Wishlist() {
     }
   };
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
+  const takeOver = takeOverDemo;
 
   // Demo loop: walk the tour, picking up from whatever is saved right now.
   useEffect(() => {

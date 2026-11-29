@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -30,12 +31,12 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
 export default function AutonomyDial() {
   const [level, setLevel] = useState(1);
   const [moved, setMoved] = useState<{ id: string; n: number } | null>(null);
-  const [demo, setDemo] = useState(true);
+  const [held, takeOver] = useTakeOver(8000);
+  const demo = !held;
   const [visible, setVisible] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const rect = useRef<DOMRect | null>(null);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lv = useRef(1);
 
   const go = (n: number) => {
@@ -49,12 +50,6 @@ export default function AutonomyDial() {
     if (crossed && Math.abs(next - prev) === 1) setMoved((m) => ({ id: crossed.id, n: (m?.n ?? 0) + 1 }));
   };
 
-  const takeOver = () => {
-    setDemo(false);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setDemo(true), 8000);
-  };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
 
   // Rest while off screen or in a hidden tab.
   useEffect(() => {

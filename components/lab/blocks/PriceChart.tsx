@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView } from "../lab-hooks";
 
 const N = 64;
 const UP = "var(--color-brand)";
@@ -73,7 +74,10 @@ export default function PriceChart() {
   const crossDot = useRef<SVGCircleElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const tipText = useRef<HTMLSpanElement>(null);
+  const visible = useInView(box);
   const live = useRef({
+    rect: null as DOMRect | null,
+    wake: () => {},
     data: [] as number[],
     next: 0,
     head: 0,
@@ -90,12 +94,24 @@ export default function PriceChart() {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
+    const L = live.current;
+    // Pointer math uses a cached box: drop it on resize or scroll, measure again on the next move.
+    const forget = () => {
+      L.rect = null;
+    };
+    const ro = new ResizeObserver(([e]) => {
+      forget();
+      setSize({ w: e.contentRect.width, h: e.contentRect.height });
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener("scroll", forget, { capture: true, passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", forget, { capture: true });
+    };
   }, []);
 
-  // Ticks: a new price arrives every second. The displayed head value is committed to the series, so nothing jumps.
+  // The series the loop draws, seeded once from the first render.
   useEffect(() => {
     const L = live.current;
     L.data = data.slice(0, -1);
@@ -104,6 +120,14 @@ export default function PriceChart() {
     L.lo = Math.min(...data);
     L.hi = Math.max(...data);
     L.t0 = performance.now();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Ticks: a new price arrives every second. The displayed head value is committed to the series, so nothing jumps.
+  // No ticks while off screen or in a hidden tab.
+  useEffect(() => {
+    if (!visible) return;
+    const L = live.current;
     const id = setInterval(() => {
       if (document.hidden) return;
       L.m = L.m * 0.6 + (Math.random() - 0.47) * 2.6;
@@ -112,18 +136,19 @@ export default function PriceChart() {
       L.next = v;
       L.t0 = performance.now();
       setData([...L.data.slice(1), L.head, v]);
+      L.wake();
     }, TICK);
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [visible]);
 
   useEffect(() => {
     const L = live.current;
     const { w, h } = size;
-    if (!w || !h) return;
+    if (!w || !h || !visible) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     L.last = performance.now();
     const step = (now: number) => {
+      L.raf = 0;
       const dt = Math.min(64, now - L.last);
       L.last = now;
       const k = (tau: number) => (still ? 1 : 1 - Math.exp(-dt / tau));
@@ -161,8 +186,15 @@ export default function PriceChart() {
       // Crosshair follows the flowing line under the pointer.
       if (L.hoverX !== null) {
         L.hx += (Math.min(endX, Math.max(0, L.hoverX)) - L.hx) * k(70);
-        let j = 0;
-        while (j < xs.length - 2 && xs[j + 1] < L.hx) j++;
+        // xs is sorted: binary search for the segment under the pointer (O(log n), not a scan).
+        let a = 0;
+        let b = xs.length - 2;
+        while (a < b) {
+          const mid = (a + b + 1) >> 1;
+          if (xs[mid] < L.hx) a = mid;
+          else b = mid - 1;
+        }
+        const j = a;
         const t = Math.max(0, Math.min(1, (L.hx - xs[j]) / Math.max(0.001, xs[j + 1] - xs[j])));
         const v = pts[j] + (pts[j + 1] - pts[j]) * t;
         crossLine.current?.setAttribute("x1", L.hx.toFixed(2));
@@ -172,11 +204,20 @@ export default function PriceChart() {
         if (tip.current) tip.current.style.transform = `translate3d(${Math.min(Math.max(8, L.hx - 60), w - 132)}px,0,0)`;
         if (tipText.current) tipText.current.textContent = `${v.toFixed(2)}  ${Math.max(0, Math.round((endX - L.hx) / dx))}s ago`;
       }
-      L.raf = requestAnimationFrame(step);
+      // The line flows at a constant speed, so it runs every frame. With reduced motion nothing moves between ticks:
+      // draw once per tick or pointer move instead.
+      if (!still) L.raf = requestAnimationFrame(step);
     };
-    L.raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(L.raf);
-  }, [size]);
+    L.wake = () => {
+      if (!L.raf) L.raf = requestAnimationFrame(step);
+    };
+    L.wake();
+    return () => {
+      cancelAnimationFrame(L.raf);
+      L.raf = 0;
+      L.wake = () => {};
+    };
+  }, [size, visible]);
 
   const price = data[data.length - 1];
   const open = data[0];
@@ -188,10 +229,11 @@ export default function PriceChart() {
 
   const point = (clientX: number) => {
     const L = live.current;
-    const r = box.current!.getBoundingClientRect();
+    const r = (L.rect ??= box.current!.getBoundingClientRect());
     const x = clientX - r.left;
     if (L.hoverX === null) L.hx = x;
     L.hoverX = x;
+    L.wake();
     setHovering(true);
   };
   const leave = () => {
@@ -204,6 +246,7 @@ export default function PriceChart() {
     const x = (L.hoverX ?? (N - 1) * dx) + dir * dx;
     if (L.hoverX === null) L.hx = x;
     L.hoverX = Math.max(0, Math.min((N - 1) * dx, x));
+    L.wake();
     setHovering(true);
   };
 

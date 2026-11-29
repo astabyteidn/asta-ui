@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
@@ -86,8 +87,10 @@ const Check = () => (
 export default function CartDrawer() {
   const [n, setN] = useState(0);
   const [leaving, setLeaving] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [held, takeOverDemo] = useTakeOver(8000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
 
   const total = leaving ? 0 : CATALOG.slice(0, n).reduce((s, it) => s + it.price, 0);
   const free = total >= FREE_AT;
@@ -96,32 +99,36 @@ export default function CartDrawer() {
   const shownTotal = useTween(total, 650);
 
   const takeOver = () => {
-    setPaused(true);
+    takeOverDemo();
     setLeaving(false);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 8000);
   };
-  useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
 
   // Demo loop: add one item every 1.5s, hold the unlocked state, then let everything drain away
   // (chips fade out one by one, the bar empties, the total counts down) before starting over.
   useEffect(() => {
     if (paused) return;
-    const t: ReturnType<typeof setTimeout>[] = [];
+    // Live timers only: each one drops out of the set when it fires.
+    const t = new Set<ReturnType<typeof setTimeout>>();
     let alive = true;
+    const later = (ms: number, f: () => void) => {
+      const id = setTimeout(() => {
+        t.delete(id);
+        if (alive) f();
+      }, ms);
+      t.add(id);
+    };
     const reset = () => {
-      if (!alive) return;
       setN(0);
       setLeaving(false);
     };
     const run = () => {
-      CATALOG.forEach((_, i) => t.push(setTimeout(() => alive && setN(i + 1), 900 + i * 1500)));
+      CATALOG.forEach((_, i) => later(900 + i * 1500, () => setN(i + 1)));
       const end = 900 + CATALOG.length * 1500 + 1800;
-      t.push(setTimeout(() => alive && setLeaving(true), end));
-      t.push(setTimeout(reset, end + 1000));
-      t.push(setTimeout(() => alive && run(), end + 1300));
+      later(end, () => setLeaving(true));
+      later(end + 1000, reset);
+      later(end + 1300, run);
     };
-    t.push(setTimeout(reset, 0));
+    later(0, reset);
     run();
     return () => {
       alive = false;
@@ -132,7 +139,7 @@ export default function CartDrawer() {
   const shown = Math.min(n, CATALOG.length);
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pt-8" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pt-8" style={{ containerType: "size" }}>
       <style href="asta-cartdrawer" precedence="asta">{`
         @keyframes lab-cd-pop { 0% { transform: translateY(-14px) scale(.6); opacity: 0 } 55% { opacity: 1 } 70% { transform: translateY(1px) scale(1.04) } 100% { transform: none; opacity: 1 } }
         @keyframes lab-cd-swap { from { opacity: 0; transform: translateY(30%); filter: blur(2px) } to { opacity: 1; transform: none; filter: none } }

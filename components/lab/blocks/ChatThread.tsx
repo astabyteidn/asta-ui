@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useInView, useTakeOver } from "../lab-hooks";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
@@ -37,13 +38,15 @@ export default function ChatThread() {
   const [draft, setDraft] = useState("");
   const [fade, setFade] = useState(false);
   const [instant, setInstant] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [held, takeOverDemo] = useTakeOver(9000);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = useInView(root);
+  const paused = held || !visible;
   const nextId = useRef(3);
   const pos = useRef(0);
   const reply = useRef(0);
   const list = useRef<HTMLDivElement>(null);
   const tops = useRef(new Map<string, number>());
-  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const own = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const add = (m: Omit<Msg, "id">) => {
@@ -52,7 +55,9 @@ export default function ChatThread() {
     return id;
   };
 
-  // FLIP: anything that moved since the last render glides from where it was.
+  // FLIP: anything that moved since the last change glides from where it was. Only rows move, and only when the
+  // messages, the typing bubble or the read receipt change, so typing into the composer (a render every 32ms)
+  // measures nothing.
   useLayoutEffect(() => {
     const move = !instant && !still();
     const next = new Map<string, number>();
@@ -66,16 +71,12 @@ export default function ChatThread() {
       }
     });
     tops.current = next;
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [msgs, typing, read]);
 
-  const takeOver = () => {
-    setPaused(true);
-    if (idle.current) clearTimeout(idle.current);
-    idle.current = setTimeout(() => setPaused(false), 9000);
-  };
+  const takeOver = takeOverDemo;
   useEffect(
     () => () => {
-      if (idle.current) clearTimeout(idle.current);
       own.current.forEach(clearTimeout);
     },
     [],
@@ -158,7 +159,7 @@ export default function ChatThread() {
   const lastMe = [...msgs].reverse().find((m) => m.me)?.id;
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
+    <div ref={root} className="flex h-full w-full items-center justify-center px-5 pb-5 pt-11" style={{ containerType: "size" }}>
       <style href="asta-chatthread" precedence="asta">{`
         @keyframes lab-ct-grow { from { transform: scale(.55); opacity: 0 } to { transform: none; opacity: 1 } }
         @keyframes lab-ct-fly { from { transform: translateY(28px) scale(.97); opacity: 0 } to { transform: none; opacity: 1 } }
