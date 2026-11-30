@@ -133,3 +133,5 @@ export function IconToolbar({ label, groups, pressed: pressedProp, defaultPresse
     </div>
   );
 }
+
+export default IconToolbar;

@@ -58,3 +58,5 @@ export function RaisedButton({ tone, size, iconOnly, iconLeft, iconRight, classN
     </button>
   );
 }
+
+export default RaisedButton;

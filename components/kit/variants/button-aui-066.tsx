@@ -62,3 +62,5 @@ export function GroupButton({ icon, iconOnly, pressed, className, children, type
     </button>
   );
 }
+
+export default ButtonGroup;

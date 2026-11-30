@@ -168,3 +168,5 @@ export function SplitButton({ children, icon, items, onAction, onSelect, tone = 
     </div>
   );
 }
+
+export default SplitButton;

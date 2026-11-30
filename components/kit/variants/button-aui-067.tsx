@@ -126,3 +126,5 @@ export function StatusButton({ action, children, working = "Working…", done = 
     </button>
   );
 }
+
+export default StatusButton;
