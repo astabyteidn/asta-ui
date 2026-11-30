@@ -45,9 +45,10 @@ const Fingerprint = ({ className, stagger = false }: { className?: string; stagg
 );
 
 const ErrorIcon = () => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-    <circle cx="8" cy="8" r="6.25" />
-    <path d="M8 4.8v3.6M8 11h.01" />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5v5" />
+    <path d="M12 16h.01" />
   </svg>
 );
 
@@ -288,9 +289,9 @@ export function PasskeySignIn({
           {device && (
             <div className={cx("mt-3 flex items-center gap-3 rounded-[10px] px-3 py-2.5", RING)} style={rise(4)}>
               <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-paper/10" aria-hidden>
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
-                  <rect x="2.5" y="3" width="11" height="7.5" rx="1" />
-                  <path d="M1 13h14" strokeLinecap="round" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 16V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V16" />
+                  <path d="M3.5 16h17l1 2.5a1 1 0 0 1-.9 1.5H3.4a1 1 0 0 1-.9-1.5Z" strokeLinecap="round" />
                 </svg>
               </span>
               <span className="flex min-w-0 flex-col">
@@ -303,8 +304,9 @@ export function PasskeySignIn({
 
           <button type="button" onClick={() => setMode("password")} disabled={waiting} className={cx(LINK, "group mt-6 inline-flex items-center gap-1.5 self-center disabled:opacity-40")} style={rise(5)}>
             Use password instead
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M3 8h10M9 4l4 4-4 4" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 12h15" />
+              <path d="m13 6 6 6-6 6" />
             </svg>
           </button>
         </div>

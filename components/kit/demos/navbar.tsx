@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Navbar, type NavItem } from "@/components/kit/navbar";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -15,9 +15,9 @@ const NAV: NavItem[] = [
     menu: {
       width: 600,
       tiles: [
-        { title: "Analytics", description: "See what moves revenue, live.", href: "#", icon: icon("M3 13V8M8 13V3M13 13V6"), preview: "chart" },
-        { title: "Automations", description: "Rules that run while you sleep.", href: "#", icon: icon("M9 2 4 9h4l-1 5 5-7H8l1-5Z"), preview: "list" },
-        { title: "API", description: "Everything, programmable.", href: "#", icon: icon("m6 4-4 4 4 4M10 4l4 4-4 4"), preview: "code" },
+        { title: "Analytics", description: "See what moves revenue, live.", href: "#", icon: icon("M4 20h16M7 16.5v-4M12 16.5V7M17 16.5v-7"), preview: "chart" },
+        { title: "Automations", description: "Rules that run while you sleep.", href: "#", icon: icon("M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6Z"), preview: "list" },
+        { title: "API", description: "Everything, programmable.", href: "#", icon: icon("M8.5 7l-5 5 5 5M15.5 7l5 5-5 5"), preview: "code" },
       ],
     },
   },
@@ -49,10 +49,10 @@ const NAV: NavItem[] = [
     label: "Resources",
     menu: {
       list: [
-        { title: "Docs", description: "Guides and reference.", href: "#", icon: icon("M4 2h6l3 3v9H4zM10 2v3h3") },
-        { title: "Changelog", description: "What shipped this week.", href: "#", icon: icon("M8 4v4l2.5 1.5M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z") },
-        { title: "Community", description: "Ask, share, meet.", href: "#", icon: icon("M5.5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM2 13c0-2 1.5-3.5 3.5-3.5S9 11 9 13M11 7.5a1.6 1.6 0 1 0 0-3.2M11.5 9.6c1.5.3 2.5 1.6 2.5 3.4") },
-        { title: "Templates", description: "Start from a working setup.", href: "#", icon: icon("M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z") },
+        { title: "Docs", description: "Guides and reference.", href: "#", icon: icon("M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5") },
+        { title: "Changelog", description: "What shipped this week.", href: "#", icon: icon("M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M12 7.5V12l3 2") },
+        { title: "Community", description: "Ask, share, meet.", href: "#", icon: icon("M6 8.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M3.5 19.5a6 6 0 0 1 12 0M15.5 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14a6 6 0 0 1 3 5.5") },
+        { title: "Templates", description: "Start from a working setup.", href: "#", icon: icon("M5.5 4h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1-1.5 1.5h-3.5a1.5 1.5 0 0 1-1.5-1.5v-3.5a1.5 1.5 0 0 1 1.5-1.5ZM15 4h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1-1.5 1.5h-3.5a1.5 1.5 0 0 1-1.5-1.5v-3.5a1.5 1.5 0 0 1 1.5-1.5ZM5.5 13.5h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1-1.5 1.5h-3.5a1.5 1.5 0 0 1-1.5-1.5v-3.5a1.5 1.5 0 0 1 1.5-1.5ZM15 13.5h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1-1.5 1.5h-3.5a1.5 1.5 0 0 1-1.5-1.5v-3.5a1.5 1.5 0 0 1 1.5-1.5Z") },
       ],
     },
   },
@@ -60,9 +60,9 @@ const NAV: NavItem[] = [
     label: "Company",
     menu: {
       list: [
-        { title: "About", description: "Who builds Astabyte.", href: "#", icon: icon("M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 14c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5") },
-        { title: "Careers", description: "Four open roles.", href: "#", icon: icon("M2.5 5.5h11v8h-11zM6 5.5v-2h4v2") },
-        { title: "Contact", description: "Talk to the team.", href: "#", icon: icon("M2.5 4h11v8h-11zM2.5 4.5 8 9l5.5-4.5") },
+        { title: "About", description: "Who builds Astabyte.", href: "#", icon: icon("M8.25 8.5a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0-7.5 0M5 20a7 7 0 0 1 14 0") },
+        { title: "Careers", description: "Four open roles.", href: "#", icon: icon("M5.5 7h13a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-8.5a2 2 0 0 1 2-2ZM9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17") },
+        { title: "Contact", description: "Talk to the team.", href: "#", icon: icon("M5.5 5.5h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM4 7l8 6 8-6") },
       ],
     },
   },

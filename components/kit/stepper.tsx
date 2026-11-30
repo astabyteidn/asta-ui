@@ -53,9 +53,9 @@ function Mark({ index, state }: { index: number; state: "done" | "current" | "to
       <span className={cx("transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", done ? "scale-50 opacity-0" : "scale-100 opacity-100")}>
         {index + 1}
       </span>
-      <svg viewBox="0 0 16 16" className="absolute h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg viewBox="0 0 24 24" className="absolute h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path
-          d="m3.5 8.5 3 3 6-7"
+          d="m5 12.5 4.5 4.5L19 7.5"
           pathLength={1}
           strokeDasharray={1}
           strokeDashoffset={done ? 0 : 1}

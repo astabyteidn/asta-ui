@@ -43,9 +43,9 @@ export default function Demo() {
     <div ref={box} className="flex min-h-[360px] w-full items-center justify-center bg-paper-2 p-5 sm:p-8">
       <div className="flex w-full max-w-[400px] flex-col items-center rounded-[14px] bg-paper px-6 py-7 text-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]">
         <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-ink">
-          <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-            <rect x="2.5" y="4.5" width="15" height="11" rx="2.2" />
-            <path d="m3.5 6 6.5 5 6.5-5" strokeLinecap="round" />
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+            <path d="m4 7 8 6 8-6" strokeLinecap="round" />
           </svg>
         </span>
         <h3 className="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink">Check your email</h3>

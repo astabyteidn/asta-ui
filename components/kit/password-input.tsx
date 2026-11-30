@@ -42,17 +42,15 @@ export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputEl
 
 function Eye({ hidden }: { hidden: boolean }) {
   return (
-    <svg viewBox="0 0 20 20" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M2.5 10s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5Z" />
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
       <circle
-        cx="10"
-        cy="10"
-        r="2.2"
+        cx="12" cy="12" r="2.75"
         className="origin-center transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] [transform-box:fill-box] motion-reduce:transition-none"
         style={{ transform: hidden ? "scale(.55)" : "scale(1)" }}
       />
       <path
-        d="M4 3.5 16 16.5"
+        d="m4.5 4.5 15 15"
         pathLength={1}
         strokeDasharray={1}
         strokeDashoffset={hidden ? 0 : 1}
@@ -70,9 +68,9 @@ function Tick({ on }: { on: boolean }) {
         on ? "bg-brand text-on-brand" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
       )}
     >
-      <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path
-          d="m3.5 8.5 3 3 6-7"
+          d="m5 12.5 4.5 4.5L19 7.5"
           pathLength={1}
           strokeDasharray={1}
           strokeDashoffset={on ? 0 : 1}

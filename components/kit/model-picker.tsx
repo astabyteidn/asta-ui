@@ -52,9 +52,9 @@ const ROW = 56;
 const BAR = 22;
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
-const icon = { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
-const SPEED = "M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z";
-const SMART = "M8 2.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5ZM12.5 10.5v3M11 12h3";
+const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const SPEED = "M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6Z";
+const SMART = "M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7ZM19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z";
 
 function Dots({ n, label }: { n: number; label: string }) {
   const v = Math.max(0, Math.min(5, Math.round(n)));
@@ -249,14 +249,15 @@ export function ModelPicker({
         )}
       >
         <svg {...icon} className="h-3.5 w-3.5 shrink-0 text-brand" fill="currentColor" stroke="none">
-          <path d="M8 1.5c.4 2.9 1.6 4.1 4.5 4.5-2.9.4-4.1 1.6-4.5 4.5-.4-2.9-1.6-4.1-4.5-4.5C6.4 5.6 7.6 4.4 8 1.5Z" />
+          <path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" />
+          <path d="M19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" />
         </svg>
         <span className="min-w-0 truncate font-medium">{selected?.label ?? "Choose a model"}</span>
         {selected?.tag && (
           <span className="shrink-0 rounded-[5px] bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] px-1.5 py-px text-[11px] font-medium text-ink-2">{selected.tag}</span>
         )}
         <svg {...icon} className={cx("ml-auto h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}>
-          <path d={side === "top" ? "m4 10 4-4 4 4" : "m4 6 4 4 4-4"} />
+          <path d={side === "top" ? "M6 14.5l6-6 6 6" : "M6 9.5l6 6 6-6"} />
         </svg>
       </button>
       {name && <input type="hidden" name={name} value={current} />}
@@ -275,8 +276,8 @@ export function ModelPicker({
           {searchable && (
             <div className="flex items-center gap-2 px-3 pt-2.5 pb-1.5">
               <svg {...icon} className="h-4 w-4 shrink-0 text-mute">
-                <circle cx="7" cy="7" r="4.5" />
-                <path d="m10.5 10.5 3 3" />
+                <circle cx="10.5" cy="10.5" r="6" />
+                <path d="m15 15 5 5" />
               </svg>
               <input
                 ref={search}
@@ -361,10 +362,10 @@ export function ModelPicker({
                       </span>
                       <svg
                         {...icon}
-                        strokeWidth={2}
+                        strokeWidth={3}
                         className={cx("h-3.5 w-3.5 shrink-0 text-brand transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]", on ? "scale-100 opacity-100" : "scale-75 opacity-0")}
                       >
-                        <path d="m3.5 8.5 3 3 6-7" />
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
                       </svg>
                     </div>
                   );

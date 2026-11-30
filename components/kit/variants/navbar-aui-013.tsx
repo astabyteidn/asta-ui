@@ -94,22 +94,22 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefe
 const at = (n: number) => ({ "--i": n }) as CSSProperties;
 
 const PATHS: Record<DocsNavbarIcon, string> = {
-  rocket: "M9.5 2.5c2.5 0 4 1.5 4 4L9 11 5 7ZM5 7 2.5 7.5 4.5 5.5M9 11l-.5 2.5 2-2M5.5 10.5 3 13",
-  download: "M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10",
-  palette: "M8 13.5a5.5 5.5 0 1 1 5.5-5.5c0 1.5-1.2 2-2.5 2H9.5a1 1 0 0 0-.7 1.7c.5.6.1 1.8-.8 1.8ZM5 7.5h.01M7.5 5h.01M10.5 6h.01",
-  token: "M8 2.5 13.5 5.5v5L8 13.5 2.5 10.5v-5ZM8 8v5.5M8 8l5.5-2.5M8 8 2.5 5.5",
-  layers: "M8 2.5 13.5 5.5 8 8.5 2.5 5.5ZM2.5 8.5 8 11.5l5.5-3M2.5 11 8 14l5.5-3",
-  access: "M8 4.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM3 6l5 1 5-1M8 7v3l-2 4M8 10l2 4",
-  form: "M2.5 4h11v3h-11ZM2.5 9.5h7v3h-7ZM11.5 11h2",
-  overlay: "M2.5 3.5h8v7h-8ZM5.5 6.5h8v7h-8Z",
-  compass: "M8 13.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11ZM10.5 5.5 9 9l-3.5 1.5L7 7Z",
-  table: "M2.5 3.5h11v9h-11ZM2.5 6.5h11M2.5 9.5h11M6.5 6.5v6",
-  bell: "M4 11.5V7a4 4 0 0 1 8 0v4.5l1 1.5H3l1-1.5ZM6.5 14a1.6 1.6 0 0 0 3 0",
-  layout: "M2.5 3h11v10h-11ZM2.5 6h11M6 6v7",
+  rocket: "M14.5 4.5c3-1 5-1 5-1s0 2-1 5L12 15l-3-3ZM9 12 5.5 11 8 8h4M12 15l1 3.5 3-2.5v-4M6.5 15.5c-1.5.5-2 3-2 4 1 0 3.5-.5 4-2",
+  download: "M12 4v11M7 10l5 5 5-5M5 19.5h14",
+  palette: "M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.2-1.6 3.5-3.5 3.5h-2a2 2 0 0 0-1.4 3.4c.8.8.4 1.6-1.6 1.6ZM7.5 12h.01M9.5 7.5h.01M14.5 7.5h.01",
+  token: "M12 3l8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9",
+  layers: "M12 4l8.5 4.5L12 13 3.5 8.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5",
+  access: "M12 6.75a1.875 1.875 0 1 0 0-3.75 1.875 1.875 0 0 0 0 3.75ZM4.5 9l7.5 1.5 7.5-1.5M12 10.5v4.5l-3 6M12 15l3 6",
+  form: "M3.75 6h16.5v4.5h-16.5ZM3.75 14.25h10.5v4.5h-10.5ZM17.25 16.5h3",
+  overlay: "M10.5 8.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2",
+  compass: "M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M15.5 8.5l-2 5-5 2 2-5Z",
+  table: "M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3.5 9.5h17M3.5 14.5h17M10 4.5v15",
+  bell: "M6.5 10a5.5 5.5 0 0 1 11 0v3.5l1.5 3h-14l1.5-3ZM10 19.5a2 2 0 0 0 4 0",
+  layout: "M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3.5 9.5h17M9.5 9.5v10",
 };
 
 const Glyph = ({ name }: { name: DocsNavbarIcon }) => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={PATHS[name]} />
   </svg>
 );
@@ -177,23 +177,24 @@ const SECTIONS: DocsNavbarSection[] = [
 const DATES: Record<string, string> = { "v3.2": "Nov 2026", "v3.1": "Aug 2026", "v2.9": "Mar 2026" };
 
 const SearchIcon = () => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-    <circle cx="7" cy="7" r="4.5" />
-    <path d="m10.5 10.5 3 3" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="10.5" cy="10.5" r="6" />
+    <path d="m15 15 5 5" />
   </svg>
 );
 /** Generic source-repository glyph (a branch), not a brand logo. */
 const RepoIcon = () => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <circle cx="4.5" cy="3.5" r="1.6" />
-    <circle cx="4.5" cy="12.5" r="1.6" />
-    <circle cx="11.5" cy="5.5" r="1.6" />
-    <path d="M4.5 5.1v5.8M11.5 7.1c0 2.4-2 3-4.5 3.3-1.4.2-2.5.7-2.5 1.6" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="6.5" cy="5.5" r="2" />
+    <circle cx="6.5" cy="18.5" r="2" />
+    <circle cx="17.5" cy="6.5" r="2" />
+    <path d="M6.5 7.5v9" />
+    <path d="M17.5 8.5a10 10 0 0 1-9 10" />
   </svg>
 );
 const Chevron = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m6 4 4 4-4 4" />
+  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9.5 6 6 6-6 6" />
   </svg>
 );
 

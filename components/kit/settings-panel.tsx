@@ -246,8 +246,8 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
                     <option key={l}>{l}</option>
                   ))}
                 </select>
-                <svg viewBox="0 0 16 16" className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                  <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
+                <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9.5 6 6 6-6" />
                 </svg>
               </div>
             </div>
@@ -272,8 +272,8 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
             <span className="flex min-w-0 flex-1 items-center gap-2 text-[13.5px]" aria-live="polite">
               {status === "saved" ? (
                 <>
-                  <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-paper" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M3.5 8.5l3 3 6-7" />
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-paper" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m5 12.5 4.5 4.5L19 7.5" />
                   </svg>
                   Saved
                 </>

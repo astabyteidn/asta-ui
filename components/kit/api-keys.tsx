@@ -97,13 +97,13 @@ function ago(d: Date | null | undefined, now: Date) {
 }
 
 const Icon = ({ d, className = "h-4 w-4" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
-const KEY = "M10.5 2.5a3 3 0 1 1-2.6 4.5L3 11.9V13.5h1.6v-1.2h1.2v-1.2H7l1.1-1.1A3 3 0 0 1 10.5 2.5ZM11 5h.01";
-const PLUS = "M8 3.5v9M3.5 8h9";
-const WARN = "M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01";
+const KEY = "M4 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M10.8 12.2l8.7-8.7M16.5 6.5l2.5 2.5M14 9l2 2";
+const PLUS = "M12 5v14M5 12h14";
+const WARN = "M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01";
 
 // Client-only clock: null on the server, so markup matches.
 let firstSeen: number | null = null;
@@ -356,7 +356,7 @@ export function ApiKeys({
                     </option>
                   ))}
                 </select>
-                <Icon d="m4.5 6.5 3.5 3.5 3.5-3.5" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" />
+                <Icon d="M6 9.5l6 6 6-6" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" />
               </span>
             </div>
           </div>
@@ -376,7 +376,7 @@ export function ApiKeys({
                       onChange={() => toggleScope(s.value)}
                       className="peer col-start-1 row-start-1 h-[18px] w-[18px] cursor-pointer appearance-none rounded-[6px] bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] outline-none transition-[background-color,box-shadow] duration-200 checked:bg-brand checked:shadow-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2"
                     />
-                    <Icon d="m4 8.5 2.5 2.5 5.5-6" className="pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-on-brand opacity-0 transition-[opacity,transform] duration-300 peer-checked:scale-100 peer-checked:opacity-100" />
+                    <Icon d="M5 12.5l4.5 4.5L19 7.5" className="pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-on-brand opacity-0 transition-[opacity,transform] duration-300 peer-checked:scale-100 peer-checked:opacity-100" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[13.5px] leading-[18px] text-ink">{s.label}</span>

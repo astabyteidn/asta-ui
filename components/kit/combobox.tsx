@@ -212,8 +212,9 @@ export function Combobox(props: ComboboxProps) {
                   onClick={() => setMany(many.filter((x) => x !== v))}
                   className="flex h-6 w-6 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
                 >
-                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                    <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m6 6 12 12" />
+                    <path d="M18 6 6 18" />
                   </svg>
                 </button>
               </span>
@@ -269,16 +270,16 @@ export function Combobox(props: ComboboxProps) {
           className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink"
         >
           <svg
-            viewBox="0 0 16 16"
+            viewBox="0 0 24 24"
             className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden
           >
-            <path d="m4 6 4 4 4-4" />
+            <path d="m6 9.5 6 6 6-6" />
           </svg>
         </button>
       </div>
@@ -323,16 +324,16 @@ export function Combobox(props: ComboboxProps) {
                 </span>
                 {o.hint && <span className="text-[12px] tabular-nums text-mute">{o.hint}</span>}
                 <svg
-                  viewBox="0 0 16 16"
+                  viewBox="0 0 24 24"
                   className={cx("h-4 w-4 shrink-0 text-brand transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]", on ? "scale-100 opacity-100" : "scale-75 opacity-0")}
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="3"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
                 >
-                  <path d="m3.5 8.5 3 3 6-7" />
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
               </li>
             );

@@ -191,9 +191,10 @@ function Labeled({ id, label, error, children, className }: { id: string; label:
       {children}
       {error && (
         <p id={`${id}-err`} className="mt-1.5 flex items-center gap-1.5 text-[12px] text-ink-2" style={{ animation: `kit-co-up .3s ${CURVE}` }}>
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <circle cx="8" cy="8" r="6" />
-            <path d="M8 5v3.5M8 11h0" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5v5" />
+            <path d="M12 16h.01" />
           </svg>
           {error}
         </p>
@@ -206,9 +207,10 @@ const INVALID = "!shadow-[inset_0_0_0_1.5px_var(--color-ink)]";
 
 function CardGlyph() {
   return (
-    <svg viewBox="0 0 20 14" className="h-3.5 w-5" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
-      <rect x=".75" y=".75" width="18.5" height="12.5" rx="2.2" />
-      <path d="M.75 4.5h18.5M4 9.5h4" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" className="h-3.5 w-5" fill="none" stroke="currentColor" strokeWidth="2.23" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="5.5" width="18" height="13" rx="2" />
+      <path d="M3 10h18" />
+      <path d="M6.5 15h3" />
     </svg>
   );
 }
@@ -219,16 +221,17 @@ function Stepper({ name, qty, onChange, disabled }: { name: string; qty: number;
   return (
     <div className="inline-flex items-center gap-1" role="group" aria-label={`Quantity of ${name}`}>
       <button type="button" className={btn} aria-label="Fewer" disabled={disabled || qty <= 1} onClick={() => onChange(qty - 1)}>
-        <svg viewBox="0 0 12 12" className="h-3 w-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-          <path d="M2.5 6h7" />
+        <svg viewBox="0 0 24 24" className="h-3 w-3" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M5 12h14" />
         </svg>
       </button>
       <span className="w-5 text-center text-[12.5px] tabular-nums text-ink" aria-live="polite">
         {qty}
       </span>
       <button type="button" className={btn} aria-label="More" disabled={disabled || qty >= 99} onClick={() => onChange(qty + 1)}>
-        <svg viewBox="0 0 12 12" className="h-3 w-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-          <path d="M2.5 6h7M6 2.5v7" />
+        <svg viewBox="0 0 24 24" className="h-3 w-3" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
         </svg>
       </button>
     </div>
@@ -395,8 +398,8 @@ export function Checkout({
         {state === "done" ? (
           <div className="flex h-full min-h-[420px] flex-col items-start justify-center" role="status" style={{ animation: `kit-co-up .5s ${CURVE}` }}>
             <span className="grid h-12 w-12 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `kit-co-pop .55s ${CURVE} .1s both` }}>
-              <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m3.5 8.5 3 3 6-7" />
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
               </svg>
             </span>
             <h3 className="mt-6 text-[24px] font-medium tracking-[-0.03em] text-ink">Payment received</h3>

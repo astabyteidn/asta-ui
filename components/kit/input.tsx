@@ -35,13 +35,14 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 
 const StateIcon = ({ state }: { state: InputState }) =>
   state === "error" ? (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-      <circle cx="8" cy="8" r="6" />
-      <path d="M8 5v3.5M8 11h.01" />
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5v5" />
+      <path d="M12 16h.01" />
     </svg>
   ) : state === "success" ? (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M3.5 8.5l3 3 6-7" />
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
     </svg>
   ) : null;
 
@@ -98,8 +99,9 @@ export function Input({ size = "md", state = "default", iconLeft, iconRight, cle
             value ? "scale-100 opacity-100" : "pointer-events-none scale-50 opacity-0",
           )}
         >
-          <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-            <path d="M3 3l6 6M9 3 3 9" />
+          <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 6 12 12" />
+            <path d="M18 6 6 18" />
           </svg>
         </button>
       )}
@@ -129,10 +131,10 @@ export function PasswordInput(props: Omit<InputProps, "type" | "iconRight">) {
           aria-pressed={show}
           className="-mr-1 grid h-7 w-7 place-items-center rounded-lg text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
         >
-          <svg viewBox="0 0 16 16" className="!h-4 !w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" />
-            <circle cx="8" cy="8" r="2" className={cx("origin-center transition-transform duration-300", show ? "scale-100" : "scale-0" /* perf-ok: eye pupil */)} />
-            <path d="M2.5 13.5l11-11" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(.16,1,.3,1)]" style={{ strokeDashoffset: show ? 1 : 0 }} />
+          <svg viewBox="0 0 24 24" className="!h-4 !w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
+            <circle cx="12" cy="12" r="2.75" className={cx("origin-center transition-transform duration-300", show ? "scale-100" : "scale-0" /* perf-ok: eye pupil */)} />
+            <path d="m4.5 4.5 15 15" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(.16,1,.3,1)]" style={{ strokeDashoffset: show ? 1 : 0 }} />
           </svg>
         </button>
       }
