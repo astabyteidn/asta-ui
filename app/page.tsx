@@ -59,9 +59,6 @@ export default function UiHome() {
           </div>
           <div className="ui-rise" style={{ animationDelay: "600ms" }}>
             <CopyChip text="pnpm dlx asta-ui@latest add button" label="pnpm dlx asta-ui add button" />
-            <p className="mt-3 flex items-center gap-2 text-[13px] text-mute">
-              <span className="kbd">Click</span> the framed word to swap it
-            </p>
           </div>
         </div>
       </section>
