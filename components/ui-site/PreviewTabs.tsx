@@ -81,7 +81,7 @@ export default function PreviewTabs({
         )}
       </div>
       <div
-        className={`relative overflow-hidden rounded-xl ${tone === "dark" ? "ui-dark bg-paper-2" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]"}`}
+        className={`relative -mx-[var(--gutter)] overflow-hidden sm:mx-0 sm:rounded-xl ${tone === "dark" ? "ui-dark bg-paper-2" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]"}`}
       >
         <div className="ui-fade-panel" data-on={tab === "preview"} inert={tab !== "preview"}>
           <div className="flex items-center justify-end px-3 pt-3">

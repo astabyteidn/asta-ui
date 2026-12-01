@@ -19,18 +19,24 @@ export function layerTabKeys(e: KeyboardEvent<HTMLElement>, layer: Layer, setLay
 /** Renders a demo at a fixed design width and scales it down to the card, so big demos still read as thumbnails. */
 export function Fit({ width, children }: { width: number; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
-  const [s, setS] = useState(0);
+  const [fit, setFit] = useState({ s: 0, w: width });
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setS(Math.min(1, e.contentRect.width / width)));
+    // On a phone the kit's own small-screen layout reads better than a desktop layout shrunk to a third.
+    const ro = new ResizeObserver(([e]) => {
+      const cw = e.contentRect.width;
+      const w = cw < 560 ? Math.min(width, 440) : width;
+      setFit({ s: Math.min(1, cw / w), w });
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, [width]);
+  const { s, w } = fit;
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden">
       {s > 0 && (
-        <div className="absolute left-0 top-0 flex items-center justify-center" style={{ width, height: `${100 / s}%`, transform: `scale(${s})`, transformOrigin: "0 0" }}>
+        <div className="absolute left-0 top-0 flex items-center justify-center" style={{ width: w, height: `${100 / s}%`, transform: `scale(${s})`, transformOrigin: "0 0" }}>
           {children}
         </div>
       )}
