@@ -1,0 +1,1 @@
+Build the main dashboard for Ledgerly, an invoicing app. A sidebar, four KPI cards (revenue, outstanding, overdue, paid this month) with change versus last month, a revenue chart for the last 12 months, and a recent invoices table with search, status filter and sorting. Use realistic fake data.

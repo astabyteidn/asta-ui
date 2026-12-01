@@ -1,0 +1,2 @@
+
+This is a Vite + React 19 + TypeScript + Tailwind CSS v4 project. The entry is src/App.tsx; add any files you need under src/. It must work on phones and desktops and pass `pnpm build`. Don't ask questions, make reasonable choices, and finish by running `pnpm build`.

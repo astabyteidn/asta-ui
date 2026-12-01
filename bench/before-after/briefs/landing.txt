@@ -1,0 +1,1 @@
+Build the landing page for Ledgerly, an invoicing app for freelancers. It needs a header with navigation, a hero with a sign-up call to action, a features section, pricing with three plans, customer testimonials, an FAQ and a footer.

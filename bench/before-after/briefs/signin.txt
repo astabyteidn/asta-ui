@@ -1,0 +1,1 @@
+Build the sign-in page for Ledgerly, an invoicing app. Email and password, a show/hide password toggle, "Continue with Google", a forgot-password link, a link to sign up, validation errors, and a loading state while signing in (fake the request).
