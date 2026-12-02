@@ -16,6 +16,8 @@ export interface BenchRun {
     accessibility: number | null;
     bestPractices: number | null;
     tbt: number | null;
+    /** Median of three interleaved passes (fair-tbt.sh). Null for arms that pass didn't cover. */
+    tbtFair?: number | null;
     cls: number | null;
     lcp: number | null;
     nonComposited: number | null;
@@ -58,7 +60,7 @@ export const METRICS: Metric[] = [
   { key: "a11y", label: "Accessibility", hint: "Lighthouse score, mobile", get: (r) => r.lighthouse?.accessibility, format: pct, lowerIsBetter: false },
   { key: "a11yIssues", label: "Failing accessibility checks", hint: "Lighthouse audits that failed", get: (r) => r.lighthouse?.a11yFailing.length, format: (v) => `${v}`, lowerIsBetter: true },
   { key: "perf", label: "Performance", hint: "Lighthouse score, mobile, 4× CPU slowdown", get: (r) => r.lighthouse?.performance, format: pct, lowerIsBetter: false },
-  { key: "tbt", label: "Total blocking time", hint: "Lighthouse, mobile", get: (r) => r.lighthouse?.tbt, format: (v) => `${Math.round(v)} ms`, lowerIsBetter: true },
+  { key: "tbt", label: "Total blocking time", hint: "Lighthouse, mobile, median of 3 interleaved passes", get: (r) => r.lighthouse?.tbtFair, format: (v) => `${Math.round(v)} ms`, lowerIsBetter: true },
   { key: "cls", label: "Layout shift", hint: "Lighthouse CLS", get: (r) => r.lighthouse?.cls, format: (v) => v.toFixed(3), lowerIsBetter: true },
   { key: "nonComposited", label: "Janky animations", hint: "Lighthouse: animations the GPU can't run", get: (r) => r.lighthouse?.nonComposited, format: (v) => `${v}`, lowerIsBetter: true },
   { key: "overflow", label: "Sideways scroll on a phone", hint: "Share of runs wider than 390px", get: (r) => (r.page ? (r.page.overflowX ? 1 : 0) : null), format: (v) => `${Math.round(v * 100)}%`, lowerIsBetter: true, mode: "share" },

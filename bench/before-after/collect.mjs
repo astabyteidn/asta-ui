@@ -17,6 +17,21 @@ const runs = readdirSync(join(BENCH, "results"))
   .map((f) => JSON.parse(readFileSync(join(BENCH, "results", f), "utf8")))
   .sort((a, b) => a.name.localeCompare(b.name));
 
+// Blocking time swings with machine load, so when fair-tbt.sh has run, each build also gets the median of its three
+// interleaved passes (lighthouse.tbtFair). Only the arms in that file get one; the rest stay null.
+const FAIR_ARMS = { base: "base", v2: "skill2" };
+const fairFile = join(BENCH, "results", "fair-tbt.tsv");
+if (existsSync(fairFile)) {
+  const per = {};
+  for (const line of readFileSync(fairFile, "utf8").split("\n")) {
+    const [round, brief, n, arm, tbt] = line.split("\t");
+    if (!/^\d+$/.test(round ?? "") || !FAIR_ARMS[arm] || !tbt) continue;
+    (per[`${brief}-${FAIR_ARMS[arm]}-${n}`] ??= []).push(Number(tbt));
+  }
+  const mid = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+  for (const r of runs) if (r.lighthouse) r.lighthouse.tbtFair = per[r.name] ? mid(per[r.name]) : null;
+}
+
 const suffix = readFileSync(join(HERE, "suffix.txt"), "utf8");
 const briefs = BRIEFS.map((id) => ({ id, title: TITLES[id], prompt: readFileSync(join(HERE, "briefs", `${id}.txt`), "utf8").trim() }));
 

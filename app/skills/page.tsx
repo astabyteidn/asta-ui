@@ -68,7 +68,7 @@ export default function SkillsPage() {
         <h2 id="numbers" className={`${H2} mt-20 sm:mt-24`}>
           Every number
         </h2>
-        <p className="mt-3 max-w-[52ch] text-[16px] text-mute">Lighthouse ran three times per page on a phone profile. Lower is better for everything but the two scores.</p>
+        <p className="mt-3 max-w-[52ch] text-[16px] text-mute">Lighthouse ran three times per page on a phone profile. Blocking time ran three more times, with the builds taken in turns so machine load hits each one the same. Skill 0.9.8 wasn&rsquo;t part of that pass. Lower is better for everything but the two scores.</p>
         <div className="mt-8">
           <Metrics />
         </div>
@@ -76,15 +76,17 @@ export default function SkillsPage() {
 
       <section className="px-shell mt-20 sm:mt-28" aria-labelledby="fixed">
         <h2 id="fixed" className={H2}>
-          What the first run taught us
+          What the runs taught us
         </h2>
-        <p className="mt-3 max-w-[52ch] text-[16px] text-mute">Skill 0.9.8 helped accessibility and little else. The runs showed why.</p>
+        <p className="mt-3 max-w-[52ch] text-[16px] text-mute">Skill 0.9.8 helped accessibility and little else. The runs showed why, and where the new skill still loses.</p>
         <ol className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
           {[
             ["The look never reached the agent.", "The design rules lived in a second skill that no run opened. The kit skill now carries them: install before you write, one accent, big type, no invented proof."],
             ["Heroes came out the same.", "A tinted word, a tilted card, a floating “Payment received” chip, “40k+ freelancers”. The skill now names each one as a thing not to ship."],
-            ["Chart card broke phones.", "Its hidden data table stretched the page on all three dashboards. Fixed in the kit."],
+            ["The installer hung.", "Init stopped at a prompt no agent can answer, so some runs gave up on the kit and wrote it all by hand. Init now writes its own config."],
+            ["Kit parts did work on load.", "Measuring layout before first paint, a new number formatter per price, and the accordion’s library reading styles for every panel. The accordion alone cost 137 ms. All three are fixed in the kit, after these runs."],
             ["It had to be asked for.", "Without “use the skill” in the prompt it didn’t load, and a chart skill won on dashboards. The new description loads it first, with no extra line."],
+            ["Still behind: cost and blocking time.", "A run costs more than no skill, because reading the skill and installing parts takes turns. Blocking time is 24 ms against 6 ms, mostly on the landing page. Both were measured before the kit fixes above."],
           ].map(([t, d], i) => (
             <li key={t} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3">
               <span className="display text-[20px] tabular-nums text-mute">{i + 1}</span>
@@ -107,6 +109,7 @@ export default function SkillsPage() {
           </li>
           <li>A fresh Vite, React 19 and Tailwind v4 app per run, outside any folder with a CLAUDE.md.</li>
           <li>Skill 0.9.8 runs add one line to the prompt: “{bench.meta.skillLine}” New skill runs use the prompt as is.</li>
+          <li>New skill runs installed the kit from a local 0.9.9 release candidate: the split skill plus the installer and load-time fixes. The accordion fix came later.</li>
           <li>Run 1 is the one shown above, fixed before we looked.</li>
           <li>Not measured: taste. Open the builds and judge that yourself.</li>
         </ul>
