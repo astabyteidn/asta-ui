@@ -1,3 +1,4 @@
+import { showcase } from "@/lib/showcase";
 import { LOGOS } from "@/components/logos/logos";
 import { BASE_SLUGS } from "@/lib/base-slugs";
 import { GROUPS, postsIn } from "@/lib/blog";
@@ -19,7 +20,7 @@ export function GET() {
       .join("\n");
   const body = `# Astabyte UI
 
-> A motion-first React 19 + Tailwind CSS v4 component kit, distributed as a shadcn registry (v${VERSION}). Set up once with \`pnpm dlx asta-ui@latest init\` (add \`--base\` for Base UI), then install with \`pnpm dlx asta-ui@latest add <slug>\` (same flag), in Next.js, Vite, React Router, Astro or TanStack Start. Without our CLI: \`pnpm dlx shadcn@latest add ${SITE}/r/<slug>.json\` (Radix) or \`${SITE}/r/base/<slug>.json\` (Base UI), or \`@astabyte/<slug>\` with the registry namespace. Interactive components come in a Radix build (radix-ui) and a Base UI build (@base-ui/react) with the same props, look and motion; use the one the project already has. Components use colour tokens (paper, ink, mute, brand, signal), never hard-coded colours. Not on React: the main kit also ships as plain CSS classes plus one script for any HTML, e.g. Go html/template, Django, Rails, Laravel or htmx (${SITE}/css).
+> A motion-first React 19 + Tailwind CSS v4 component kit, distributed as a shadcn registry (v${VERSION}). Set up once with \`pnpm dlx asta-ui@latest init\` (Base UI by default, add \`--radix\` for Radix), then install with \`pnpm dlx asta-ui@latest add <slug>\` (same flag), in Next.js, Vite, React Router, Astro or TanStack Start. Without our CLI: \`pnpm dlx shadcn@latest add ${SITE}/r/base/<slug>.json\` (Base UI) or \`${SITE}/r/<slug>.json\` (Radix), or \`@astabyte/<slug>\` with the registry namespace. Interactive components come in a Radix build (radix-ui) and a Base UI build (@base-ui/react) with the same props, look and motion; use the one the project already has, and Base UI in a new project. Components use colour tokens (paper, ink, mute, brand, signal), never hard-coded colours. Not on React: the main kit also ships as plain CSS classes plus one script for any HTML, e.g. Go html/template, Django, Rails, Laravel or htmx (${SITE}/css).
 
 Also an npm component library: \`pnpm add asta-ui radix-ui\` then \`import { Dialog, PriceChart, TextareaAui003 } from "asta-ui"\` (Radix), or \`pnpm add asta-ui @base-ui/react\` and \`from "asta-ui/base"\` (Base UI); one component via \`"asta-ui/<slug>"\` or \`"asta-ui/base/<slug>"\`. Add \`@import "asta-ui/styles.css";\` after \`@import "tailwindcss";\` once. Export names: kit items by component name, motion blocks by component name (PriceChart), variants by id in PascalCase (TextareaAui003); Button's inline spinner is ButtonSpinner. Use the registry when the project should own and edit the source, the package when it should take updates.
 
@@ -34,6 +35,7 @@ Also an npm component library: \`pnpm add asta-ui radix-ui\` then \`import { Dia
 - [Icons](${SITE}/icons): Astabyte Icons, a small hand-drawn set with a hover motion each. Click to copy the SVG.
 - [Blog](${SITE}/blog): motion and web techniques (easing, springs, FLIP, scroll-driven animation, View Transitions, @starting-style, container queries, :has()), each with live demos.
 - [Logos](${SITE}/logos): ${LOGOS.length} logos of well-known tools, frameworks and brands as 24×24 SVG (Simple Icons data, CC0). Copy as SVG or a React component, mono or brand colour.
+- [Showcase](${SITE}/showcase): ${showcase.length} whole apps built from the kit (agent workspace, landing page, dashboard, project board, mail, checkout, developer console, calendar), each with the kit parts it uses.
 - [Agent skill (SKILL.md)](${SITE}/skill.md): rules and the full catalogue in one file.
 - [MCP server](${SITE}/mcp): Streamable HTTP, no auth, read-only. Tools: search_components, get_component, get_setup, get_design_guide, get_use_cases, get_skills. Claude Code: \`claude mcp add --transport http astabyte-ui ${SITE}/mcp\`.
 - [Skills manifest](${SITE}/skills.json): every agent skill with a content hash; update local copies with \`npx -y asta-ui@latest skills update\`.

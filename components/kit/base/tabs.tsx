@@ -45,7 +45,7 @@ export function Tabs({ tabs, value, defaultValue, onChange, variant = "underline
       prev.current = index;
       setBar({ l: el.offsetLeft, r: box.scrollWidth - el.offsetLeft - el.offsetWidth, dir });
     };
-    measure();
+    // ResizeObserver reports once right after layout, so there is no layout read while the page mounts.
     const ro = new ResizeObserver(measure);
     if (list.current) ro.observe(list.current);
     return () => ro.disconnect();

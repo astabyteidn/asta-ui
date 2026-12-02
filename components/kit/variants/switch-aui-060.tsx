@@ -163,12 +163,12 @@ export function ThemeSwitch({ theme, defaultTheme = "light", onThemeChange, pers
         >
           <span className="absolute inset-0 rounded-full bg-white" />
           <span className="absolute inset-0 rounded-full bg-[color-mix(in_srgb,var(--color-brand)_14%,white)] transition-opacity duration-500" style={{ opacity: dark ? 1 : 0 }} />
-          <svg viewBox="0 0 16 16" className="absolute h-3.5 w-3.5 text-ink transition-[transform,opacity] duration-500" style={{ opacity: dark ? 0 : 1, transform: dark ? "scale(.4) rotate(-90deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-            <circle cx="8" cy="8" r="2.8" />
-            <path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" />
+          <svg viewBox="0 0 24 24" className="absolute h-3.5 w-3.5 text-ink transition-[transform,opacity] duration-500" style={{ opacity: dark ? 0 : 1, transform: dark ? "scale(.4) rotate(-90deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="3.75" />
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />
           </svg>
-          <svg viewBox="0 0 16 16" className="absolute h-3.5 w-3.5 text-brand transition-[transform,opacity] duration-500" style={{ opacity: dark ? 1 : 0, transform: dark ? "none" : "scale(.4) rotate(90deg)", transitionTimingFunction: EASE }} fill="currentColor">
-            <path d="M13.3 10.1A5.6 5.6 0 015.9 2.7a5.6 5.6 0 107.4 7.4z" />
+          <svg viewBox="0 0 24 24" className="absolute h-3.5 w-3.5 text-brand transition-[transform,opacity] duration-500" style={{ opacity: dark ? 1 : 0, transform: dark ? "none" : "scale(.4) rotate(90deg)", transitionTimingFunction: EASE }} fill="currentColor">
+            <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" />
           </svg>
         </span>
       </button>

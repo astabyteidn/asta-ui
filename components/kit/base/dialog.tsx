@@ -108,8 +108,9 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
                 aria-label="Close"
                 className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-                  <path d="m4 4 8 8M12 4l-8 8" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 6 12 12" />
+                  <path d="M18 6 6 18" />
                 </svg>
               </D.Close>
               <D.Title className="pr-8 text-[18px] font-medium tracking-[-0.02em] text-ink">{title}</D.Title>

@@ -21,8 +21,11 @@ export default function Demo() {
       <div className="aui048d w-full max-w-[480px] rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]">
         <div className="flex items-center gap-3" style={rise(0)}>
           <span className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]" aria-hidden>
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-              <path d="M4 1.8h5.5L12.5 5v9.2H4Z M9.5 1.8V5h3 M6 8.5h4.5M6 11h3" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 3.5h8l4.5 4.5v12.5H6Z" />
+              <path d="M14 3.5V8h4.5" />
+              <path d="M9 13h6" />
+              <path d="M9 16.5h4" />
             </svg>
           </span>
           <div className="min-w-0 flex-1">
@@ -41,9 +44,10 @@ export default function Demo() {
         </div>
         <div className="mt-3 flex items-center justify-between gap-3" style={rise(2)}>
           <span className="flex min-w-0 items-center gap-2 text-[12.5px] text-mute">
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-              <circle cx="8" cy="8" r="6" />
-              <path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M3.5 12h17" />
+              <path d="M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5C9.5 17.9 8.5 15 8.5 12s1-5.9 3.5-8.5Z" />
             </svg>
             <span className="truncate">Anyone at Astabyte can view</span>
           </span>

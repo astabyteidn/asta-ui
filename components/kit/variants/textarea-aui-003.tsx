@@ -66,8 +66,9 @@ export function ChatComposer({ placeholder = "Write a message…", onSend, accep
                 className="grid h-5 w-5 place-items-center rounded-md text-mute transition-colors hover:bg-paper hover:text-ink"
                 aria-label={`Remove ${f.name}`}
               >
-                <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                  <path d="m4 4 8 8M12 4l-8 8" />
+                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 6 12 12" />
+                  <path d="M18 6 6 18" />
                 </svg>
               </button>
             </li>
@@ -111,8 +112,8 @@ export function ChatComposer({ placeholder = "Write a message…", onSend, accep
           className="grid h-8 w-8 place-items-center rounded-lg text-mute transition-colors hover:bg-paper-2 hover:text-ink"
           aria-label="Attach files"
         >
-          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <path d="m13.5 7.5-5.4 5.4a3.2 3.2 0 0 1-4.5-4.5l5.6-5.6a2.1 2.1 0 0 1 3 3L6.6 11.4a1 1 0 0 1-1.5-1.5l5-5" />
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m19 11.5-7.4 7.4a4.5 4.5 0 0 1-6.4-6.4L13 4.7a3 3 0 0 1 4.2 4.2l-7.7 7.7a1.5 1.5 0 0 1-2.1-2.1l7-7" />
           </svg>
         </button>
         <div className="flex items-center gap-2">
@@ -127,8 +128,9 @@ export function ChatComposer({ placeholder = "Write a message…", onSend, accep
               ready ? "bg-ink text-paper" : "bg-paper-2 text-mute",
             )}
           >
-            <svg viewBox="0 0 16 16" className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", ready && "-translate-y-px")} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
+            <svg viewBox="0 0 24 24" className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", ready && "-translate-y-px")} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 20V5" />
+              <path d="m6 11 6-6 6 6" />
             </svg>
           </button>
         </div>

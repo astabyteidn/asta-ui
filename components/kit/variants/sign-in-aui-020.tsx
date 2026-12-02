@@ -47,9 +47,10 @@ function useShake(active: boolean, key: number) {
 
 const ErrorText = ({ id, children }: { id: string; children: ReactNode }) => (
   <p id={id} role="alert" className="flex items-center gap-1.5 text-[12.5px] text-ink" style={{ animation: `aui020-in .3s ${EASE} both` }}>
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="M8 4.8v3.6M8 11h.01" />
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5v5" />
+      <path d="M12 16h.01" />
     </svg>
     {children}
   </p>
@@ -138,9 +139,9 @@ function LiveAvatar({ name }: { name: string }) {
           </span>
         ))
       ) : (
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-          <circle cx="8" cy="5.5" r="2.5" />
-          <path d="M3 13.5c.8-2.3 2.7-3.5 5-3.5s4.2 1.2 5 3.5" />
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="12" cy="8.5" r="3.75" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
         </svg>
       )}
     </span>
@@ -347,10 +348,10 @@ export function SignUpCard({
                     aria-pressed={reveal}
                     className="flex h-9 w-9 items-center justify-center rounded-[8px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
-                    <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                      <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" />
-                      <circle cx="8" cy="8" r="2" />
-                      {!reveal && <path d="M2.5 13.5l11-11" />}
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
+                      <circle cx="12" cy="12" r="2.75" />
+                      {!reveal && <path d="m4.5 4.5 15 15" />}
                     </svg>
                   </button>
                 }
@@ -390,8 +391,8 @@ export function SignUpCard({
                           className="absolute inset-0 flex items-center justify-center rounded-full bg-ink text-paper transition-[transform,opacity] duration-300"
                           style={{ transform: `scale(${passed[i] ? 1 : 0.3})`, opacity: passed[i] ? 1 : 0, transitionTimingFunction: EASE }}
                         >
-                          <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m3 6.2 2 2L9 4" />
+                          <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="m5 12.5 4.5 4.5L19 7.5" />
                           </svg>
                         </span>
                       </span>
@@ -423,17 +424,17 @@ export function SignUpCard({
                   )}
                 />
                 <svg
-                  viewBox="0 0 12 12"
+                  viewBox="0 0 24 24"
                   className="pointer-events-none absolute inset-0 m-auto h-3 w-3 scale-50 text-paper opacity-0 transition-[transform,opacity] duration-300 peer-checked:scale-100 peer-checked:opacity-100"
                   style={{ transitionTimingFunction: EASE }}
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
                 >
-                  <path d="m3 6.2 2 2L9 4" />
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
               </span>
               <span>
@@ -474,8 +475,9 @@ export function SignUpCard({
               {state === "loading" && <Spinner />}
               {state === "loading" ? "Creating your account" : "Create account"}
               {state !== "loading" && (
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M3 8h10M9 4l4 4-4 4" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M4 12h15" />
+                  <path d="m13 6 6 6-6 6" />
                 </svg>
               )}
             </button>

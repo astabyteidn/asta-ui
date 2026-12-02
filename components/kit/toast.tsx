@@ -107,8 +107,8 @@ export function Toaster({ children, max = 3, contained = false }: ToasterProps) 
 
 const TONE: Record<ToastTone, { color: string; on: string; path: string } | null> = {
   default: null,
-  success: { color: "var(--color-brand)", on: "var(--color-on-brand)", path: "M4.5 8.5l2.2 2.2L11.5 5.5" },
-  error: { color: "var(--color-ink)", on: "var(--color-paper)", path: "M8 4.5v4M8 11h.01" },
+  success: { color: "var(--color-brand)", on: "var(--color-on-brand)", path: "M5 12.5l4.5 4.5L19 7.5" },
+  error: { color: "var(--color-ink)", on: "var(--color-paper)", path: "M12 7.5v5M12 16h.01" },
 };
 
 function Toast({
@@ -211,7 +211,7 @@ function Toast({
       <div ref={inner} className={cx("flex items-start gap-3 p-3.5 pr-3", clamp !== undefined && "opacity-0 transition-opacity")}>
         {tone && (
           <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: tone.color, color: tone.on }}>
-            <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={tone.path} />
             </svg>
           </span>
@@ -238,8 +238,9 @@ function Toast({
             aria-label="Dismiss"
             className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-              <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m6 6 12 12" />
+              <path d="M18 6 6 18" />
             </svg>
           </button>
         )}

@@ -35,13 +35,13 @@ function Speaker({ level }: { level: number }) {
     return { opacity: on ? 1 : 0, transform: on ? "scale(1)" : "scale(.6)", transformOrigin: "6px 10px", transition: `transform 360ms ${SPRING} ${i * 40}ms, opacity 240ms ${EASE} ${i * 40}ms` };
   };
   return (
-    <svg viewBox="0 0 20 20" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M3 7.5h2.5L9.5 4v12l-4-3.5H3z" fill="currentColor" fillOpacity="0.12" />
-      <path d="M12 8a2.8 2.8 0 010 4" style={wave(0)} />
-      <path d="M13.8 6.2a5.4 5.4 0 010 7.6" style={wave(1)} />
-      <path d="M15.6 4.4a8 8 0 010 11.2" style={wave(2)} />
-      <g style={{ opacity: muted ? 1 : 0, transform: muted ? "scale(1)" : "scale(.4)", transformOrigin: "15px 10px", transition: `transform 360ms ${SPRING}, opacity 200ms ${EASE}` }}>
-        <path d="M13 8l4 4M17 8l-4 4" />
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.92" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="currentColor" fillOpacity="0.12" />
+      <path d="M15.5 9a4 4 0 0 1 0 6" style={wave(0)} />
+      <path d="M17.3 7.2a6.6 6.6 0 0 1 0 9.6" style={wave(1)} />
+      <path d="M19.1 5.3a9.6 9.6 0 0 1 0 13.4" style={wave(2)} />
+      <g style={{ opacity: muted ? 1 : 0, transform: muted ? "scale(1)" : "scale(.4)", transformOrigin: "18px 12px", transition: `transform 360ms ${SPRING}, opacity 200ms ${EASE}` }}>
+        <path d="m15.5 9.5 5 5M20.5 9.5l-5 5" />
       </g>
     </svg>
   );
@@ -124,8 +124,8 @@ export function VolumeSlider({ value, defaultValue = 64, onValueChange, title = 
           className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-paper outline-none transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           style={rise(2)}
         >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-            {playing ? <path d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z" /> : <path d="M5 3l8 5-8 5z" />}
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            {playing ? <path d="M8.5 5.5v13M15.5 5.5v13" strokeWidth="3.75" /> : <path d="M7.5 5v14l11-7Z" />}
           </svg>
         </button>
       </div>

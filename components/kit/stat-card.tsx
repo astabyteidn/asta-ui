@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -58,7 +58,7 @@ export function StatCard({ label, value, format, locale = "en-US", prefix = "", 
   const shown = useRef(0);
   const started = useRef(false);
   const fmtKey = JSON.stringify(format ?? {});
-  const fmt = new Intl.NumberFormat(locale, format);
+  const fmt = useMemo(() => new Intl.NumberFormat(locale, JSON.parse(fmtKey) as Intl.NumberFormatOptions), [locale, fmtKey]);
   const text = `${prefix}${fmt.format(value)}${suffix}`;
 
   // Count up. Writes straight to the text node, so a frame never re-renders React.
@@ -151,8 +151,9 @@ export function StatCard({ label, value, format, locale = "en-US", prefix = "", 
       {delta !== undefined && (
         <p className="flex items-center gap-1.5 text-[12.5px]">
           <span className={cx("inline-flex items-center gap-0.5 font-medium tabular-nums", up ? "text-brand" : "text-mute")}>
-            <svg viewBox="0 0 12 12" className={cx("h-3 w-3", !up && delta !== 0 && "rotate-180", delta === 0 && "hidden")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M6 9.5v-7M2.75 5.5 6 2.25 9.25 5.5" />
+            <svg viewBox="0 0 24 24" className={cx("h-3 w-3", !up && delta !== 0 && "rotate-180", delta === 0 && "hidden")} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 20V5" />
+              <path d="m6 11 6-6 6 6" />
             </svg>
             <span className="sr-only">{up ? "Up" : delta < 0 ? "Down" : "No change"}</span>
             {`${delta > 0 ? "+" : delta < 0 ? "−" : ""}${Math.abs(delta).toFixed(1)}%`}

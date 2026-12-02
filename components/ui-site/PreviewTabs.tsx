@@ -9,14 +9,10 @@ import { MotionToggle } from "./MotionPause";
  * on first use, so pages with many variants don't carry every highlighted file in the DOM.
  */
 export default function PreviewTabs({
-  id,
-  hint,
   preview,
   code,
   tone = "dark",
 }: {
-  id: string;
-  hint: string;
   preview: ReactNode;
   code: ReactNode;
   tone?: "light" | "dark";
@@ -85,13 +81,11 @@ export default function PreviewTabs({
         )}
       </div>
       <div
-        className={`relative overflow-hidden rounded-xl ${tone === "dark" ? "ui-dark bg-paper-2" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]"}`}
+        className={`relative -mx-[var(--gutter)] overflow-hidden sm:mx-0 sm:rounded-xl ${tone === "dark" ? "ui-dark bg-paper-2" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]"}`}
       >
         <div className="ui-fade-panel" data-on={tab === "preview"} inert={tab !== "preview"}>
-          <div className="flex items-center justify-between px-3 pt-3">
-            <span className="label pl-1 tabular-nums text-mute">{id}</span>
+          <div className="flex items-center justify-end px-3 pt-3">
             <div className="flex items-center gap-1">
-              <span className="label hidden pr-2 text-mute sm:inline">{hint}</span>
               <MotionToggle />
               <button type="button" onClick={replay} className="btn btn-quiet btn-sm btn-icon group" aria-label="Replay" title="Replay">
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-500 ease-expo group-hover:-rotate-180" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>

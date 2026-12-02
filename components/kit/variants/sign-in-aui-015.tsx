@@ -39,8 +39,9 @@ function useShake<T extends HTMLElement>(active: boolean, key: number) {
 }
 
 const Plane = ({ className, style }: { className?: string; style?: CSSProperties }) => (
-  <svg viewBox="0 0 16 16" className={className} style={style} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M14.5 1.5 7 9M14.5 1.5 10 14.5 7 9 1.5 6l13-4.5Z" />
+  <svg viewBox="0 0 24 24" className={className} style={style} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M20.5 3.5 10 14" />
+    <path d="m20.5 3.5-6.5 17-4-6.5-6.5-4Z" />
   </svg>
 );
 
@@ -201,9 +202,9 @@ export function MagicLinkSignIn({
               Work email
             </label>
             <div ref={box} className="relative mt-1.5">
-              <svg viewBox="0 0 16 16" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden>
-                <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.75" />
-                <path d="m2.5 4.5 5.5 4 5.5-4" />
+              <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+                <path d="m4 7 8 6 8-6" />
               </svg>
               <input
                 ref={input}
@@ -233,9 +234,10 @@ export function MagicLinkSignIn({
             </div>
             {shown ? (
               <p id={`${id}-err`} role="alert" className="mt-2 flex items-center gap-1.5 text-[12.5px] text-ink" style={{ animation: `aui015-in .3s ${EASE} both` }}>
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                  <circle cx="8" cy="8" r="6.25" />
-                  <path d="M8 4.8v3.6M8 11h.01" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 7.5v5" />
+                  <path d="M12 16h.01" />
                 </svg>
                 {shown}
               </p>
@@ -268,9 +270,9 @@ export function MagicLinkSignIn({
           </div>
 
           <p className="mt-5 flex items-center justify-center gap-1.5 text-[12px] text-mute" style={rise(5)}>
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-              <rect x="3" y="7" width="10" height="7" rx="1.5" />
-              <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+              <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
             </svg>
             Links work once and expire in 15 minutes.
           </p>
@@ -320,8 +322,9 @@ export function MagicLinkSignIn({
               )}
             >
               Open mail
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M5 11 11 5M6 5h5v5" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M7 17 17 7" />
+                <path d="M9 7h8v8" />
               </svg>
             </a>
             <button

@@ -16,7 +16,8 @@ const PEOPLE = [
 // Phases: 1–4 people at the table, 5 requests sent, 6–8 friends pay one by one.
 const LAST = 8;
 
-const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const USD2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (n: number) => `$${USD2.format(n)}`;
 const initials = (n: string) => (n === "You" ? "Y" : n.replace(/[^A-Za-z ]/g, "").split(" ").map((w) => w[0]).join(""));
 
 /** Digits that roll to the new value instead of jumping. */

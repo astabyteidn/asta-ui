@@ -4,9 +4,9 @@ import { useRef } from "react";
 import { PasskeySignIn } from "@/components/kit/variants/sign-in-aui-019";
 
 const METHODS = [
-  { label: "Face ID", d: "M3 6V4.5A1.5 1.5 0 0 1 4.5 3H6M10 3h1.5A1.5 1.5 0 0 1 13 4.5V6M13 10v1.5a1.5 1.5 0 0 1-1.5 1.5H10M6 13H4.5A1.5 1.5 0 0 1 3 11.5V10M6 6.5v1M10 6.5v1M8 6.5V9h-.5M6.2 10.5c1 .8 2.6.8 3.6 0" },
-  { label: "Touch ID", d: "M4.5 5.5a4.5 4.5 0 0 1 8 2.5v1M3.5 9V8M6 12.5c-.3-.9-.5-2-.5-3.2V8a2.5 2.5 0 0 1 5 0v1M8 8v1.8c0 1.2.2 2.2.6 3.2" },
-  { label: "Security key", d: "M6 2.5h4v6H6zM5 8.5h6V13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8.5ZM7.5 4.5h1" },
+  { label: "Face ID", d: "M4 8.5v-3A1.5 1.5 0 0 1 5.5 4h3M15.5 4h3A1.5 1.5 0 0 1 20 5.5v3M20 15.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3M9 9.5v1M15 9.5v1M12 9.5V13h-1M9 15.5a4 4 0 0 0 6 0" },
+  { label: "Touch ID", d: "M12 11.5c0 3.5-.6 6.2-1.6 8.5M9 14.5V12a3 3 0 0 1 6 0c0 2.5-.3 4.6-.9 6.5M5.6 15.5c.3-1.1.4-2.3.4-3.5a6 6 0 0 1 11.3-2.8M18 12.5c0 2.2-.3 4.2-.9 6" },
+  { label: "Security key", d: "M9 3.75h6v9H9zM7.5 12.75h9V19.5a1.5 1.5 0 0 1-1.5 1.5H9a1.5 1.5 0 0 1-1.5-1.5V12.75ZM11.25 6.75h1.5" },
 ];
 
 export default function Demo() {
@@ -26,7 +26,7 @@ export default function Demo() {
       <ul className="mt-7 flex flex-wrap items-center justify-center gap-2">
         {METHODS.map((m) => (
           <li key={m.label} className="flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[12.5px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={m.d} />
             </svg>
             {m.label}
