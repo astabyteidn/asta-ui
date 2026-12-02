@@ -34,32 +34,21 @@ export default function Timeline() {
       <ol className="ui-tl relative">
         <span aria-hidden className="ui-tl-rail" />
         <span aria-hidden className="ui-tl-fill" />
-        {steps.map(({ slug, stage, line, tall, k }, i) => (
-          <li key={slug} className="relative grid gap-5 pb-16 pl-12 last:pb-0 sm:pl-16 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-12 lg:pb-24 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+        {steps.map(({ slug, line, tall, k }, i) => (
+          <li key={slug} className="relative grid gap-5 pb-14 pl-10 last:pb-0 sm:pl-16 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-12 lg:pb-24 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
             <span aria-hidden className="ui-tl-node">
               <span className="font-mono text-[11px] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               <span className="ui-tl-on font-mono text-[11px] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
             </span>
             <div className="lg:sticky lg:top-24 lg:self-start lg:pt-1">
-              <p className="label flex gap-3 text-accent">
-                <span>{stage}</span>
-                <span className="tabular-nums text-mute">{kitId(slug)}</span>
-              </p>
-              <h3 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.05]">{k.title}</h3>
+              <h3 className="display text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.05]">{k.title}</h3>
               <p className="mt-3 max-w-md text-[16px] leading-relaxed text-ink-2">{line}</p>
-              <ul className="mt-5 hidden flex-wrap gap-1.5 sm:flex" aria-label="What's inside">
-                {k.parts.slice(0, 5).map((p) => (
-                  <li key={p} className="rounded-[6px] bg-paper-2 px-2 py-0.5 font-mono text-[11.5px] text-mute">
-                    {p}
-                  </li>
-                ))}
-              </ul>
               <Link href={`/${slug}`} className="btn btn-quiet btn-sm mt-6">
                 Open {k.title} <span className="btn-arrow" />
               </Link>
             </div>
             <Spot className="ui-rise">
-              <div className={`relative m-1.5 aspect-[4/3] overflow-hidden rounded-lg bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] ${tall ? "sm:aspect-[5/4]" : "sm:aspect-[16/10]"}`}>
+              <div className={`relative m-1.5 aspect-[4/5] overflow-hidden rounded-lg bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] ${tall ? "sm:aspect-[5/4]" : "sm:aspect-[16/10]"}`}>
                 <Fit width={880}>
                   <Live slug={slug} />
                 </Fit>

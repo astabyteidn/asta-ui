@@ -162,9 +162,9 @@ export function SplitOtp({ value, defaultValue = "", onChange, onComplete, error
             onClick={paste}
             className="flex h-7 items-center gap-1.5 rounded-[7px] px-2 font-medium text-ink outline-none transition-[background-color,transform] duration-200 hover:bg-paper-2 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-              <rect x="3" y="2.5" width="10" height="11.5" rx="2" />
-              <path d="M6 2.5V2a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v.5" strokeLinecap="round" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M9 5H7a1.5 1.5 0 0 0-1.5 1.5v12.5A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6.5A1.5 1.5 0 0 0 17 5h-2" />
+              <rect x="9" y="3.5" width="6" height="3" rx="1" strokeLinecap="round" />
             </svg>
             Paste code
           </button>

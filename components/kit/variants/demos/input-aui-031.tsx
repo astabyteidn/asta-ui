@@ -87,8 +87,9 @@ export default function Demo() {
             className="group inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-brand px-4 text-[13.5px] font-medium text-paper outline-none transition-transform duration-200 active:scale-[.98] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
             Publish
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M3 8h10M9 4l4 4-4 4" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 12h15" />
+              <path d="m13 6 6 6-6 6" />
             </svg>
           </button>
         </div>

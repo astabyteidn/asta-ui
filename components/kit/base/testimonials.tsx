@@ -38,8 +38,8 @@ function Card({ t, className }: { t: Testimonial; className?: string }) {
         {t.rating ? (
           <span className="flex gap-0.5 text-brand" role="img" aria-label={`${t.rating} out of 5`}>
             {Array.from({ length: 5 }, (_, i) => (
-              <svg key={i} viewBox="0 0 16 16" className={cx("h-3.5 w-3.5", i >= t.rating! && "opacity-25")} fill="currentColor" aria-hidden>
-                <path d="m8 1.8 1.9 3.85 4.25.62-3.07 3 .72 4.23L8 11.5l-3.8 2 .72-4.23-3.07-3 4.25-.62z" />
+              <svg key={i} viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", i >= t.rating! && "opacity-25")} fill="currentColor" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" aria-hidden>
+                <path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z" />
               </svg>
             ))}
           </span>

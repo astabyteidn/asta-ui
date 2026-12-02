@@ -26,8 +26,8 @@ export interface BreadcrumbProps {
 }
 
 const Chevron = () => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m6 3.5 4.5 4.5L6 12.5" />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9.5 6 6 6-6 6" />
   </svg>
 );
 
@@ -120,10 +120,10 @@ function Overflow({ items }: { items: Crumb[] }) {
           open && "bg-paper-2 text-ink",
         )}
       >
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-          <circle cx="3.5" cy="8" r="1.25" />
-          <circle cx="8" cy="8" r="1.25" />
-          <circle cx="12.5" cy="8" r="1.25" />
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+          <circle cx="5.5" cy="12" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="18.5" cy="12" r="1" />
         </svg>
       </button>
       {open && (

@@ -7,12 +7,12 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 type Tool = { id: string; label: string; key?: string; before: string; after: string; line?: boolean; d: string };
 
 const TOOLS: Tool[] = [
-  { id: "bold", label: "Bold", key: "b", before: "**", after: "**", d: "M5 3h4a2.5 2.5 0 0 1 0 5H5zM5 8h4.5a2.5 2.5 0 0 1 0 5H5z" },
-  { id: "italic", label: "Italic", key: "i", before: "_", after: "_", d: "M10 3H7M9 13H6M9 3 7 13" },
-  { id: "code", label: "Code", key: "e", before: "`", after: "`", d: "m6 4-4 4 4 4M10 4l4 4-4 4" },
-  { id: "link", label: "Link", key: "k", before: "[", after: "](https://)", d: "M7 9a3 3 0 0 0 4 0l2-2a3 3 0 0 0-4-4l-.5.5M9 7a3 3 0 0 0-4 0L3 9a3 3 0 0 0 4 4l.5-.5" },
-  { id: "quote", label: "Quote", before: "> ", after: "", line: true, d: "M3 6h4v4H4l-1 3M9 6h4v4h-3l-1 3" },
-  { id: "list", label: "List", before: "- ", after: "", line: true, d: "M6 4h8M6 8h8M6 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" },
+  { id: "bold", label: "Bold", key: "b", before: "**", after: "**", d: "M7 4.5h5.5a3.75 3.75 0 0 1 0 7.5H7ZM7 12h6.5a3.75 3.75 0 0 1 0 7.5H7Z" },
+  { id: "italic", label: "Italic", key: "i", before: "_", after: "_", d: "M10 4.5h8M6 19.5h8M14 4.5l-4 15" },
+  { id: "code", label: "Code", key: "e", before: "`", after: "`", d: "M8.5 7l-5 5 5 5M15.5 7l5 5-5 5" },
+  { id: "link", label: "Link", key: "k", before: "[", after: "](https://)", d: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" },
+  { id: "quote", label: "Quote", before: "> ", after: "", line: true, d: "M9.5 11.5h-4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v4c0 3.5-1.5 5.5-5 6.5M19 11.5h-4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v4c0 3.5-1.5 5.5-5 6.5" },
+  { id: "list", label: "List", before: "- ", after: "", line: true, d: "M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" },
 ];
 
 export interface MarkdownTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -83,7 +83,7 @@ export function MarkdownTextarea({ tools = TOOLS.map((t) => t.id), className, ro
               flash === t.id && "scale-90 bg-paper text-brand",
             )}
           >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={t.d} />
             </svg>
           </button>

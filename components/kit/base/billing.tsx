@@ -160,8 +160,8 @@ export function Billing({ plans, currentPlan, renewsOn, daysLeft = 0, periodDays
                     <ul className="mt-2 flex flex-col gap-1 text-[12px] text-ink-2">
                       {p.features.map((f) => (
                         <li key={f} className="flex gap-1.5">
-                          <svg viewBox="0 0 16 16" className="mt-[3px] h-3 w-3 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                            <path d="m3.5 8.5 3 3 6-7" />
+                          <svg viewBox="0 0 24 24" className="mt-[3px] h-3 w-3 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <path d="m5 12.5 4.5 4.5L19 7.5" />
                           </svg>
                           {f}
                         </li>
@@ -227,9 +227,10 @@ export function Billing({ plans, currentPlan, renewsOn, daysLeft = 0, periodDays
           <Group title="Payment method" hint="Charged on each renewal.">
             <div className={rowCls}>
               <span className="grid h-8 w-12 shrink-0 place-items-center rounded-md bg-ink text-paper" aria-hidden>
-                <svg viewBox="0 0 24 16" className="h-4 w-6" fill="none" stroke="currentColor" strokeWidth="1.4">
-                  <rect x="1.5" y="1.5" width="21" height="13" rx="2" />
-                  <path d="M1.5 5.5h21M5 11h4" />
+                <svg viewBox="0 0 24 24" className="h-4 w-6" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="5.5" width="18" height="13" rx="2" />
+                  <path d="M3 10h18" />
+                  <path d="M6.5 15h3" />
                 </svg>
               </span>
               <span className="min-w-0 flex-1">
@@ -261,8 +262,10 @@ export function Billing({ plans, currentPlan, renewsOn, daysLeft = 0, periodDays
                   </span>
                   {inv.href ? (
                     <a href={inv.href} aria-label={`Download ${inv.id}`} className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M12 4v11" />
+                        <path d="m7 10 5 5 5-5" />
+                        <path d="M5 19.5h14" />
                       </svg>
                     </a>
                   ) : (

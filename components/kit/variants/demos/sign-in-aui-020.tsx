@@ -29,8 +29,8 @@ export default function Demo() {
             {FEATURES.map((f) => (
               <li key={f} className="flex items-center gap-2.5 text-[14px] text-ink">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand/10 text-brand">
-                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m3.5 8.5 3 3 6-7" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m5 12.5 4.5 4.5L19 7.5" />
                   </svg>
                 </span>
                 {f}

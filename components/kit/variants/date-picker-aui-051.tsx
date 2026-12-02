@@ -262,9 +262,11 @@ export function PresetDatePicker({ value, defaultValue, onChange, presets = PRES
           open && "!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]",
         )}
       >
-        <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0", sel ? "text-brand" : "text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)]")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-          <rect x="2.5" y="3.5" width="11" height="10" rx="2" />
-          <path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" />
+        <svg viewBox="0 0 24 24" className={cx("h-4 w-4 shrink-0", sel ? "text-brand" : "text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)]")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+          <path d="M4 10h16" />
+          <path d="M8.5 3.5v4" />
+          <path d="M15.5 3.5v4" />
         </svg>
         <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)]">{label}</span>
         <span className="text-[13.5px] font-medium tabular-nums tracking-[-0.01em]">
@@ -272,8 +274,8 @@ export function PresetDatePicker({ value, defaultValue, onChange, presets = PRES
           <span className="sr-only">{text}</span>
         </span>
         {relText && <span className="hidden text-[12px] text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)] sm:inline">{relText}</span>}
-        <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 shrink-0 text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)] transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m4 6 4 4 4-4" />
+        <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0 text-[color-mix(in_srgb,var(--color-paper)_50%,transparent)] transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m6 9.5 6 6 6-6" />
         </svg>
       </button>
       {name && <input type="hidden" name={name} value={sel ? key(sel) : ""} />}
@@ -337,8 +339,8 @@ export function PresetDatePicker({ value, defaultValue, onChange, presets = PRES
                       }}
                       className="flex h-7 w-7 items-center justify-center rounded-[7px] text-[color-mix(in_srgb,var(--color-paper)_70%,transparent)] outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-paper)_10%,transparent)] hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/70 active:scale-90"
                     >
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d={d === 1 ? "m6 3.5 4.5 4.5L6 12.5" : "m10 3.5L5.5 8l4.5 4.5"} />
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d={d === 1 ? "M9.5 6l6 6-6 6" : "M14.5 6l-6 6 6 6"} />
                       </svg>
                     </button>
                   ))}

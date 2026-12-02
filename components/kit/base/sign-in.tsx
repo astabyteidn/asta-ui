@@ -234,10 +234,10 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
                   aria-pressed={reveal}
                   className="flex h-8 w-8 items-center justify-center rounded-lg text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
-                  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                    <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" />
-                    <circle cx="8" cy="8" r="2" />
-                    <path d="M2.5 13.5l11-11" className={cx("transition-[stroke-dashoffset] duration-300", EASE)} strokeDasharray="16" strokeDashoffset={reveal ? 16 : 0} />
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
+                    <circle cx="12" cy="12" r="2.75" />
+                    <path d="m4.5 4.5 15 15" className={cx("transition-[stroke-dashoffset] duration-300", EASE)} strokeDasharray="22" strokeDashoffset={reveal ? 22 : 0} />
                   </svg>
                 </button>
               }

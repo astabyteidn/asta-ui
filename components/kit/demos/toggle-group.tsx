@@ -4,22 +4,22 @@ import { useState } from "react";
 import { ToggleGroup } from "@/components/kit/toggle-group";
 
 const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
 
 const ALIGN = [
-  { value: "left", icon: <Icon d="M2.5 4h11M2.5 8h7M2.5 12h9" />, "aria-label": "Align left" },
-  { value: "center", icon: <Icon d="M2.5 4h11M4.5 8h7M3.5 12h9" />, "aria-label": "Align centre" },
-  { value: "right", icon: <Icon d="M2.5 4h11M6.5 8h7M4.5 12h9" />, "aria-label": "Align right" },
+  { value: "left", icon: <Icon d="M4 6h16M4 10h10M4 14h16M4 18h10" />, "aria-label": "Align left" },
+  { value: "center", icon: <Icon d="M4 6h16M7 10h10M4 14h16M7 18h10" />, "aria-label": "Align centre" },
+  { value: "right", icon: <Icon d="M4 6h16M10 10h10M4 14h16M10 18h10" />, "aria-label": "Align right" },
 ];
 
 const STYLE = [
-  { value: "bold", icon: <Icon d="M4.5 3h4.25a2.5 2.5 0 0 1 0 5H4.5zM4.5 8h5a2.5 2.5 0 0 1 0 5h-5z" />, "aria-label": "Bold" },
-  { value: "italic", icon: <Icon d="M10 3H6.5M9.5 13H6M9 3 7 13" />, "aria-label": "Italic" },
-  { value: "underline", icon: <Icon d="M4.5 2.5V7a3.5 3.5 0 0 0 7 0V2.5M3.5 13.5h9" />, "aria-label": "Underline" },
-  { value: "strike", icon: <Icon d="M3 8h10M10.75 4.5C10.3 3.6 9.3 3 8 3 6.3 3 5 4 5 5.3c0 .9.6 1.6 1.5 2M5.25 11.5c.45.9 1.45 1.5 2.75 1.5 1.7 0 3-1 3-2.3 0-.4-.1-.8-.4-1.1" />, "aria-label": "Strikethrough" },
+  { value: "bold", icon: <Icon d="M7 4.5h5.5a3.75 3.75 0 0 1 0 7.5H7ZM7 12h6.5a3.75 3.75 0 0 1 0 7.5H7Z" />, "aria-label": "Bold" },
+  { value: "italic", icon: <Icon d="M10 4.5h8M6 19.5h8M14 4.5l-4 15" />, "aria-label": "Italic" },
+  { value: "underline", icon: <Icon d="M7 4.5V11a5 5 0 0 0 10 0V4.5M5.5 20h13" />, "aria-label": "Underline" },
+  { value: "strike", icon: <Icon d="M16.5 7.5c-.6-1.8-2.4-3-4.5-3-2.5 0-4.5 1.5-4.5 3.5 0 1.6 1 2.6 3 3.25M4 12h16M15.6 14.5c.6.6.9 1.3.9 2 0 2-2 3.5-4.5 3.5-2.2 0-4-1.2-4.6-3" />, "aria-label": "Strikethrough" },
 ];
 
 const RANGES = [

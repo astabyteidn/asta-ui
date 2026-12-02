@@ -58,15 +58,15 @@ export function formatBytes(n: number) {
 }
 
 const PATHS: Record<FileItem["kind"], string> = {
-  folder: "M2.5 4.5a1 1 0 0 1 1-1h3l1.5 1.5h4.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z",
-  image: "M3 3h10v10H3zM3 11l3-3 2.5 2.5L10 9l3 3M10 6h.01",
-  doc: "M4 2.5h5l3 3v8H4zM9 2.5v3h3M6 8.5h4M6 10.5h4",
-  sheet: "M3 3h10v10H3zM3 6.5h10M3 9.8h10M7 3v10",
-  video: "M2.5 4h8v8h-8zM10.5 7l3-2v6l-3-2",
-  archive: "M3 3h10v10H3zM8 3v2M8 6v1M8 8v1M7 10h2v2H7z",
+  folder: "M3.5 7A1.5 1.5 0 0 1 5 5.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z",
+  image: "M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7.25 9.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0M4 17l5-5 4 4 2.5-2.5 4.5 4.5",
+  doc: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M9 13h6M9 16.5h4",
+  sheet: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M8.5 12h7v6h-7ZM8.5 15h7M12 12v6",
+  video: "M5 6h8.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM15.5 10.5l5.5-3.5v10l-5.5-3.5",
+  archive: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M9.5 5.5h2M11.5 8h2M9.5 10.5h2M10.5 13h2a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1Z",
 };
 export const FileKindIcon = ({ kind, className = "h-4 w-4" }: { kind: FileItem["kind"]; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={PATHS[kind]} />
   </svg>
 );
@@ -181,8 +181,9 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
             </div>
             <div className="flex items-center gap-2">
               <label className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-paper-2 px-2.5 text-mute focus-within:shadow-[inset_0_0_0_1px_var(--color-brand)]">
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                  <path d="M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm3.6-1.4L14 14" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <circle cx="10.5" cy="10.5" r="6" />
+                  <path d="m15 15 5 5" />
                 </svg>
                 <input
                   type="search"
@@ -208,8 +209,11 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
                     value: "grid",
                     label: <span className="sr-only">Grid</span>,
                     icon: (
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-                        <path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z" />
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+                        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+                        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+                        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
                       </svg>
                     ),
                   },
@@ -217,8 +221,13 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
                     value: "list",
                     label: <span className="sr-only">List</span>,
                     icon: (
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                        <path d="M3 4h10M3 8h10M3 12h10" />
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M9 6.5h11" />
+                        <path d="M9 12h11" />
+                        <path d="M9 17.5h11" />
+                        <path d="M4.5 6.5h.01" />
+                        <path d="M4.5 12h.01" />
+                        <path d="M4.5 17.5h.01" />
                       </svg>
                     ),
                   },
@@ -270,8 +279,9 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
                 Delete
               </Button>
               <button type="button" aria-label="Clear selection" onClick={() => setSel([])} className="grid h-7 w-7 place-items-center rounded-md outline-none transition-colors hover:bg-paper/15 focus-visible:ring-2 focus-visible:ring-paper/60">
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-                  <path d="m4 4 8 8M12 4l-8 8" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 6 12 12" />
+                  <path d="M18 6 6 18" />
                 </svg>
               </button>
             </div>

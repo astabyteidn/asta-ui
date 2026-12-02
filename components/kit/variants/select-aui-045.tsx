@@ -268,8 +268,8 @@ export function GroupedSelect({ groups = ZONES, value, defaultValue, onChange, l
             </span>
           </span>
         )}
-        <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0 text-mute transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m4 6 4 4 4-4" />
+        <svg viewBox="0 0 24 24" className={cx("h-4 w-4 shrink-0 text-mute transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m6 9.5 6 6 6-6" />
         </svg>
       </button>
       {name && <input type="hidden" name={name} value={current ?? ""} />}
@@ -285,9 +285,9 @@ export function GroupedSelect({ groups = ZONES, value, defaultValue, onChange, l
           onKeyDown={onKey}
         >
           <div className="flex items-center gap-2 px-3.5 py-1 shadow-[0_1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-              <circle cx="7" cy="7" r="4.5" />
-              <path d="m10.5 10.5 3 3" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="10.5" cy="10.5" r="6" />
+              <path d="m15 15 5 5" />
             </svg>
             <input
               ref={search}
@@ -361,8 +361,8 @@ export function GroupedSelect({ groups = ZONES, value, defaultValue, onChange, l
                             o.hint
                           )}
                         </span>
-                        <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 shrink-0 text-brand transition-[opacity,transform] duration-300", on ? "scale-100 opacity-100" : "scale-50 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                          <path d="m3.5 8.5 3 3 6-7" />
+                        <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0 text-brand transition-[opacity,transform] duration-300", on ? "scale-100 opacity-100" : "scale-50 opacity-0")} fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="m5 12.5 4.5 4.5L19 7.5" />
                         </svg>
                       </div>
                   );

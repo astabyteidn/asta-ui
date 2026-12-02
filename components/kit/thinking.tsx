@@ -98,9 +98,9 @@ function Shimmer({ text, on }: { text: string; on: boolean }) {
 
 function Spark({ live, className }: { live: boolean; className: string }) {
   return (
-    <svg viewBox="0 0 16 16" className={cx(className, "shrink-0", live ? "animate-[asta-thinking-pulse_1.6s_ease-in-out_infinite] text-brand" : "text-mute")} fill="currentColor" aria-hidden>
-      <path d="M8 1.5c.4 2.9 1.6 4.1 4.5 4.5-2.9.4-4.1 1.6-4.5 4.5-.4-2.9-1.6-4.1-4.5-4.5C6.4 5.6 7.6 4.4 8 1.5Z" />
-      <path d="M12.5 10c.2 1.4.8 2 2.2 2.2-1.4.2-2 .8-2.2 2.2-.2-1.4-.8-2-2.2-2.2 1.4-.2 2-.8 2.2-2.2Z" opacity=".55" />
+    <svg viewBox="0 0 24 24" className={cx(className, "shrink-0", live ? "animate-[asta-thinking-pulse_1.6s_ease-in-out_infinite] text-brand" : "text-mute")} fill="currentColor" aria-hidden>
+      <path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" />
+      <path d="M19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" opacity=".55" />
     </svg>
   );
 }
@@ -156,17 +156,17 @@ export function Thinking({
       {live && <span className="shrink-0 tabular-nums text-mute">{time}</span>}
       {canOpen && (
         <svg
-          viewBox="0 0 16 16"
+          viewBox="0 0 24 24"
           aria-hidden
           className={cx("h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300", isOpen && "rotate-90")}
           style={{ transitionTimingFunction: CURVE }}
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.7"
+          strokeWidth="2.55"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="m6 4 4 4-4 4" />
+          <path d="m9.5 6 6 6-6 6" />
         </svg>
       )}
     </>

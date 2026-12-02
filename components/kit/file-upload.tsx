@@ -213,9 +213,10 @@ export function FileUpload({ accept, maxSize, maxFiles, multiple = true, onUploa
             over ? "-translate-y-0.5 scale-105 text-brand" : "text-ink-2 group-hover/drop:-translate-y-0.5",
           )}
         >
-          <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M10 13V4M6.5 7.5 10 4l3.5 3.5" />
-            <path d="M4 12.5v2A1.5 1.5 0 0 0 5.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-2" />
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.92" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 15V4" />
+            <path d="m7 9 5-5 5 5" />
+            <path d="M5 19.5h14" />
           </svg>
         </span>
         <div>
@@ -248,9 +249,10 @@ export function FileUpload({ accept, maxSize, maxFiles, multiple = true, onUploa
 
       {error && (
         <p key={error} id={`${uid}-err`} role="alert" className="mt-2 flex items-start gap-1.5 text-[12.5px] leading-snug text-ink animate-[kit-upload-msg_.3s_cubic-bezier(.16,1,.3,1)_both]">
-          <svg viewBox="0 0 16 16" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-            <circle cx="8" cy="8" r="6" />
-            <path d="M8 5v3.5M8 11h0" />
+          <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5v5" />
+            <path d="M12 16h.01" />
           </svg>
           {error}
         </p>
@@ -316,8 +318,9 @@ export function FileUpload({ accept, maxSize, maxFiles, multiple = true, onUploa
                   aria-label={`Remove ${it.file.name}`}
                   className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90"
                 >
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-                    <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m6 6 12 12" />
+                    <path d="M18 6 6 18" />
                   </svg>
                 </button>
               </li>
