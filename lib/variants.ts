@@ -79,6 +79,11 @@ const RAW: Omit<VariantMeta, "id" | "slug">[] = [
   { base: "slider", name: "Value bubble", exportName: "BubbleSlider", description: "A budget slider whose value bubble rides the thumb, tilts with the speed of your drag and rolls its digits." },
   { base: "slider", name: "Stepped", exportName: "StepSlider", description: "A storage slider that drags freely and snaps to the nearest step with a small overshoot, lifting the tick label and rolling size and price." },
   { base: "slider", name: "Volume", exportName: "VolumeSlider", description: "A volume slider in a mini player whose speaker gains and loses waves by level, with a brand glow under the thumb and tap to mute." },
+  { base: "button", name: "Raised", exportName: "RaisedButton", description: "Raised buttons in five tones, with a soft gradient, a lit top edge, a ring and a small drop shadow. A press sinks them a little." },
+  { base: "button", name: "Split", exportName: "SplitButton", description: "One main action with a menu of related ones behind a chevron. Arrow keys move through the menu and Esc closes it." },
+  { base: "button", name: "Group", exportName: "ButtonGroup", description: "Joined buttons that share one outline, for action bars, pagers and view switches. Takes icons and pressed states." },
+  { base: "button", name: "Status", exportName: "StatusButton", description: "Runs an async action and shows what happened: a spinner while it works, a tick when it is done, Retry when it fails. Its width never jumps." },
+  { base: "button", name: "Icon toolbar", exportName: "IconToolbar", description: "Icon buttons in a toolbar, with tooltips that show the name and shortcut. Arrow keys move between buttons and toggles stay pressed." },
 ];
 
 export const variants: VariantMeta[] = RAW.map((v, i) => {
