@@ -139,13 +139,13 @@ export default async function UiComponent({ params }: Props) {
     <div className="flex gap-12">
       <article className="min-w-0 flex-1 pb-10 pt-6 lg:pt-8">
         <div className="ui-enter flex items-center gap-2 text-[14px] text-mute">
-          <Link href="/" className="transition-colors hover:text-ink">
+          <Link href="/" className="hidden transition-colors hover:text-ink sm:inline">
             Components
           </Link>
-          <span aria-hidden className="text-mute/50">/</span>
-          <span>{block.group}</span>
-          <span aria-hidden className="text-mute/50">/</span>
-          <span className="truncate text-ink">{block.title}</span>
+          <span aria-hidden className="hidden text-mute/50 sm:inline">/</span>
+          <span className="min-w-0 truncate whitespace-nowrap">{block.group}</span>
+          <span aria-hidden className="hidden text-mute/50 sm:inline">/</span>
+          <span className="hidden truncate text-ink sm:inline">{block.title}</span>
           <div className="ml-auto flex items-center gap-1">
             <CopyPrompt text={R.prompt} textBase={dual ? B.prompt : undefined} className="mr-1 hidden sm:inline-flex" />
             <Link href={`/${prev.slug}`} prefetch className="btn btn-quiet btn-sm btn-icon" aria-label={`Previous: ${prev.title}`} title={prev.title}>
@@ -157,14 +157,14 @@ export default async function UiComponent({ params }: Props) {
           </div>
         </div>
 
-        <h1 className="doc-h1 ui-enter mt-5 [--i:1]">{block.title}</h1>
+        <h1 className="doc-h1 ui-enter mt-3 sm:mt-5 [--i:1]">{block.title}</h1>
         <p className="doc-lead ui-enter mt-3 max-w-2xl [--i:2]">
           {block.description}
         </p>
 
         {dual && <PrimitiveSwitch className="ui-enter mt-6 [--i:3]" />}
 
-        <section id="preview" className="ui-enter mt-10 scroll-mt-10 [--i:4]">
+        <section id="preview" className="ui-enter mt-7 scroll-mt-10 sm:mt-10 [--i:4]">
           <PreviewTabs
             tone={isKit ? "light" : "dark"}
             preview={<Live slug={slug} eager ssr={isKit} />}

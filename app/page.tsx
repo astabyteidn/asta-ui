@@ -28,7 +28,7 @@ export default function UiHome() {
           <span className="truncate">The whole kit as plain HTML + CSS, for any stack</span>
           <span className="btn-arrow" />
         </Link>
-        <h1 className="display mt-10 text-[clamp(2.9rem,7.4vw,7.2rem)] leading-[1.02]">
+        <h1 className="display mt-8 text-[clamp(2.9rem,7.4vw,7.2rem)] sm:mt-10 leading-[1.02]">
           <span className="sr-only">Interfaces that feel alive.</span>
           {HEADLINE.map((w, i) => (
             <span key={w} className="inline-block overflow-hidden pb-[0.1em] align-bottom" aria-hidden>
@@ -43,17 +43,19 @@ export default function UiHome() {
             </span>
           </span>
         </h1>
-        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end">
+        <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end">
           <div>
             <p className="ui-rise max-w-xl text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-ink-2" style={{ animationDelay: "420ms" }}>
               Components and motion, tuned by hand for <b className="font-semibold text-ink">pointer, touch and keys.</b> In React or plain HTML + CSS.
             </p>
-            <div className="ui-rise mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "520ms" }}>
+            <div className="ui-rise mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3" style={{ animationDelay: "520ms" }}>
               <Link href="#kit" className="btn btn-primary btn-lg">
-                Browse components <span className="btn-arrow down" />
+                <span className="sm:hidden">Components</span>
+                <span className="hidden sm:inline">Browse components</span> <span className="btn-arrow down" />
               </Link>
               <Link href="/introduction" className="btn btn-quiet btn-lg">
-                Read the docs
+                <span className="sm:hidden">Docs</span>
+                <span className="hidden sm:inline">Read the docs</span>
               </Link>
             </div>
           </div>

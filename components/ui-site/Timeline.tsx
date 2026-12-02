@@ -35,7 +35,7 @@ export default function Timeline() {
         <span aria-hidden className="ui-tl-rail" />
         <span aria-hidden className="ui-tl-fill" />
         {steps.map(({ slug, line, tall, k }, i) => (
-          <li key={slug} className="relative grid gap-5 pb-16 pl-12 last:pb-0 sm:pl-16 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-12 lg:pb-24 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+          <li key={slug} className="relative grid gap-5 pb-14 pl-10 last:pb-0 sm:pl-16 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-12 lg:pb-24 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
             <span aria-hidden className="ui-tl-node">
               <span className="font-mono text-[11px] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               <span className="ui-tl-on font-mono text-[11px] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
@@ -48,7 +48,7 @@ export default function Timeline() {
               </Link>
             </div>
             <Spot className="ui-rise">
-              <div className={`relative m-1.5 aspect-[4/3] overflow-hidden rounded-lg bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] ${tall ? "sm:aspect-[5/4]" : "sm:aspect-[16/10]"}`}>
+              <div className={`relative m-1.5 aspect-[4/5] overflow-hidden rounded-lg bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] ${tall ? "sm:aspect-[5/4]" : "sm:aspect-[16/10]"}`}>
                 <Fit width={880}>
                   <Live slug={slug} />
                 </Fit>

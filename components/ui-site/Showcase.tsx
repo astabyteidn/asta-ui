@@ -16,21 +16,24 @@ export default function Showcase({ picks }: { picks: LabMeta[] }) {
 
   return (
     <div className="grid gap-3 lg:grid-cols-[300px_minmax(0,1fr)]">
-      <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:overflow-visible" role="tablist" aria-label="Featured components">
+      <div className="-mx-[var(--gutter)] flex snap-x scroll-px-[var(--gutter)] gap-1 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0" role="tablist" aria-label="Featured components">
         {picks.map((p, n) => (
           <button
             key={p.slug}
             type="button"
             role="tab"
             aria-selected={n === i}
-            onClick={() => setI(n)}
-            className={`group/pick relative shrink-0 rounded-[10px] px-4 py-3 text-left transition-colors duration-300 lg:py-3.5 ${n === i ? "bg-paper-2" : "hover:bg-paper-2/60"}`}
+            onClick={(e) => {
+              setI(n);
+              e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+            }}
+            className={`group/pick relative shrink-0 snap-start rounded-[10px] px-4 py-3 text-left transition-colors duration-300 lg:py-3.5 ${n === i ? "bg-paper-2" : "hover:bg-paper-2/60"}`}
           >
             <span className="flex items-baseline gap-3">
-              <span className={`font-mono text-[11.5px] tabular-nums transition-colors ${n === i ? "text-accent" : "text-mute"}`}>{String(n + 1).padStart(2, "0")}</span>
+              <span className={`hidden font-mono text-[11.5px] tabular-nums transition-colors lg:inline ${n === i ? "text-accent" : "text-mute"}`}>{String(n + 1).padStart(2, "0")}</span>
               <span className={`whitespace-nowrap text-[16px] font-medium tracking-[-0.01em] transition-colors ${n === i ? "text-ink" : "text-mute group-hover/pick:text-ink"}`}>{p.title}</span>
             </span>
-            <span className={`mt-1.5 hidden pl-[34px] text-[13.5px] leading-snug text-mute lg:line-clamp-2 ${n === i ? "" : "lg:hidden"}`}>{p.description}</span>
+            <span className={`mt-1.5 hidden text-[13.5px] leading-snug text-mute lg:line-clamp-2 lg:pl-[34px] ${n === i ? "" : "lg:hidden"}`}>{p.description}</span>
           </button>
         ))}
       </div>
