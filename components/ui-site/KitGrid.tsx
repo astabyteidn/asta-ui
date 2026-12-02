@@ -87,11 +87,7 @@ export default function KitGrid() {
             </div>
             <Link href={`/${k.slug}`} className="relative flex items-end justify-between gap-4 px-4 pb-4 pt-4">
               <span className="min-w-0">
-                <span className="label flex gap-3 text-mute">
-                  <span className="shrink-0 tabular-nums">{kitId(k.slug)}</span>
-                  <span className="truncate">{k.parts.slice(0, 3).join(" · ")}</span>
-                </span>
-                <span className="mt-2 block truncate text-[17px] font-medium tracking-[-0.015em]">{k.title}</span>
+                <span className="block truncate text-[17px] font-medium tracking-[-0.015em]">{k.title}</span>
                 <span className="mt-1 line-clamp-2 block text-[14px] leading-snug text-mute">{k.description}</span>
               </span>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-paper text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-paper">
