@@ -6134,10 +6134,27 @@
     navOn = on;
     for (const root of navRoots) root.toggleAttribute("data-scrolled", on);
   };
+  // Section links (href="#pricing") get aria-current="location" while their section crosses the middle of the screen.
+  let navSpy = null;
   const navCollect = () => {
     navRoots = [...document.querySelectorAll("[data-asta-navbar]")];
     navOn = null;
     navApply();
+    navSpy?.disconnect();
+    const links = navRoots.flatMap((r) => [...r.querySelectorAll('nav a[href^="#"]')]).filter((a) => a.getAttribute("href").length > 1);
+    const targets = [...new Set(links.map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean))];
+    if (!targets.length) return;
+    navSpy = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          for (const a of links) a.toggleAttribute("aria-current", false);
+          for (const a of links) if (a.getAttribute("href") === `#${e.target.id}`) a.setAttribute("aria-current", "location");
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    targets.forEach((t) => navSpy.observe(t));
   };
   const navScrolled = () => {
     if (!navFrame) navFrame = requestAnimationFrame(navApply);
