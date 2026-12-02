@@ -315,5 +315,10 @@ Standalone takes on a kit component, each with a global id (`aui-001`, `aui-002`
 | `aui-061` | [Slider · Value bubble](https://ui.astabyte.com/slider#aui-061) | A budget slider whose value bubble rides the thumb, tilts with the speed of your drag and rolls its digits. | — |
 | `aui-062` | [Slider · Stepped](https://ui.astabyte.com/slider#aui-062) | A storage slider that drags freely and snaps to the nearest step with a small overshoot, lifting the tick label and rolling size and price. | — |
 | `aui-063` | [Slider · Volume](https://ui.astabyte.com/slider#aui-063) | A volume slider in a mini player whose speaker gains and loses waves by level, with a brand glow under the thumb and tap to mute. | — |
+| `aui-064` | [Button · Raised](https://ui.astabyte.com/button#aui-064) | Raised buttons in five tones, with a soft gradient, a lit top edge, a ring and a small drop shadow. A press sinks them a little. | — |
+| `aui-065` | [Button · Split](https://ui.astabyte.com/button#aui-065) | One main action with a menu of related ones behind a chevron. Arrow keys move through the menu and Esc closes it. | — |
+| `aui-066` | [Button · Group](https://ui.astabyte.com/button#aui-066) | Joined buttons that share one outline, for action bars, pagers and view switches. Takes icons and pressed states. | — |
+| `aui-067` | [Button · Status](https://ui.astabyte.com/button#aui-067) | Runs an async action and shows what happened: a spinner while it works, a tick when it is done, Retry when it fails. Its width never jumps. | — |
+| `aui-068` | [Button · Icon toolbar](https://ui.astabyte.com/button#aui-068) | Icon buttons in a toolbar, with tooltips that show the name and shortcut. Arrow keys move between buttons and toggles stay pressed. | — |
 
 Install a variant by its slug, e.g. `pnpm dlx asta-ui@latest add textarea-aui-003`.
