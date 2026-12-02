@@ -41,15 +41,16 @@ const isFolder = (n: TreeViewNode) => n.children !== undefined;
 
 function FolderIcon({ open }: { open: boolean }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-      {open ? <path d="M2 12.5v-8a1 1 0 0 1 1-1h3l1.5 1.5H12a1 1 0 0 1 1 1V7M2 12.5 3.8 8a1 1 0 0 1 .9-.6h9.1a.6.6 0 0 1 .6.8l-1.6 4.3h-11Z" /> : <path d="M2 4.5a1 1 0 0 1 1-1h3L7.5 5H13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7.5Z" />}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {open ? <path d="M4 18V6.5A1.5 1.5 0 0 1 5.5 5h3.75l2 2.5H17A1.5 1.5 0 0 1 18.5 9v1.5M4 18l2.4-6.4a1.5 1.5 0 0 1 1.4-1.1h12a1 1 0 0 1 .95 1.3L18.8 18a1.5 1.5 0 0 1-1.4 1H5a1 1 0 0 1-1-1Z" /> : <path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z" />}
     </svg>
   );
 }
 function FileIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-      <path d="M4 2.5h5L12.5 6v7.5H4zM9 2.5V6h3.5" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M6 3.5h8l4.5 4.5v12.5H6Z" />
+      <path d="M14 3.5V8h4.5" />
     </svg>
   );
 }
@@ -271,8 +272,8 @@ export function TreeView({ nodes, selected, defaultSelected = null, onSelect, ex
               className="grid h-4 w-4 shrink-0 place-items-center text-mute"
             >
               {folder && (
-                <svg viewBox="0 0 16 16" className={cx("h-3 w-3 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m6 4 4 4-4 4" />
+                <svg viewBox="0 0 24 24" className={cx("h-3 w-3 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m9.5 6 6 6-6 6" />
                 </svg>
               )}
             </span>

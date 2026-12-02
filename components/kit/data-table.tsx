@@ -70,9 +70,9 @@ function Check({ state, onToggle, label }: { state: boolean | "mixed"; onToggle:
           : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] hover:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_40%,transparent)]",
       )}
     >
-      <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 h-3 w-3 text-on-brand" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg viewBox="0 0 24 24" className="col-start-1 row-start-1 h-3 w-3 text-on-brand" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path
-          d="M3.5 8.5l3 3 6-7"
+          d="m5 12.5 4.5 4.5L19 7.5"
           pathLength={1}
           strokeDasharray="1"
           className="transition-[stroke-dashoffset] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
@@ -87,8 +87,8 @@ function Check({ state, onToggle, label }: { state: boolean | "mixed"; onToggle:
 const ALIGN = { left: "text-left justify-start", center: "text-center justify-center", right: "text-right justify-end" } as const;
 
 const Chevron = ({ dir }: { dir: "left" | "right" }) => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d={dir === "left" ? "M10 3.5 5.5 8l4.5 4.5" : "M6 3.5 10.5 8 6 12.5"} />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={dir === "left" ? "M14.5 6l-6 6 6 6" : "M9.5 6l6 6-6 6"} />
   </svg>
 );
 
@@ -184,9 +184,9 @@ export function DataTable<T>({
         <div className="flex flex-wrap items-center gap-2">
           {searchable && (
             <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg bg-paper px-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:max-w-[280px]">
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-                <circle cx="7" cy="7" r="4.5" />
-                <path d="m10.5 10.5 3 3" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <circle cx="10.5" cy="10.5" r="6" />
+                <path d="m15 15 5 5" />
               </svg>
               <input
                 type="search"
@@ -241,7 +241,7 @@ export function DataTable<T>({
                         >
                           {c.header}
                           <svg
-                            viewBox="0 0 16 16"
+                            viewBox="0 0 24 24"
                             className={cx(
                               "h-3 w-3 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)]",
                               active ? "opacity-100" : "opacity-0 group-hover/sort:opacity-40 group-focus-visible/sort:opacity-40",
@@ -249,12 +249,13 @@ export function DataTable<T>({
                             )}
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="1.8"
+                            strokeWidth="2.7"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             aria-hidden
                           >
-                            <path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7" />
+                            <path d="M12 20V5" />
+                            <path d="m6 11 6-6 6 6" />
                           </svg>
                         </button>
                       ) : (
@@ -272,9 +273,10 @@ export function DataTable<T>({
                     {q ? (
                       <div className="mx-auto flex max-w-[260px] flex-col items-center gap-1.5">
                         <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-mute">
-                          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                            <circle cx="7" cy="7" r="4.5" />
-                            <path d="m10.5 10.5 3 3M5.5 7h3" />
+                          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <circle cx="10.5" cy="10.5" r="6" />
+                            <path d="m15 15 5 5" />
+                            <path d="M8 10.5h5" />
                           </svg>
                         </span>
                         <p className="mt-1.5 text-[14px] font-medium text-ink">No matches</p>

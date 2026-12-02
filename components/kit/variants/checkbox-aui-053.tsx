@@ -175,8 +175,8 @@ function Circle({ on }: { on: boolean }) {
     <span aria-hidden className="relative grid h-[18px] w-[18px] shrink-0 place-items-center">
       <span className="absolute inset-0 rounded-full shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] transition-opacity duration-200 group-hover/task:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_42%,transparent)]" style={{ opacity: on ? 0 : 1 }} />
       <span className="absolute inset-0 rounded-full bg-brand transition-[transform,opacity] duration-500" style={{ transform: on ? "scale(1)" : "scale(0.3)", opacity: on ? 1 : 0, transitionTimingFunction: SPRING }} />
-      <svg viewBox="0 0 16 16" className="relative h-[11px] w-[11px] text-on-brand" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3.5 8.5l3 3 6-7" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset]" style={{ strokeDashoffset: on ? 0 : 1, transitionDuration: on ? "380ms" : "100ms", transitionDelay: on ? "100ms" : "0ms", transitionTimingFunction: EASE }} />
+      <svg viewBox="0 0 24 24" className="relative h-[11px] w-[11px] text-on-brand" fill="none" stroke="currentColor" strokeWidth="3.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset]" style={{ strokeDashoffset: on ? 0 : 1, transitionDuration: on ? "380ms" : "100ms", transitionDelay: on ? "100ms" : "0ms", transitionTimingFunction: EASE }} />
       </svg>
     </span>
   );

@@ -7,7 +7,7 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 const KEYFRAMES = `@keyframes asta-rating-pop { 0% { transform: scale(1) } 40% { transform: scale(1.3) } 100% { transform: scale(1) } }`;
 
 // A five-point star with softened corners (the stroke rounds them).
-const STAR = "M12 3.2l2.6 5.28 5.83.85-4.22 4.11 1 5.8L12 16.5l-5.21 2.74 1-5.8-4.22-4.11 5.83-.85L12 3.2z";
+const STAR = "m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z";
 
 export interface RatingProps {
   value?: number;
@@ -31,7 +31,7 @@ function StarIcon({ fill, preview }: { fill: 0 | 0.5 | 1; preview: boolean }) {
   return (
     <span className="relative block h-full w-full">
       <svg viewBox="0 0 24 24" className="absolute inset-0 h-full w-full text-[color-mix(in_srgb,var(--color-ink)_13%,transparent)]" aria-hidden>
-        <path d={STAR} fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d={STAR} fill="currentColor" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
       </svg>
       <svg
         viewBox="0 0 24 24"
@@ -39,7 +39,7 @@ function StarIcon({ fill, preview }: { fill: 0 | 0.5 | 1; preview: boolean }) {
         style={{ opacity: fill ? 1 : 0, clipPath: fill === 0.5 ? "inset(0 50% 0 0)" : undefined }}
         aria-hidden
       >
-        <path d={STAR} fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d={STAR} fill="currentColor" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
       </svg>
     </span>
   );

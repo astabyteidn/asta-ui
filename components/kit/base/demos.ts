@@ -8,7 +8,6 @@ const load = (fn: () => Promise<{ default: ComponentType }>) => dynamic(fn, { ss
 
 /** slug → the same demo built on the Base UI twins. Slugs missing here have no primitives (one version only). */
 export const baseDemos: Record<string, ComponentType> = {
-  "accordion": load(() => import("./demos/accordion")),
   "avatar-group": load(() => import("./demos/avatar-group")),
   "avatar": load(() => import("./demos/avatar")),
   "billing": load(() => import("./demos/billing")),

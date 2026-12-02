@@ -95,24 +95,25 @@ function StatusIcon({ status, small }: { status: PlanStepStatus; small?: boolean
   if (status === "done")
     return (
       <span className={cx(box, "asta-plan-a grid shrink-0 place-items-center rounded-full bg-brand text-on-brand animate-[asta-plan-pop_.35s_cubic-bezier(.16,1,.3,1)_both]")} aria-hidden>
-        <svg viewBox="0 0 16 16" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m3.5 8.5 3 3 6-7" pathLength={1} strokeDasharray={1} className="asta-plan-a animate-[asta-plan-draw_.45s_cubic-bezier(.16,1,.3,1)_.1s_both]" />
+        <svg viewBox="0 0 24 24" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray={1} className="asta-plan-a animate-[asta-plan-draw_.45s_cubic-bezier(.16,1,.3,1)_.1s_both]" />
         </svg>
       </span>
     );
   if (status === "failed")
     return (
       <span className={cx(box, "asta-plan-a grid shrink-0 place-items-center rounded-full bg-ink text-paper animate-[asta-plan-pop_.35s_cubic-bezier(.16,1,.3,1)_both]")} aria-hidden>
-        <svg viewBox="0 0 16 16" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-          <path d="M8 4v5M8 12h.01" />
+        <svg viewBox="0 0 24 24" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round">
+          <path d="M12 7.5v5" />
+          <path d="M12 16h.01" />
         </svg>
       </span>
     );
   if (status === "skipped")
     return (
       <span className={cx(box, "grid shrink-0 place-items-center rounded-full text-mute shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]")} aria-hidden>
-        <svg viewBox="0 0 16 16" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          <path d="M5 8h6" />
+        <svg viewBox="0 0 24 24" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12h14" />
         </svg>
       </span>
     );
@@ -223,17 +224,17 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
                 {t !== undefined && s.status !== "skipped" && <span className="w-12 shrink-0 text-right text-[12px] tabular-nums text-mute">{formatStepTime(t)}</span>}
                 {canOpen && (
                   <svg
-                    viewBox="0 0 16 16"
+                    viewBox="0 0 24 24"
                     aria-hidden
                     className={cx("h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300", open && "rotate-90")}
                     style={{ transitionTimingFunction: CURVE }}
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.7"
+                    strokeWidth="2.55"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
-                    <path d="m6 4 4 4-4 4" />
+                    <path d="m9.5 6 6 6-6 6" />
                   </svg>
                 )}
               </>

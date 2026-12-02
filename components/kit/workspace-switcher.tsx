@@ -127,8 +127,8 @@ export function WorkspaceSwitcher({ workspaces, value, defaultValue, onChange, o
         <Logo ws={current} size="sm" />
         <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink">{current.name}</span>
         {current.plan && <span className="shrink-0 rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] px-1.5 py-0.5 text-[11px] font-medium text-brand">{current.plan}</span>}
-        <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
-          <path d="m6 9 6 6 6-6" />
+        <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m6 9.5 6 6 6-6" />
         </svg>
       </button>
 
@@ -187,8 +187,9 @@ export function WorkspaceSwitcher({ workspaces, value, defaultValue, onChange, o
                 className={cx("mt-1 flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-[13px] text-ink-2 transition-colors duration-100", active === workspaces.length && "bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] text-ink")}
               >
                 <span className="grid h-8 w-8 place-items-center rounded-[8px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
-                    <path d="M12 5v14M5 12h14" />
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
                   </svg>
                 </span>
                 {createLabel}

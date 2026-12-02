@@ -91,27 +91,27 @@ export function ClipboardButton({ value, label, copiedLabel = "Copied", timeout 
     >
       <span className={cx("relative flex items-center justify-center", icon)} aria-hidden>
         <svg
-          viewBox="0 0 16 16"
+          viewBox="0 0 24 24"
           className={cx("absolute inset-0 transition-[opacity,transform] duration-300 motion-reduce:transition-none", EASE, done ? "rotate-[-30deg] scale-50 opacity-0" : "scale-100 opacity-100")}
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="2.25" strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <rect x="5.25" y="5.25" width="8" height="8" rx="2" />
-          <path d="M10.75 3.5V3.75A1.75 1.75 0 0 0 9 2H4A2 2 0 0 0 2 4v5a1.75 1.75 0 0 0 1.75 1.75H4" strokeLinecap="round" />
+          <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+          <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" strokeLinecap="round" />
         </svg>
         <svg
-          viewBox="0 0 16 16"
+          viewBox="0 0 24 24"
           className={cx("absolute inset-0 text-brand transition-[opacity,transform] duration-300 motion-reduce:transition-none", EASE, done ? "scale-100 opacity-100" : "scale-75 opacity-0")}
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.9"
+          strokeWidth="2.85"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
           <path
-            d="m3.5 8.5 3 3 6-7"
+            d="m5 12.5 4.5 4.5L19 7.5"
             pathLength={1}
             strokeDasharray={1}
             strokeDashoffset={done ? 0 : 1}

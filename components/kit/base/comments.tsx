@@ -122,16 +122,16 @@ function Like({ count, liked, pop, onToggle }: { count: number; liked: boolean; 
     >
       <svg
         key={liked ? "on" : "off"}
-        viewBox="0 0 16 16"
+        viewBox="0 0 24 24"
         className="h-3.5 w-3.5"
         fill={liked ? "currentColor" : "none"}
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2.25" strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
         style={pop && liked ? { animation: `kit-cm-pop .45s ${CURVE}` } : undefined}
       >
-        <path d="M8 13.5S2.5 10.3 2.5 6.4A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.5 1.4c0 3.9-5.5 7.1-5.5 7.1Z" />
+        <path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10Z" />
       </svg>
       <span className="relative inline-flex overflow-hidden">
         <span key={count} style={pop ? { animation: `kit-cm-roll .35s ${CURVE}` } : undefined}>
