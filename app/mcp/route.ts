@@ -71,7 +71,7 @@ const TOOLS = [
       type: "object",
       properties: {
         slug: { type: "string", description: "Component slug from search_components, e.g. 'price-chart' or 'textarea-aui-003'." },
-        primitive: { type: "string", enum: ["radix", "base"], description: "Headless library the project uses (default radix)." },
+        primitive: { type: "string", enum: ["radix", "base"], description: "Headless library the project uses (default base)." },
         include_source: { type: "boolean", description: "Include the source files (default true)." },
       },
       required: ["slug"],
@@ -136,8 +136,8 @@ async function callTool(name: string, args: Args, origin: string) {
       const near = all().filter((i) => i.slug.includes(slug) || slug.includes(i.slug)).slice(0, 5).map((i) => i.slug);
       return { ...text(`Unknown component "${slug}".${near.length ? ` Did you mean ${near.join(", ")}?` : ""} Use search_components to find slugs.`), isError: true };
     }
-    const base = args.primitive === "base";
-    const flag = base ? " --base" : "";
+    const base = args.primitive !== "radix";
+    const flag = base ? "" : " --radix";
     const lines = [
       `# ${it.title} (\`${it.slug}\`)`,
       "",
@@ -169,7 +169,7 @@ async function callTool(name: string, args: Args, origin: string) {
   }
 
   if (name === "get_setup") {
-    const base = args.primitive === "base";
+    const base = args.primitive !== "radix";
     return text(`# Set up Astabyte UI (v${VERSION})
 
 Any React 19 + Tailwind CSS v4 project (Next.js, Vite, React Router, Astro islands, TanStack Start).
@@ -177,7 +177,7 @@ Any React 19 + Tailwind CSS v4 project (Next.js, Vite, React Router, Astro islan
 ## Registry (the project owns the source)
 
 \`\`\`sh
-npx asta-ui@latest init${base ? " --base" : ""}      # runs shadcn init if needed, adds the @astabyte registry
+npx asta-ui@latest init${base ? "" : " --radix"}      # runs shadcn init if needed, adds the @astabyte registry
 npx asta-ui@latest add <slug> [<slug>...]
 \`\`\`
 

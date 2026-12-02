@@ -79,7 +79,7 @@ description: Build and restyle React + Tailwind UI with Astabyte UI (ui.astabyte
 
 # Astabyte UI
 
-A React 19 + Tailwind CSS v4 component kit with hand-tuned motion, distributed as a [shadcn](https://ui.shadcn.com) registry. Components are copied into the project as source by default; the same components are also an npm library (\`asta-ui\`) for projects that would rather import than own them. Interactive components (dialog, dropdown menu, select, tooltip, tabs, checkbox, switch, slider, radio group, segmented control, avatar, command palette) come in two builds with the same props, look and motion: on Radix (\`radix-ui\`) or on Base UI (\`@base-ui/react\`). The headless library handles behaviour (focus trap, keyboard, ARIA); Astabyte adds the styling and motion. Use the build that matches the project: if it already depends on \`@base-ui/react\` (or \`components.json\` has a \`base-*\` style, or the \`@astabyte\` registry points at \`/r/base/\`), use Base UI; if it has \`radix-ui\` or \`@radix-ui/*\`, use Radix. Don't mix the two in one project.
+A React 19 + Tailwind CSS v4 component kit with hand-tuned motion, distributed as a [shadcn](https://ui.shadcn.com) registry. Components are copied into the project as source by default; the same components are also an npm library (\`asta-ui\`) for projects that would rather import than own them. Interactive components (dialog, dropdown menu, select, tooltip, tabs, checkbox, switch, slider, radio group, segmented control, avatar, command palette) come in two builds with the same props, look and motion: on Radix (\`radix-ui\`) or on Base UI (\`@base-ui/react\`). The headless library handles behaviour (focus trap, keyboard, ARIA); Astabyte adds the styling and motion. Use the build that matches the project: if it already depends on \`@base-ui/react\` (or \`components.json\` has a \`base-*\` style, or the \`@astabyte\` registry points at \`/r/base/\`), use Base UI; if it has \`radix-ui\` or \`@radix-ui/*\`, use Radix. A new project, or one with neither: Base UI, the default. Don't mix the two in one project.
 
 - **Kit** (${uiItems.filter((i) => i.source === "kit").length}): everyday building blocks by atomic layer (Atoms, Molecules, Organisms).
 - **Motion lab** (${uiItems.filter((i) => i.source === "lab").length}): focused motion components for real products: trading, payments, ecommerce, plus interaction pieces.
@@ -95,14 +95,14 @@ Astabyte updates this skill with every release. Once per session, run \`npx -y a
 Works in any React + Tailwind v4 project: Next.js, Vite, React Router, Astro (React islands), TanStack Start, Laravel + Inertia. Set up once. \`init\` writes a \`components.json\` when there is none (no prompts) and adds the \`@astabyte\` registry. \`add\` does the same on its own, so in a fresh project you can skip \`init\`:
 
 \`\`\`sh
-pnpm dlx asta-ui@latest init            # Radix
-pnpm dlx asta-ui@latest init --base     # Base UI
+pnpm dlx asta-ui@latest init            # Base UI (default)
+pnpm dlx asta-ui@latest init --radix    # Radix
 \`\`\`
 
-Then add components by slug (several at once is fine). Without a flag the CLI uses what \`init\` chose; \`--base\` / \`--radix\` override it. Extra flags (\`-y\`, \`-o\`, \`-p\`) go to shadcn. \`npx\`, \`bunx\` and \`yarn dlx\` work too.
+Then add components by slug (several at once is fine). Without a flag the CLI uses what \`init\` chose, else Base UI; \`--base\` / \`--radix\` override it. Extra flags (\`-y\`, \`-o\`, \`-p\`) go to shadcn. \`npx\`, \`bunx\` and \`yarn dlx\` work too.
 
 \`\`\`sh
-pnpm dlx asta-ui@latest add <slug> [<slug>...] [--base]
+pnpm dlx asta-ui@latest add <slug> [<slug>...] [--radix]
 pnpm dlx asta-ui@latest list [search]
 pnpm dlx asta-ui@latest prompt <slug>
 \`\`\`
@@ -110,16 +110,16 @@ pnpm dlx asta-ui@latest prompt <slug>
 Or with the shadcn CLI directly:
 
 \`\`\`sh
-pnpm dlx shadcn@latest add ${SITE}/r/<slug>.json        # Radix (also /r/radix/<slug>.json)
 pnpm dlx shadcn@latest add ${SITE}/r/base/<slug>.json   # Base UI
+pnpm dlx shadcn@latest add ${SITE}/r/<slug>.json        # Radix (also /r/radix/<slug>.json)
 pnpm dlx shadcn@latest add @astabyte/<slug>             # with the namespace below
 \`\`\`
 
 \`\`\`json
-{ "registries": { "@astabyte": "${SITE}/r/{name}.json" } }
+{ "registries": { "@astabyte": "${SITE}/r/base/{name}.json" } }
 \`\`\`
 
-(For Base UI use \`${SITE}/r/base/{name}.json\`. Items without primitives are identical in both.)
+(For Radix use \`${SITE}/r/{name}.json\`. Items without primitives are identical in both.)
 
 The file lands in \`components/astabyte/\`, its npm dependencies are installed and its colour tokens are merged into the project CSS. Import it from there, e.g. \`import { Button } from "@/components/astabyte/button"\`. Open \`${SITE}/<slug>\` for the usage example (the demo is the usage code).
 
@@ -130,8 +130,8 @@ Without the CLI: open the component page, copy the file(s) under Manual, and add
 When the project should take updates instead of owning the source (or the user asks for a package), install the library build of the same components:
 
 \`\`\`sh
-pnpm add asta-ui radix-ui          # Radix build
 pnpm add asta-ui @base-ui/react    # Base UI build
+pnpm add asta-ui radix-ui          # Radix build
 \`\`\`
 
 \`\`\`css
@@ -140,9 +140,9 @@ pnpm add asta-ui @base-ui/react    # Base UI build
 \`\`\`
 
 \`\`\`tsx
-import { Button, Dialog, PriceChart, TextareaAui003 } from "asta-ui"; // Radix
-import { Dialog } from "asta-ui/base";                                // Base UI
-import { PriceChart } from "asta-ui/price-chart";                     // one component: "asta-ui/<slug>" or "asta-ui/base/<slug>"
+import { Button, Dialog, PriceChart, TextareaAui003 } from "asta-ui/base"; // Base UI
+import { Dialog } from "asta-ui";                                          // Radix
+import { PriceChart } from "asta-ui/price-chart";                     // one component: "asta-ui/base/<slug>" or "asta-ui/<slug>"
 \`\`\`
 
 Names: kit items by component name (\`Dialog\`, \`Select\`, \`Toaster\` for toast), motion blocks by component name (\`PriceChart\`, \`OrderBook\`), variants by id in PascalCase (\`TextareaAui003\`, also by name, e.g. \`ChatComposer\`). Button's inline spinner is \`ButtonSpinner\`; \`Spinner\` is the standalone loader. Customise through props and the tokens; don't patch files in node_modules. If Tailwind misses classes, add \`@source "../node_modules/asta-ui/dist";\` (relative to the stylesheet). Don't mix the package and copied files of the same component.
@@ -190,7 +190,7 @@ Components are half the job. The other half is the page around them, and that is
 - **Copy:** buttons are verb + object ("Save changes", not "Submit"); errors say what went wrong and how to fix it; no slop words (seamless, powerful, effortless, unlock, elevate) and no stock names (John Doe, Jane Smith, Acme).
 - **Inputs:** every interactive piece supports pointer, touch and keyboard; keep focus rings (\`focus-visible:ring-brand\`).
 - Components are client components (\`"use client"\`, ignored outside Next.js). In Astro, render them as islands with \`client:visible\`.
-- Keep to one primitive library: install every Astabyte UI component with the same build (\`--base\` or not).
+- Keep to one primitive library: install every Astabyte UI component with the same build (Base UI, or \`--radix\` everywhere).
 - Use fake data and fake brands in demos.
 - **Finish with one check, not a loop:** build, then look once at 390px and 1440px if a headless browser is already installed (don't install one). Fix what is broken, build again and stop. Tell the user what you didn't check: keyboard, reduced motion.
 

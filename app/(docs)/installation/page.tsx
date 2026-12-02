@@ -85,12 +85,12 @@ const INIT: Step = {
   text: (
     <>
       Runs <code>shadcn init</code> when there is no <code>components.json</code> yet (pick any base colour: our components bring their own
-      tokens), then adds the <code>@astabyte</code> registry. With <code>--base</code> it points the registry at the Base UI builds; if shadcn asks
+      tokens), then adds the <code>@astabyte</code> registry. It points at the Base UI builds unless you add <code>--radix</code>; if shadcn asks
       for a component library, pick the same one.
     </>
   ),
-  cmd: asta("init"),
-  cmdBase: asta("init --base"),
+  cmd: asta("init --radix"),
+  cmdBase: asta("init"),
 };
 const ADD: Step = {
   title: "Add components",
@@ -100,8 +100,8 @@ const ADD: Step = {
       too: <code>{`pnpm dlx shadcn@latest add @astabyte/button`}</code>.
     </>
   ),
-  cmd: asta("add button price-chart"),
-  cmdBase: asta("add button price-chart --base"),
+  cmd: asta("add button price-chart --radix"),
+  cmdBase: asta("add button price-chart"),
 };
 
 const TSCONFIG = `{
@@ -390,7 +390,7 @@ export const onCreateWebpackConfig: GatsbyNode["onCreateWebpackConfig"] = ({ act
       title="Installation"
       lead="Works in any React project with Tailwind CSS v4. Pick a primitive, pick your framework, add a component."
       toc={[
-        { id: "primitive", title: "Radix or Base UI" },
+        { id: "primitive", title: "Base UI or Radix" },
         { id: "frameworks", title: "Pick your framework" },
         { id: "add", title: "Add a component" },
         { id: "package", title: "Install as a package" },
@@ -404,14 +404,14 @@ export const onCreateWebpackConfig: GatsbyNode["onCreateWebpackConfig"] = ({ act
         Not on React? Use the <Link href="/css">HTML + CSS</Link> layer instead, from Go, Django, Rails, Laravel or htmx.
       </p>
 
-      <h2 id="primitive">Radix or Base UI</h2>
+      <h2 id="primitive">Base UI or Radix</h2>
       <p>
         15 components (dialog, select, menu, tooltip, tabs, slider…) come in two builds. Same props, same look, same motion. Only the library
         underneath changes: <code>radix-ui</code> or <code>@base-ui/react</code>.
       </p>
       <p>
         Use the one your project already has, so you don&rsquo;t ship both. If you picked Base UI during <code>shadcn init</code>, pick it here
-        too. Starting fresh? Radix is the long-time default, Base UI is what shadcn recommends now. Both are fine.
+        too. Starting fresh? Use Base UI. It is the default here, and what shadcn recommends now.
       </p>
       <p>This switch changes every command and code sample on the site. It remembers your choice.</p>
       <div className="not-prose my-6">

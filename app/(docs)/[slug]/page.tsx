@@ -232,7 +232,7 @@ export default async function UiComponent({ params }: Props) {
               {dual && (
                 <>
                   {" "}
-                  <PrimitiveText radix="Want Base UI? Add --base." base="This is the Base UI build. Drop --base for Radix." />
+                  <PrimitiveText radix="This is the Radix build. Drop --radix for Base UI." base="This is the Base UI build, the default. Want Radix? Add --radix." />
                 </>
               )}
             </p>

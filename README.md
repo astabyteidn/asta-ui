@@ -23,7 +23,7 @@ For React, or as plain CSS in any HTML.
 | **Motion lab** | Bigger components for real products. Price charts, order books, card checkout. |
 | **Icons** | A separate set we draw ourselves. Each one has its own hover move. |
 
-Built on Radix or Base UI. You pick. React 19, Tailwind CSS v4, TypeScript.
+Built on Base UI by default, or Radix if your project uses it. React 19, Tailwind CSS v4, TypeScript.
 
 ## Quick start
 
@@ -37,14 +37,14 @@ pnpm dlx asta-ui@latest add button dialog
 Or install the library:
 
 ```sh
-pnpm add asta-ui radix-ui
+pnpm add asta-ui @base-ui/react
 ```
 
 ```tsx
-import { Button, Dialog } from "asta-ui";
+import { Button, Dialog } from "asta-ui/base";
 ```
 
-Want Base UI? Add `--base` to the CLI, or install `@base-ui/react` and import from `asta-ui/base`.
+Base UI is the default. Want Radix? Add `--radix` to the CLI, or install `radix-ui` and import from `asta-ui`.
 
 Full guide: [Installation](https://ui.astabyte.com/installation).
 
