@@ -14,11 +14,11 @@ const rules = (p: Primitive, primitives = true) => `Rules:
 - Keep the colour tokens (paper, paper-2, ink, ink-2, mute, brand). Don't restyle with hard-coded colours; rebrand by changing the token values in the CSS.
 - Keep the motion as it is: transform and opacity only, and the prefers-reduced-motion fallback.
 - Keep keyboard, focus and ARIA behaviour${primitives ? ` (interactive pieces are built on ${LIB[p]})` : ""}.${
-  primitives ? `\n- Stay on ${p === "base" ? "Base UI" : "Radix"}: install other Astabyte UI components with${p === "base" ? " `--base`" : "out `--base`"} so the project uses one primitive library.` : ""
+  primitives ? `\n- Stay on ${p === "base" ? "Base UI" : "Radix"}: install other Astabyte UI components with${p === "radix" ? " `--radix`" : "out `--radix`"} so the project uses one primitive library.` : ""
 }
 - Use fake data and fake brand names in examples.`;
 
-const flag = (p: Primitive) => (p === "base" ? " --base" : "");
+const flag = (p: Primitive) => (p === "radix" ? " --radix" : "");
 
 const setup = (p: Primitive) =>
   `If the project isn't set up yet, run \`pnpm dlx asta-ui@latest init${flag(p)}\` first: it runs \`shadcn init\` when needed and adds the @astabyte registry (Next.js, Vite, React Router, Astro, TanStack Start; Tailwind CSS v4).`;

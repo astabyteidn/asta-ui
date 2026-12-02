@@ -19,7 +19,7 @@ const HELP = `
 ${bold("asta-ui")} ${dim(`v${version}`)}  Astabyte UI components for any React + Tailwind v4 project
 
 ${bold("Usage")}
-  npx asta-ui@latest init [--radix | --base]      set up shadcn and the ${NS} registry
+  npx asta-ui@latest init [--base | --radix]      set up shadcn and the ${NS} registry
   npx asta-ui@latest add <component...> [flags]   add components (e.g. add dialog select)
   npx asta-ui@latest list [search]                 list components and variants
   npx asta-ui@latest prompt <component>            print a prompt for your AI coding agent
@@ -29,7 +29,7 @@ ${bold("Usage")}
   npx asta-ui@latest skills auto [--off]           update the skills at the start of each Claude Code session
 
 ${bold("Flags")}
-  --radix | --base   primitive library (default: what init chose, else Radix)
+  --base | --radix   primitive library (default: what init chose, else Base UI)
   any other flag is passed to shadcn (e.g. -y, -o, -p src/components)
   skills: --project (./.claude), --dir <path>, --auto, --quiet, --daily
 
@@ -77,7 +77,8 @@ function primitive(flags) {
   if (flags.has("--radix")) return "radix";
   const url = readConfig()?.registries?.[NS];
   const u = typeof url === "string" ? url : url?.url;
-  return u && u.includes("/r/base/") ? "base" : "radix";
+  // Base UI unless the project already points the registry at the Radix build.
+  return u && !u.includes("/r/base/") ? "radix" : "base";
 }
 
 async function catalogue() {
@@ -178,7 +179,7 @@ async function prompt(name, flags) {
 ${it.description ?? ""}
 
 Install it (any React + Tailwind CSS v4 project; run \`npx shadcn@latest init\` first if there is no components.json):
-  npx asta-ui@latest add ${name}${p === "base" ? " --base" : ""}
+  npx asta-ui@latest add ${name}${p === "radix" ? " --radix" : ""}
 
 Docs and usage: ${SITE}/${name.replace(/-aui-\d+$/, "")}
 Full catalogue for context: ${SITE}/llms.txt
