@@ -103,11 +103,40 @@ function closest(name, names) {
     .map(([n]) => n);
 }
 
+// shadcn init now asks for a component library and a preset even with -y, so without a terminal it
+// stops at the prompt and writes nothing. Our items bring their own tokens and helpers, so `add` only
+// needs a components.json that says where the CSS is and that "@/" works. Write that when we can.
+const CSS_FILES = ["src/index.css", "src/styles.css", "src/app.css", "src/main.css", "src/globals.css", "src/global.css", "src/styles/globals.css", "src/styles/global.css", "src/app/globals.css", "app/globals.css", "app/app.css", "styles/globals.css", "resources/css/app.css"];
+
+function scaffold(p) {
+  const cwd = process.cwd();
+  const css = CSS_FILES.find((f) => /@import\s+["']tailwindcss["']/.test(readOr(join(cwd, f)) ?? ""));
+  const alias = ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"].some((f) => /"@\/\*"\s*:/.test(readOr(join(cwd, f)) ?? ""));
+  if (!css || !alias) return false;
+  const pkg = JSON.parse(readOr(join(cwd, "package.json")) ?? "{}");
+  const rsc = Boolean({ ...pkg.dependencies, ...pkg.devDependencies }.next);
+  const cfg = {
+    $schema: "https://ui.shadcn.com/schema.json",
+    style: "new-york",
+    rsc,
+    tsx: existsSync(join(cwd, "tsconfig.json")),
+    tailwind: { config: "", css, baseColor: "neutral", cssVariables: true, prefix: "" },
+    iconLibrary: "lucide",
+    aliases: { components: "@/components", utils: "@/lib/utils", ui: "@/components/ui", lib: "@/lib", hooks: "@/hooks" },
+    registries: { [NS]: registryUrl(p) },
+  };
+  writeFileSync(CONFIG, JSON.stringify(cfg, null, 2) + "\n");
+  console.log(`${green("✓")} Wrote components.json (CSS in ${css}, ${p === "base" ? "Base UI" : "Radix"})`);
+  return true;
+}
+
 async function init(flags, rest) {
   const p = primitive(flags);
-  if (!existsSync(CONFIG)) {
+  if (!existsSync(CONFIG) && !scaffold(p)) {
     console.log(bold("No components.json yet, running shadcn init first."));
-    const code = await shadcn(["init", ...rest]);
+    // Answer shadcn's two prompts up front so it also runs without a terminal.
+    const extra = [...(rest.some((a) => a === "-b" || a.startsWith("--base=")) ? [] : ["-b", p]), ...(rest.some((a) => a === "-p" || a.startsWith("--preset")) ? [] : ["-p", "nova"])];
+    const code = await shadcn(["init", "-y", ...extra, ...rest.filter((a) => a !== "-y")]);
     if (code !== 0 || !existsSync(CONFIG)) return code || 1;
   }
   const cfg = readConfig();
@@ -145,6 +174,11 @@ async function add(flags, names, rest) {
       console.error(dim(`See all: npx asta-ui@latest list`));
       return 1;
     }
+  }
+  if (!existsSync(CONFIG) && !scaffold(p)) {
+    console.error(red("No components.json here, and no Tailwind CSS file or \"@/*\" path alias to write one from."));
+    console.error(dim("Run ") + blue("npx asta-ui@latest init") + dim(" first."));
+    return 1;
   }
   const urls = names.map((n) => registryUrl(p).replace("{name}", n));
   console.log(`${bold("Adding")} ${names.join(", ")} ${dim(`(${p === "base" ? "Base UI" : "Radix"})`)}`);
@@ -387,7 +421,8 @@ if (!main) {
   console.log(HELP);
   process.exit(cmd && !["-h", "--help", "help"].includes(cmd) ? 1 : 0);
 }
-main()
+// Some commands answer synchronously (--version), so wrap the result before chaining.
+Promise.resolve(main())
   .then((code) => process.exit(code))
   .catch((e) => {
     console.error(red(e.message));
