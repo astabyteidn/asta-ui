@@ -70,4 +70,9 @@ export const variantDemos: Record<string, ComponentType> = {
   "slider-aui-061": load(() => import("./variants/demos/slider-aui-061")),
   "slider-aui-062": load(() => import("./variants/demos/slider-aui-062")),
   "slider-aui-063": load(() => import("./variants/demos/slider-aui-063")),
+  "button-aui-064": load(() => import("./variants/demos/button-aui-064")),
+  "button-aui-065": load(() => import("./variants/demos/button-aui-065")),
+  "button-aui-066": load(() => import("./variants/demos/button-aui-066")),
+  "button-aui-067": load(() => import("./variants/demos/button-aui-067")),
+  "button-aui-068": load(() => import("./variants/demos/button-aui-068")),
 };

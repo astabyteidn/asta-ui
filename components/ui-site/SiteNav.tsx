@@ -13,6 +13,7 @@ export const ITEMS: Item[] = [
   { key: "docs", label: "Docs", href: "/introduction" },
   { key: "components", label: "Components", href: "/#kit" },
   { key: "motion", label: "Motion", href: "/#components" },
+  { key: "showcase", label: "Showcase", href: "/showcase" },
   { key: "icons", label: "Icons", href: "/icons" },
   { key: "logos", label: "Logos", href: "/logos" },
   { key: "blog", label: "Blog", href: "/blog" },
@@ -27,6 +28,7 @@ export function activeKey(path: string) {
   if (GUIDES.includes(path)) return "docs";
   if (KIT.has(path)) return "components";
   if (LAB.has(path)) return "motion";
+  if (path.startsWith("/showcase")) return "showcase";
   if (path.startsWith("/icons")) return "icons";
   if (path.startsWith("/logos")) return "logos";
   if (path.startsWith("/blog")) return "blog";

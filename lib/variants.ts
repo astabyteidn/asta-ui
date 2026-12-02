@@ -79,6 +79,11 @@ const RAW: Omit<VariantMeta, "id" | "slug">[] = [
   { base: "slider", name: "Value bubble", exportName: "BubbleSlider", description: "A value bubble that tilts as you drag." },
   { base: "slider", name: "Stepped", exportName: "StepSlider", description: "Snaps to steps and rolls the price." },
   { base: "slider", name: "Volume", exportName: "VolumeSlider", description: "A volume slider in a mini player." },
+  { base: "button", name: "Raised", exportName: "RaisedButton", description: "Five tones with a lit top edge. Sinks on press." },
+  { base: "button", name: "Split", exportName: "SplitButton", description: "Main action plus a menu behind a chevron." },
+  { base: "button", name: "Group", exportName: "ButtonGroup", description: "Joined buttons for action bars, pagers and views." },
+  { base: "button", name: "Status", exportName: "StatusButton", description: "Spinner, then a tick or Retry. Width never jumps." },
+  { base: "button", name: "Icon toolbar", exportName: "IconToolbar", description: "Icon buttons with tooltips and arrow-key focus." },
 ];
 
 export const variants: VariantMeta[] = RAW.map((v, i) => {
