@@ -5,7 +5,7 @@ description: Build React UI with Astabyte UI (ui.astabyte.com), a motion-first s
 
 # Astabyte UI
 
-A React 19 + Tailwind CSS v4 component kit with hand-tuned motion, distributed as a [shadcn](https://ui.shadcn.com) registry. Components are copied into the project as source by default; the same components are also an npm library (`asta-ui`) for projects that would rather import than own them. Interactive components (dialog, dropdown menu, select, tooltip, tabs, accordion, checkbox, switch, slider, radio group, segmented control, avatar, command palette) come in two builds with the same props, look and motion: on Radix (`radix-ui`) or on Base UI (`@base-ui/react`). The headless library handles behaviour (focus trap, keyboard, ARIA); Astabyte adds the styling and motion. Use the build that matches the project: if it already depends on `@base-ui/react` (or `components.json` has a `base-*` style, or the `@astabyte` registry points at `/r/base/`), use Base UI; if it has `radix-ui` or `@radix-ui/*`, use Radix. Don't mix the two in one project.
+A React 19 + Tailwind CSS v4 component kit with hand-tuned motion, distributed as a [shadcn](https://ui.shadcn.com) registry. Components are copied into the project as source by default; the same components are also an npm library (`asta-ui`) for projects that would rather import than own them. Interactive components (dialog, dropdown menu, select, tooltip, tabs, checkbox, switch, slider, radio group, segmented control, avatar, command palette) come in two builds with the same props, look and motion: on Radix (`radix-ui`) or on Base UI (`@base-ui/react`). The headless library handles behaviour (focus trap, keyboard, ARIA); Astabyte adds the styling and motion. Use the build that matches the project: if it already depends on `@base-ui/react` (or `components.json` has a `base-*` style, or the `@astabyte` registry points at `/r/base/`), use Base UI; if it has `radix-ui` or `@radix-ui/*`, use Radix. Don't mix the two in one project.
 
 - **Kit** (94): everyday building blocks by atomic layer (Atoms, Molecules, Organisms).
 - **Motion lab** (42): focused motion components for real products: trading, payments, ecommerce, plus interaction pieces.
@@ -139,7 +139,7 @@ Typical things users ask for, and the components that cover them (more at https:
 | [Form field](https://ui.astabyte.com/field) `field` | Molecules | Label, hint and error around any input. | — |
 | [Select](https://ui.astabyte.com/select) `select` | Molecules | A listbox with type-ahead and keys. | Radix + Base UI |
 | [Dropdown menu](https://ui.astabyte.com/dropdown-menu) `dropdown-menu` | Molecules | Actions with icons, shortcuts and groups. | Radix + Base UI |
-| [Accordion](https://ui.astabyte.com/accordion) `accordion` | Molecules | Sections that open one or many at a time. | Radix + Base UI |
+| [Accordion](https://ui.astabyte.com/accordion) `accordion` | Molecules | Sections that open one or many at a time. | — |
 | [Toast](https://ui.astabyte.com/toast) `toast` | Molecules | Stacked notices that fan out and swipe away. | — |
 | [Number input](https://ui.astabyte.com/number-input) `number-input` | Molecules | A stepper that repeats while held. | — |
 | [Tag input](https://ui.astabyte.com/tag-input) `tag-input` | Molecules | Enter or comma adds a tag, Backspace removes. | — |

@@ -11,7 +11,6 @@ export const PRIMITIVE_SCRIPT = `try{var q=new URLSearchParams(location.search).
 
 /** What each kit item is built on, for the spec card. Items not listed have no primitives (plain HTML). */
 export const PRIMITIVE_PARTS: Record<string, string> = {
-  accordion: "Accordion",
   avatar: "Avatar",
   button: "Slot",
   checkbox: "Checkbox",
