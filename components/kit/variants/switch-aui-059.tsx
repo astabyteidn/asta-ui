@@ -93,13 +93,13 @@ export function IconSwitch({
           <span aria-hidden className="absolute inset-0 rounded-full bg-paper/[0.12] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-paper)_10%,transparent)]" />
           <span aria-hidden className="absolute inset-0 rounded-full bg-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_0_18px_-2px_color-mix(in_srgb,var(--color-brand)_70%,transparent)] transition-opacity duration-300" style={{ opacity: on ? 1 : 0 }} />
           <span aria-hidden className="absolute left-[3px] top-[3px] grid h-[30px] w-[30px] place-items-center rounded-full bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.3),0_4px_10px_-2px_rgb(0_0_0/0.35)] transition-transform duration-500" style={{ transform: `translateX(${on ? 28 : 0}px)`, transitionTimingFunction: SPRING }}>
-            <svg viewBox="0 0 20 20" className="h-[15px] w-[15px] overflow-visible" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-              <g key={rings} style={{ transformOrigin: "10px 3px", animation: rings ? `aui059-ring .8s ${EASE} 120ms both` : undefined }}>
-                <path d="M5 13.5V9a5 5 0 0110 0v4.5l1.5 1.5h-13z" className="transition-opacity duration-300" style={{ opacity: on ? 1 : 0.55 }} />
-                <path d="M8.2 17a2 2 0 003.6 0" className="transition-opacity duration-300" style={{ opacity: on ? 1 : 0.55 }} />
+            <svg viewBox="0 0 24 24" className="h-[15px] w-[15px] overflow-visible" fill="none" stroke="currentColor" strokeWidth="2.04" strokeLinecap="round" strokeLinejoin="round">
+              <g key={rings} style={{ transformOrigin: "12px 4.5px", animation: rings ? `aui059-ring .8s ${EASE} 120ms both` : undefined }}>
+                <path d="M6.5 10a5.5 5.5 0 0 1 11 0v3.5l1.5 3h-14l1.5-3Z" className="transition-opacity duration-300" style={{ opacity: on ? 1 : 0.55 }} />
+                <path d="M10 19.5a2 2 0 0 0 4 0" className="transition-opacity duration-300" style={{ opacity: on ? 1 : 0.55 }} />
               </g>
               {/* The slash draws in when notifications are off. */}
-              <path d="M3 3l14 14" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset]" style={{ strokeDashoffset: on ? 1 : 0, transitionDuration: on ? "160ms" : "420ms", transitionDelay: on ? "0ms" : "140ms", transitionTimingFunction: EASE }} />
+              <path d="m4 4 16 16" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset]" style={{ strokeDashoffset: on ? 1 : 0, transitionDuration: on ? "160ms" : "420ms", transitionDelay: on ? "0ms" : "140ms", transitionTimingFunction: EASE }} />
             </svg>
           </span>
         </button>

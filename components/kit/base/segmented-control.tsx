@@ -42,7 +42,7 @@ export function SegmentedControl({ segments, value, defaultValue, onChange, size
       const el = refs.current[index];
       if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
     };
-    measure();
+    // ResizeObserver reports once right after layout, so there is no layout read while the page mounts.
     const ro = new ResizeObserver(measure);
     if (box.current) ro.observe(box.current);
     return () => ro.disconnect();

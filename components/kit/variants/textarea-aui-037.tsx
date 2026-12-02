@@ -47,7 +47,7 @@ function Star({ on, delay, pop }: { on: boolean; delay: number; pop: boolean }) 
       fill="currentColor"
       aria-hidden
     >
-      <path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8L12 2.8Z" strokeLinejoin="round" />
+      <path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -182,8 +182,9 @@ export function ReviewTextarea({
                 aria-label={`Remove ${p.alt}`}
                 className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-ink text-paper opacity-0 outline-none transition-[opacity,transform] duration-200 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90 [@media(hover:none)]:opacity-100"
               >
-                <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-                  <path d="m4 4 8 8M12 4l-8 8" />
+                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 6 12 12" />
+                  <path d="M18 6 6 18" />
                 </svg>
               </button>
             </li>
@@ -212,10 +213,9 @@ export function ReviewTextarea({
                 onClick={() => picker.current?.click()}
                 className="flex h-11 items-center gap-1.5 rounded-[8px] px-3 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-[transform,background-color] duration-200 hover:bg-paper active:scale-[.97] focus-visible:ring-2 focus-visible:ring-brand/50"
               >
-                <svg viewBox="0 0 16 16" className="h-4 w-4 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <rect x="2" y="3.5" width="12" height="9.5" rx="2" />
-                  <circle cx="8" cy="8.2" r="2.2" />
-                  <path d="M5.5 3.5 6.4 2h3.2l.9 1.5" />
+                <svg viewBox="0 0 24 24" className="h-4 w-4 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5L9 4.5h6L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z" />
+                  <circle cx="12" cy="12.75" r="3.25" />
                 </svg>
                 Add photo
                 <span className="font-normal text-mute">
@@ -250,8 +250,9 @@ export function ReviewTextarea({
         >
           {sent ? "Posted" : "Post review"}
           {!sent && (
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M3 8h10M9 4l4 4-4 4" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 12h15" />
+              <path d="m13 6 6 6-6 6" />
             </svg>
           )}
         </button>

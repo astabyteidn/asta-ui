@@ -153,8 +153,8 @@ export function StatusFooter({
       </span>
       {status.label}
       {status.href && (
-        <svg viewBox="0 0 16 16" aria-hidden className={cx("h-3 w-3 text-mute transition-transform duration-300 group-hover/st:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m6 4 4 4-4 4" />
+        <svg viewBox="0 0 24 24" aria-hidden className={cx("h-3 w-3 text-mute transition-transform duration-300 group-hover/st:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m9.5 6 6 6-6 6" />
         </svg>
       )}
     </>
@@ -266,9 +266,10 @@ export function StatusFooter({
             <label htmlFor={langId} className="sr-only">
               Language
             </label>
-            <svg viewBox="0 0 16 16" aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.4">
-              <circle cx="8" cy="8" r="5.8" />
-              <path d="M2.2 8h11.6M8 2.2c1.7 1.6 2.5 3.5 2.5 5.8S9.7 12.2 8 13.8M8 2.2C6.3 3.8 5.5 5.7 5.5 8s.8 4.2 2.5 5.8" />
+            <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M3.5 12h17" />
+              <path d="M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5C9.5 17.9 8.5 15 8.5 12s1-5.9 3.5-8.5Z" />
             </svg>
             <select
               id={langId}
@@ -286,8 +287,8 @@ export function StatusFooter({
                 </option>
               ))}
             </select>
-            <svg viewBox="0 0 16 16" aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m4 6 4 4 4-4" />
+            <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m6 9.5 6 6 6-6" />
             </svg>
           </div>
           <button
@@ -300,8 +301,9 @@ export function StatusFooter({
             )}
           >
             <span className="relative grid h-3.5 w-3.5 place-items-center overflow-hidden">
-              <svg key={fly} viewBox="0 0 16 16" aria-hidden className={cx("h-3.5 w-3.5", fly > 0 && "aui-f28-fly")} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M8 13V3M4 7l4-4 4 4" />
+              <svg key={fly} viewBox="0 0 24 24" aria-hidden className={cx("h-3.5 w-3.5", fly > 0 && "aui-f28-fly")} fill="none" stroke="currentColor" strokeWidth="2.85" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 20V5" />
+                <path d="m6 11 6-6 6 6" />
               </svg>
             </span>
             Back to top

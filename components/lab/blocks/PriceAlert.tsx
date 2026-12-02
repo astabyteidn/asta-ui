@@ -18,7 +18,8 @@ const PATH = [
 ];
 const FIRST = WINDOW;
 
-const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const USD2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (n: number) => `$${USD2.format(n)}`;
 
 /** Digits that roll to the new value instead of jumping. */
 function Roll({ value, instant }: { value: string; instant: boolean }) {

@@ -43,13 +43,13 @@ export interface InboxProps {
 type Filter = "all" | "unread" | "starred";
 
 const Icon = ({ d, className = "h-4 w-4", fill }: { d: string; className?: string; fill?: boolean }) => (
-  <svg viewBox="0 0 16 16" className={className} fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
-const STAR = "m8 2.2 1.75 3.55 3.9.57-2.82 2.75.67 3.9L8 11.12l-3.5 1.85.67-3.9L2.35 6.32l3.9-.57z";
-const ARCHIVE = "M2.5 3.5h11v3h-11zM3.5 6.5v6h9v-6M6.5 9h3";
-const MAIL = "M2.5 4h11v8h-11zM2.5 4.5 8 9l5.5-4.5";
+const STAR = "M12 3.8l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z";
+const ARCHIVE = "M4 4.5h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1ZM5 8.5v10A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12h4";
+const MAIL = "M5.5 5.5h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM4 7l8 6 8-6";
 
 /**
  * A mail view: a list on the left, the open message on the right. Star a message, mark it unread, or archive it
@@ -190,7 +190,7 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
               <span className="text-[12px] tabular-nums text-mute">{unread} unread</span>
             </div>
             <label className="flex h-9 items-center gap-2 rounded-lg bg-paper-2 px-2.5 text-mute focus-within:shadow-[inset_0_0_0_1px_var(--color-brand)]">
-              <Icon d="M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm3.6-1.4L14 14" className="h-3.5 w-3.5 shrink-0" />
+              <Icon d="M4.5 10.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15l5 5" className="h-3.5 w-3.5 shrink-0" />
               <input
                 type="search"
                 name="q"
@@ -300,7 +300,7 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
             <div key={open.id} className="asta-inbox-a flex min-h-0 flex-1 animate-[asta-inbox-in_.35s_cubic-bezier(.16,1,.3,1)_both] flex-col">
               <div className="flex items-center gap-1 px-3 py-2.5">
                 <button type="button" onClick={() => setView("list")} aria-label="Back to inbox" className={cx(ghost, "@min-[640px]:hidden")}>
-                  <Icon d="M10 3.5 5.5 8l4.5 4.5" />
+                  <Icon d="M14.5 6l-6 6 6 6" />
                 </button>
                 <div className="ml-auto flex items-center gap-0.5">
                   <button type="button" onClick={() => archive(open.id)} aria-label="Archive (e)" title="Archive · e" className={ghost}>

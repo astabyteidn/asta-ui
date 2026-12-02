@@ -4,15 +4,15 @@ import { useState } from "react";
 import { Input, PasswordInput } from "@/components/kit/input";
 
 const Search = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-    <circle cx="7" cy="7" r="4.5" />
-    <path d="m10.5 10.5 3 3" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="10.5" cy="10.5" r="6" />
+    <path d="m15 15 5 5" />
   </svg>
 );
 const Mail = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-    <rect x="2" y="3.5" width="12" height="9" rx="2" />
-    <path d="m2.5 4.5 5.5 4 5.5-4" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+    <path d="m4 7 8 6 8-6" />
   </svg>
 );
 

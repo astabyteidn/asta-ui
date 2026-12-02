@@ -19,18 +19,24 @@ export function layerTabKeys(e: KeyboardEvent<HTMLElement>, layer: Layer, setLay
 /** Renders a demo at a fixed design width and scales it down to the card, so big demos still read as thumbnails. */
 export function Fit({ width, children }: { width: number; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
-  const [s, setS] = useState(0);
+  const [fit, setFit] = useState({ s: 0, w: width });
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setS(Math.min(1, e.contentRect.width / width)));
+    // On a phone the kit's own small-screen layout reads better than a desktop layout shrunk to a third.
+    const ro = new ResizeObserver(([e]) => {
+      const cw = e.contentRect.width;
+      const w = cw < 560 ? Math.min(width, 440) : width;
+      setFit({ s: Math.min(1, cw / w), w });
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, [width]);
+  const { s, w } = fit;
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden">
       {s > 0 && (
-        <div className="absolute left-0 top-0 flex items-center justify-center" style={{ width, height: `${100 / s}%`, transform: `scale(${s})`, transformOrigin: "0 0" }}>
+        <div className="absolute left-0 top-0 flex items-center justify-center" style={{ width: w, height: `${100 / s}%`, transform: `scale(${s})`, transformOrigin: "0 0" }}>
           {children}
         </div>
       )}
@@ -87,11 +93,7 @@ export default function KitGrid() {
             </div>
             <Link href={`/${k.slug}`} className="relative flex items-end justify-between gap-4 px-4 pb-4 pt-4">
               <span className="min-w-0">
-                <span className="label flex gap-3 text-mute">
-                  <span className="shrink-0 tabular-nums">{kitId(k.slug)}</span>
-                  <span className="truncate">{k.parts.slice(0, 3).join(" · ")}</span>
-                </span>
-                <span className="mt-2 block truncate text-[17px] font-medium tracking-[-0.015em]">{k.title}</span>
+                <span className="block truncate text-[17px] font-medium tracking-[-0.015em]">{k.title}</span>
                 <span className="mt-1 line-clamp-2 block text-[14px] leading-snug text-mute">{k.description}</span>
               </span>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-paper text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-paper">

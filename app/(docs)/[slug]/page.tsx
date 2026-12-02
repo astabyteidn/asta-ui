@@ -9,8 +9,6 @@ import { Live } from "@/components/ui-site/Live";
 import PreviewTabs from "@/components/ui-site/PreviewTabs";
 import { ByPrimitive, PrimitiveSwitch, PrimitiveText } from "@/components/ui-site/Primitive";
 import Toc from "@/components/ui-site/Toc";
-import { kitItems } from "@/lib/kit";
-import { labBlocks } from "@/lib/lab";
 import { componentPrompt, importLines } from "@/lib/prompts";
 import { uiItems } from "@/lib/ui-catalog";
 import { variantItemsOf } from "@/lib/variant-items";
@@ -76,15 +74,13 @@ export default async function UiComponent({ params }: Props) {
   if (index < 0 || !(await getSource(slug))) notFound();
   const block = uiItems[index];
   const isKit = block.source === "kit";
-  const kit = kitItems.find((k) => k.slug === slug);
-  const lab = labBlocks.find((b) => b.slug === slug);
   const prev = uiItems[(index - 1 + uiItems.length) % uiItems.length];
   const next = uiItems[(index + 1) % uiItems.length];
   const theme = await getTheme(isKit);
   const dual = await hasBase(slug);
   const R = await build(slug, block, theme, "radix", dual);
   const B = dual ? await build(slug, block, theme, "base", dual) : R;
-  const { files, deps, source } = R;
+  const { files, deps } = R;
   const vars = await Promise.all(
     variantItemsOf(slug).map(async (v) => {
       const vdual = await hasBase(v.slug);
@@ -143,13 +139,13 @@ export default async function UiComponent({ params }: Props) {
     <div className="flex gap-12">
       <article className="min-w-0 flex-1 pb-10 pt-6 lg:pt-8">
         <div className="ui-enter flex items-center gap-2 text-[14px] text-mute">
-          <Link href="/" className="transition-colors hover:text-ink">
+          <Link href="/" className="hidden transition-colors hover:text-ink sm:inline">
             Components
           </Link>
-          <span aria-hidden className="text-mute/50">/</span>
-          <span>{block.group}</span>
-          <span aria-hidden className="text-mute/50">/</span>
-          <span className="truncate text-ink">{block.title}</span>
+          <span aria-hidden className="hidden text-mute/50 sm:inline">/</span>
+          <span className="min-w-0 truncate whitespace-nowrap">{block.group}</span>
+          <span aria-hidden className="hidden text-mute/50 sm:inline">/</span>
+          <span className="hidden truncate text-ink sm:inline">{block.title}</span>
           <div className="ml-auto flex items-center gap-1">
             <CopyPrompt text={R.prompt} textBase={dual ? B.prompt : undefined} className="mr-1 hidden sm:inline-flex" />
             <Link href={`/${prev.slug}`} prefetch className="btn btn-quiet btn-sm btn-icon" aria-label={`Previous: ${prev.title}`} title={prev.title}>
@@ -161,27 +157,15 @@ export default async function UiComponent({ params }: Props) {
           </div>
         </div>
 
-        <h1 className="doc-h1 ui-enter mt-5 [--i:1]">{block.title}</h1>
+        <h1 className="doc-h1 ui-enter mt-3 sm:mt-5 [--i:1]">{block.title}</h1>
         <p className="doc-lead ui-enter mt-3 max-w-2xl [--i:2]">
           {block.description}
         </p>
 
         {dual && <PrimitiveSwitch className="ui-enter mt-6 [--i:3]" />}
 
-        {kit && (
-          <ul className="ui-enter mt-6 flex flex-wrap gap-1.5 [--i:3]" aria-label="Included">
-            {kit.parts.map((p) => (
-              <li key={p} className="rounded-[5px] bg-paper-2 px-2.5 py-1 font-mono text-[12.5px] text-ink-2">
-                {p}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <section id="preview" className="ui-enter mt-10 scroll-mt-10 [--i:4]">
+        <section id="preview" className="ui-enter mt-7 scroll-mt-10 sm:mt-10 [--i:4]">
           <PreviewTabs
-            id={block.id}
-            hint={block.hint}
             tone={isKit ? "light" : "dark"}
             preview={<Live slug={slug} eager ssr={isKit} />}
             code={pv(<CodeTabs files={R.files.slice(0, 1)} fill />, <CodeTabs files={B.files.slice(0, 1)} fill />)}
@@ -216,7 +200,7 @@ export default async function UiComponent({ params }: Props) {
                     <CopyPrompt text={r.prompt} textBase={vdual ? b.prompt : undefined} className="shrink-0" />
                   </div>
                   <div className="mt-5">
-                    <PreviewTabs id={`${block.title} · ${v.id}`} hint={v.variant.name} tone="light" preview={<Live slug={v.slug} />} code={vdual ? <ByPrimitive radix={<CodeTabs files={r.files} fill />} base={<CodeTabs files={b.files} fill />} /> : <CodeTabs files={r.files} fill />} />
+                    <PreviewTabs tone="light" preview={<Live slug={v.slug} />} code={vdual ? <ByPrimitive radix={<CodeTabs files={r.files} fill />} base={<CodeTabs files={b.files} fill />} /> : <CodeTabs files={r.files} fill />} />
                   </div>
                   <div className="mt-4">
                     <InstallCommand slugs={[v.slug]} hasBase={vdual} />
@@ -349,26 +333,6 @@ export default async function UiComponent({ params }: Props) {
 
       <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-56 shrink-0 overflow-y-auto pb-10 pt-8 [scrollbar-width:none] xl:block">
         <Toc items={TOC} />
-        <dl className="mt-10 rounded-[10px] bg-paper-2 p-4 text-[14px]">
-          <p className="label mb-3 flex justify-between text-mute">
-            Spec <span className="tabular-nums">{block.id}</span>
-          </p>
-          {(
-            [
-            ...(kit ? [["Layer", kit.layer]] : []),
-            ...(lab ? [["Kind", lab.kind.join(", ")], ["Input", lab.input.join(", ")]] : []),
-            ["Primitive", pt(R.primitive, B.primitive)],
-            ["Files", pt(String(source.files.length), String(B.source.files.length))],
-            ["Lines", pt(String(R.lines), String(B.lines))],
-            ["Needs", pt(["tailwindcss", ...R.deps].join(", "), ["tailwindcss", ...B.deps].join(", "))],
-            ] as [string, React.ReactNode][]
-          ).map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-3 py-1.5">
-              <dt className="text-mute">{k}</dt>
-              <dd className="text-right text-ink-2">{v}</dd>
-            </div>
-          ))}
-        </dl>
       </aside>
     </div>
   );

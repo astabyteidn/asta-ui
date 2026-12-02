@@ -17,7 +17,8 @@ const START: Row[] = [
 
 const pct = (r: Row) => ((r.price - r.open) / r.open) * 100;
 const ranks = (rs: Row[]) => new Map([...rs].sort((a, b) => pct(b) - pct(a)).map((r, i) => [r.sym, i]));
-const money = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const USD2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (n: number) => USD2.format(n);
 
 // A fixed script of moves so the demo reshuffles in an interesting order, then loops.
 const MOVES: [string, number][] = [

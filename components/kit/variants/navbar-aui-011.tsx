@@ -75,22 +75,22 @@ const CSS = `
 const at = (n: number) => ({ "--i": n }) as CSSProperties;
 
 const PATHS: Record<CenteredNavbarIcon, string> = {
-  vase: "M6.5 2.5h3M7 2.5v2C4.5 6 4 8.5 4.5 11c.4 1.7 1.8 2.5 3.5 2.5s3.1-.8 3.5-2.5c.5-2.5 0-5-2.5-6.5v-2",
-  bowl: "M2.5 7h11c-.4 3.3-2.6 5.5-5.5 5.5S2.9 10.3 2.5 7ZM6 13.5h4",
-  jug: "M5 3h5l-.5 2c1.8 1.4 2 4.5 1.2 6.5-.4 1.2-1.5 2-2.7 2s-2.3-.8-2.7-2C4.5 9.5 4.7 6.4 6.5 5L5 3ZM11 6.5c1.8 0 2.4 2.6.4 3.4",
-  plate: "M8 13.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11ZM8 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
-  cup: "M3.5 5h7v4.5a3.5 3.5 0 0 1-7 0ZM10.5 6.5h1a1.75 1.75 0 0 1 0 3.5h-1.2",
-  gift: "M2.5 6h11v2.5h-11ZM3.5 8.5h9v5h-9ZM8 6v7.5M8 6C6.5 3 4.5 3.5 5 5.2M8 6c1.5-3 3.5-2.5 3 -.8",
-  pin: "M8 14s4.5-4 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 10 8 14 8 14ZM8 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z",
-  brush: "M13 3 7.5 8.5M7.5 8.5c-1-1-3-.5-3.2 1.6-.2 1.6-.8 2.4-1.8 2.9 2.5.6 5.3-.3 5.6-2.3",
-  leaf: "M3 13c0-6 3.5-9.5 10-10 0 6.5-3.5 10-10 10ZM3 13l5-5",
-  box: "M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11ZM2.5 5 8 7.5 13.5 5M8 7.5v6",
-  undo: "M5.5 4 2.5 7l3 3M2.5 7h7a4 4 0 0 1 0 8H7",
-  mail: "M2.5 4h11v8h-11ZM2.5 4.5 8 9l5.5-4.5",
+  vase: "M9.75 3.75h4.5M10.5 3.75v3C6.75 9 6 12.75 6.75 16.5c.6 2.55 2.7 3.75 5.25 3.75s4.65-1.2 5.25-3.75c.75-3.75 0-7.5-3.75-9.75v-3",
+  bowl: "M3.75 10.5h16.5c-.6 4.95-3.9 8.25-8.25 8.25S4.35 15.45 3.75 10.5ZM9 20.25h6",
+  jug: "M7.5 4.5h7.5l-.75 3c2.7 2.1 3 6.75 1.8 9.75-.6 1.8-2.25 3-4.05 3s-3.45-1.2-4.05-3C6.75 14.25 7.05 9.6 9.75 7.5L7.5 4.5ZM16.5 9.75c2.7 0 3.6 3.9 .6 5.1",
+  plate: "M12 20.25a8.25 8.25 0 1 0 0-16.5 8.25 8.25 0 0 0 0 16.5ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z",
+  cup: "M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4ZM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5V6M12 3.5V6",
+  gift: "M5 9h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1ZM5.5 13v7h13v-7M12 9v11M12 9C10.5 5 6 5 7 7.8 7.4 8.8 9 9 12 9Zm0 0c1.5-4 6-4 5-1.2-.4 1-2 1.2-5 1.2Z",
+  pin: "M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11ZM9.75 10a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0-4.5 0",
+  brush: "M20.5 3.5l-7.75 7.75M11 9.5l3.5 3.5M11 9.5c-2 0-4 1.5-4.5 4S5 18.5 4 20c2.5 0 6-.5 8-2.5s2.5-3.5 2.5-4.5",
+  leaf: "M6 18C6 9.5 11 5 19.5 4.5 19 13 14.5 18 6 18ZM4 20l8-8",
+  box: "M12 3l8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9",
+  undo: "M9 14 4.5 9.5 9 5M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3",
+  mail: "M5.5 5.5h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM4 7l8 6 8-6",
 };
 
 const Glyph = ({ name, className = "h-3.5 w-3.5" }: { name: CenteredNavbarIcon; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={PATHS[name]} />
   </svg>
 );
@@ -102,8 +102,8 @@ const Badge = ({ icon, size = "h-7 w-7" }: { icon: CenteredNavbarIcon; size?: st
 );
 
 const Chevron = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m6 4 4 4-4 4" />
+  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9.5 6 6 6-6 6" />
   </svg>
 );
 

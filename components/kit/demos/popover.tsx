@@ -36,8 +36,8 @@ function CopyField() {
       >
         <span className={`transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${copied ? "-translate-y-3 opacity-0" : ""}`}>Copy</span>
         <span className={`absolute inset-0 flex items-center justify-center gap-1 text-brand transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${copied ? "" : "translate-y-3 opacity-0"}`} aria-hidden={!copied}>
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3.5 8.5l3 3 6-7" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>
           Copied
         </span>
@@ -64,8 +64,10 @@ export default function PopoverDemo() {
               className="w-[320px] p-4"
               trigger={
                 <button type="button" className={`${triggerBtn} bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] data-[state=open]:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`}>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M8 2.5v8M5 5.5l3-3 3 3M3.5 9.5v4h9v-4" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M8 9.5H6.5A1.5 1.5 0 0 0 5 11v8a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-8a1.5 1.5 0 0 0-1.5-1.5H16" />
+                    <path d="M12 14V3.5" />
+                    <path d="M8.5 7 12 3.5 15.5 7" />
                   </svg>
                   Share
                 </button>
