@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Shipped components must work in any React framework, so they use plain <img>, never next/image.
   {
-    files: ["components/kit/**/*.tsx", "components/lab/blocks/**/*.tsx", "components/showcase/apps/**/*.tsx"],
+    files: ["components/kit/**/*.tsx", "components/lab/blocks/**/*.tsx", "components/showcase/apps/**/*.tsx", "components/before-after/**/*.tsx"],
     rules: { "@next/next/no-img-element": "off" },
   },
   // Override default ignores of eslint-config-next.
@@ -22,6 +22,8 @@ const eslintConfig = defineConfig([
     "packages/asta-ui/src/**",
     "packages/asta-ui/css/asta.js",
     "public/cdn/asta.js",
+    // Production builds from the before/after benchmark (bench/before-after/collect.mjs).
+    "public/bench/**",
   ]),
 ]);
 

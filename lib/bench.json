@@ -1,0 +1,1574 @@
+{
+ "meta": {
+  "model": "claude-opus-5-5",
+  "claude": "2.1.334 (Claude Code)",
+  "kit": "0.9.8",
+  "date": "2026-12-02",
+  "suffix": "This is a Vite + React 19 + TypeScript + Tailwind CSS v4 project. The entry is src/App.tsx; add any files you need under src/. It must work on phones and desktops and pass `pnpm build`. Don't ask questions, make reasonable choices, and finish by running `pnpm build`.",
+  "skillLine": "Use the astabyte-ui skill.",
+  "arms": {
+   "base": "No skill",
+   "skill": "Skill 0.9.8",
+   "skill2": "New skill"
+  }
+ },
+ "briefs": [
+  {
+   "id": "landing",
+   "title": "Landing page",
+   "prompt": "Build the landing page for Ledgerly, an invoicing app for freelancers. It needs a header with navigation, a hero with a sign-up call to action, a features section, pricing with three plans, customer testimonials, an FAQ and a footer."
+  },
+  {
+   "id": "signin",
+   "title": "Sign-in",
+   "prompt": "Build the sign-in page for Ledgerly, an invoicing app. Email and password, a show/hide password toggle, \"Continue with Google\", a forgot-password link, a link to sign up, validation errors, and a loading state while signing in (fake the request)."
+  },
+  {
+   "id": "dashboard",
+   "title": "Dashboard",
+   "prompt": "Build the main dashboard for Ledgerly, an invoicing app. A sidebar, four KPI cards (revenue, outstanding, overdue, paid this month) with change versus last month, a revenue chart for the last 12 months, and a recent invoices table with search, status filter and sorting. Use realistic fake data."
+  },
+  {
+   "id": "checkout",
+   "title": "Checkout",
+   "prompt": "Build the checkout page for a small online coffee shop. A cart summary where quantities can change, a shipping address form, a card payment form, shipping options, an order total that updates, and a \"Place order\" button with loading and success states (fake the request)."
+  }
+ ],
+ "runs": [
+  {
+   "brief": "checkout",
+   "arm": "base",
+   "run": 1,
+   "agent": {
+    "cost": 0.860189,
+    "seconds": 189,
+    "turns": 10,
+    "outputTokens": 22078,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1130,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.93,
+    "bestPractices": 0.96,
+    "tbt": 15,
+    "cls": 0,
+    "lcp": 901.5383999999999,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "definition-list",
+     "dlitem"
+    ],
+    "tbtFair": 9
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 3,
+    "words": 213
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "base",
+   "run": 2,
+   "agent": {
+    "cost": 0.8288298000000001,
+    "seconds": 179,
+    "turns": 9,
+    "outputTokens": 21298,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1097,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.95,
+    "bestPractices": 0.96,
+    "tbt": 40.5,
+    "cls": 0,
+    "lcp": 901.3902,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast",
+     "landmark-one-main"
+    ],
+    "tbtFair": 3
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 181
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "base",
+   "run": 3,
+   "agent": {
+    "cost": 0.7970480000000001,
+    "seconds": 170,
+    "turns": 9,
+    "outputTokens": 20180,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1100,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 64.47045000000003,
+    "cls": 0,
+    "lcp": 902.0591,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 2
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 238
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "skill",
+   "run": 1,
+   "agent": {
+    "cost": 1.2444046,
+    "seconds": 284,
+    "turns": 24,
+    "outputTokens": 30995,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1374,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 53.5,
+    "cls": 0,
+    "lcp": 901.3391999999999,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 1440,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 609
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "skill",
+   "run": 2,
+   "agent": {
+    "cost": 1.4025386,
+    "seconds": 209,
+    "turns": 30,
+    "outputTokens": 19266,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 761,
+    "kitLines": 1044,
+    "kitFiles": [
+     "button.tsx",
+     "checkbox.tsx",
+     "field.tsx",
+     "input.tsx",
+     "number-input.tsx",
+     "radio-group.tsx",
+     "select.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 0.98,
+    "accessibility": 0.97,
+    "bestPractices": 0.96,
+    "tbt": 126.5,
+    "cls": 0,
+    "lcp": 1051.1322,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "aria-prohibited-attr"
+    ],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 209
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "skill",
+   "run": 3,
+   "agent": {
+    "cost": 1.9947568,
+    "seconds": 355,
+    "turns": 41,
+    "outputTokens": 30318,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1085,
+    "kitLines": 1086,
+    "kitFiles": [
+     "alert.tsx",
+     "button.tsx",
+     "field.tsx",
+     "input.tsx",
+     "number-input.tsx",
+     "radio-group.tsx",
+     "select.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 0.93,
+    "accessibility": 0.91,
+    "bestPractices": 0.96,
+    "tbt": 104.5,
+    "cls": 0.00004539521704521646,
+    "lcp": 2583.4836,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "aria-allowed-attr",
+     "select-name"
+    ],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 216
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "skill2",
+   "run": 1,
+   "agent": {
+    "cost": 0.8107998000000001,
+    "seconds": 127,
+    "turns": 23,
+    "outputTokens": 6626,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 127,
+    "kitLines": 938,
+    "kitFiles": [
+     "button.tsx",
+     "checkout.tsx",
+     "input.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.98,
+    "bestPractices": 0.96,
+    "tbt": 9.5,
+    "cls": 0,
+    "lcp": 1051.259,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "heading-order"
+    ],
+    "tbtFair": 14
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 172
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "skill2",
+   "run": 2,
+   "agent": {
+    "cost": 0.9910996000000002,
+    "seconds": 162,
+    "turns": 29,
+    "outputTokens": 9001,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 120,
+    "kitLines": 938,
+    "kitFiles": [
+     "button.tsx",
+     "checkout.tsx",
+     "input.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.98,
+    "bestPractices": 0.96,
+    "tbt": 7.5,
+    "cls": 0,
+    "lcp": 1051.3979,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "heading-order"
+    ],
+    "tbtFair": 34
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 182
+   }
+  },
+  {
+   "brief": "checkout",
+   "arm": "skill2",
+   "run": 3,
+   "agent": {
+    "cost": 0.8307386,
+    "seconds": 114,
+    "turns": 23,
+    "outputTokens": 7191,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 119,
+    "kitLines": 938,
+    "kitFiles": [
+     "button.tsx",
+     "checkout.tsx",
+     "input.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.98,
+    "bestPractices": 0.96,
+    "tbt": 10.5,
+    "cls": 0.0002957663985752603,
+    "lcp": 1401.2024000000001,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "heading-order"
+    ],
+    "tbtFair": 9
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 181
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "base",
+   "run": 1,
+   "agent": {
+    "cost": 1.5785007999999998,
+    "seconds": 332,
+    "turns": 35,
+    "outputTokens": 30914,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1086,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.98,
+    "bestPractices": 0.96,
+    "tbt": 13,
+    "cls": 0,
+    "lcp": 900.9341,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "heading-order"
+    ],
+    "tbtFair": 36
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 251
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "base",
+   "run": 2,
+   "agent": {
+    "cost": 1.4449998000000002,
+    "seconds": 288,
+    "turns": 28,
+    "outputTokens": 30844,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1215,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.95,
+    "bestPractices": 0.96,
+    "tbt": 7,
+    "cls": 0,
+    "lcp": 901.0609,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast",
+     "heading-order"
+    ],
+    "tbtFair": 22
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 288
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "base",
+   "run": 3,
+   "agent": {
+    "cost": 1.0003719999999998,
+    "seconds": 205,
+    "turns": 17,
+    "outputTokens": 24560,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 1188,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.94,
+    "bestPractices": 0.96,
+    "tbt": 12.5,
+    "cls": 0,
+    "lcp": 901.1269,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast",
+     "heading-order"
+    ],
+    "tbtFair": 67
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 292
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "skill",
+   "run": 1,
+   "agent": {
+    "cost": 1.7632136,
+    "seconds": 254,
+    "turns": 36,
+    "outputTokens": 20054,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 589,
+    "kitLines": 2108,
+    "kitFiles": [
+     "avatar.tsx",
+     "badge.tsx",
+     "chart-card.tsx",
+     "data-table.tsx",
+     "input.tsx",
+     "segmented-control.tsx",
+     "select.tsx",
+     "sidebar.tsx",
+     "stat-card.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 31.5,
+    "cls": 0,
+    "lcp": 1051.1283,
+    "nonComposited": 4,
+    "a11yFailing": [],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": true,
+    "scrollWidth": 417,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 212
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "skill",
+   "run": 2,
+   "agent": {
+    "cost": 1.7437702000000004,
+    "seconds": 247,
+    "turns": 35,
+    "outputTokens": 19115,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 500,
+    "kitLines": 2000,
+    "kitFiles": [
+     "avatar.tsx",
+     "badge.tsx",
+     "chart-card.tsx",
+     "data-table.tsx",
+     "input.tsx",
+     "select.tsx",
+     "sidebar.tsx",
+     "stat-card.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 30.5,
+    "cls": 0,
+    "lcp": 1051.1358,
+    "nonComposited": 4,
+    "a11yFailing": [],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": true,
+    "scrollWidth": 633,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 303
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "skill",
+   "run": 3,
+   "agent": {
+    "cost": 1.7189569999999998,
+    "seconds": 288,
+    "turns": 35,
+    "outputTokens": 19141,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 656,
+    "kitLines": 1993,
+    "kitFiles": [
+     "avatar.tsx",
+     "badge.tsx",
+     "chart-card.tsx",
+     "data-table.tsx",
+     "input.tsx",
+     "select.tsx",
+     "sidebar.tsx",
+     "stat-card.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 0.85,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 56,
+    "cls": 0.0003290457539729119,
+    "lcp": 3322.0786,
+    "nonComposited": 4,
+    "a11yFailing": [],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": true,
+    "scrollWidth": 595,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 286
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "skill2",
+   "run": 1,
+   "agent": {
+    "cost": 1.1842012000000004,
+    "seconds": 188,
+    "turns": 27,
+    "outputTokens": 14828,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 380,
+    "kitLines": 1600,
+    "kitFiles": [
+     "avatar.tsx",
+     "badge.tsx",
+     "chart-card.tsx",
+     "data-table.tsx",
+     "sidebar.tsx",
+     "stat-card.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 38,
+    "cls": 0,
+    "lcp": 1201.6131,
+    "nonComposited": 4,
+    "a11yFailing": [],
+    "tbtFair": 36
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 263
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "skill2",
+   "run": 2,
+   "agent": {
+    "cost": 1.1175022,
+    "seconds": 175,
+    "turns": 28,
+    "outputTokens": 14575,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 412,
+    "kitLines": 1600,
+    "kitFiles": [
+     "avatar.tsx",
+     "badge.tsx",
+     "chart-card.tsx",
+     "data-table.tsx",
+     "sidebar.tsx",
+     "stat-card.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 38,
+    "cls": 0,
+    "lcp": 1201.2550999999999,
+    "nonComposited": 4,
+    "a11yFailing": [],
+    "tbtFair": 34
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 263
+   }
+  },
+  {
+   "brief": "dashboard",
+   "arm": "skill2",
+   "run": 3,
+   "agent": {
+    "cost": 1.1687643999999997,
+    "seconds": 192,
+    "turns": 30,
+    "outputTokens": 14650,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 429,
+    "kitLines": 1977,
+    "kitFiles": [
+     "avatar.tsx",
+     "button.tsx",
+     "chart-card.tsx",
+     "data-table.tsx",
+     "drawer.tsx",
+     "segmented-control.tsx",
+     "sidebar.tsx",
+     "stat-card.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 39.5,
+    "cls": 0.0005831525293304065,
+    "lcp": 1501.7399,
+    "nonComposited": 4,
+    "a11yFailing": [],
+    "tbtFair": 42
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 268
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "base",
+   "run": 1,
+   "agent": {
+    "cost": 0.7258840000000001,
+    "seconds": 143,
+    "turns": 15,
+    "outputTokens": 17633,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 731,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 0,
+    "cls": 0,
+    "lcp": 900.9614999999999,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 14
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 601
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "base",
+   "run": 2,
+   "agent": {
+    "cost": 0.6133934,
+    "seconds": 119,
+    "turns": 15,
+    "outputTokens": 14238,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 740,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 0,
+    "cls": 0,
+    "lcp": 901.1732999999999,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 0
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 565
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "base",
+   "run": 3,
+   "agent": {
+    "cost": 0.6321934,
+    "seconds": 126,
+    "turns": 14,
+    "outputTokens": 14891,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 769,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 1,
+    "cls": 0,
+    "lcp": 900.9355,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 2
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 584
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "skill",
+   "run": 1,
+   "agent": {
+    "cost": 1.3951178,
+    "seconds": 192,
+    "turns": 31,
+    "outputTokens": 15228,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 534,
+    "kitLines": 1881,
+    "kitFiles": [
+     "accordion.tsx",
+     "avatar.tsx",
+     "badge.tsx",
+     "button.tsx",
+     "footer.tsx",
+     "motion-button.tsx",
+     "navbar.tsx",
+     "pricing.tsx",
+     "testimonials.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 53,
+    "cls": 0,
+    "lcp": 1051.1959,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 10,
+    "words": 919
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "skill",
+   "run": 2,
+   "agent": {
+    "cost": 1.3814604000000001,
+    "seconds": 198,
+    "turns": 31,
+    "outputTokens": 16863,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 497,
+    "kitLines": 1881,
+    "kitFiles": [
+     "accordion.tsx",
+     "avatar.tsx",
+     "badge.tsx",
+     "button.tsx",
+     "footer.tsx",
+     "motion-button.tsx",
+     "navbar.tsx",
+     "pricing.tsx",
+     "testimonials.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.97,
+    "bestPractices": 0.96,
+    "tbt": 70,
+    "cls": 0,
+    "lcp": 1051.181,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 0
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "skill",
+   "run": 3,
+   "agent": {
+    "cost": 1.5581326000000002,
+    "seconds": 234,
+    "turns": 36,
+    "outputTokens": 18253,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 567,
+    "kitLines": 1881,
+    "kitFiles": [
+     "accordion.tsx",
+     "avatar.tsx",
+     "badge.tsx",
+     "button.tsx",
+     "footer.tsx",
+     "motion-button.tsx",
+     "navbar.tsx",
+     "pricing.tsx",
+     "testimonials.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.97,
+    "bestPractices": 0.96,
+    "tbt": 54,
+    "cls": 0,
+    "lcp": 1050.8659,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 10,
+    "words": 919
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "skill2",
+   "run": 1,
+   "agent": {
+    "cost": 1.7296904000000002,
+    "seconds": 262,
+    "turns": 46,
+    "outputTokens": 21396,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 557,
+    "kitLines": 1728,
+    "kitFiles": [
+     "accordion.tsx",
+     "avatar.tsx",
+     "button.tsx",
+     "footer.tsx",
+     "invoice.tsx",
+     "navbar.tsx",
+     "pricing.tsx",
+     "testimonials.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 0.96,
+    "accessibility": 0.97,
+    "bestPractices": 0.96,
+    "tbt": 222,
+    "cls": 0.0004276087786826058,
+    "lcp": 1502.74,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 177
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 10,
+    "words": 778
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "skill2",
+   "run": 2,
+   "agent": {
+    "cost": 0.568287,
+    "seconds": 124,
+    "turns": 6,
+    "outputTokens": 12890,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 565,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.93,
+    "bestPractices": 0.96,
+    "tbt": 74,
+    "cls": 0,
+    "lcp": 1051.332,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "aria-prohibited-attr",
+     "color-contrast"
+    ],
+    "tbtFair": 0
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 559
+   }
+  },
+  {
+   "brief": "landing",
+   "arm": "skill2",
+   "run": 3,
+   "agent": {
+    "cost": 1.113562,
+    "seconds": 170,
+    "turns": 23,
+    "outputTokens": 15089,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 563,
+    "kitLines": 1728,
+    "kitFiles": [
+     "accordion.tsx",
+     "avatar.tsx",
+     "button.tsx",
+     "footer.tsx",
+     "invoice.tsx",
+     "navbar.tsx",
+     "pricing.tsx",
+     "testimonials.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 0.84,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 339.5,
+    "cls": 0.0004523952110930819,
+    "lcp": 1207.2869,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 130
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 11,
+    "words": 744
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "base",
+   "run": 1,
+   "agent": {
+    "cost": 0.5165936,
+    "seconds": 99,
+    "turns": 10,
+    "outputTokens": 10696,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 533,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.96,
+    "bestPractices": 0.96,
+    "tbt": 0,
+    "cls": 0,
+    "lcp": 901.2548999999999,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 9
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 40
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "base",
+   "run": 2,
+   "agent": {
+    "cost": 0.5396422000000001,
+    "seconds": 102,
+    "turns": 8,
+    "outputTokens": 11696,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 485,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.95,
+    "bestPractices": 0.96,
+    "tbt": 0,
+    "cls": 0,
+    "lcp": 901.127,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 0
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 38
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "base",
+   "run": 3,
+   "agent": {
+    "cost": 0.5206448,
+    "seconds": 103,
+    "turns": 10,
+    "outputTokens": 10940,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 530,
+    "kitLines": 0,
+    "kitFiles": []
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.95,
+    "bestPractices": 0.96,
+    "tbt": 0,
+    "cls": 0,
+    "lcp": 901.1958999999999,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "color-contrast"
+    ],
+    "tbtFair": 0
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 40
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "skill",
+   "run": 1,
+   "agent": {
+    "cost": 0.9991565999999998,
+    "seconds": 129,
+    "turns": 21,
+    "outputTokens": 8640,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 164,
+    "kitLines": 435,
+    "kitFiles": [
+     "button.tsx",
+     "sign-in.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 0,
+    "cls": 0,
+    "lcp": 901.2913000000001,
+    "nonComposited": 0,
+    "a11yFailing": [],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 34
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "skill",
+   "run": 2,
+   "agent": {
+    "cost": 1.0996110000000001,
+    "seconds": 154,
+    "turns": 21,
+    "outputTokens": 12909,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 666,
+    "kitLines": 568,
+    "kitFiles": [
+     "button.tsx",
+     "input.tsx",
+     "sign-in.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 0,
+    "cls": 0.0001391939696326033,
+    "lcp": 1051.1502,
+    "nonComposited": 0,
+    "a11yFailing": [],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 48
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "skill",
+   "run": 3,
+   "agent": {
+    "cost": 1.1709724,
+    "seconds": 183,
+    "turns": 26,
+    "outputTokens": 15480,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 652,
+    "kitLines": 383,
+    "kitFiles": [
+     "button.tsx",
+     "checkbox.tsx",
+     "input.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 0.99,
+    "bestPractices": 0.96,
+    "tbt": 3,
+    "cls": 0,
+    "lcp": 901.154,
+    "nonComposited": 0,
+    "a11yFailing": [
+     "autocomplete-valid"
+    ],
+    "tbtFair": null
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 45
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "skill2",
+   "run": 1,
+   "agent": {
+    "cost": 0.9167530000000003,
+    "seconds": 146,
+    "turns": 22,
+    "outputTokens": 12217,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 434,
+    "kitLines": 290,
+    "kitFiles": [
+     "button.tsx",
+     "input.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 72,
+    "cls": 0.001658128178434518,
+    "lcp": 1052.1638,
+    "nonComposited": 0,
+    "a11yFailing": [],
+    "tbtFair": 3
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 41
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "skill2",
+   "run": 2,
+   "agent": {
+    "cost": 0.7914046000000001,
+    "seconds": 127,
+    "turns": 17,
+    "outputTokens": 10287,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 389,
+    "kitLines": 290,
+    "kitFiles": [
+     "button.tsx",
+     "input.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 10,
+    "cls": 0.001521620575404931,
+    "lcp": 1402.8828,
+    "nonComposited": 0,
+    "a11yFailing": [],
+    "tbtFair": 6
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 1,
+    "words": 39
+   }
+  },
+  {
+   "brief": "signin",
+   "arm": "skill2",
+   "run": 3,
+   "agent": {
+    "cost": 0.8558445999999998,
+    "seconds": 124,
+    "turns": 21,
+    "outputTokens": 10636,
+    "error": false
+   },
+   "build": true,
+   "code": {
+    "ownLines": 391,
+    "kitLines": 290,
+    "kitFiles": [
+     "button.tsx",
+     "input.tsx"
+    ]
+   },
+   "lighthouse": {
+    "runs": 3,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 0.96,
+    "tbt": 23.5,
+    "cls": 0.000798958843544031,
+    "lcp": 1399.92605,
+    "nonComposited": 0,
+    "a11yFailing": [],
+    "tbtFair": 8
+   },
+   "page": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "slopWords": [],
+    "emoji": 0,
+    "words": 33
+   }
+  }
+ ]
+}

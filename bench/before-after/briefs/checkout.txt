@@ -1,0 +1,1 @@
+Build the checkout page for a small online coffee shop. A cart summary where quantities can change, a shipping address form, a card payment form, shipping options, an order total that updates, and a "Place order" button with loading and success states (fake the request).
