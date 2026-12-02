@@ -28,7 +28,8 @@ const INCOMING: Tx[] = [
 const SPARK = [80, 140, 60, 210, 120, 180, 90, 160, 230, 110];
 const ROWS = 3;
 
-const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const USD2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (n: number) => `$${USD2.format(n)}`;
 const initials = (n: string) =>
   n
     .replace(/[^A-Za-z ]/g, "")

@@ -4,7 +4,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type ComponentProps, type ReactNode } from "react";
 import { Button } from "@/components/kit/base/button";
 import { Input } from "@/components/kit/input";
-import { Select } from "@/components/kit/base/select";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
@@ -438,10 +437,30 @@ export function Checkout({
                   {input("postal", { autoComplete: "postal-code", autoCapitalize: "characters" })}
                 </Labeled>
               </div>
-              <div>
-                <p className="mb-1.5 text-[12.5px] text-ink-2">Country</p>
-                <Select label="Country" name="country" options={countries} value={d.country} onChange={(v) => set("country", v)} disabled={locked} />
-              </div>
+              {/* A native select: browsers autofill it from autocomplete="country", phones open their own picker,
+                  and it saves the ~25 KB of popup code a custom select would bring into every checkout. */}
+              <Labeled id={id("country")} label="Country">
+                <div className={cx("relative", locked && "pointer-events-none opacity-50")}>
+                  <select
+                    id={id("country")}
+                    name="country"
+                    autoComplete="country"
+                    value={d.country}
+                    onChange={(e) => set("country", e.target.value)}
+                    disabled={locked}
+                    className="h-10 w-full appearance-none rounded-lg bg-paper pl-3 pr-9 text-[16px] text-ink outline-none transition-shadow duration-200 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] focus-visible:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[14px]"
+                  >
+                    {countries.map((c) => (
+                      <option key={c.value} value={c.value}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                  <svg viewBox="0 0 16 16" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </div>
+              </Labeled>
               <div role="radiogroup" aria-label="Shipping speed" className="mt-1 grid gap-2 sm:grid-cols-2">
                 {shippingOptions.map((s) => {
                   const on = s.id === d.shipping;
