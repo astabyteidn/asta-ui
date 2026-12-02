@@ -421,7 +421,8 @@ if (!main) {
   console.log(HELP);
   process.exit(cmd && !["-h", "--help", "help"].includes(cmd) ? 1 : 0);
 }
-main()
+// Some commands answer synchronously (--version), so wrap the result before chaining.
+Promise.resolve(main())
   .then((code) => process.exit(code))
   .catch((e) => {
     console.error(red(e.message));
