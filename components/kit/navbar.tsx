@@ -214,6 +214,8 @@ const flat = (m: NavMenu): NavTile[] => [
  * sections while the new content slides in from the side you moved toward. A menu with `list` is a
  * plain dropdown: the same panel glides over to sit right under its trigger. Hovering a tile dims the
  * rest. Below 560px of container width it collapses to a burger and a sheet of accordion sections.
+ * One highlight glides between links on hover, `#anchor` links mark the section on screen, and once the page
+ * scrolls the bar becomes a floating island.
  * Wrap it in an element with `@container` (the demo does) or it falls back to the viewport width.
  */
 export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, className }: NavbarProps) {
@@ -228,6 +230,10 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [section, setSection] = useState<number | null>(null);
+  // One highlight that glides between links. Measured on pointer enter, never per frame.
+  const [pill, setPill] = useState({ x: 0, w: 0, on: false, glide: false });
+  // The `#anchor` link whose section is on screen.
+  const [current, setCurrent] = useState<string | null>(null);
   const root = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
@@ -300,6 +306,33 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
     return () => target.removeEventListener("scroll", read);
   }, [scrollRoot]);
 
+  // Section links (`#pricing`) light up while their section crosses the middle of the screen.
+  const anchors = items.map((it) => it.href).filter((h): h is string => !!h && h.startsWith("#") && h.length > 1).join(" ");
+  useEffect(() => {
+    const els = anchors
+      .split(" ")
+      .filter(Boolean)
+      .map((h) => document.getElementById(decodeURIComponent(h.slice(1))))
+      .filter((el): el is HTMLElement => !!el);
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setCurrent(`#${e.target.id}`);
+        if (entries.every((e) => !e.isIntersecting) && entries.length === els.length) setCurrent(null);
+      },
+      { root: scrollRoot?.current ?? null, rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [anchors, scrollRoot]);
+
+  const glideTo = (el: HTMLElement, e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    const x = el.offsetLeft;
+    const w = el.offsetWidth;
+    setPill((p) => ({ x, w, on: true, glide: p.on }));
+  };
+
   // Outside click and Escape close everything.
   useEffect(() => {
     const down = (e: PointerEvent) => {
@@ -331,14 +364,14 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
   // Mega menus centre under the bar, plain dropdowns line up with their trigger. Clamped to the bar.
   const panelX = menu?.list ? Math.max(12, Math.min(anchor.left - 6, anchor.bar - size.w - 12)) : (anchor.bar - size.w) / 2;
   const trigger =
-    "flex h-8 items-center gap-1 rounded-md px-2.5 text-[13.5px] font-medium text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2 aria-expanded:text-ink";
+    "relative flex h-8 items-center gap-1 rounded-md px-2.5 text-[13.5px] font-medium text-ink-2 outline-none transition-colors duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:text-ink";
 
   return (
     <header
       ref={root}
       className={cx(
-        "sticky top-0 z-30 w-full bg-paper/85 backdrop-blur-md transition-shadow duration-300",
-        scrolled || sheet ? "shadow-[0_1px_0_color-mix(in_srgb,var(--color-ink)_10%,transparent)]" : "",
+        "sticky top-0 z-30 w-full transition-colors duration-300",
+        sheet && "bg-paper",
         className,
       )}
     >
@@ -347,14 +380,45 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
         @keyframes kit-nav-pop { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .kit-nav-motion, .kit-nav-motion * { animation: none !important; transition-duration: 0s !important; } }
       `}</style>
-      <div data-kit-nav-bar className="kit-nav-motion relative flex h-14 items-center gap-3 px-4">
+      <div data-kit-nav-bar className="kit-nav-motion relative isolate flex h-14 items-center gap-3 px-4">
+        {/* The bar's surface. Flat at the top of the page, then it fades in as a floating island: inset, rounded,
+            a hairline ring and a soft shadow. Only opacity and transform move. */}
+        <span
+          aria-hidden
+          className={cx(
+            "pointer-events-none absolute inset-x-1.5 inset-y-1.5 -z-10 rounded-[14px] bg-paper/90 backdrop-blur-md transition-[opacity,transform] duration-500",
+            "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.28)]",
+            EASE,
+            scrolled && !sheet ? "opacity-100" : "scale-[.985] opacity-0",
+          )}
+        />
         <a href={brandHref} className="flex flex-1 items-center gap-2 text-[15px] font-semibold tracking-[-0.02em] text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded-md">
           {brand}
         </a>
 
         {/* Desktop nav */}
-        <nav aria-label="Main" className="hidden @min-[560px]:block" onPointerLeave={leave} onPointerEnter={stay}>
-          <ul className="flex items-center gap-0.5">
+        <nav
+          aria-label="Main"
+          className="hidden @min-[560px]:block"
+          onPointerLeave={() => {
+            leave();
+            setPill((p) => ({ ...p, on: false }));
+          }}
+          onPointerEnter={stay}
+        >
+          <ul className="relative flex items-center gap-0.5">
+            <li aria-hidden className="pointer-events-none absolute left-0 top-0">
+              <span
+                className={cx(
+                  "block h-8 rounded-md bg-paper-2",
+                  // perf-ok: width follows the hovered link. An absolute 32px box, so nothing else lays out.
+                  pill.glide ? "transition-[transform,width,opacity] duration-300" : "transition-opacity duration-200",
+                  EASE,
+                  pill.on || open !== null ? "opacity-100" : "opacity-0",
+                )}
+                style={{ width: pill.w, transform: `translateX(${pill.x}px)` }}
+              />
+            </li>
             {items.map((it, i) => (
               <li key={it.label}>
                 {it.menu ? (
@@ -365,7 +429,10 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
                     type="button"
                     aria-expanded={open === i}
                     aria-controls={panelId}
-                    onPointerEnter={(e) => e.pointerType === "mouse" && enter(i)}
+                    onPointerEnter={(e) => {
+                      glideTo(e.currentTarget, e);
+                      if (e.pointerType === "mouse") enter(i);
+                    }}
                     onClick={() => {
                       if (open !== i) return show(i);
                       if (performance.now() - hoverAt.current > 400) show(null);
@@ -381,7 +448,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
                         e.preventDefault();
                         const step = e.key === "ArrowRight" ? 1 : -1;
                         const next = (i + step + items.length) % items.length;
-                        root.current?.querySelectorAll<HTMLElement>("nav[aria-label=Main] li > *")[next]?.focus();
+                        root.current?.querySelectorAll<HTMLElement>("nav[aria-label=Main] li:not([aria-hidden]) > *")[next]?.focus();
                         if (open !== null && items[next].menu) show(next);
                       }
                     }}
@@ -391,7 +458,20 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
                     <Chevron className={cx("text-mute transition-transform duration-300", EASE, open === i ? "-rotate-90" : "rotate-90")} />
                   </button>
                 ) : (
-                  <a href={it.href} className={trigger} onPointerEnter={() => openRef.current !== null && show(null)}>
+                  <a
+                    href={it.href}
+                    aria-current={current !== null && it.href === current ? "location" : undefined}
+                    className={cx(
+                      trigger,
+                      "aria-[current=location]:text-ink",
+                      // A small brand dot under the section on screen, with aria-current and a darker label.
+                      "after:absolute after:bottom-0 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:opacity-0 after:transition-opacity after:duration-300 aria-[current=location]:after:opacity-100",
+                    )}
+                    onPointerEnter={(e) => {
+                      glideTo(e.currentTarget, e);
+                      if (openRef.current !== null) show(null);
+                    }}
+                  >
                     {it.label}
                   </a>
                 )}
