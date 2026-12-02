@@ -9,7 +9,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
-const DIRS = ["components/kit", "components/lab", "components/ui-site", "components/icons", "components/logos", "components/blog"];
+const DIRS = ["components/kit", "components/lab", "components/ui-site", "components/icons", "components/logos", "components/blog", "components/showcase"];
 const strict = process.argv.includes("--strict");
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 

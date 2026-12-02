@@ -315,5 +315,10 @@ Standalone takes on a kit component, each with a global id (`aui-001`, `aui-002`
 | `aui-061` | [Slider · Value bubble](https://ui.astabyte.com/slider#aui-061) | A value bubble that tilts as you drag. | — |
 | `aui-062` | [Slider · Stepped](https://ui.astabyte.com/slider#aui-062) | Snaps to steps and rolls the price. | — |
 | `aui-063` | [Slider · Volume](https://ui.astabyte.com/slider#aui-063) | A volume slider in a mini player. | — |
+| `aui-064` | [Button · Raised](https://ui.astabyte.com/button#aui-064) | Five tones with a lit top edge. Sinks on press. | — |
+| `aui-065` | [Button · Split](https://ui.astabyte.com/button#aui-065) | Main action plus a menu behind a chevron. | — |
+| `aui-066` | [Button · Group](https://ui.astabyte.com/button#aui-066) | Joined buttons for action bars, pagers and views. | — |
+| `aui-067` | [Button · Status](https://ui.astabyte.com/button#aui-067) | Spinner, then a tick or Retry. Width never jumps. | — |
+| `aui-068` | [Button · Icon toolbar](https://ui.astabyte.com/button#aui-068) | Icon buttons with tooltips and arrow-key focus. | — |
 
 Install a variant by its slug, e.g. `pnpm dlx asta-ui@latest add textarea-aui-003`.
