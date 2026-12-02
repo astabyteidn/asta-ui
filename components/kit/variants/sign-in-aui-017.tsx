@@ -258,17 +258,18 @@ export function SocialSignIn({
                         </>
                       )}
                       <svg
-                        viewBox="0 0 16 16"
+                        viewBox="0 0 24 24"
                         className="h-3.5 w-3.5 -translate-x-1 text-mute opacity-0 transition-[transform,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
                         style={{ transitionTimingFunction: EASE }}
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="1.7"
+                        strokeWidth="2.55"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         aria-hidden
                       >
-                        <path d="M3 8h10M9 4l4 4-4 4" />
+                        <path d="M4 12h15" />
+                        <path d="m13 6 6 6-6 6" />
                       </svg>
                       {isBusy && (
                         <span
@@ -301,8 +302,8 @@ export function SocialSignIn({
               style={rise(5)}
             >
               Continue with email
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m4 6 4 4 4-4" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m6 9.5 6 6 6-6" />
               </svg>
             </button>
           ) : (
@@ -345,9 +346,10 @@ export function SocialSignIn({
               </div>
               {hasError && (
                 <p id={`${id}-err`} role="alert" className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-ink" style={{ animation: `aui017-in .3s ${EASE} both` }}>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                    <circle cx="8" cy="8" r="6.25" />
-                    <path d="M8 4.8v3.6M8 11h.01" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 7.5v5" />
+                    <path d="M12 16h.01" />
                   </svg>
                   {shown}
                 </p>
@@ -370,9 +372,10 @@ export function SocialSignIn({
 
           {formError && !emailOpen && (
             <p role="alert" className="mt-4 flex items-center gap-1.5 text-[12.5px] text-ink" style={{ animation: `aui017-in .3s ${EASE} both` }}>
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                <circle cx="8" cy="8" r="6.25" />
-                <path d="M8 4.8v3.6M8 11h.01" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5v5" />
+                <path d="M12 16h.01" />
               </svg>
               {formError}
             </p>

@@ -15,8 +15,8 @@ const RUNNERS = [
 type Runner = (typeof RUNNERS)[number]["id"];
 
 /**
- * The install command, with a package-manager switch and copy. First our CLI (`asta-ui add <slug>`, plus `--base` when
- * Base UI is picked), then the same install with the plain shadcn CLI. The primitive parts are CSS-switched spans, so
+ * The install command, with a package-manager switch and copy. First our CLI (`asta-ui add <slug>`, plus `--radix` when
+ * Radix is picked), then the same install with the plain shadcn CLI. The primitive parts are CSS-switched spans, so
  * the right command shows on first paint. `init` shows the one-time setup instead; `hasBase={false}` drops the flag
  * for items without primitives.
  */
@@ -29,7 +29,7 @@ export default function InstallCommand({ slugs = [], init = false, hasBase = tru
   const verb = init ? "init" : `add ${slugs.join(" ")}`;
   const url = (p: string, s: string) => `${SITE}/r/${hasBase && p === "base" ? "base/" : ""}${s}.json`;
   const text = {
-    cli: (p: string) => `${x} asta-ui@latest ${verb}${flag && p === "base" ? " --base" : ""}`,
+    cli: (p: string) => `${x} asta-ui@latest ${verb}${flag && p === "radix" ? " --radix" : ""}`,
     shadcn: (p: string) => (init ? `${x} shadcn@latest init` : `${x} shadcn@latest add ${slugs.map((s) => url(p, s)).join(" ")}`),
   };
 
@@ -76,7 +76,7 @@ export default function InstallCommand({ slugs = [], init = false, hasBase = tru
         <code key={runner} className="ui-swap inline-block">
           <span className="select-none text-mute">$ </span>
           {x} asta-ui@latest {verb}
-          {flag && <span className="pv-inline pv-base text-accent"> --base</span>}
+          {flag && <span className="pv-inline pv-radix text-accent"> --radix</span>}
         </code>
       </pre>
       <div className="flex items-center gap-2 px-4 pb-4">

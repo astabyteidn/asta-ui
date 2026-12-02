@@ -101,35 +101,37 @@ const initials = (name: string) =>
     .toUpperCase();
 
 const Chevrons = () => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m5 6 3-3 3 3M5 10l3 3 3-3" />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m8 9 4-4 4 4" />
+    <path d="m8 15 4 4 4-4" />
   </svg>
 );
 const Check = () => (
-  <svg viewBox="0 0 16 16" className="ml-auto h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m3.5 8.5 3 3 6-7" />
+  <svg viewBox="0 0 24 24" className="ml-auto h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
   </svg>
 );
 const SearchIcon = () => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-    <circle cx="7" cy="7" r="4.5" />
-    <path d="m10.5 10.5 3 3" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="10.5" cy="10.5" r="6" />
+    <path d="m15 15 5 5" />
   </svg>
 );
 const Bell = () => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M4 11.5V7a4 4 0 0 1 8 0v4.5l1 1.5H3l1-1.5ZM6.5 14a1.6 1.6 0 0 0 3 0" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M6.5 10a5.5 5.5 0 0 1 11 0v3.5l1.5 3h-14l1.5-3Z" />
+    <path d="M10 19.5a2 2 0 0 0 4 0" />
   </svg>
 );
 const GroupIcon = ({ group }: { group: string }) => (
   <span className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-paper text-ink-2", RING)}>
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       {group === "People" ? (
-        <path d="M8 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 13.5c.6-2.4 2.6-3.8 5-3.8s4.4 1.4 5 3.8" />
+        <path d="M8.25 8.5a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0-7.5 0M5 20a7 7 0 0 1 14 0" />
       ) : group === "Actions" ? (
-        <path d="M8 3v10M3 8h10" />
+        <path d="M12 5v14M5 12h14" />
       ) : (
-        <path d="M2.5 4.5h4l1.5 1.5h5.5v6.5h-11Z" />
+        <path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z" />
       )}
     </svg>
   </span>

@@ -13,7 +13,7 @@ const CSS = `
 const rise = (i: number): CSSProperties => ({ animation: `aui052-rise .6s ${EASE} ${80 + i * 50}ms both` });
 
 const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -29,10 +29,10 @@ export interface CheckboxCardItem {
 }
 
 const ITEMS: CheckboxCardItem[] = [
-  { value: "notes", title: "AI notes", description: "Summaries after every call", price: 8, icon: <Icon d="M8 2.5l1.4 3.1 3.1 1.4-3.1 1.4L8 11.5 6.6 8.4 3.5 7l3.1-1.4L8 2.5zM12.5 11l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4z" /> },
-  { value: "guests", title: "Guest seats", description: "Invite clients for free", price: 5, icon: <Icon d="M6 7.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM1.5 13.5c.6-2.3 2.3-3.5 4.5-3.5s3.9 1.2 4.5 3.5M11 4h3.5M12.75 2.25v3.5" /> },
-  { value: "audit", title: "Audit log", description: "Every change, kept a year", price: 12, icon: <Icon d="M4 2.5h6l2.5 2.5v8.5H4zM6.5 7.5h4M6.5 10h4M10 2.5V5h2.5" /> },
-  { value: "support", title: "Priority support", description: "Answers within the hour", price: 9, icon: <Icon d="M2.5 9V8a5.5 5.5 0 0111 0v1M2.5 9h2v3.5h-2zM11.5 9h2v3.5h-2zM13.5 12.5c0 1-1 1.5-2.5 1.5H9" /> },
+  { value: "notes", title: "AI notes", description: "Summaries after every call", price: 8, icon: <Icon d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7ZM19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" /> },
+  { value: "guests", title: "Guest seats", description: "Invite clients for free", price: 5, icon: <Icon d="M6.5 8.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M3.5 20a6.5 6.5 0 0 1 13 0M19 9v5M16.5 11.5h5" /> },
+  { value: "audit", title: "Audit log", description: "Every change, kept a year", price: 12, icon: <Icon d="M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M9 13h6M9 16.5h4" /> },
+  { value: "support", title: "Priority support", description: "Answers within the hour", price: 9, icon: <Icon d="M4 17v-4a8 8 0 0 1 16 0v4M5 14h1a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5ZM18 14h1a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5Z" /> },
 ];
 
 /** Digits that roll to the new value, right to left. Screen readers get the plain text. */
@@ -205,9 +205,9 @@ function Check({ on }: { on: boolean }) {
         className="absolute inset-0 rounded-full bg-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_6px_-1px_color-mix(in_srgb,var(--color-brand)_60%,transparent)] transition-[transform,opacity] duration-500"
         style={{ transform: on ? "scale(1)" : "scale(0.4)", opacity: on ? 1 : 0, transitionTimingFunction: SPRING }}
       />
-      <svg viewBox="0 0 16 16" className="relative h-3 w-3 text-on-brand" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="relative h-3 w-3 text-on-brand" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
         <path
-          d="M3.5 8.5l3 3 6-7"
+          d="m5 12.5 4.5 4.5L19 7.5"
           pathLength={1}
           strokeDasharray="1"
           className="transition-[stroke-dashoffset]"

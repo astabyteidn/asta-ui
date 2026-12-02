@@ -236,8 +236,9 @@ export function SinglePlan({
             style={rise(4)}
           >
             {cta.label}
-            <svg viewBox="0 0 16 16" className={cx("h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M3 8h10M9 4l4 4-4 4" />
+            <svg viewBox="0 0 24 24" className={cx("h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 12h15" />
+              <path d="m13 6 6 6-6 6" />
             </svg>
           </a>
           {note && (
@@ -249,8 +250,8 @@ export function SinglePlan({
           <ul className="mt-6 grid gap-2.5">
             {included.map((f, i) => (
               <li key={f} className="aui-splan-rise flex items-start gap-2.5 text-[13.5px] leading-snug text-ink-2" style={rise(6 + i)}>
-                <svg viewBox="0 0 16 16" className="mt-[2px] h-3.5 w-3.5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m3.5 8.5 3 3 6-7" />
+                <svg viewBox="0 0 24 24" className="mt-[2px] h-3.5 w-3.5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
                 {f}
               </li>

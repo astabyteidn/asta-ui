@@ -271,12 +271,18 @@
  *   <div id="nav-sheet" data-asta-nav-sheet hidden class="asta-navbar-sheet">…</div></header>
  * asta.js sets data-open (a mega panel is open), data-scrolled and data-sheet (phone menu) on the header. */
 .asta-navbar {
-  @apply @container sticky top-0 z-30 w-full bg-paper/85 backdrop-blur-md;
-  @apply after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] after:opacity-0 after:transition-opacity after:duration-300 after:content-[''];
-  @apply data-[scrolled]:after:opacity-100 data-[sheet]:after:opacity-100;
+  @apply @container sticky top-0 z-30 w-full transition-colors duration-300 data-[sheet]:bg-paper;
 }
+/* The bar's surface: flat at the top of the page, a floating island (inset, rounded, hairline ring, soft shadow)
+ * once it scrolls. Only opacity and scale move. */
 .asta-navbar-bar {
-  @apply relative flex h-14 items-center gap-3 px-4;
+  @apply relative isolate flex h-14 items-center gap-3 px-4;
+  @apply before:pointer-events-none before:absolute before:inset-x-1.5 before:inset-y-1.5 before:-z-10 before:scale-[.985] before:rounded-[14px] before:bg-paper/90 before:opacity-0 before:backdrop-blur-md before:content-[''];
+  @apply before:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.28)];
+  @apply before:transition-[opacity,scale] before:duration-500 before:ease-[cubic-bezier(.16,1,.3,1)];
+  .asta-navbar[data-scrolled]:not([data-sheet]) & {
+    @apply before:scale-100 before:opacity-100;
+  }
 }
 .asta-navbar-brand {
   @apply flex flex-1 items-center gap-2 rounded-md text-[15px] font-semibold tracking-[-0.02em] text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand/50;
@@ -288,7 +294,7 @@
   }
 }
 .asta-navbar-trigger {
-  @apply flex h-8 items-center gap-1 rounded-md px-2.5 text-[13.5px] font-medium text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2 aria-expanded:text-ink;
+  @apply relative flex h-8 items-center gap-1 rounded-md px-2.5 text-[13.5px] font-medium text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2 aria-expanded:text-ink;
   &:is(button) {
     @apply pr-2;
   }
@@ -297,6 +303,11 @@
   }
   &[aria-expanded="true"] > svg {
     @apply -rotate-90;
+  }
+  /* The section on screen (asta.js sets aria-current on #anchor links): a darker label and a small brand dot. */
+  @apply after:absolute after:bottom-0 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:opacity-0 after:transition-opacity after:duration-300 after:content-[''];
+  &[aria-current="location"] {
+    @apply text-ink after:opacity-100;
   }
 }
 .asta-navbar-actions {

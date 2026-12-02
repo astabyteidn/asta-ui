@@ -15,9 +15,9 @@ const subscribe = (fn: () => void) => {
   };
 };
 
-/** The primitive picked on this device. Radix on the server and during hydration, then the real choice. */
+/** The primitive picked on this device. Base UI (the default) on the server and during hydration, then the real choice. */
 export function usePrimitive(): Primitive {
-  return useSyncExternalStore(subscribe, read, () => "radix");
+  return useSyncExternalStore(subscribe, read, () => "base");
 }
 
 export function setPrimitive(p: Primitive) {
@@ -29,7 +29,7 @@ export function setPrimitive(p: Primitive) {
   } catch {}
   try {
     const u = new URL(location.href);
-    if (p === "base") u.searchParams.set("primitive", "base");
+    if (p === "radix") u.searchParams.set("primitive", "radix");
     else u.searchParams.delete("primitive");
     history.replaceState(history.state, "", u);
   } catch {}
@@ -37,11 +37,11 @@ export function setPrimitive(p: Primitive) {
 }
 
 const OPTIONS: { id: Primitive; label: string }[] = [
-  { id: "radix", label: "Radix" },
   { id: "base", label: "Base UI" },
+  { id: "radix", label: "Radix" },
 ];
 
-/** "Primitive: Radix | Base UI". A segmented switch with a sliding slab; the choice is global and remembered. */
+/** "Primitive: Base UI | Radix". A segmented switch with a sliding slab; the choice is global and remembered. */
 export function PrimitiveSwitch({ className = "" }: { className?: string }) {
   const p = usePrimitive();
   const id = useId();

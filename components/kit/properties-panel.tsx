@@ -58,8 +58,8 @@ export function PropSection({ title, action, defaultOpen = true, children }: Pro
     <section className="px-3.5 pt-2.5">
       <div className="flex h-7 items-center justify-between">
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="group/sec flex cursor-pointer items-center gap-1 rounded-[4px] text-[11.5px] font-medium text-ink outline-none focus-visible:shadow-[0_0_0_2px_var(--color-brand)]">
-          <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden>
-            <path d="m9 6 6 6-6 6" />
+          <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m9.5 6 6 6-6 6" />
           </svg>
           {title}
         </button>

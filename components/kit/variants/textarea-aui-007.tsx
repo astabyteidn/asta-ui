@@ -101,9 +101,9 @@ export function ValidatedTextarea({ label, rules, value: valueProp, defaultValue
 
 function Check({ on }: { on: boolean }) {
   return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <circle cx="8" cy="8" r="6.2" className={cx("transition-opacity duration-300", on ? "opacity-0" : "opacity-100")} />
-      <path d="m5 8.2 2 2 4-4.2" strokeDasharray="10" strokeDashoffset={on ? 0 : 10} className="transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(.16,1,.3,1)]" />
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="12" r="8.5" className={cx("transition-opacity duration-300", on ? "opacity-0" : "opacity-100")} />
+      <path d="m8.5 12 2.5 2.5 4.5-5" strokeDasharray="11" strokeDashoffset={on ? 0 : 11} className="transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(.16,1,.3,1)]" />
     </svg>
   );
 }

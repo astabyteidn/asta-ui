@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "../lab-hooks";
 
+const USD2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const N = 64;
 const UP = "var(--color-brand)";
 const DOWN = "var(--color-mute)";
@@ -256,7 +257,7 @@ export default function PriceChart() {
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mute">ASTA / USD</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <span className="text-[clamp(1.9rem,5.5vw,3rem)] font-medium leading-none tracking-[-0.04em] text-ink">
-            <Roll text={price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} />
+            <Roll text={USD2.format(price)} />
           </span>
           <span
             className="rounded-md px-2 py-1 font-mono text-[12px] leading-none tabular-nums transition-[color,background-color] duration-700"

@@ -186,32 +186,33 @@ export function InlineEdit({ value, defaultValue = "", onSave, onCancel, placeho
         >
           <span className="truncate">{current || placeholder}</span>
           <svg
-            viewBox="0 0 16 16"
+            viewBox="0 0 24 24"
             className="h-[0.85em] w-[0.85em] shrink-0 text-mute opacity-0 transition-[opacity,translate] duration-200 ease-[cubic-bezier(.16,1,.3,1)] -translate-x-0.5 group-hover/ie:translate-x-0 group-hover/ie:opacity-100 group-focus-visible/ie:translate-x-0 group-focus-visible/ie:opacity-100 motion-reduce:transition-none"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden
           >
-            <path d="M10.5 2.5l3 3L6 13H3v-3l7.5-7.5z" />
+            <path d="M4.5 19.5 5 16 15.5 5.5a2.1 2.1 0 0 1 3 3L8 19Z" />
+            <path d="m13.5 7.5 3 3" />
           </svg>
         </button>
       )}
       {saved > 0 && !editing && (
         <svg
           key={saved}
-          viewBox="0 0 16 16"
+          viewBox="0 0 24 24"
           className="h-[0.9em] w-[0.9em] shrink-0 text-brand animate-[asta-inline-edit-tick_1.7s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
         >
-          <path d="m3.5 8.5 3 3 6-7" />
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
       )}
       <span role="status" className="sr-only">

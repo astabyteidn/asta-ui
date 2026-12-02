@@ -60,8 +60,9 @@ const LINKS: FloatingNavbarLink[] = [
 ];
 
 const Arrow = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
+  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M4 12h15" />
+    <path d="m13 6 6 6-6 6" />
   </svg>
 );
 
