@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -58,7 +58,7 @@ export function StatCard({ label, value, format, locale = "en-US", prefix = "", 
   const shown = useRef(0);
   const started = useRef(false);
   const fmtKey = JSON.stringify(format ?? {});
-  const fmt = new Intl.NumberFormat(locale, format);
+  const fmt = useMemo(() => new Intl.NumberFormat(locale, JSON.parse(fmtKey) as Intl.NumberFormatOptions), [locale, fmtKey]);
   const text = `${prefix}${fmt.format(value)}${suffix}`;
 
   // Count up. Writes straight to the text node, so a frame never re-renders React.

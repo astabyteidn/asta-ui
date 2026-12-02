@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/kit/button";
 import { Meter } from "@/components/kit/meter";
 
@@ -94,7 +94,12 @@ export function Billing({ plans, currentPlan, renewsOn, daysLeft = 0, periodDays
   const [pick, setPick] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState<string | null>(null);
-  const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  // Two formatters, built once: whole amounts and amounts with cents.
+  const money = useMemo(() => {
+    const whole = new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: 0 });
+    const cents = new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: 2 });
+    return (n: number) => (n % 1 ? cents : whole).format(n);
+  }, [locale, currency]);
 
   const cur = plans.find((p) => p.id === current) ?? plans[0];
   const next = pick ? plans.find((p) => p.id === pick) : undefined;

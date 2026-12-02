@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "../lab-hooks";
 
+const USD2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const UP = "var(--color-brand)";
 const DOWN = "var(--color-ink)";
 const EASE = "cubic-bezier(.16,1,.3,1)";
@@ -158,7 +159,7 @@ export default function TradeTicket() {
             {amount.toFixed(3)}
             <span className="ml-2 text-[0.42em] font-normal tracking-normal text-mute">ASTA</span>
           </div>
-          <p className="mt-2 font-mono text-[12px] tabular-nums text-mute">≈ ${usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+          <p className="mt-2 font-mono text-[12px] tabular-nums text-mute">≈ ${USD2.format(usd)}</p>
         </div>
 
         {/* Slider */}

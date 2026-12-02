@@ -52,7 +52,7 @@ export function RadioGroup({ options, value, defaultValue, onChange, variant = "
       const el = refs.current[index];
       if (el) setGlide({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
     };
-    measure();
+    // ResizeObserver reports once right after layout, so there is no layout read while the page mounts.
     const ro = new ResizeObserver(measure);
     if (box.current) ro.observe(box.current);
     return () => ro.disconnect();

@@ -196,7 +196,7 @@ export function Breadcrumb({ items, separator, collapse = "auto", renderLink, cl
       }
       setFit(n);
     };
-    calc();
+    // ResizeObserver reports once right after layout, so there is no layout read while the page mounts.
     const ro = new ResizeObserver(calc);
     ro.observe(wrap.current!);
     return () => ro.disconnect();

@@ -281,7 +281,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
     const el = content.current;
     if (shown === null || !el) return;
     const measure = () => setSize({ w: el.offsetWidth, h: el.offsetHeight });
-    measure();
+    // ResizeObserver reports once right after layout, so there is no layout read while the page mounts.
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     if (focusPanel.current) {
