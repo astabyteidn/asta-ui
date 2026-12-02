@@ -50,10 +50,10 @@ const KEYFRAMES = `@keyframes asta-tw-grow { from { transform: translateX(var(--
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const KINDS: Record<SpanKind, { label: string; fill: string; path: string }> = {
-  agent: { label: "Agent", fill: "bg-[color-mix(in_srgb,var(--color-ink)_22%,var(--color-paper))]", path: "M8 2.5v3M8 10.5v3M3.5 8h-1M13.5 8h-1M5 5l-.8-.8M11.8 11.8 11 11M11 5l.8-.8M4.2 11.8 5 11M8 5.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" },
-  llm: { label: "LLM call", fill: "bg-brand", path: "M8 2c.4 2.9 1.6 4.1 4.5 4.5-2.9.4-4.1 1.6-4.5 4.5-.4-2.9-1.6-4.1-4.5-4.5C6.4 6.1 7.6 4.9 8 2Z" },
-  tool: { label: "Tool call", fill: "bg-ink", path: "M10.2 2.8a3 3 0 0 0-3.6 3.9L2.8 10.5a1.3 1.3 0 0 0 1.8 1.8l3.8-3.8a3 3 0 0 0 3.9-3.6l-1.8 1.8-1.6-.4-.4-1.6Z" },
-  retrieval: { label: "Retrieval", fill: "bg-[color-mix(in_srgb,var(--color-brand)_42%,var(--color-paper))]", path: "M3 4.5c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2ZM3 4.5v7c0 1.1 2.2 2 5 2s5-.9 5-2v-7M3 8c0 1.1 2.2 2 5 2s5-.9 5-2" },
+  agent: { label: "Agent", fill: "bg-[color-mix(in_srgb,var(--color-ink)_22%,var(--color-paper))]", path: "M7.5 8h9a3 3 0 0 1 3 3v5.5a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-5.5a3 3 0 0 1 3-3ZM12 8V5.5M10.75 4.25a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0-2.5 0M9.5 12.5V14M14.5 12.5V14M2.5 12.5v3M21.5 12.5v3" },
+  llm: { label: "LLM call", fill: "bg-brand", path: "M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7ZM19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" },
+  tool: { label: "Tool call", fill: "bg-ink", path: "M13 9l-8.5 8.5a1.4 1.4 0 0 0 2 2L15 11M10.5 6.5 14 3l6.5 6.5L17 13Z" },
+  retrieval: { label: "Retrieval", fill: "bg-[color-mix(in_srgb,var(--color-brand)_42%,var(--color-paper))]", path: "M5 6a7 2.5 0 1 0 14 0a7 2.5 0 1 0-14 0M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" },
 };
 const STEPS = [10, 20, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 30000, 60000];
 // On phones the name column scrolls away with the table so the bars stay visible. From sm up it sticks.
@@ -66,12 +66,12 @@ const num = (n: number) => n.toLocaleString("en-US");
 
 function Glyph({ d, className }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={d} />
     </svg>
   );
 }
-const WARN = "M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01";
+const WARN = "M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01";
 
 function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -419,7 +419,7 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
               }}
               className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
             >
-              <Glyph d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+              <Glyph d="M6 6l12 12M18 6 6 18" />
             </button>
           </div>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-5">

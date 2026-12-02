@@ -248,29 +248,32 @@ export function Chart({ type = "area", labels, series, format = (n) => n.toLocal
       <p className="sr-only" aria-live="polite">
         {active !== null ? `${labels[active]}: ${series.map((s) => `${s.label} ${format(s.data[active] ?? 0)}`).join(", ")}` : ""}
       </p>
-      <table className="sr-only">
-        <caption>{label}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Point</th>
-            {series.map((s) => (
-              <th key={s.label} scope="col">
-                {s.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {labels.map((l, i) => (
-            <tr key={l + i}>
-              <th scope="row">{l}</th>
+      {/* sr-only can't shrink a table (display: table ignores width), so a wrapper hides it. */}
+      <div className="sr-only">
+        <table>
+          <caption>{label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Point</th>
               {series.map((s) => (
-                <td key={s.label}>{format(s.data[i] ?? 0)}</td>
+                <th key={s.label} scope="col">
+                  {s.label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {labels.map((l, i) => (
+              <tr key={l + i}>
+                <th scope="row">{l}</th>
+                {series.map((s) => (
+                  <td key={s.label}>{format(s.data[i] ?? 0)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

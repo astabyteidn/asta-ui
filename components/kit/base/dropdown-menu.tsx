@@ -42,16 +42,16 @@ export function DropdownMenu({ children, groups, align = "start", variant = "out
       <Menu.Trigger aria-label={label} className={cx(buttonClass({ variant }), "group/trigger data-[popup-open]:bg-paper-2", className)}>
         {children}
         <svg
-          viewBox="0 0 16 16"
+          viewBox="0 0 24 24"
           className="-mr-1 h-3.5 w-3.5 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[popup-open]/trigger:rotate-180"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.7"
+          strokeWidth="2.55"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
         >
-          <path d="m4 6 4 4 4-4" />
+          <path d="m6 9.5 6 6 6-6" />
         </svg>
       </Menu.Trigger>
 

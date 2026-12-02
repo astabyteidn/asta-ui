@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Shipped components must work in any React framework, so they use plain <img>, never next/image.
   {
-    files: ["components/kit/**/*.tsx", "components/lab/blocks/**/*.tsx"],
+    files: ["components/kit/**/*.tsx", "components/lab/blocks/**/*.tsx", "components/showcase/apps/**/*.tsx"],
     rules: { "@next/next/no-img-element": "off" },
   },
   // Override default ignores of eslint-config-next.

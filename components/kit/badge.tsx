@@ -67,8 +67,9 @@ export function Badge({ variant = "soft", tone = "neutral", dot, pulse, onRemove
             size === "sm" ? "h-4 w-4" : "h-[18px] w-[18px]",
           )}
         >
-          <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-            <path d="M3 3l6 6M9 3l-6 6" />
+          <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 6 12 12" />
+            <path d="M18 6 6 18" />
           </svg>
         </button>
       )}

@@ -42,12 +42,16 @@ import { SegmentedControl } from "@/components/astabyte/segmented-control";
 
 const FileIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M8 3v18M16 3v18M3 8h18M3 16h18" />
+    <path d="M4.5 9h15" />
+    <path d="M4.5 15h15" />
+    <path d="M10 4 8.5 20" />
+    <path d="M15.5 4 14 20" />
   </svg>
 );
 const VideoIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M4 6.5h11v11H4zM15 10.5l5-3v9l-5-3" />
+    <rect x="3" y="6" width="12.5" height="12" rx="2" />
+    <path d="m15.5 10.5 5.5-3.5v10l-5.5-3.5" />
   </svg>
 );
 

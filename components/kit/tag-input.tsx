@@ -109,8 +109,9 @@ export function TagInput({ value, defaultValue = [], onChange, max = 8, placehol
                     last && armed ? "hover:bg-paper/20" : "text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink",
                   )}
                 >
-                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                    <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m6 6 12 12" />
+                    <path d="M18 6 6 18" />
                   </svg>
                 </button>
               </li>

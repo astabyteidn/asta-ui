@@ -210,8 +210,9 @@ export function CreatableCombobox({ options = LABELS, value, defaultValue = ["bu
                 onClick={() => set(ids.filter((x) => x !== id))}
                 className="flex h-6 w-6 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
               >
-                <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                  <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 6 12 12" />
+                  <path d="M18 6 6 18" />
                 </svg>
               </button>
             </span>
@@ -270,8 +271,9 @@ export function CreatableCombobox({ options = LABELS, value, defaultValue = ["bu
                 className={cx("mb-1 flex h-11 cursor-pointer select-none items-center gap-2.5 rounded-[8px] px-2.5 transition-colors duration-150", active === 0 ? "bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)]" : "")}
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-brand text-on-brand" aria-hidden>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M8 3.5v9M3.5 8h9" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
                   </svg>
                 </span>
                 <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink-2">
@@ -320,8 +322,8 @@ export function CreatableCombobox({ options = LABELS, value, defaultValue = ["bu
                   <Dot tint={l.tint} />
                   <span className={cx("min-w-0 flex-1 truncate text-[13.5px] text-ink", on && "font-medium")}>{l.name}</span>
                   {l.count !== undefined && <span className="font-mono text-[11px] tabular-nums text-mute">{l.count}</span>}
-                  <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 shrink-0 text-brand transition-[opacity,transform] duration-300", on ? "scale-100 opacity-100" : "scale-50 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m3.5 8.5 3 3 6-7" />
+                  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0 text-brand transition-[opacity,transform] duration-300", on ? "scale-100 opacity-100" : "scale-50 opacity-0")} fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m5 12.5 4.5 4.5L19 7.5" />
                   </svg>
                 </li>
               );

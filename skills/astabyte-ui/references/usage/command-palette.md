@@ -44,12 +44,12 @@ import { Button } from "@/components/astabyte/button";
 import { CommandPalette, type Command } from "@/components/astabyte/command-palette";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
-const DOC = "M4 1.5h5L12.5 5v9.5h-8.5zM9 1.5V5h3.5";
-const CLOCK = "M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM8 5v3l2 1.5";
+const DOC = "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5";
+const CLOCK = "M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M12 7.5V12l3 2";
 
 export default function CommandPaletteDemo() {
   const [open, setOpen] = useState(false);
@@ -78,10 +78,10 @@ export default function CommandPaletteDemo() {
     { id: "p2", group: "Pages", label: "Projects", icon: icon(DOC), shortcut: "G P", onSelect: go("Projects") },
     { id: "p3", group: "Pages", label: "Billing and invoices", icon: icon(DOC), keywords: "payment plan", onSelect: go("Billing and invoices") },
     { id: "p4", group: "Pages", label: "Team settings", icon: icon(DOC), keywords: "members", onSelect: go("Team settings") },
-    { id: "a1", group: "Actions", label: "Create new project", icon: icon("M8 3v10M3 8h10"), shortcut: "⌘N", onSelect: go("Create new project") },
-    { id: "a2", group: "Actions", label: "Copy current link", icon: icon("M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1"), shortcut: "⌘⇧C", onSelect: go("Copy current link") },
-    { id: "a3", group: "Actions", label: "Switch theme", icon: icon("M13 9.5A5.5 5.5 0 1 1 6.5 3a4.5 4.5 0 0 0 6.5 6.5z"), keywords: "dark light mode", onSelect: go("Switch theme") },
-    { id: "a4", group: "Actions", label: "Log out", icon: icon("M10 11.5l3-3.5-3-3.5M13 8H6M7 2.5H3.5v11H7"), onSelect: go("Log out") },
+    { id: "a1", group: "Actions", label: "Create new project", icon: icon("M12 5v14M5 12h14"), shortcut: "⌘N", onSelect: go("Create new project") },
+    { id: "a2", group: "Actions", label: "Copy current link", icon: icon("M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"), shortcut: "⌘⇧C", onSelect: go("Copy current link") },
+    { id: "a3", group: "Actions", label: "Switch theme", icon: icon("M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"), keywords: "dark light mode", onSelect: go("Switch theme") },
+    { id: "a4", group: "Actions", label: "Log out", icon: icon("M10 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h4M10 12h10M16 8l4 4-4 4"), onSelect: go("Log out") },
   ];
 
   return (
@@ -96,7 +96,7 @@ export default function CommandPaletteDemo() {
         kbd="⌘J"
         onClick={() => setOpen(true)}
         className="w-full max-w-[300px] !justify-between font-normal text-mute"
-        iconLeft={icon("M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.5 10.5l3 3")}
+        iconLeft={icon("M4.5 10.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15l5 5")}
       >
         <span className="mr-auto">Search or run a command…</span>
       </Button>

@@ -35,22 +35,29 @@ import { useState } from "react";
 import { SegmentedControl } from "@/components/astabyte/segmented-control";
 
 const Grid = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-    <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" />
-    <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" />
-    <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" />
-    <rect x="9" y="9" width="4.5" height="4.5" rx="1" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
   </svg>
 );
 const List = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-    <path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h0M2.5 8h0M2.5 12h0" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M9 6.5h11" />
+    <path d="M9 12h11" />
+    <path d="M9 17.5h11" />
+    <path d="M4.5 6.5h.01" />
+    <path d="M4.5 12h.01" />
+    <path d="M4.5 17.5h.01" />
   </svg>
 );
 const Board = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-    <rect x="2.5" y="2.5" width="3.5" height="11" rx="1" />
-    <rect x="7.5" y="2.5" width="3.5" height="7" rx="1" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+    <path d="M8 8.5v6" />
+    <path d="M12 8.5v3" />
+    <path d="M16 8.5v8" />
   </svg>
 );
 

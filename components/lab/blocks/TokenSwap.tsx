@@ -21,7 +21,8 @@ const BASE = 2.4318;
 
 type Status = "idle" | "pending" | "done";
 
-const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const USD2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = (n: number) => USD2.format(n);
 
 /** Digits that roll to the new value instead of jumping. */
 function Roll({ value }: { value: string }) {

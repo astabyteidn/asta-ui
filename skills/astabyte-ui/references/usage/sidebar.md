@@ -88,7 +88,7 @@ import { useState } from "react";
 import { Sidebar, type SidebarGroup, type SidebarItem } from "@/components/astabyte/sidebar";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -96,26 +96,26 @@ const icon = (d: string) => (
 const GROUPS: SidebarGroup[] = [
   {
     items: [
-      { id: "home", label: "Home", icon: icon("M2.5 7 8 2.5 13.5 7v6.5h-11zM6.5 13.5v-4h3v4") },
-      { id: "projects", label: "Projects", icon: icon("M2.5 4.5h4l1.5 1.5h5.5v7h-11z") },
-      { id: "studio", label: "Studio", icon: icon("M2.5 3.5h8v9h-8zM10.5 6.5l3-2v7l-3-2M5.5 6.5l2 1.5-2 1.5z") },
-      { id: "flows", label: "Flows", icon: icon("M4 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM4 5.5v2a2 2 0 0 0 2 2h4a2 2 0 0 1 2 2") },
-      { id: "assets", label: "Assets", icon: icon("M2.5 5.5h11v7h-11zM4 3.5h8"), badge: 3 },
+      { id: "home", label: "Home", icon: icon("M4 10.5 12 4l8 6.5M6 9v10.5h12V9M10 19.5v-5h4v5") },
+      { id: "projects", label: "Projects", icon: icon("M3.5 7A1.5 1.5 0 0 1 5 5.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z") },
+      { id: "studio", label: "Studio", icon: icon("M5 6h8.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM15.5 10.5l5.5-3.5v10l-5.5-3.5") },
+      { id: "flows", label: "Flows", icon: icon("M5 3.5h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5ZM15 13.5h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5ZM7 10.5V14a2.5 2.5 0 0 0 2.5 2.5h4") },
+      { id: "assets", label: "Assets", icon: icon("M12 4l8.5 4.5L12 13 3.5 8.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"), badge: 3 },
     ],
   },
   {
     label: "Pinned",
     items: [
-      { id: "image", label: "Image editor", icon: icon("M2.5 3.5h11v9h-11zM2.5 10.5l3-3 3 3 2-2 3 3M10.5 6.5h.01") },
-      { id: "video", label: "Video", icon: icon("M2.5 4.5h8v7h-8zM10.5 7l3-1.5v5l-3-1.5") },
-      { id: "voice", label: "Voice", icon: icon("M8 2.5a2 2 0 0 0-2 2v3a2 2 0 1 0 4 0v-3a2 2 0 0 0-2-2ZM4.5 7.5a3.5 3.5 0 0 0 7 0M8 11v2.5") },
-      { id: "captions", label: "Captions", icon: icon("M2.5 3.5h11v9h-11zM5 8h3M9.5 8H11M5 10.5h6") },
-      { id: "more", label: "More tools", icon: icon("M3.5 8h.01M8 8h.01M12.5 8h.01") },
+      { id: "image", label: "Image editor", icon: icon("M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7.25 9.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0M4 17l5-5 4 4 2.5-2.5 4.5 4.5") },
+      { id: "video", label: "Video", icon: icon("M5 6h8.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM15.5 10.5l5.5-3.5v10l-5.5-3.5") },
+      { id: "voice", label: "Voice", icon: icon("M12 3.5h0a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h0a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3ZM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5") },
+      { id: "captions", label: "Captions", icon: icon("M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7 12.5h3M13 12.5h4M7 15.5h6M16 15.5h1") },
+      { id: "more", label: "More tools", icon: icon("M4.5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17.5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0") },
     ],
   },
 ];
 
-const FOOTER: SidebarItem[] = [{ id: "api", label: "MCP and API", icon: icon("M2.5 3.5h11v9h-11zM5 6.5l2 1.5-2 1.5M8.5 10h2.5") }];
+const FOOTER: SidebarItem[] = [{ id: "api", label: "MCP and API", icon: icon("M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7.5 9.5l3 2.5-3 2.5M12.5 15h4") }];
 
 export default function SidebarDemo() {
   const [page, setPage] = useState("studio");
@@ -134,7 +134,7 @@ export default function SidebarDemo() {
           promo={{
             title: "Invite your team",
             text: "Bring people in to edit and share projects together.",
-            icon: icon("M13.5 2.5 7 9M13.5 2.5l-4 11-2.5-4.5-4.5-2.5z"),
+            icon: icon("M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4Z"),
             onClick: () => setPage("home"),
             onDismiss: () => {},
           }}

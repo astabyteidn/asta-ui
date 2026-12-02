@@ -43,8 +43,8 @@ const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,tra
 const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
 
 const Chevron = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m6 4 4 4-4 4" />
+  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9.5 6 6 6-6 6" />
   </svg>
 );
 
@@ -280,7 +280,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
     const el = content.current;
     if (shown === null || !el) return;
     const measure = () => setSize({ w: el.offsetWidth, h: el.offsetHeight });
-    measure();
+    // ResizeObserver reports once right after layout, so there is no layout read while the page mounts.
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     if (focusPanel.current) {

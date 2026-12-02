@@ -5,7 +5,7 @@ description: Build and restyle React + Tailwind UI with Astabyte UI (ui.astabyte
 
 # Astabyte UI
 
-A React 19 + Tailwind CSS v4 component kit with hand-tuned motion, distributed as a [shadcn](https://ui.shadcn.com) registry. Components are copied into the project as source by default; the same components are also an npm library (`asta-ui`) for projects that would rather import than own them. Interactive components (dialog, dropdown menu, select, tooltip, tabs, accordion, checkbox, switch, slider, radio group, segmented control, avatar, command palette) come in two builds with the same props, look and motion: on Radix (`radix-ui`) or on Base UI (`@base-ui/react`). The headless library handles behaviour (focus trap, keyboard, ARIA); Astabyte adds the styling and motion. Use the build that matches the project: if it already depends on `@base-ui/react` (or `components.json` has a `base-*` style, or the `@astabyte` registry points at `/r/base/`), use Base UI; if it has `radix-ui` or `@radix-ui/*`, use Radix. Don't mix the two in one project.
+A React 19 + Tailwind CSS v4 component kit with hand-tuned motion, distributed as a [shadcn](https://ui.shadcn.com) registry. Components are copied into the project as source by default; the same components are also an npm library (`asta-ui`) for projects that would rather import than own them. Interactive components (dialog, dropdown menu, select, tooltip, tabs, checkbox, switch, slider, radio group, segmented control, avatar, command palette) come in two builds with the same props, look and motion: on Radix (`radix-ui`) or on Base UI (`@base-ui/react`). The headless library handles behaviour (focus trap, keyboard, ARIA); Astabyte adds the styling and motion. Use the build that matches the project: if it already depends on `@base-ui/react` (or `components.json` has a `base-*` style, or the `@astabyte` registry points at `/r/base/`), use Base UI; if it has `radix-ui` or `@radix-ui/*`, use Radix. Don't mix the two in one project.
 
 - **Kit** (94): everyday building blocks by atomic layer (Atoms, Molecules, Organisms).
 - **Motion lab** (42): focused motion components for real products: trading, payments, ecommerce, plus interaction pieces.
@@ -134,97 +134,97 @@ Typical things users ask for, and the components that cover them (more at https:
 
 Props and an example for each: `references/usage/<slug>.md`. Motion lab blocks and textarea variants are in `references/catalogue.md`, with links and which primitives each one has.
 
-- `button`: Seven variants, four sizes, icons that nudge, a loading state that keeps its width, and a keyboard hint.
-- `motion-button`: Buttons with a bit of character: rolling labels, a fill that follows the cursor, a light beam on the border, a copy that turns into a check.
-- `input`: Text input with icons, a clear button, password reveal and states for error and success.
-- `textarea`: Grows with its content and counts down the characters left.
-- `checkbox`: The tick draws itself in. Supports an indeterminate state for select-all rows.
-- `switch`: A switch whose thumb stretches while you press it, in three sizes.
-- `slider`: Range slider with a value bubble, ticks and full keyboard support.
-- `badge`: Labels for status and counts: solid, soft, outline, with a dot, a live pulse or a remove button.
-- `avatar`: Image with an initials fallback and a status dot. Groups stack and fan out on hover.
-- `kbd`: Key caps for shortcuts that press down when you press the real key.
-- `spinner`: Loaders for every wait: ring, dots, bars, orbit, plus a progress bar.
-- `tooltip`: Hover or focus to show. A short delay on the first one, instant while you move between them.
-- `skeleton`: Placeholders with a soft shimmer, composed into a card while content loads.
-- `rating`: Stars you hover to preview and click to set, with half stars. The filled ones pop in turn when the value changes.
-- `progress`: A bar or a ring that eases to each new value. Leave out the value and it turns into a calm loading sweep.
-- `alert`: An inline callout for info, success or a warning. The tone shows in the icon, not in colour. Dismiss it and it fades, then the space closes up.
-- `breadcrumb`: A trail back to the root that ends on the current page. When the row runs out of room, the middle pages fold into a menu.
-- `pagination`: Previous, next and page numbers, with an ellipsis where pages are skipped. The active marker slides to the page you pick.
-- `copy-button`: Click to copy. The icon turns into a check that draws itself in, then settles back. Add a label or keep it icon-only.
-- `toggle-group`: A row of buttons you press on or off. Pick one and the background slides over from the last, or let several stay pressed.
-- `range-slider`: Two thumbs for a low and a high value. They keep a set gap and never cross. A bubble shows the value as you drag.
-- `color-picker`: A calm grid of swatches with a ring that scales in on the one you pick. Type any hex in the field for a custom colour.
-- `avatar-group`: Overlapping avatars that spread a little on hover. The one you point at lifts and shows a name. The rest fold into +N.
-- `inline-edit`: Text that turns into a field when you click it. Enter saves, Esc puts the old text back, and a small tick fades in once it's saved.
-- `countdown`: Time left until a sale ends or a code can be sent again. Each digit rolls down as it changes. Use boxed tiles or an inline clock. It pauses while offscreen.
-- `meter`: How much of a limit is used: storage, seats, API calls. Split it into parts with a legend. The bar sweeps in and glides when values change. Near the limit it turns ink and says so.
-- `thinking`: Shows that a model is reasoning, with a shimmering label and a live timer. Open it to watch the reasoning lines arrive. When it finishes it folds to one summary line that reads Thought for 12s.
-- `context-meter`: A small ring that shows how much of the context window is used. Click it for a breakdown by conversation, files, tools and system prompt. Near the limit it warns in words and offers to compact the conversation.
-- `scrub-input`: The number field of a design tool. Drag its label to scrub, Shift for ×10 and Alt for ×0.1, or click and type units and sums like 1.5rem or 24*2. At a limit the value nudges toward the edge instead of shaking.
-- `radio-group`: Choose one: option cards with a ring that glides to the selection, or a compact list.
-- `segmented-control`: A pill that slides between options and squashes a little on the way.
-- `tabs`: Underline tabs with an indicator that stretches between them and content that cross-fades.
-- `field`: Label, hint and error around any input. Invalid fields shake once and say why.
-- `select`: A listbox with type-ahead search, check marks and full keyboard control.
-- `dropdown-menu`: An action menu with icons, shortcuts, groups and a destructive item, opening from its trigger.
-- `accordion`: Questions that open with a smooth height animation, one or many at a time.
-- `toast`: Stacked notifications that fan out on hover and can be swiped away.
-- `number-input`: A stepper that repeats while held, with digits that roll to the new value.
-- `tag-input`: Type and press Enter or comma to add a tag, Backspace to remove the last one.
-- `dialog`: A modal that grows out of its trigger, traps focus and closes on Escape.
-- `date-picker`: A date field with a month calendar that slides between months. Pick one day or a range with a soft band between.
-- `combobox`: Type to filter with the match in bold, then pick one, or many as removable chips.
-- `stepper`: Numbered steps that turn into checks, a line that fills as you go and content that slides in from the side you're heading.
-- `file-upload`: Drop files or browse. Each one gets a row with a progress bar, and files that don't fit are turned away with a reason.
-- `otp-input`: Boxes for a one-time code. Digits drop in, paste fills them all, a full code waves and a wrong one shakes.
-- `popover`: A click-to-open panel that grows out of its trigger, flips when there's no room and hands focus back when it closes.
-- `drawer`: A sheet that slides in from the right, the left or the bottom over a fading overlay. Escape or a click outside closes it, and the bottom sheet drags down to dismiss.
-- `password-input`: A new-password field with an eye that morphs as you reveal it. The meter fills as rules pass and turns blue when they all do, and each rule ticks itself off.
-- `timeline`: Events on a connector line that rise in one after another as the list scrolls into view. Finished steps draw the line down and the active one pulses softly.
-- `carousel`: Slides you swipe, drag or step through with the arrows. The active dot stretches into a bar that fills while autoplay runs, and hovering pauses it.
-- `stat-card`: A KPI tile whose value counts up when it scrolls into view, and from the old number when it changes. Up reads blue, down stays neutral, and a tiny sparkline draws itself in.
-- `empty-state`: What a list shows when there is nothing in it. A small line drawing draws itself in, with a title, a line of text and up to two actions.
-- `context-menu`: Right-click, long-press or Shift+F10 opens a menu at the pointer. It scales in from the nearest corner and flips to stay on screen, with shortcuts, separators and a submenu.
-- `hover-card`: A preview card for a link, like a profile peek. It fades and lifts in after a short hover or on keyboard focus, and stays open while you move into it.
-- `tree-view`: Nested folders and files. The chevron turns and the children fade in below, and the full tree keyboard works, from arrows to type-ahead.
-- `file-card`: A file in a file browser: a big thumbnail, a kind icon, the name and when it was edited. The preview zooms a little on hover, the star pops, and the same props render a compact list row.
-- `workspace-switcher`: The workspace picker at the top of an app sidebar. The menu drops in from the trigger, arrow keys move, Enter picks, and the current workspace carries a check.
-- `tool-dock`: The floating tool bar of a design editor. A highlight slides to the active tool, tooltips show the name and shortcut, and single-key shortcuts work from anywhere on the page.
-- `image-compare`: A before and after slider. Drag anywhere or use the arrows. The before layer sits in a window that slides one way while the picture slides back.
-- `announcement-bar`: A slim banner for the top of a page with a message and a link. Several messages take turns sliding up, hovering pauses them, and closing slides the bar away.
-- `menubar`: The File, Edit, View row of a desktop-style app. Once a menu is open, pointing at the next one switches at once. Arrow keys walk the bar, and items take shortcuts, checks and radio dots.
-- `phone-input`: A phone field with a country picker. The number formats as you type and the caret stays put. Paste a number with its +code and the country follows. A check pops in once it's complete.
-- `sortable-list`: Put a list in order. Drag a row by its handle and the others slide aside to make room. From the keyboard, Space picks a row up and the arrows move it. Every move is announced.
-- `cookie-consent`: A cookie banner that asks once. It slides up with Accept, Reject and Customize. Customize slides over to a switch per category, and the choice can be saved for next time.
-- `model-picker`: Pick an AI model from a list grouped by family. Each row shows a hint, speed and intelligence dots, the context size and a New badge. Search or type to jump, and the selection mark slides to your pick.
-- `citations`: An answer with numbered source pills. Hover, focus or tap a pill to preview the source with the quoted part highlighted. The sources row below expands into a full list and lights the pills of the source you point at.
-- `tool-approval`: Asks before an agent runs a tool, and shows the query, diff or arguments plus how risky the call is. Deny it, allow it once or always allow that tool. Each answer folds into a short receipt and the next request in the queue moves up.
-- `agent-plan`: A task list that fills in as an agent works through a plan. Each step shows whether it is waiting, running, done, skipped or failed, with its own timer and sub-steps. The running step opens to show its live log line.
-- `navbar`: A site header with a mega menu and plain dropdowns. One panel morphs between sections and glides under the trigger for a dropdown, tiles dim their neighbours, and it folds on mobile.
-- `sign-in`: Email and password with social buttons, inline validation and a submit that shows progress then success.
-- `properties-panel`: The inspector of a design editor: collapsible sections, compact number fields you drag to scrub (Shift ×10, Alt ×0.1), and a colour field with a swatch and a hex input.
-- `pricing`: Plans with a monthly / yearly switch whose prices roll to the new amount.
-- `command-palette`: Press ⌘J (or click): grouped results, fuzzy filtering, arrow keys and recent items.
-- `settings-panel`: A settings form whose save bar slides up as soon as something changes.
-- `footer`: Link columns, a newsletter field that confirms in place, and a big wordmark.
-- `data-table`: Sort by any column, search, select rows and page through. Rows slide in on every change and the header sticks.
-- `sidebar`: An app sidebar with a wordmark, grouped links and a grey pill that slides to the active one. A promo card, footer links, a striped upgrade button and the workspace switcher sit at the bottom, and the whole thing folds to an icon rail.
-- `kanban`: Drag cards between columns and the gap opens where they will land. Works with the keyboard too: Space to pick up, arrows to move.
-- `onboarding`: A setup checklist with a progress bar. Finish a step and it ticks off, then the next one opens.
-- `comments`: A discussion thread with replies, a like that pops and a composer that grows as you type. New comments slide in.
-- `ai-chat`: An assistant panel. Replies stream in and each word fades in. Stop a reply mid-way, copy it or ask for another. Suggested prompts fill the empty state.
-- `event-calendar`: A month view with event pills and a list for the day you pick. Months slide in from the side you moved to. Arrow keys walk the grid.
-- `checkout`: Contact, shipping and payment on one page. Card fields format as you type. Change a quantity or shipping speed and the totals roll. Pay shows a pending state, then a receipt.
-- `team-members`: A team list with a role picker per person. Paste several emails to invite them at once. Remove someone and an Undo row gives you a few seconds to change your mind.
-- `notification-center`: A bell with an unread count that opens a panel grouped by day. Switch between All and Unread and mark one or all as read. The bell rings when something new arrives.
-- `chart-card`: Area, line and bar charts drawn from data with plain SVG and CSS. Lines sweep in and bars glide to new values. Point, drag or use the arrow keys for a crosshair and a tooltip.
-- `invoice`: An invoice with line items, tax and a total. Pay shows a pending state, then the status turns to Paid and a check draws itself in. Line items stack on narrow screens.
-- `inbox`: A mail view with a list and a reading pane. Star a message, archive it with an undo, and walk the list with j and k. On a phone the list slides over to the message and back.
-- `file-manager`: Browse folders in a tree and files in a grid or a list. Breadcrumbs follow you down, search filters as you type, and a storage meter sits in the sidebar.
-- `billing`: A billing page with the current plan, usage, the card on file and past invoices. Pick another plan and the price difference rolls in before you confirm.
-- `testimonials`: Customer quotes for a marketing page. Two rows drift past in opposite directions and pause on hover. Or lay them out as a grid, which is also what reduced motion gets.
-- `prompt-composer`: A message field that grows as you type. Type @ to mention a file, person or doc and / for a command, and each pick becomes a chip that one Backspace removes. Attach files, pick a model, and stop the agent while a band of light circles the border.
-- `trace-waterfall`: Every step of an agent run on one time axis, as a tree you can fold. Bars grow in from the left, and tokens, cost and latency sit in their own columns. Select a span to read its input and output, and watch new spans arrive in live mode.
-- `api-keys`: A settings section for API keys with masked prefixes, permissions, last use and status. A new key shows once in a highlighted row with a copy button, then masks for good. Revoking asks first and leaves a few seconds to undo.
+- `button`: Seven variants, four sizes and a loading state that keeps its width.
+- `motion-button`: Buttons with rolling labels, a cursor fill and a copy tick.
+- `input`: Text field with icons, clear, reveal and error states.
+- `textarea`: Grows with its text and counts what's left.
+- `checkbox`: A tick that draws itself in, plus indeterminate.
+- `switch`: A switch whose thumb stretches while pressed.
+- `slider`: Single value with a bubble, ticks and keys.
+- `badge`: Status and counts, with a dot, a pulse or a remove button.
+- `avatar`: Image or initials, with a status dot.
+- `kbd`: Key caps that press with the real key.
+- `spinner`: Ring, dots, bars and orbit loaders.
+- `tooltip`: Short delay once, then instant between targets.
+- `skeleton`: Shimmering placeholders that keep the layout.
+- `rating`: Stars with hover preview and half steps.
+- `progress`: A bar or ring that eases to each value.
+- `alert`: An inline callout for info, success or warning.
+- `breadcrumb`: A trail home that folds the middle when tight.
+- `pagination`: Pages with a marker that slides to the pick.
+- `copy-button`: Click to copy, see the check.
+- `toggle-group`: Press one or many, the highlight slides.
+- `range-slider`: Two thumbs that keep a gap and never cross.
+- `color-picker`: Swatches plus a hex field.
+- `avatar-group`: Stacked avatars that spread on hover.
+- `inline-edit`: Click the text to edit, Enter saves, Esc undoes.
+- `countdown`: Time left, with digits that roll.
+- `meter`: How much of a limit is used, split into parts.
+- `thinking`: A model's reasoning, with a live timer.
+- `context-meter`: A ring for context window use, with a breakdown.
+- `scrub-input`: Drag the label to scrub a number, or type a sum.
+- `radio-group`: Pick one, as cards or a list.
+- `segmented-control`: A pill that slides between options.
+- `tabs`: Tabs with a stretching indicator.
+- `field`: Label, hint and error around any input.
+- `select`: A listbox with type-ahead and keys.
+- `dropdown-menu`: Actions with icons, shortcuts and groups.
+- `accordion`: Sections that open one or many at a time.
+- `toast`: Stacked notices that fan out and swipe away.
+- `number-input`: A stepper that repeats while held.
+- `tag-input`: Enter or comma adds a tag, Backspace removes.
+- `dialog`: A modal that traps focus and closes on Esc.
+- `date-picker`: One day or a range from a sliding month.
+- `combobox`: Type to filter, pick one or many.
+- `stepper`: Numbered steps that turn into checks.
+- `file-upload`: Drop or browse, with progress per file.
+- `otp-input`: Boxes for a one-time code, paste fills all.
+- `popover`: A panel that opens from its trigger and flips.
+- `drawer`: A sheet from the side or the bottom.
+- `password-input`: A new password with a strength meter and rules.
+- `timeline`: Events on a line that fill as you go.
+- `carousel`: Swipe, drag or step through slides.
+- `stat-card`: A KPI with a count-up and a sparkline.
+- `empty-state`: What a list shows when it's empty.
+- `context-menu`: Right-click menu that stays on screen.
+- `hover-card`: A preview card on hover or focus.
+- `tree-view`: Nested folders with full keyboard support.
+- `file-card`: A file with a thumbnail, name and star.
+- `workspace-switcher`: The workspace picker atop a sidebar.
+- `tool-dock`: A design editor's floating tool bar.
+- `image-compare`: Drag to compare before and after.
+- `announcement-bar`: A slim banner that rotates messages.
+- `menubar`: File, Edit, View, like a desktop app.
+- `phone-input`: Country picker and a number that formats.
+- `sortable-list`: Drag or use keys to reorder rows.
+- `cookie-consent`: Ask once, with a switch per category.
+- `model-picker`: Pick a model by speed, smarts and context.
+- `citations`: Numbered sources you can preview inline.
+- `tool-approval`: Ask before an agent runs a tool.
+- `agent-plan`: An agent's steps as they run.
+- `navbar`: A site header with a morphing mega menu.
+- `sign-in`: Email, password and social sign-in.
+- `properties-panel`: A design editor's inspector.
+- `pricing`: Plans with a monthly and yearly switch.
+- `command-palette`: Search and run anything from the keyboard.
+- `settings-panel`: Settings with a save bar that appears on change.
+- `footer`: Link columns, a newsletter field and a wordmark.
+- `data-table`: Sort, search, select and page.
+- `sidebar`: An app sidebar with groups and a workspace menu.
+- `kanban`: Drag cards across columns, keys too.
+- `onboarding`: A setup checklist that opens the next step.
+- `comments`: A thread with replies and likes.
+- `ai-chat`: An assistant panel that streams replies.
+- `event-calendar`: A month of events and a day list.
+- `checkout`: Contact, shipping and payment on one page.
+- `team-members`: Invite people and set their roles.
+- `notification-center`: A bell and a panel of updates by day.
+- `chart-card`: Area, line and bar charts in plain SVG.
+- `invoice`: Line items, tax, total and a pay button.
+- `inbox`: A mail list with a reading pane.
+- `file-manager`: Folders, files and storage.
+- `billing`: Plan, usage, card and past invoices.
+- `testimonials`: Customer quotes as a marquee or a grid.
+- `prompt-composer`: A message field with @ mentions and / commands.
+- `trace-waterfall`: Every step of an agent run on one time axis.
+- `api-keys`: Create, scope and revoke API keys.

@@ -16,9 +16,9 @@ export default function Demo() {
             <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
           </span>
           <span className="mx-auto flex items-center gap-1.5 rounded-[7px] bg-paper-2 px-3 py-1 font-mono text-[11.5px] text-mute">
-            <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-              <rect x="3" y="7" width="10" height="7" rx="1.5" />
-              <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+              <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
             </svg>
             app.astabyte.com/login
           </span>

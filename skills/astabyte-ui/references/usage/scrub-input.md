@@ -53,13 +53,13 @@ import { useEffect, useRef, useState } from "react";
 import { ScrubInput, ScrubRow } from "@/components/astabyte/scrub-input";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
-const ROTATE = icon("M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.8h-2.8");
-const RADIUS = icon("M3 13V8a5 5 0 0 1 5-5h5");
-const OPACITY = icon("M8 2.5a5.5 5.5 0 1 0 0 11zM8 2.5a5.5 5.5 0 0 1 0 11");
+const ROTATE = icon("M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v3.5H16");
+const RADIUS = icon("M4.5 19.5V12a7.5 7.5 0 0 1 7.5-7.5h7.5");
+const OPACITY = icon("M12 3.75a8.25 8.25 0 1 0 0 16.5zM12 3.75a8.25 8.25 0 0 1 0 16.5");
 
 // The canvas is drawn at this size and scaled to fit its box.
 const CANVAS = { w: 560, h: 300 };
@@ -136,8 +136,8 @@ export default function ScrubInputDemo() {
                 onClick={() => setLocked((l) => !l)}
                 className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[12px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:text-brand"
               >
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  {locked ? <path d="M6.5 9.5 9.5 6.5M5 7.5 3.8 8.7a2.5 2.5 0 0 0 3.5 3.5L8.5 11M7.5 5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L11 8.5" /> : <path d="M5 7.5 3.8 8.7a2.5 2.5 0 0 0 3.5 3.5L8.5 11M7.5 5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L11 8.5" />}
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  {locked ? <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" /> : <path d="M11 6.3l1-1a4 4 0 0 1 5.7 5.7l-1 1M13 17.7l-1 1A4 4 0 0 1 6.3 13l1-1M4 4l16 16" />}
                 </svg>
                 {locked ? "Ratio locked" : "Lock ratio"}
               </button>

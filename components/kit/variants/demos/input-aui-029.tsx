@@ -74,9 +74,9 @@ export default function Demo() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               start={
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="2" />
-                  <path d="m2.5 4.5 5.5 4 5.5-4" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
                 </svg>
               }
             />

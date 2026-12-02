@@ -48,20 +48,20 @@ export interface ToolApprovalProps {
 
 type Result = { decision: ToolDecision | "auto"; state: "running" | "ok" | "error"; ms?: number };
 
-const svg = { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
 const KIND: Record<ToolKind, ReactNode> = {
-  sql: <path d="M3 4c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2Zm0 0v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2" />,
-  shell: <path d="M2.5 3.5h11v9h-11zM5 7l1.8 1.5L5 10M8.5 10.5h2.5" />,
-  file: <path d="M9 2H4.5v12h7V4.5zM9 2v2.5h2.5M6.5 8.5h3M6.5 11h3" />,
-  web: <path d="M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM2 8h12M8 2c1.6 1.7 2.4 3.7 2.4 6S9.6 12.3 8 14c-1.6-1.7-2.4-3.7-2.4-6S6.4 3.7 8 2Z" />,
-  mail: <path d="M2 4h12v8.5H2zM2.5 4.5 8 9l5.5-4.5" />,
+  sql: <path d="M5 6a7 2.5 0 1 0 14 0a7 2.5 0 1 0-14 0M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" />,
+  shell: <path d="M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7.5 9.5l3 2.5-3 2.5M12.5 15h4" />,
+  file: <path d="M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M9 13h6M9 16.5h4" />,
+  web: <path d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5C9.5 17.9 8.5 15 8.5 12s1-5.9 3.5-8.5Z" />,
+  mail: <path d="M5.5 5.5h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM4 7l8 6 8-6" />,
 };
 
 const RISK: Record<ToolRisk, { word: string; icon: ReactNode }> = {
-  read: { word: "Read only", icon: <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8ZM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /> },
-  write: { word: "Changes data", icon: <path d="M10.5 2.5 13.5 5.5 6 13H3v-3zM9 4l3 3" /> },
-  destructive: { word: "Can't be undone", icon: <path d="M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01" /> },
+  read: { word: "Read only", icon: <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0ZM9.25 12a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0-5.5 0" /> },
+  write: { word: "Changes data", icon: <path d="M4.5 19.5 5 16 15.5 5.5a2.1 2.1 0 0 1 3 3L8 19ZM13.5 7.5l3 3" /> },
+  destructive: { word: "Can't be undone", icon: <path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01" /> },
 };
 
 const fmt = (ms: number) => (ms < 1000 ? `${Math.max(1, Math.round(ms / 100)) / 10}s` : `${(ms / 1000).toFixed(1)}s`);
@@ -249,8 +249,8 @@ function Card({ call, index, count, onDecide }: { call: ToolCallRequest; index: 
               onClick={() => setMenu(!menu)}
               className="grid h-8 w-7 place-items-center rounded-r-md bg-ink text-paper shadow-[inset_1px_0_0_color-mix(in_srgb,var(--color-paper)_22%,transparent)] outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_86%,var(--color-paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
-              <svg {...svg} strokeWidth={1.7} className={cx("h-3.5 w-3.5 transition-transform duration-300", menu && "rotate-180")} style={{ transitionTimingFunction: CURVE }}>
-                <path d="m4 6 4 4 4-4" />
+              <svg {...svg} strokeWidth={2.55} className={cx("h-3.5 w-3.5 transition-transform duration-300", menu && "rotate-180")} style={{ transitionTimingFunction: CURVE }}>
+                <path d="M6 9.5l6 6 6-6" />
               </svg>
             </button>
             {menu && (
@@ -305,8 +305,8 @@ function Receipt({ call, r }: { call: ToolCallRequest; r: Result }) {
             <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
         ) : (
-          <svg {...svg} strokeWidth={1.8} className="h-3.5 w-3.5">
-            {denied ? <path d="M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM3.8 12.2l8.4-8.4" /> : r.state === "error" ? <path d="M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01" /> : <path d="m3.5 8.5 3 3 6-7" />}
+          <svg {...svg} strokeWidth={2.7} className="h-3.5 w-3.5">
+            {denied ? <path d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M6 6l12 12" /> : r.state === "error" ? <path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01" /> : <path d="M5 12.5l4.5 4.5L19 7.5" />}
           </svg>
         )}
       </span>

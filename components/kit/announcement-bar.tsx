@@ -66,8 +66,9 @@ function Message({ m, tone, tabbable }: { m: AnnouncementMessage; tone: (typeof 
           className={cx("group/link inline-flex shrink-0 items-center gap-1 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/60", tone.link)}
         >
           {m.linkLabel ?? "Learn more"}
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover/link:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover/link:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 12h15" />
+            <path d="m13 6 6 6-6 6" />
           </svg>
         </a>
       )}
@@ -206,8 +207,9 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
           onClick={dismiss}
           className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-md outline-none transition-[background-color,color,transform] duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-brand/60", tone.close)}
         >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-            <path d="m4.5 4.5 7 7m0-7-7 7" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 6 12 12" />
+            <path d="M18 6 6 18" />
           </svg>
         </button>
       )}

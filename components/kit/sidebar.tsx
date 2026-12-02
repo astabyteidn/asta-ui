@@ -60,7 +60,7 @@ export interface SidebarProps {
 }
 
 const Icon = ({ d, className = "" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -281,7 +281,7 @@ export function Sidebar({
               HOVER,
             )}
           >
-            <Icon d="M2.5 3.5h11v9h-11zM6 3.5v9M10.5 6.5 9 8l1.5 1.5" className={cx("transition-transform duration-500", EASE, collapsed && "-scale-x-100")} />
+            <Icon d="M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM9.5 4.5v15M15.5 10l-2 2 2 2" className={cx("transition-transform duration-500", EASE, collapsed && "-scale-x-100")} />
             {collapsed && <Tip>Expand</Tip>}
           </button>
         </div>
@@ -348,7 +348,7 @@ export function Sidebar({
                 }}
                 className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
-                <Icon d="M4.5 4.5l7 7M11.5 4.5l-7 7" className="h-3.5 w-3.5" />
+                <Icon d="M6 6l12 12M18 6 6 18" className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
@@ -382,7 +382,7 @@ export function Sidebar({
             />
             <span className="relative flex w-10 shrink-0 justify-center">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-paper [&_svg]:h-3 [&_svg]:w-3">
-                {cta.icon ?? <Icon d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z" />}
+                {cta.icon ?? <Icon d="M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6Z" />}
               </span>
             </span>
             <Label hidden={collapsed} className="relative">
@@ -418,7 +418,7 @@ export function Sidebar({
                 {current.name}
               </Label>
               <Icon
-                d="m5.5 6 2.5-2.5L10.5 6M5.5 10l2.5 2.5 2.5-2.5"
+                d="M8 9l4-4 4 4M8 15l4 4 4-4"
                 className={cx("mr-2 shrink-0 text-mute transition-opacity duration-300", collapsed ? "opacity-0" : "opacity-100")}
               />
               {collapsed && <Tip>{current.name}</Tip>}
@@ -455,7 +455,7 @@ export function Sidebar({
                         <span className="truncate text-[13.5px] text-ink">{w.name}</span>
                         {w.plan && <span className="truncate text-[11.5px] text-mute">{w.plan}</span>}
                       </span>
-                      {on && <Icon d="M3.5 8.5l3 3 6-7" className="shrink-0 text-brand" />}
+                      {on && <Icon d="M5 12.5l4.5 4.5L19 7.5" className="shrink-0 text-brand" />}
                     </button>
                   );
                 })}

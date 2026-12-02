@@ -296,8 +296,9 @@ export function UsagePricing({
           )}
         >
           {action.label}
-          <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3 8h10M9 4l4 4-4 4" />
+          <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 12h15" />
+            <path d="m13 6 6 6-6 6" />
           </svg>
         </a>
       </div>

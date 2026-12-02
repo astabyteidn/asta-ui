@@ -59,7 +59,7 @@ function Mark({ text, q }: { text: string; q: string }) {
 }
 
 const Icon = ({ d, className }: { d: ReactNode; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={cx("h-4 w-4 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     {d}
   </svg>
 );
@@ -177,9 +177,9 @@ export function SearchField({
       style={{ height: ROW, animation: `aui030-row .45s ${EASE} ${60 + i * 35}ms both` }}
     >
       {item.kind === "recent" ? (
-        <Icon d={<><circle cx="8" cy="8" r="5.75" /><path d="M8 5v3l2 1.25" /></>} className="text-mute" />
+        <Icon d={<><circle cx="8" cy="8" r="5.75" /><path d="M12 7.5v4.5l3 1.875" /></>} className="text-mute" />
       ) : (
-        <Icon d={<><rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2.5" /><path d="M6 8h4M8.5 6 10.5 8l-2 2" /></>} className="text-mute" />
+        <Icon d={<><rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2.5" /><path d="M4 12h15M13 6l6 6-6 6" /></>} className="text-mute" />
       )}
       <span className="min-w-0 flex-1 truncate">
         <Mark text={item.label} q={q.trim()} />
@@ -195,13 +195,13 @@ export function SearchField({
           }}
           className="grid h-6 w-6 place-items-center rounded-[6px] text-mute opacity-0 transition-opacity duration-200 hover:text-[var(--aui030-fg)] group-hover/r:opacity-100"
         >
-          <Icon d={<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />} className="h-3 w-3" />
+          <Icon d={<path d="M6 6l12 12M18 6 6 18" />} className="h-3 w-3" />
         </button>
       ) : (
         <span className="text-[12px] text-mute">{item.meta}</span>
       )}
       <Icon
-        d={<path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />}
+        d={<path d="M4 12h15M13 6l6 6-6 6" />}
         className={cx("h-3.5 w-3.5 transition-[transform,opacity] duration-300", i === idx ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0")}
       />
     </li>
@@ -283,7 +283,7 @@ export function SearchField({
             )}
             style={{ transitionTimingFunction: EASE }}
           >
-            <Icon d={<path d="M5 5l6 6M11 5l-6 6" />} className="h-3 w-3" />
+            <Icon d={<path d="M6 6l12 12M18 6 6 18" />} className="h-3 w-3" />
           </button>
         </span>
       </div>

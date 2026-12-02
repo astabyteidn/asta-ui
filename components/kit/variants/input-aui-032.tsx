@@ -123,9 +123,10 @@ export function ValidatedInput({
   const message = (s: ValidatedInputStatus, live: boolean) => (
     <span className="flex min-w-0 items-center gap-1.5">
       {s.kind === "invalid" && (
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-          <circle cx="8" cy="8" r="6.25" />
-          <path d="M8 4.8v3.6M8 11h.01" />
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5v5" />
+          <path d="M12 16h.01" />
         </svg>
       )}
       <span className="truncate">{s.text}</span>
@@ -140,8 +141,9 @@ export function ValidatedInput({
           className="group/s inline-flex min-w-0 items-center gap-1 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-px font-medium text-brand outline-none transition-transform duration-200 hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <span className="truncate">{s.suggestion}</span>
-          <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover/s:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M2.5 6h7M6.5 3l3 3-3 3" />
+          <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover/s:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 12h15" />
+            <path d="m13 6 6 6-6 6" />
           </svg>
         </button>
       )}
@@ -188,8 +190,8 @@ export function ValidatedInput({
         <span className="grid h-6 w-6 shrink-0 place-items-center" aria-hidden>
           {valid && (
             <span key={value} className="grid h-5 w-5 place-items-center rounded-full bg-brand text-paper" style={{ animation: `aui032-pop .5s ${EASE} both` }}>
-              <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3.5 8.5l3 3 6-7" pathLength={1} strokeDasharray="1" style={{ animation: `aui032-draw .45s ${EASE} .18s both` }} />
+              <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray="1" style={{ animation: `aui032-draw .45s ${EASE} .18s both` }} />
               </svg>
             </span>
           )}
