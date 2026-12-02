@@ -95,8 +95,8 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
         aria-hidden={state !== "done"}
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-on-brand">
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="m3.5 8.5 3 3 6-7" strokeDasharray="16" style={{ strokeDashoffset: state === "done" ? 0 : 16, transition: "stroke-dashoffset .5s .2s" }} />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m5 12.5 4.5 4.5L19 7.5" strokeDasharray="20" style={{ strokeDashoffset: state === "done" ? 0 : 20, transition: "stroke-dashoffset .5s .2s" }} />
           </svg>
         </span>
         You&apos;re in. First letter lands next week.

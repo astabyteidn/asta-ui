@@ -45,9 +45,9 @@ const uid = () => `m${Date.now().toString(36)}${(seq++).toString(36)}`;
 function Mark() {
   return (
     <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand">
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
-        <path d="M8 1.5c.4 2.9 1.6 4.1 4.5 4.5-2.9.4-4.1 1.6-4.5 4.5-.4-2.9-1.6-4.1-4.5-4.5C6.4 5.6 7.6 4.4 8 1.5Z" />
-        <path d="M12.5 10c.2 1.4.8 2 2.2 2.2-1.4.2-2 .8-2.2 2.2-.2-1.4-.8-2-2.2-2.2 1.4-.2 2-.8 2.2-2.2Z" opacity=".55" />
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
+        <path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" />
+        <path d="M19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" opacity=".55" />
       </svg>
     </span>
   );
@@ -67,7 +67,7 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
   );
 }
 
-const svg = { viewBox: "0 0 16 16", className: "h-3.5 w-3.5", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const svg = { viewBox: "0 0 24 24", className: "h-3.5 w-3.5", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
 /** The tokens that arrived in one frame. Batches never change once added, so old ones skip re-rendering. */
 const Batch = memo(function Batch({ tokens }: { tokens: string[] }) {
@@ -125,12 +125,12 @@ const Message = memo(function Message({ m, live, waiting, parts, isLast, copied,
               <IconButton label={copied ? "Copied" : "Copy"} onClick={() => onCopy(m)}>
                 {copied ? (
                   <svg {...svg} key="ok" style={{ animation: `kit-ac-pop .3s ${CURVE}` }}>
-                    <path d="m3.5 8.5 3 3 6-7" />
+                    <path d="m5 12.5 4.5 4.5L19 7.5" />
                   </svg>
                 ) : (
                   <svg {...svg} key="copy">
-                    <rect x="5.5" y="5.5" width="8" height="8" rx="1.8" />
-                    <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
+                    <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+                    <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
                   </svg>
                 )}
               </IconButton>
@@ -138,7 +138,8 @@ const Message = memo(function Message({ m, live, waiting, parts, isLast, copied,
             {isLast && (
               <IconButton label="Regenerate" onClick={onRegenerate}>
                 <svg {...svg}>
-                  <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5" />
+                  <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
+                  <path d="M19.5 4.5v3.5H16" />
                 </svg>
               </IconButton>
             )}
@@ -447,8 +448,9 @@ export function AiChat({
               className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-on-brand outline-none transition-[opacity,transform] duration-200 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
               style={{ animation: `kit-ac-pop .3s ${CURVE}` }}
             >
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 20V5" />
+                <path d="m6 11 6-6 6 6" />
               </svg>
             </button>
           )}

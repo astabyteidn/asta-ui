@@ -14,8 +14,9 @@ const LIFT = "shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.
 type Btn = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & { children?: ReactNode };
 
 const ArrowIcon = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M3 8h10M9 4l4 4-4 4" />
+  <svg viewBox="0 0 24 24" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M4 12h15" />
+    <path d="m13 6 6 6-6 6" />
   </svg>
 );
 
@@ -198,19 +199,19 @@ export function CopyButton({ value, children = "Copy", className, ...rest }: Btn
       <Styles />
       <span className="relative grid h-4 w-4 place-items-center">
         <svg
-          viewBox="0 0 16 16"
+          viewBox="0 0 24 24"
           className={cx("col-start-1 row-start-1 h-4 w-4 transition-[transform,opacity] duration-300", EASE, done ? "scale-50 opacity-0" : "scale-100 opacity-100")}
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"
           aria-hidden
         >
-          <rect x="5" y="5" width="8.5" height="8.5" rx="2" />
-          <path d="M10.5 5V3.8A1.8 1.8 0 0 0 8.7 2H3.8A1.8 1.8 0 0 0 2 3.8v4.9a1.8 1.8 0 0 0 1.8 1.8H5" />
+          <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+          <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
         </svg>
         {done && (
-          <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 h-4 w-4 text-brand" style={{ animation: "kit-pop .45s cubic-bezier(.16,1,.3,1) both" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3.5 8.5l3 3 6-7" />
+          <svg viewBox="0 0 24 24" className="col-start-1 row-start-1 h-4 w-4 text-brand" style={{ animation: "kit-pop .45s cubic-bezier(.16,1,.3,1) both" }} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>
         )}
       </span>
@@ -280,8 +281,8 @@ export function ConfirmButton({
       <span key={stage} className="relative inline-flex items-center gap-2" style={{ animation: "kit-pop .4s cubic-bezier(.16,1,.3,1) both" }}>
         {stage === "done" ? (
           <>
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M3.5 8.5l3 3 6-7" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
             </svg>
             {doneLabel}
           </>
@@ -289,8 +290,12 @@ export function ConfirmButton({
           confirmLabel
         ) : (
           <>
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <path d="M2.5 4.5h11M6.5 7v4.5M9.5 7v4.5M4 4.5l.7 8.2a1.5 1.5 0 0 0 1.5 1.3h3.6a1.5 1.5 0 0 0 1.5-1.3l.7-8.2M6 4.5V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 7h16" />
+              <path d="M9.5 7V4.5h5V7" />
+              <path d="m6 7 1 13h10l1-13" />
+              <path d="M10 11v5.5" />
+              <path d="M14 11v5.5" />
             </svg>
             {children}
           </>

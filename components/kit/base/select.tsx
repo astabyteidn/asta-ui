@@ -52,24 +52,24 @@ const row = "flex cursor-pointer select-none items-center gap-2.5 rounded-md px-
 function Chevron() {
   return (
     <svg
-      viewBox="0 0 16 16"
+      viewBox="0 0 24 24"
       className="h-4 w-4 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[popup-open]/sel:rotate-180"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
     >
-      <path d="m4 6 4 4 4-4" />
+      <path d="m6 9.5 6 6 6-6" />
     </svg>
   );
 }
 
 function Check({ on }: { on: boolean }) {
   return (
-    <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0 text-brand transition-opacity", on ? "opacity-100" : "opacity-0")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="m3.5 8.5 3 3 6-7" />
+    <svg viewBox="0 0 24 24" className={cx("h-4 w-4 shrink-0 text-brand transition-opacity", on ? "opacity-100" : "opacity-0")} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
     </svg>
   );
 }
@@ -197,9 +197,9 @@ function SearchSelect({ options, value, defaultValue, onChange, placeholder = "S
         <Popover.Positioner align="start" sideOffset={6} collisionPadding={8} className="z-50 outline-none">
         <Popover.Popup initialFocus={search} onKeyDown={onKey} className={cx(panel("origin-[var(--transform-origin)]"), "w-[var(--anchor-width)]")}>
           <div className="mb-1 flex items-center gap-2 rounded-lg bg-paper-2 px-2.5">
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-              <circle cx="7" cy="7" r="4.5" />
-              <path d="m10.5 10.5 3 3" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="10.5" cy="10.5" r="6" />
+              <path d="m15 15 5 5" />
             </svg>
             <input
               ref={search}

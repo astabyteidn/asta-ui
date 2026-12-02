@@ -195,8 +195,9 @@ export function PlanRadio({ plans = PLANS, value, defaultValue = "team", onChang
               ))}
             </span>
           </span>
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3 8h9.5M8.5 4l4 4-4 4" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 12h15" />
+            <path d="m13 6 6 6-6 6" />
           </svg>
         </button>
       </div>

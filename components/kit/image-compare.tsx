@@ -155,16 +155,19 @@ export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel
           )}
         >
           <svg
-            viewBox="0 0 20 20"
+            viewBox="0 0 24 24"
             className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", dragging ? "scale-90" : "group-hover/compare:scale-110")}
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="2.04"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden
           >
-            <path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4" />
+            <path d="M20 8H5" />
+            <path d="M8.5 4.5 5 8l3.5 3.5" />
+            <path d="M4 16h15" />
+            <path d="m15.5 12.5 3.5 3.5-3.5 3.5" />
           </svg>
         </div>
       </div>

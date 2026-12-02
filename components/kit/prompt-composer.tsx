@@ -64,16 +64,16 @@ const KEYFRAMES = `@keyframes asta-pc-orbit { from { transform: translate(-50%, 
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const GLYPH: Record<string, string> = {
-  file: "M9 2.5H5A1.5 1.5 0 0 0 3.5 4v8A1.5 1.5 0 0 0 5 13.5h6a1.5 1.5 0 0 0 1.5-1.5V6L9 2.5ZM9 2.5V6h3.5",
-  doc: "M4.5 2.5h7a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM6 6h4M6 8.5h4M6 11h2.5",
-  person: "M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3.5 13.5c.6-2.2 2.3-3.5 4.5-3.5s3.9 1.3 4.5 3.5",
-  command: "m10 3-4 10",
+  file: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5",
+  doc: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M9 13h6M9 16.5h4",
+  person: "M8.25 8.5a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0-7.5 0M5 20a7 7 0 0 1 14 0",
+  command: "M4.5 7l5 5-5 5M12 17.5h7.5",
 };
 const svg = (d: string, cls = "h-3.5 w-3.5") =>
-  `<svg viewBox="0 0 16 16" class="${cls} shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  `<svg viewBox="0 0 24 24" class="${cls} shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 function Icon({ d, className = "h-4 w-4" }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" className={cx("shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className={cx("shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={d} />
     </svg>
   );
@@ -489,7 +489,7 @@ export function PromptComposer({
                   }}
                   className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
-                  <Icon d="m4.5 4.5 7 7M11.5 4.5l-7 7" className="h-3 w-3" />
+                  <Icon d="M6 6l12 12M18 6 6 18" className="h-3 w-3" />
                 </button>
               </li>
             ))}
@@ -551,7 +551,7 @@ export function PromptComposer({
             onClick={() => picker.current?.click()}
             className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-ink-2 outline-none transition-colors duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45"
           >
-            <Icon d="M13 7.5 8.2 12.3a3 3 0 0 1-4.3-4.2l5-5a2 2 0 0 1 2.8 2.8l-5 5a1 1 0 0 1-1.4-1.4L9.8 5" />
+            <Icon d="M19 11.5l-7.4 7.4a4.5 4.5 0 0 1-6.4-6.4L13 4.7a3 3 0 0 1 4.2 4.2l-7.7 7.7a1.5 1.5 0 0 1-2.1-2.1l7-7" />
           </button>
           {model}
           <span className="ml-auto" />
@@ -576,7 +576,7 @@ export function PromptComposer({
               className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-on-brand outline-none transition-[opacity,transform] duration-150 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
               style={{ animation: `asta-pc-chip .22s ${EASE}` }}
             >
-              <Icon d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
+              <Icon d="M12 20V5M6 11l6-6 6 6" />
             </button>
           )}
         </div>
@@ -585,7 +585,7 @@ export function PromptComposer({
       <p className={cx("mt-2 flex min-h-[18px] items-center gap-1.5 px-1 text-[12px]", error ? "font-medium text-ink" : "text-mute")} role={error ? "alert" : undefined}>
         {error ? (
           <>
-            <Icon d="M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01" className="h-3.5 w-3.5" />
+            <Icon d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01" className="h-3.5 w-3.5" />
             {error}
           </>
         ) : running ? (

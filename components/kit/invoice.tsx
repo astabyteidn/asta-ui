@@ -113,12 +113,13 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
               <h2 className="text-[20px] font-medium tracking-[-0.03em]">Invoice</h2>
               <span key={state} className={cx("asta-invoice-a inline-flex h-6 animate-[asta-invoice-pop_.45s_cubic-bezier(.16,1,.3,1)_both] items-center gap-1 rounded-md px-2 text-[11.5px] font-medium", s.cls)}>
                 {paid ? (
-                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m3.5 8.5 3 3 6-7" pathLength={1} strokeDasharray={1} className="asta-invoice-a animate-[asta-invoice-draw_.5s_cubic-bezier(.16,1,.3,1)_.15s_both]" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray={1} className="asta-invoice-a animate-[asta-invoice-draw_.5s_cubic-bezier(.16,1,.3,1)_.15s_both]" />
                   </svg>
                 ) : state === "overdue" ? (
-                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                    <path d="M8 4.5v4M8 11.2h.01" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" aria-hidden>
+                    <path d="M12 7.5v5" />
+                    <path d="M12 16h.01" />
                   </svg>
                 ) : null}
                 {s.label}
@@ -240,8 +241,10 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
         )}
         {error && !paid && (
           <p ref={errorEl} role="alert" tabIndex={-1} className="-mt-3 flex items-start gap-1.5 text-[12.5px] font-medium text-ink outline-none @min-[560px]:justify-end">
-            <svg viewBox="0 0 16 16" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01" />
+            <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z" />
+              <path d="M12 9.5v4" />
+              <path d="M12 17h.01" />
             </svg>
             {error}
           </p>
