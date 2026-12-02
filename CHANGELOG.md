@@ -2,6 +2,19 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.9.9 — 2026-12-02
+
+- **Base UI is the default.** `asta-ui init` and `add` use the Base UI build unless you pass `--radix`. The docs, the skill and the MCP server show Base UI first. `/r/<name>.json` and the `asta-ui` npm export stay on Radix.
+- **The CLI stops hanging.** `init` and `add` write a `components.json` when there is none, so shadcn never waits on a prompt. `asta-ui --version` no longer crashes after it prints.
+- **The skill builds whole pages.** It loads on its own for React + Tailwind work, composes pages from kit parts and keeps per-component usage in short references.
+- **Lighter on load.** Kit components no longer force layout or build number formatters on mount. The accordion drops its primitive library, which cut 137 ms of main-thread work from one benchmark page.
+- **Five button variants:** raised, split, group, status and icon toolbar.
+- **Showcase.** Eight apps built only from the kit.
+- **Astabyte Icons** across the kit.
+- **Premium navbar.** A pill glides between links, the section on screen gets a brand dot, and the bar floats as an island once you scroll.
+- **Skills before and after.** A new page compares agent builds with and without the skill, from real benchmark runs.
+- **Phones and copy.** Home and component pages fit small screens, chart-card no longer widens the page, and component copy is one short line each.
+
 ## 0.9.8 — 2026-11-29
 
 - **Menus behave.** Hovering a header or Navbar menu and then clicking it keeps it open. Closed menus leave the Tab order, and ↓ moves into an open menu. A Dialog reopened while it is closing shows up again.
