@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import Mark from "@/components/site/Mark";
@@ -14,7 +14,7 @@ import { MOTION_SCRIPT } from "@/lib/motion";
 import { PRIMITIVE_SCRIPT } from "@/lib/primitive";
 import { VERSION } from "@/lib/version";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist-mono", display: "swap" });
 
 const STUDIO = "https://astabyte.com";
@@ -32,7 +32,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 /** ui.astabyte.com. Links inside are host-relative: "/" is the UI home. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${geistMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PRIMITIVE_SCRIPT + MOTION_SCRIPT }} />
       </head>
