@@ -15,7 +15,7 @@ export default function Showcase() {
       <p className="label text-accent">
         Showcase · {showcase.length} apps · {parts} kit parts
       </p>
-      <h1 className="display mt-4 max-w-4xl text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95]">Whole apps, made from the kit.</h1>
+      <h1 className="display mt-4 max-w-4xl text-[clamp(2.3rem,5vw,4.25rem)] leading-[0.95]">Whole apps, made from the kit.</h1>
       <p className="mt-6 max-w-xl text-[clamp(1.05rem,1.4vw,1.25rem)] leading-normal text-ink-2">
         Each one is live and built only from Astabyte UI molecules and organisms. Open one to click around, then copy the parts you need.
       </p>

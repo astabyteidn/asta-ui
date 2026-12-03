@@ -61,7 +61,8 @@ Touched the HTML + CSS layer? Also `bun run css --check`.
 - Finish by rendering it and looking: 390px and 1440px, a keyboard-only pass (Tab, Enter, Esc, arrows), reduced motion on, and motion paused. Say what you didn't check.
 
 **Look.**
-- White ground, black and white, one blue (`brand` #2f54eb). No lime, green, red or gold. Market up = blue, down = neutral, always with a sign or arrow too.
+- Kit components: white ground, black and white, one blue (`brand` #2f54eb).
+- Site skin (warm tactile, `body.ui-site` in `app/globals.css`, site only, never in the published tokens): a soft grey ground (`--color-chrome` #efefed), white surfaces as `.ui-panel` (hairline, lit inner edge, short drop), the selected row as `.ui-key`, live demos framed in `.ui-window`. Headlines regular weight, not bold. Labels in sans, mono only for code and commands. No lime, green, red or gold. Market up = blue, down = neutral, always with a sign or arrow too.
 - Slight rounding: buttons 6–9px, cards 10–14px. Pills only for switches, avatars and dots.
 - Header is sticky, 56px. Once the page scrolls a solid paper bar fades in (no glass/blur, no gradient tail, no drop shadow, no bottom border). Docs sidebars stick at `top-14`. The docs shell is centred at 1600px (`.px-shell`).
 - Placeholder photos come from Unsplash, self-hosted in `public/lab/`, neutral and unbranded.

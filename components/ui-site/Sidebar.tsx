@@ -125,19 +125,19 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
           onNavigate?.();
         }}
         aria-current={on ? "page" : undefined}
-        className={`${ROW} ${className} ${on ? "bg-paper-2 font-medium text-ink" : hit ? "bg-paper-2 text-ink" : "text-ink-2 hover:bg-paper-2/60 hover:text-ink"}`}
+        className={`${ROW} ${className} ${on ? "ui-key font-medium text-ink" : hit ? "ui-key text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}
       >
         {children}
       </Link>
     );
   };
 
-  const label = "px-3 pb-2 pt-1 font-mono text-[12px] tracking-wide text-mute";
+  const label = "px-2.5 pb-1.5 pt-1 text-[12.5px] font-medium text-mute";
 
   return (
     <div>
-      <div className="sticky top-0 z-20 -mx-1.5 bg-[var(--color-chrome,var(--color-paper))] px-1.5 pb-3 pt-4">
-        <label className="flex h-9 items-center gap-2 rounded-lg bg-paper px-3 text-[14px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_color-mix(in_srgb,var(--color-accent)_15%,transparent)]">
+      <div className="sticky top-0 z-20 -mx-1.5 bg-[var(--color-chrome)] px-1.5 pb-3 pt-4">
+        <label className="flex h-8 items-center gap-2 rounded-lg bg-paper px-2.5 text-[13px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_color-mix(in_srgb,var(--color-accent)_15%,transparent)]">
           <Icon name="search" className="h-3.5 w-3.5" />
           <input
             ref={input}
@@ -171,7 +171,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
                 <li key={g.href}>
                   {link(
                     g,
-                    "h-9 gap-3 px-3 text-[14.5px]",
+                    "h-8 gap-2.5 px-2.5 text-[13.5px]",
                     <>
                       <Icon name={g.icon} className="h-[18px] w-[18px] text-mute" />
                       {g.title}
@@ -193,7 +193,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
                 const id = `docs-tree-${t.key}`;
                 return (
                   <li key={t.key}>
-                    <button type="button" onClick={() => toggle(t.key, all)} aria-expanded={open} aria-controls={id} className={`${ROW} h-9 gap-3 px-3 text-[14.5px] ${hasPage(all) ? "text-ink" : "text-ink-2 hover:bg-paper-2/60 hover:text-ink"}`}>
+                    <button type="button" onClick={() => toggle(t.key, all)} aria-expanded={open} aria-controls={id} className={`${ROW} h-8 gap-2.5 px-2.5 text-[13.5px] ${hasPage(all) ? "text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}>
                       <Icon name={t.icon} className={`h-[18px] w-[18px] ${hasPage(all) ? "text-ink" : "text-mute"}`} />
                       {t.label}
                       <Chevron open={open} />
@@ -210,7 +210,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
                                 onClick={() => toggle(s.key, s.items)}
                                 aria-expanded={subOpen}
                                 aria-controls={subId}
-                                className={`${ROW} h-9 gap-3 pl-5 pr-3 text-[14.5px] ${hasPage(s.items) ? "text-ink" : "text-ink-2 hover:bg-paper-2/60 hover:text-ink"}`}
+                                className={`${ROW} h-8 gap-2.5 pl-4 pr-2.5 text-[13.5px] ${hasPage(s.items) ? "text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}
                               >
                                 <span className="w-3 font-mono text-[12px] tabular-nums text-mute">{s.n}</span>
                                 {s.label}
@@ -219,7 +219,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
                               <Fold id={subId} open={subOpen}>
                                 <ul className="ml-[1.625rem] space-y-px border-l border-ink/10 py-1 pl-2">
                                   {s.items.map((it) => (
-                                    <li key={it.href}>{link(it, "h-8 truncate px-3 text-[14px]", it.title)}</li>
+                                    <li key={it.href}>{link(it, "h-[30px] truncate px-2.5 text-[13px]", it.title)}</li>
                                   ))}
                                 </ul>
                               </Fold>
@@ -257,9 +257,9 @@ export default function Sidebar({ items }: { items: UiItem[] }) {
   }, [path]);
 
   return (
-    <aside ref={aside} className="sticky top-14 hidden h-[calc(100svh-3.5rem)] -ml-1.5 w-[15.75rem] shrink-0 overflow-y-auto overscroll-contain px-1.5 pb-12 [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:color-mix(in_srgb,var(--color-ink)_18%,transparent)_transparent] lg:block" data-lenis-prevent data-scroll>
+    <aside ref={aside} className="sticky top-14 hidden h-[calc(100svh-3.5rem)] -ml-1.5 w-[14.25rem] shrink-0 overflow-y-auto overscroll-contain px-1.5 pb-12 [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:color-mix(in_srgb,var(--color-ink)_18%,transparent)_transparent] lg:block" data-lenis-prevent data-scroll>
       <Index items={items} />
-      <a href="https://astabyte.com/contact?utm_source=ui&utm_campaign=sidebar" className="group mt-10 block rounded-[10px] bg-paper-2 p-4">
+      <a href="https://astabyte.com/contact?utm_source=ui&utm_campaign=sidebar" className="ui-panel group mt-10 block rounded-[12px] p-4">
         <span className="label text-accent">Astabyte studio</span>
         <span className="mt-2 block text-[15px] leading-snug text-ink">Need a product that feels like this?</span>
         <span className="mt-3 flex items-center gap-2 text-[14px] text-mute transition-colors group-hover:text-ink">

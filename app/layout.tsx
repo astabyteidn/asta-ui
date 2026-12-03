@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: PRIMITIVE_SCRIPT + MOTION_SCRIPT }} />
       </head>
-      <body className="ui-light antialiased">
+      <body className="ui-light ui-site antialiased">
     <div className="flex min-h-svh flex-col">
       <a href="#main" className="ui-skip btn btn-primary btn-sm">
         Skip to content

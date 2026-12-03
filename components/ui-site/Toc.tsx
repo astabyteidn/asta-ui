@@ -27,8 +27,8 @@ export default function Toc({ items }: { items: { id: string; title: string; dep
       <div className="relative">
         <span
           aria-hidden
-          className="absolute left-0 h-7 w-0.5 bg-accent transition-transform duration-500 ease-expo"
-          style={{ transform: `translateY(${at * 28}px)` }}
+          className="absolute left-0 h-[26px] w-0.5 bg-accent transition-transform duration-500 ease-expo"
+          style={{ transform: `translateY(${at * 26}px)` }}
         />
         <ul>
           {items.map((i) => (
@@ -44,7 +44,7 @@ export default function Toc({ items }: { items: { id: string; title: string; dep
                   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
                   history.replaceState(null, "", `#${i.id}`);
                 }}
-                className={`flex h-7 items-center text-[14px] transition-colors ${i.depth ? "pl-7" : "pl-4"} ${active === i.id ? "text-ink" : "text-mute hover:text-ink"}`}
+                className={`flex h-[26px] items-center text-[13px] transition-colors ${i.depth ? "pl-7" : "pl-4"} ${active === i.id ? "text-ink" : "text-mute hover:text-ink"}`}
               >
                 {i.title}
               </a>

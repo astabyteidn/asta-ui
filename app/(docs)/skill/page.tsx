@@ -101,7 +101,7 @@ export default async function Skill() {
       {/* Hero: what it is, one command, the proof. The requests on the right show what people actually type. */}
       <section className="relative grid grid-cols-[minmax(0,1fr)] gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:pt-12">
         <div className="ui-enter">
-          <p className="font-mono text-[12.5px] text-mute">
+          <p className="text-[12.5px] font-medium text-mute">
             v{VERSION} · updated every release
           </p>
           <h1 className="doc-h1 mt-4 max-w-[16ch] !text-[clamp(2.2rem,4vw,3.25rem)]">Skills that teach your agent our kit</h1>
@@ -117,7 +117,7 @@ export default async function Skill() {
               <div key={l}>
                 <dt className="sr-only">{l}</dt>
                 <dd className="text-[clamp(1.25rem,2.4vw,1.5rem)] font-medium tracking-[-0.02em] tabular-nums text-ink">{v}</dd>
-                <dd className="mt-0.5 font-mono text-[12px] text-mute">{l}</dd>
+                <dd className="mt-0.5 text-[13px] text-mute">{l}</dd>
               </div>
             ))}
           </dl>
@@ -134,7 +134,7 @@ export default async function Skill() {
         {/* The three skills. */}
         <section id="skills" className={SECTION} aria-labelledby="skills-h">
           <div>
-            <p className="font-mono text-[12.5px] text-mute">01</p>
+            <p className="text-[12.5px] font-medium text-mute">01</p>
             <h2 id="skills-h" className={`${H2} mt-2`}>
               The skills <span className="text-mute">{SKILLS.length}</span>
             </h2>
@@ -159,7 +159,7 @@ export default async function Skill() {
         {/* Ways to use them, as short numbered recipes. */}
         <section id="workflows" className={SECTION} aria-labelledby="flows-h">
           <div>
-            <p className="font-mono text-[12.5px] text-mute">02</p>
+            <p className="text-[12.5px] font-medium text-mute">02</p>
             <h2 id="flows-h" className={`${H2} mt-2`}>
               Workflows
             </h2>
@@ -176,7 +176,7 @@ export default async function Skill() {
                   {f.steps.map((st, i) => (
                     <li key={st} className="flex items-center gap-1.5">
                       <span className="inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-paper-2 px-2.5 text-[13px] text-ink-2">
-                        <span className="font-mono text-[11px] tabular-nums text-mute">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="text-[11.5px] font-medium tabular-nums text-mute">{String(i + 1).padStart(2, "0")}</span>
                         {st}
                       </span>
                       {i < f.steps.length - 1 && <Icon name="arrow-right" className="h-3 w-3 text-mute" />}
@@ -191,7 +191,7 @@ export default async function Skill() {
         {/* What people ask for, and what the skill reaches for. */}
         <section id="prompts" className={SECTION} aria-labelledby="prompts-h">
           <div>
-            <p className="font-mono text-[12.5px] text-mute">03</p>
+            <p className="text-[12.5px] font-medium text-mute">03</p>
             <h2 id="prompts-h" className={`${H2} mt-2`}>
               Example prompts
             </h2>
@@ -221,7 +221,7 @@ export default async function Skill() {
         {/* One before and after from the benchmark. */}
         <section id="before-after" className={SECTION} aria-labelledby="ba-h">
           <div>
-            <p className="font-mono text-[12.5px] text-mute">04</p>
+            <p className="text-[12.5px] font-medium text-mute">04</p>
             <h2 id="ba-h" className={`${H2} mt-2`}>
               What it changes
             </h2>
