@@ -20,7 +20,7 @@ function pctChange(b: number | null, s: number | null) {
   return `${c > 0 ? "+" : "−"}${Math.abs(c)}%`;
 }
 
-const H2 = "display text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.05]";
+const H2 = "display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.05]";
 
 export default function SkillsPage() {
   const reps = Math.max(1, ...bench.runs.map((r) => r.run));
@@ -38,7 +38,7 @@ export default function SkillsPage() {
   return (
     <div>
       <section className="px-shell pt-12 sm:pt-20">
-        <h1 className="display max-w-[16ch] text-[clamp(2.6rem,6.6vw,6.2rem)] leading-[1.0]">Same agent, same brief, one skill.</h1>
+        <h1 className="display max-w-[16ch] text-[clamp(2.3rem,5vw,4.5rem)] leading-[1.0]">Same agent, same brief, one skill.</h1>
         <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-[46ch] text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-ink-2">
             Claude Code built four pages, {reps} times each, with and without the Astabyte skill. Here is what it made.

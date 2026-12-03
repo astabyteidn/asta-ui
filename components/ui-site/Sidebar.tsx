@@ -3,26 +3,47 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { UI_GROUPS, type UiItem } from "@/lib/ui-catalog";
+import { type UiItem } from "@/lib/ui-catalog";
 
-export const GUIDES = [
-  { href: "/introduction", title: "Introduction" },
-  { href: "/installation", title: "Installation" },
-  { href: "/skill", title: "AI agents" },
-  { href: "/css", title: "HTML + CSS" },
-  { href: "/prompts", title: "Prompts" },
-  { href: "/changelog", title: "Changelog" },
+import Icon from "@/components/icons/Icon";
+import type { CoreIconName } from "@/components/icons/core";
+import { LAYERS } from "@/lib/kit";
+import { KINDS } from "@/lib/lab";
+
+export const GUIDES: { href: string; title: string; icon: CoreIconName }[] = [
+  { href: "/introduction", title: "Introduction", icon: "book" },
+  { href: "/installation", title: "Installation", icon: "download" },
+  { href: "/skill", title: "AI agents", icon: "sparkle" },
+  { href: "/css", title: "HTML + CSS", icon: "code" },
+  { href: "/prompts", title: "Prompts", icon: "message" },
+  { href: "/changelog", title: "Changelog", icon: "clock" },
 ];
 
 type Item = { href: string; title: string };
+type Sub = { key: string; n: number; label: string; items: Item[] };
+type Tree = { key: string; label: string; icon: CoreIconName; subs: Sub[] };
 
-/** Height of the sticky filter bar, so group headings stick just under it. */
-const BAR = "top-16";
+const ROW = "flex w-full items-center rounded-[9px] text-left outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)]";
+const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
+
+/** Opens and closes with the grid-rows trick, so nothing is measured. Closed content leaves the tab order. */
+function Fold({ id, open, children }: { id: string; open: boolean; children: React.ReactNode }) {
+  return (
+    // perf-ok: a folding nav group, the one place a height change is the point.
+    <div id={id} inert={!open} className={`grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none ${EASE} ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+      <div className="min-h-0 overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
+const Chevron = ({ open }: { open: boolean }) => (
+  <Icon name="chevron-right" className={`ml-auto h-4 w-4 text-mute transition-transform duration-300 motion-reduce:transition-none ${EASE} ${open ? "rotate-90" : ""}`} />
+);
 
 /**
- * Docs index: one plain list, guides first, then kit layers, then motion. Group headings stick while you scroll so
- * you always know where you are. No folding, no tabs, no animation: rows react at once. In the filter, ↑ ↓ pick a
- * result, Enter opens it and Esc clears.
+ * Docs index as a tree: guides with icons, then Kit and Motion lab, each folding into numbered groups and then
+ * components. The branch with the current page starts open. Filtering opens every branch that has a match. In the
+ * filter, ↑ ↓ pick a result, Enter opens it and Esc clears.
  */
 export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () => void }) {
   const path = usePathname();
@@ -31,18 +52,29 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [cursor, setCursor] = useState(0);
+  // What the reader opened or closed by hand. Anything untouched follows the current page.
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
 
   const term = q.trim().toLowerCase();
   const match = (t: string) => !term || t.toLowerCase().includes(term);
-  const groups: { label: string; items: Item[] }[] = [
-    { label: "Get started", items: GUIDES },
-    ...UI_GROUPS.map((g) => ({ label: g, items: items.filter((b) => b.group === g).map((b) => ({ href: `/${b.slug}`, title: b.title })) })),
-  ]
-    .map((g) => ({ ...g, items: g.items.filter((it) => match(it.title)) }))
-    .filter((g) => g.items.length);
+  const pick = (group: string) => items.filter((b) => b.group === group && match(b.title)).map((b) => ({ href: `/${b.slug}`, title: b.title }));
 
-  const flat = groups.flatMap((g) => g.items);
+  const guides = GUIDES.filter((g) => match(g.title));
+  const trees = (
+    [
+    { key: "kit", label: "Kit", icon: "layers", subs: LAYERS.map((l, i) => ({ key: `kit/${l}`, n: i + 1, label: l, items: pick(l) })) },
+    { key: "motion", label: "Motion lab", icon: "wave", subs: KINDS.map((k, i) => ({ key: `motion/${k}`, n: i + 1, label: k, items: pick(`Motion · ${k}`) })) },
+    ] as Tree[]
+  )
+    .map((t) => ({ ...t, subs: t.subs.filter((s) => s.items.length) }))
+    .filter((t) => t.subs.length);
+
+  const flat: Item[] = [...guides, ...trees.flatMap((t) => t.subs.flatMap((s) => s.items))];
   const picked = term && flat.length ? flat[Math.min(cursor, flat.length - 1)].href : null;
+
+  const hasPage = (list: Item[]) => list.some((it) => it.href === path);
+  const isOpen = (key: string, list: Item[]) => (term ? true : (toggled[key] ?? hasPage(list)));
+  const toggle = (key: string, list: Item[]) => setToggled((t) => ({ ...t, [key]: !isOpen(key, list) }));
 
   const filter = (v: string) => {
     setQ(v);
@@ -81,14 +113,32 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const link = (it: Item, className: string, children: React.ReactNode) => {
+    const on = it.href === path;
+    const hit = it.href === picked;
+    return (
+      <Link
+        href={it.href}
+        id={`docs-${it.href.slice(1)}`}
+        onClick={() => {
+          if (term) filter("");
+          onNavigate?.();
+        }}
+        aria-current={on ? "page" : undefined}
+        className={`${ROW} ${className} ${on ? "ui-key font-medium text-ink" : hit ? "ui-key text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}
+      >
+        {children}
+      </Link>
+    );
+  };
+
+  const label = "px-2.5 pb-1.5 pt-1 text-[12.5px] font-medium text-mute";
+
   return (
     <div>
-      <div className="sticky top-0 z-20 -mx-1.5 bg-paper px-1.5 pb-3 pt-4">
-        <label className="flex h-9 items-center gap-2 rounded-lg bg-paper px-3 text-[14px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_color-mix(in_srgb,var(--color-accent)_15%,transparent)]">
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="m10.5 10.5 3 3" />
-          </svg>
+      <div className="sticky top-0 z-20 -mx-1.5 bg-[var(--color-chrome)] px-1.5 pb-3 pt-4">
+        <label className="flex h-8 items-center gap-2 rounded-lg bg-paper px-2.5 text-[13px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_color-mix(in_srgb,var(--color-accent)_15%,transparent)]">
+          <Icon name="search" className="h-3.5 w-3.5" />
           <input
             ref={input}
             value={q}
@@ -104,7 +154,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
           />
           {q ? (
             <button type="button" onClick={() => filter("")} className="text-mute hover:text-ink" aria-label="Clear filter">
-              ✕
+              <Icon name="x" className="h-3.5 w-3.5" />
             </button>
           ) : (
             <span className="kbd max-lg:hidden">/</span>
@@ -113,36 +163,78 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
       </div>
 
       <nav ref={nav} id="docs-index" aria-label="Docs">
-        {groups.map((g) => (
-          <section key={g.label} className="pb-4">
-            <h2 className={`sticky ${BAR} z-10 bg-paper px-2.5 pb-1.5 pt-1 text-[12.5px] font-medium text-mute after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-3 after:bg-gradient-to-b after:from-paper after:to-transparent`}>{g.label}</h2>
-            <ul>
-              {g.items.map((it) => {
-                const on = it.href === path;
-                const hit = it.href === picked;
+        {guides.length > 0 && (
+          <section className="pb-5">
+            <h2 className={label}>Get started</h2>
+            <ul className="space-y-0.5">
+              {guides.map((g) => (
+                <li key={g.href}>
+                  {link(
+                    g,
+                    "h-8 gap-2.5 px-2.5 text-[13.5px]",
+                    <>
+                      <Icon name={g.icon} className="h-[18px] w-[18px] text-mute" />
+                      {g.title}
+                    </>,
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {trees.length > 0 && (
+          <section className="pb-4">
+            <h2 className={label}>Components</h2>
+            <ul className="space-y-0.5">
+              {trees.map((t) => {
+                const all = t.subs.flatMap((s) => s.items);
+                const open = isOpen(t.key, all);
+                const id = `docs-tree-${t.key}`;
                 return (
-                  <li key={it.href}>
-                    <Link
-                      href={it.href}
-                      id={`docs-${it.href.slice(1)}`}
-                      onClick={() => {
-                        if (term) filter("");
-                        onNavigate?.();
-                      }}
-                      aria-current={on ? "page" : undefined}
-                      className={`flex h-[30px] items-center truncate rounded-md px-2.5 text-[14px] outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)] ${
-                        on ? "bg-paper-2 font-medium text-ink" : hit ? "bg-paper-2 text-ink" : "text-ink-2 hover:text-ink"
-                      }`}
-                    >
-                      {it.title}
-                    </Link>
+                  <li key={t.key}>
+                    <button type="button" onClick={() => toggle(t.key, all)} aria-expanded={open} aria-controls={id} className={`${ROW} h-8 gap-2.5 px-2.5 text-[13.5px] ${hasPage(all) ? "text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}>
+                      <Icon name={t.icon} className={`h-[18px] w-[18px] ${hasPage(all) ? "text-ink" : "text-mute"}`} />
+                      {t.label}
+                      <Chevron open={open} />
+                    </button>
+                    <Fold id={id} open={open}>
+                      <ul className="space-y-0.5 pb-1 pt-0.5">
+                        {t.subs.map((s) => {
+                          const subOpen = isOpen(s.key, s.items);
+                          const subId = `docs-tree-${s.key}`;
+                          return (
+                            <li key={s.key}>
+                              <button
+                                type="button"
+                                onClick={() => toggle(s.key, s.items)}
+                                aria-expanded={subOpen}
+                                aria-controls={subId}
+                                className={`${ROW} h-8 gap-2.5 pl-4 pr-2.5 text-[13.5px] ${hasPage(s.items) ? "text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}
+                              >
+                                <span className="w-3 font-mono text-[12px] tabular-nums text-mute">{s.n}</span>
+                                {s.label}
+                                <Chevron open={subOpen} />
+                              </button>
+                              <Fold id={subId} open={subOpen}>
+                                <ul className="ml-[1.625rem] space-y-px border-l border-ink/10 py-1 pl-2">
+                                  {s.items.map((it) => (
+                                    <li key={it.href}>{link(it, "h-[30px] truncate px-2.5 text-[13px]", it.title)}</li>
+                                  ))}
+                                </ul>
+                              </Fold>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </Fold>
                   </li>
                 );
               })}
             </ul>
           </section>
-        ))}
-        {groups.length === 0 && <p className="px-2.5 text-[14px] text-mute">Nothing called that.</p>}
+        )}
+        {guides.length === 0 && trees.length === 0 && <p className="px-3 text-[14px] text-mute">Nothing called that.</p>}
       </nav>
     </div>
   );
@@ -165,9 +257,9 @@ export default function Sidebar({ items }: { items: UiItem[] }) {
   }, [path]);
 
   return (
-    <aside ref={aside} className="sticky top-14 hidden h-[calc(100svh-3.5rem)] -ml-1.5 w-[15.75rem] shrink-0 overflow-y-auto overscroll-contain px-1.5 pb-12 [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:color-mix(in_srgb,var(--color-ink)_18%,transparent)_transparent] lg:block" data-lenis-prevent data-scroll>
+    <aside ref={aside} className="sticky top-14 hidden h-[calc(100svh-3.5rem)] -ml-1.5 w-[14.25rem] shrink-0 overflow-y-auto overscroll-contain px-1.5 pb-12 [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:color-mix(in_srgb,var(--color-ink)_18%,transparent)_transparent] lg:block" data-lenis-prevent data-scroll>
       <Index items={items} />
-      <a href="https://astabyte.com/contact?utm_source=ui&utm_campaign=sidebar" className="group mt-10 block rounded-[10px] bg-paper-2 p-4">
+      <a href="https://astabyte.com/contact?utm_source=ui&utm_campaign=sidebar" className="ui-panel group mt-10 block rounded-[12px] p-4">
         <span className="label text-accent">Astabyte studio</span>
         <span className="mt-2 block text-[15px] leading-snug text-ink">Need a product that feels like this?</span>
         <span className="mt-3 flex items-center gap-2 text-[14px] text-mute transition-colors group-hover:text-ink">
