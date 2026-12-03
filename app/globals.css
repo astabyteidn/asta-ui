@@ -861,3 +861,16 @@ html { scroll-padding-top: calc(3.5rem + 1rem); }
 .blog-stage[data-paused="true"] *,
 .blog-stage[data-paused="true"] *::before,
 .blog-stage[data-paused="true"] *::after { animation-play-state: paused !important; }
+
+/* App shell for docs pages: the header and sidebar sit on a grey chrome, the page sits in an inset white panel,
+   like a desktop app. */
+body:has(.ui-app) { --color-chrome: #ededeb; background: var(--color-chrome); }
+html:has(.ui-app), html:has(.ui-app) body:has(.ui-app) { background: #ededeb; }
+body:has(.ui-app) .ui-header::before { background: var(--color-chrome); }
+.ui-panel {
+  background: var(--color-paper);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-ink) 7%, transparent),
+    0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--color-ink) 8%, transparent);
+}

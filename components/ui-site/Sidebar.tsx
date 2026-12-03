@@ -136,7 +136,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
 
   return (
     <div>
-      <div className="sticky top-0 z-20 -mx-1.5 bg-paper px-1.5 pb-3 pt-4">
+      <div className="sticky top-0 z-20 -mx-1.5 bg-[var(--color-chrome,var(--color-paper))] px-1.5 pb-3 pt-4">
         <label className="flex h-9 items-center gap-2 rounded-lg bg-paper px-3 text-[14px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_color-mix(in_srgb,var(--color-accent)_15%,transparent)]">
           <Icon name="search" className="h-3.5 w-3.5" />
           <input
