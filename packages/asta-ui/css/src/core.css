@@ -11,7 +11,7 @@
   @apply focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   @apply disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 [&.htmx-request]:pointer-events-none;
   @apply h-10 gap-2 rounded-lg px-4 text-[14px];
-  @apply bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.16),0_6px_14px_-8px_rgb(0_0_0/0.45)] hover:bg-[color-mix(in_srgb,var(--ink)_84%,var(--paper))];
+  @apply bg-ink text-paper bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--ink)_26%,transparent)] hover:bg-[color-mix(in_srgb,var(--ink)_84%,var(--paper))];
 }
 .asta-btn-accent {
   @apply bg-brand text-on-brand hover:bg-[color-mix(in_srgb,var(--brand)_88%,black)];
@@ -20,14 +20,14 @@
   @apply bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--ink)_86%,var(--paper))];
 }
 .asta-btn-outline {
-  @apply bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.05)];
-  @apply hover:bg-paper-2 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent),0_1px_2px_rgb(0_0_0/0.05)];
+  @apply bg-paper bg-none text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--ink)_9%,transparent)];
+  @apply hover:bg-[color-mix(in_srgb,var(--ink)_3%,var(--paper))] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_8%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--ink)_12%,transparent)];
 }
 .asta-btn-soft {
-  @apply bg-paper-2 text-ink shadow-none hover:bg-[color-mix(in_srgb,var(--ink)_8%,var(--paper-2))];
+  @apply bg-paper-2 bg-none text-ink shadow-none hover:bg-[color-mix(in_srgb,var(--ink)_8%,var(--paper-2))];
 }
 .asta-btn-ghost {
-  @apply bg-transparent text-ink-2 shadow-none hover:bg-paper-2 hover:text-ink;
+  @apply bg-transparent bg-none text-ink-2 shadow-none hover:bg-paper-2 hover:text-ink;
 }
 .asta-btn-link {
   @apply !h-auto !px-0 bg-transparent text-ink shadow-none hover:bg-transparent bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat;
