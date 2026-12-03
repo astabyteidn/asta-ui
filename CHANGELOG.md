@@ -2,6 +2,15 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.10.0 — 2026-12-03
+
+- **A tactile Button.** Solid, accent and danger get a lit top edge, a faint sheen, an inner ring and a two-layer shadow. Outline gets a lit edge and a soft drop. Soft, ghost and link stay flat. React, Base UI and the HTML + CSS layer match.
+- **The docs feel like an app.** A grey chrome around an inset white panel, a breadcrumb bar with View source, and a sidebar that folds into a tree with icons.
+- **Components on a canvas.** One toolbar for Preview and Code, Base UI or Radix, phone width, pause and replay. Installation is one card with tabs.
+- **A warm tactile site.** A soft grey ground, white panels, regular-weight headlines, sans labels and denser type. Site only: the published tokens don't change.
+- **A new AI agents page,** built around example prompts, workflows and a real before and after.
+- **Instrument Sans** is the site font.
+
 ## 0.9.9 — 2026-12-02
 
 - **Base UI is the default.** `asta-ui init` and `add` use the Base UI build unless you pass `--radix`. The docs, the skill and the MCP server show Base UI first. `/r/<name>.json` and the `asta-ui` npm export stay on Radix.
