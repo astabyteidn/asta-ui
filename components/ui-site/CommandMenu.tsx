@@ -29,7 +29,7 @@ export default function CommandMenu() {
   const commands = useMemo<Command[]>(() => {
     const go = (href: string) => () => router.push(href);
     return [
-      ...GUIDES.map((g) => ({ id: g.href, label: g.title, group: "Get started", icon: <Icon name="book" />, onSelect: go(g.href) })),
+      ...GUIDES.map((g) => ({ id: g.href, label: g.title, group: "Get started", icon: <Icon name={g.icon} />, onSelect: go(g.href) })),
       { id: "/icons", label: "Astabyte Icons", group: "Icons", icon: <Icon name="sparkle" />, keywords: "svg icon set arrow", onSelect: go("/icons") },
       { id: "/logos", label: "Brand logos", group: "Icons", icon: <Icon name="grid" />, keywords: "logo brand svg github react stripe simple icons", onSelect: go("/logos") },
       ...showcase.map((s) => ({ id: `/showcase/${s.slug}`, label: s.title, group: "Showcase", icon: <Icon name="grid" />, keywords: `${s.kind} ${s.description} app example template`, onSelect: go(`/showcase/${s.slug}`) })),
