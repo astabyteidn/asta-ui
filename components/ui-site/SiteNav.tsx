@@ -282,7 +282,7 @@ export default function SiteNav() {
       <span ref={pill} aria-hidden className={`pointer-events-none absolute left-0 top-0 h-8 rounded-md bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] opacity-0 transition-[transform,opacity] duration-250 ${EASE}`} />
       {ITEMS.map((it) => {
         const on = current === it.key;
-        const cls = `relative flex h-8 items-center gap-1 rounded-md px-3 text-[14px] outline-none transition-colors duration-150 hover:text-ink focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)] ${on || open === it.key ? "text-ink" : "text-mute"}`;
+        const cls = `relative flex h-8 items-center gap-1 rounded-md px-3 text-[14px] outline-none transition-colors duration-150 hover:text-ink focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)] ${on || open === it.key ? "text-ink" : "text-ink-2"}`;
         const pillHere = (e: React.PointerEvent<HTMLElement>) => pillTo(e.currentTarget);
         if (it.external)
           return (
