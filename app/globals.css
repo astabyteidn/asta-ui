@@ -265,8 +265,14 @@ html.lenis body {
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .ui-marquee-track { animation: ui-marquee 60s linear infinite; }
+/* Prompts drifting up on /skill. Two copies of the list, so -50% loops without a seam. */
+@keyframes ui-river {
+  to { transform: translateY(-50%); }
+}
+.ui-river-track { animation: ui-river 80s linear infinite; }
+.ui-river:hover .ui-river-track { animation-play-state: paused; }
 .ui-marquee:hover .ui-marquee-track { animation-play-state: paused; }
-html[data-motion="paused"] :is(.marquee-track, .ui-marquee-track) { animation-play-state: paused; }
+html[data-motion="paused"] :is(.marquee-track, .ui-marquee-track, .ui-river-track) { animation-play-state: paused; }
 
 /* Pointer-following light on cards. The light is its own element (Spot in Live.tsx) and carries --sx/--sy,
    so a pointer move restyles one node instead of the whole card subtree. */
@@ -636,7 +642,7 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
   .ui-enter, .ui-live-in, .ui-swap { animation: none; }
   .ui-live-ph { animation-duration: 0.01s; }
   .ui-fade-panel, .pv-stack > .pv, .ui-replay, .ui-morph > *, .ui-labels > *, .ui-collapse { transition: none; }
-  .ui-marquee-track { animation: none; }
+  .ui-marquee-track, .ui-river-track { animation: none; }
   .btn, .btn::before, .btn-arrow::before, .btn-arrow::after { transition: none; }
 }
 
