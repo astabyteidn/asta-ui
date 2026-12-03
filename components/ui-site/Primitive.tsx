@@ -42,14 +42,14 @@ const OPTIONS: { id: Primitive; label: string }[] = [
 ];
 
 /** "Primitive: Base UI | Radix". A segmented switch with a sliding slab; the choice is global and remembered. */
-export function PrimitiveSwitch({ className = "" }: { className?: string }) {
+export function PrimitiveSwitch({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   const p = usePrimitive();
   const id = useId();
   const i = OPTIONS.findIndex((o) => o.id === p);
   // The slab position and the active label colour come from CSS on <html data-primitive>, so they are right on first paint.
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <span className="label text-mute" id={id}>
+      <span className={compact ? "sr-only" : "label text-mute"} id={id}>
         Primitive
       </span>
       <div role="radiogroup" aria-labelledby={id} className="relative grid grid-cols-2 rounded-[9px] bg-paper-2 p-0.5">

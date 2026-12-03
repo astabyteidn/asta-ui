@@ -8,6 +8,7 @@ import PackageCommand from "@/components/ui-site/PackageCommand";
 import { Live } from "@/components/ui-site/Live";
 import PreviewTabs from "@/components/ui-site/PreviewTabs";
 import { ByPrimitive, PrimitiveSwitch, PrimitiveText } from "@/components/ui-site/Primitive";
+import InstallTabs from "@/components/ui-site/InstallTabs";
 import Toc from "@/components/ui-site/Toc";
 import { componentPrompt, importLines } from "@/lib/prompts";
 import { uiItems } from "@/lib/ui-catalog";
@@ -138,16 +139,14 @@ export default async function UiComponent({ params }: Props) {
   return (
     <div className="flex gap-12">
       <article className="min-w-0 flex-1 pb-10 pt-6 lg:pt-8">
-        <div className="ui-enter flex items-center gap-2 text-[14px] text-mute">
-          <Link href="/" className="hidden transition-colors hover:text-ink sm:inline">
-            Components
-          </Link>
-          <span aria-hidden className="hidden text-mute/50 sm:inline">/</span>
-          <span className="min-w-0 truncate whitespace-nowrap">{block.group}</span>
-          <span aria-hidden className="hidden text-mute/50 sm:inline">/</span>
-          <span className="hidden truncate text-ink sm:inline">{block.title}</span>
-          <div className="ml-auto flex items-center gap-1">
-            <CopyPrompt text={R.prompt} textBase={dual ? B.prompt : undefined} className="mr-1 hidden sm:inline-flex" />
+        <header className="ui-enter flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-[13px] font-medium text-mute">{block.group}</p>
+            <h1 className="doc-h1 mt-1.5">{block.title}</h1>
+            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-2">{block.description}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
+            <CopyPrompt text={R.prompt} textBase={dual ? B.prompt : undefined} className="mr-1" />
             <Link href={`/${prev.slug}`} prefetch className="btn btn-quiet btn-sm btn-icon" aria-label={`Previous: ${prev.title}`} title={prev.title}>
               <span className="btn-arrow back" />
             </Link>
@@ -155,17 +154,13 @@ export default async function UiComponent({ params }: Props) {
               <span className="btn-arrow" />
             </Link>
           </div>
-        </div>
+        </header>
 
-        <h1 className="doc-h1 ui-enter mt-3 sm:mt-5 [--i:1]">{block.title}</h1>
-        <p className="doc-lead ui-enter mt-3 max-w-2xl [--i:2]">
-          {block.description}
-        </p>
 
-        {dual && <PrimitiveSwitch className="ui-enter mt-6 [--i:3]" />}
 
-        <section id="preview" className="ui-enter mt-7 scroll-mt-10 sm:mt-10 [--i:4]">
+        <section id="preview" className="ui-enter mt-6 scroll-mt-28 [--i:2]">
           <PreviewTabs
+            tools={dual ? <PrimitiveSwitch compact /> : undefined}
             tone={isKit ? "light" : "dark"}
             preview={<Live slug={slug} eager ssr={isKit} />}
             code={pv(<CodeTabs files={R.files.slice(0, 1)} fill />, <CodeTabs files={B.files.slice(0, 1)} fill />)}
@@ -173,36 +168,36 @@ export default async function UiComponent({ params }: Props) {
         </section>
 
         {vars.length > 0 && (
-          <section id="variants" className="mt-14 scroll-mt-10">
+          <section id="variants" className="mt-12 scroll-mt-10">
             <h2 className="doc-h2">Variants</h2>
             <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-mute">
               {vars.length} more takes on the {block.title.toLowerCase()}, each a single file you install on its own by its id.
             </p>
-            <div className="mt-10 flex flex-col gap-16">
+            <div className="mt-6 flex flex-col gap-10">
               {vars.map(({ v, dual: vdual, r, b }) => (
-                <div key={v.id} id={v.id} className="scroll-mt-10">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="flex items-center gap-2.5 text-[20px] font-medium tracking-[-0.015em]">
-                        <span className="rounded-[5px] bg-paper-2 px-1.5 py-0.5 font-mono text-[13px] font-normal tabular-nums text-accent">{v.id}</span>
-                        {v.variant.name}
+                <div key={v.id} id={v.id} className="scroll-mt-28">
+                  <PreviewTabs
+                    tone="light"
+                    title={
+                      <h3 className="flex min-w-0 items-center gap-2 text-[14px] font-medium">
+                        <span className="rounded-[5px] bg-brand/10 px-1.5 py-0.5 font-mono text-[11.5px] font-normal tabular-nums text-accent">{v.id}</span>
+                        <span className="truncate">{v.variant.name}</span>
                       </h3>
-                      <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-mute">
-                        {v.description}
-                        {r.deps.length ? (
-                          <>
-                            {" "}
-                            Needs <Code>{vdual ? <PrimitiveText radix={r.deps.join(", ")} base={b.deps.join(", ")} /> : r.deps.join(", ")}</Code>.
-                          </>
-                        ) : null}
-                      </p>
-                    </div>
-                    <CopyPrompt text={r.prompt} textBase={vdual ? b.prompt : undefined} className="shrink-0" />
-                  </div>
-                  <div className="mt-5">
-                    <PreviewTabs tone="light" preview={<Live slug={v.slug} />} code={vdual ? <ByPrimitive radix={<CodeTabs files={r.files} fill />} base={<CodeTabs files={b.files} fill />} /> : <CodeTabs files={r.files} fill />} />
-                  </div>
-                  <div className="mt-4">
+                    }
+                    tools={<CopyPrompt text={r.prompt} textBase={vdual ? b.prompt : undefined} className="hidden sm:inline-flex" />}
+                    preview={<Live slug={v.slug} />}
+                    code={vdual ? <ByPrimitive radix={<CodeTabs files={r.files} fill />} base={<CodeTabs files={b.files} fill />} /> : <CodeTabs files={r.files} fill />}
+                  />
+                  <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-mute">
+                    {v.description}
+                    {r.deps.length ? (
+                      <>
+                        {" "}
+                        Needs <Code>{vdual ? <PrimitiveText radix={r.deps.join(", ")} base={b.deps.join(", ")} /> : r.deps.join(", ")}</Code>.
+                      </>
+                    ) : null}
+                  </p>
+                  <div className="mt-3">
                     <InstallCommand slugs={[v.slug]} hasBase={vdual} />
                   </div>
                 </div>
@@ -211,17 +206,19 @@ export default async function UiComponent({ params }: Props) {
           </section>
         )}
 
-        <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="installation" className="doc-h2 scroll-mt-10">
+        <div className="mt-12 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="installation" className="doc-h2 scroll-mt-28">
             Installation
           </h2>
           {dual && <PrimitiveSwitch />}
         </div>
 
-        <ol className="ui-steps mt-6 flex flex-col gap-9">
-          <li id="cli" className="scroll-mt-10">
-            <h3 className="text-[18px] font-medium tracking-[-0.01em]">Run the CLI</h3>
-            <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-mute">
+        <div className="mt-5">
+          <InstallTabs
+            items={[
+              { id: "cli", label: "CLI", body: (
+                <>
+            <p className="max-w-2xl text-[14.5px] leading-relaxed text-mute">
               Run <Code>pnpm dlx asta-ui@latest init</Code> once, then this. The file lands in <Code>components/astabyte/</Code>
               {deps.length ? (
                 <>
@@ -239,10 +236,11 @@ export default async function UiComponent({ params }: Props) {
             <div className="mt-4">
               <InstallCommand slugs={[slug]} hasBase={dual} />
             </div>
-          </li>
-          <li id="package" className="scroll-mt-10">
-            <h3 className="text-[18px] font-medium tracking-[-0.01em]">Or install the package</h3>
-            <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-mute">
+                </>
+              ) },
+              { id: "package", label: "Package", body: (
+                <>
+            <p className="max-w-2xl text-[14.5px] leading-relaxed text-mute">
               Don&rsquo;t want the file? Import from <Code>{dual ? pt("asta-ui", "asta-ui/base") : `asta-ui/${slug}`}</Code> and update with{" "}
               <Code>pnpm update asta-ui</Code>. Add the stylesheet once.{" "}
               <Link href="/installation#package" className="text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">
@@ -254,10 +252,11 @@ export default async function UiComponent({ params }: Props) {
               <PackageCommand hasBase={dual} />
               {pv(<CodeTabs files={pkgR} />, <CodeTabs files={pkgB} />)}
             </div>
-          </li>
-          <li id="manual" className="scroll-mt-10">
-            <h3 className="text-[18px] font-medium tracking-[-0.01em]">Or copy it by hand</h3>
-            <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-mute">
+                </>
+              ) },
+              { id: "manual", label: "Manual", body: (
+                <>
+            <p className="max-w-2xl text-[14.5px] leading-relaxed text-mute">
               {deps.length ? (
                 <>
                   Install <Code>{pt(R.deps.join(" "), B.deps.join(" "))}</Code>, then copy{" "}
@@ -269,10 +268,11 @@ export default async function UiComponent({ params }: Props) {
               <Code>globals.css</Code>.
             </p>
             <div className="mt-4">{pv(<CodeTabs files={R.files} />, <CodeTabs files={B.files} />)}</div>
-          </li>
-          <li id="prompt" className="scroll-mt-10">
-            <h3 className="text-[18px] font-medium tracking-[-0.01em]">Or ask your AI agent</h3>
-            <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-mute">
+                </>
+              ) },
+              { id: "prompt", label: "AI prompt", body: (
+                <>
+            <p className="max-w-2xl text-[14.5px] leading-relaxed text-mute">
               Paste this into Claude Code, Cursor, Codex, v0 or Lovable. Fill in the last line. More in{" "}
               <Link href="/prompts" className="text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">
                 Prompts
@@ -282,11 +282,11 @@ export default async function UiComponent({ params }: Props) {
             <div className="mt-4">
               {pv(<CodeTabs files={[promptR]} peek={200} wrap />, <CodeTabs files={[promptB]} peek={200} wrap />)}
             </div>
-          </li>
-          {html && (
-            <li id="html" className="scroll-mt-10">
-              <h3 className="text-[18px] font-medium tracking-[-0.01em]">Or use plain HTML + CSS</h3>
-              <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-mute">
+                </>
+              ) },
+              ...(html ? [{ id: "html", label: "HTML + CSS", body: (
+                <>
+              <p className="max-w-2xl text-[14.5px] leading-relaxed text-mute">
                 Not on React? Use it from Django, Rails, Laravel, Go <Code>html/template</Code>, htmx or a static page. Load <Code>asta.css</Code> and{" "}
                 <Code>asta.js</Code> once (the <Code>head.html</Code> tab), then paste the markup. The{" "}
                 <Code>ui.astabyte.com/cdn</Code> link is temporary: pin a version from jsDelivr for production. More in{" "}
@@ -298,11 +298,13 @@ export default async function UiComponent({ params }: Props) {
               <div className="mt-4">
                 <CodeTabs files={htmlFiles} />
               </div>
-            </li>
-          )}
-        </ol>
+                </>
+              ) }] : []),
+            ]}
+          />
+        </div>
 
-        <h2 id="usage" className="doc-h2 mt-14 scroll-mt-10">
+        <h2 id="usage" className="doc-h2 mt-12 scroll-mt-10">
           Usage
         </h2>
         <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-mute">
@@ -310,7 +312,7 @@ export default async function UiComponent({ params }: Props) {
         </p>
         <div className="mt-5">{R.use.code === B.use.code ? <CodeTabs files={[R.use]} /> : pv(<CodeTabs files={[R.use]} />, <CodeTabs files={[B.use]} />)}</div>
 
-        <nav className="mt-24 grid gap-3 sm:grid-cols-2" aria-label="More components">
+        <nav className="mt-16 grid gap-3 sm:grid-cols-2" aria-label="More components">
           {[
             { b: prev, dir: "Previous", back: true },
             { b: next, dir: "Next", back: false },
