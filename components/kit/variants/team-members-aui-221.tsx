@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { avatarFill, initials } from "@/components/kit/avatar";
+import { buttonClass } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -49,7 +50,7 @@ const MEMBERS: SeatMember[] = [
 const rupiah = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
 
 const Icon = ({ d, className = "h-3.5 w-3.5" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -58,11 +59,10 @@ const CHECK = "M5 12.5l4.5 4.5L19 7.5";
 const LINK = "M10 14l4-4M9 6.5l1.5-1.5a4 4 0 0 1 5.5 5.5L14.5 12M15 17.5 13.5 19A4 4 0 0 1 8 13.5L9.5 12";
 const WARN = "M12 8v5M12 16.5h.01M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z";
 
-const BTN =
-  "inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-medium outline-none transition-[background-color,color,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-45";
-const OUTLINE = `${BTN} bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2`;
-const SOLID = `${BTN} bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`;
-const GHOST = `${BTN} text-ink-2 hover:bg-paper-2 hover:text-ink`;
+const OUTLINE = cx(buttonClass({ variant: "outline", size: "sm" }), "shrink-0");
+const SOLID = cx(buttonClass({ variant: "solid", size: "sm" }), "shrink-0");
+const GHOST = cx(buttonClass({ variant: "ghost", size: "sm" }), "shrink-0");
+const WELL = "rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 
 const Spin = () => (
   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden style={{ animation: "aui221-spin .8s linear infinite" }}>
@@ -156,45 +156,48 @@ export function TeamSeats({
   };
 
   return (
-    <section aria-labelledby={`${id}-t`} className={cx("aui221 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)]", className)}>
+    <section aria-labelledby={`${id}-t`} className={cx("aui221 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-team-members-aui-221" precedence="asta">{CSS}</style>
-      <div className="p-4 sm:p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 id={`${id}-t`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
-            Seats
-          </h3>
-          <p className="text-[13px] tabular-nums text-ink-2">
-            <span className="font-medium text-ink">{used}</span> of {seats} used
+      <div className="p-5 sm:p-6">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h3 id={`${id}-t`} className="text-[15px] font-medium tracking-[-0.015em] text-ink">
+              Seats
+            </h3>
+            <p className="mt-0.5 text-[13px] text-mute">Members and pending invites each hold one.</p>
+          </div>
+          <p className="shrink-0 text-[13px] tabular-nums text-mute">
+            <span className="text-[28px] font-medium leading-none tracking-[-0.03em] text-ink">{used}</span> / {seats}
           </p>
         </div>
 
-        <div role="img" aria-label={`${members.length} members, ${pending} pending invites, ${Math.max(0, seats - used)} free seats`} className="mt-3 flex gap-1">
+        <div role="img" aria-label={`${members.length} members, ${pending} pending invites, ${Math.max(0, seats - used)} free seats`} className="mt-4 flex gap-1">
           {Array.from({ length: Math.max(seats, used) }, (_, i) => (
             <span
               key={i}
               className={cx(
-                "h-2.5 flex-1 origin-bottom rounded-[3px]",
-                i < members.length ? "bg-ink" : i < used ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+                "h-3 flex-1 origin-bottom rounded-[3px]",
+                i < members.length ? "bg-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]" : i < used ? "bg-[repeating-linear-gradient(135deg,color-mix(in_srgb,var(--color-brand)_30%,transparent)_0_2px,transparent_2px_5px)] shadow-[inset_0_0_0_1px_var(--color-brand)]" : "bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)]",
               )}
               style={{ animation: `aui221-seat .35s cubic-bezier(.16,1,.3,1) ${i * 25}ms both` }}
             />
           ))}
         </div>
-        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-mute" aria-hidden>
+        <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] tabular-nums text-mute" aria-hidden>
           <li className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-[2px] bg-ink" /> {members.length} members
+            <span className="h-2 w-2 rounded-[2px] bg-brand" /> {members.length} members
           </li>
           <li className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-[2px] shadow-[inset_0_0_0_1.5px_var(--color-ink)]" /> {pending} pending
+            <span className="h-2 w-2 rounded-[2px] shadow-[inset_0_0_0_1px_var(--color-brand)]" /> {pending} pending
           </li>
           <li className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-[2px] bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" /> {Math.max(0, seats - used)} free
+            <span className="h-2 w-2 rounded-[2px] bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)]" /> {Math.max(0, seats - used)} free
           </li>
         </ul>
 
-        <ul aria-label="Members" className="mt-4 flex flex-wrap gap-1.5">
+        <ul aria-label="Members" className="mt-5 flex flex-wrap gap-1.5">
           {members.map((m) => (
-            <li key={m.name} title={`${m.name}${m.role ? `, ${m.role}` : ""}`} className="inline-flex h-7 items-center gap-1.5 rounded-[8px] bg-paper-2 pl-0.5 pr-2 text-[12px] text-ink-2">
+            <li key={m.name} title={`${m.name}${m.role ? `, ${m.role}` : ""}`} className="inline-flex h-7 items-center gap-1.5 rounded-full bg-paper pl-0.5 pr-2.5 text-[12px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
               <span aria-hidden className={cx("grid h-6 w-6 place-items-center rounded-full text-[10px] font-medium", avatarFill(m.name))}>
                 {initials(m.name)}
               </span>
@@ -205,7 +208,7 @@ export function TeamSeats({
         </ul>
       </div>
 
-      <div className="border-t border-line p-4 sm:p-5">
+      <div className="border-t border-line p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <label htmlFor={`${id}-url`} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
             <Icon d={LINK} /> Invite link
@@ -221,7 +224,7 @@ export function TeamSeats({
                 setExpiryInner(e.target.value);
                 onExpiryChange?.(e.target.value);
               }}
-              className="h-7 rounded-[6px] bg-paper-2 px-1.5 text-[16px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50 sm:text-[12.5px]"
+              className="h-7 rounded-[6px] bg-paper-2 px-1.5 text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50 sm:text-[12.5px]"
             >
               {["1 day", "7 days", "30 days", "Never"].map((o) => (
                 <option key={o}>{o}</option>
@@ -236,7 +239,7 @@ export function TeamSeats({
             value={full ? "Paused while every seat is taken" : url}
             disabled={full}
             onFocus={(e) => e.currentTarget.select()}
-            className="h-9 min-w-0 flex-1 rounded-[8px] bg-paper-2 px-3 text-[16px] text-ink-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:text-mute sm:text-[13px]"
+            className="h-9 min-w-0 flex-1 truncate rounded-[9px] bg-paper-2 px-3 font-mono text-[16px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:font-sans disabled:text-mute sm:text-[12.5px]"
           />
           <button type="button" onClick={copy} disabled={full} className={cx(OUTLINE, "h-9")} aria-label={copied ? "Copied" : "Copy invite link"}>
             <Icon d={copied ? CHECK : COPY} />
@@ -245,8 +248,8 @@ export function TeamSeats({
         </div>
         {!full &&
           (confirm ? (
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-paper-2 px-3 py-2" style={{ animation: "aui221-in .25s cubic-bezier(.16,1,.3,1) both" }}>
-              <p className="text-[12.5px] text-ink-2">Anyone with the current link won&apos;t be able to join.</p>
+            <div className={cx("mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3 py-2", WELL)} style={{ animation: "aui221-in .25s cubic-bezier(.16,1,.3,1) both" }}>
+              <p className="text-pretty text-[12.5px] text-ink-2">Anyone with the current link won&apos;t be able to join.</p>
               <span className="flex gap-1">
                 <button type="button" className={cx(GHOST, "h-7 px-2.5 text-[12.5px]")} onClick={() => setConfirm(false)} disabled={resetting}>
                   Keep link
@@ -258,21 +261,21 @@ export function TeamSeats({
               </span>
             </div>
           ) : (
-            <button type="button" onClick={() => setConfirm(true)} className="mt-2 rounded-[5px] text-[12.5px] font-medium text-ink-2 underline-offset-4 outline-none hover:text-ink hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+            <button type="button" onClick={() => setConfirm(true)} className={cx(buttonClass({ variant: "ghost", size: "xs" }), "-ml-2 mt-2")}>
               Reset link
             </button>
           ))}
 
         {(full || delta !== 0) && (
-          <div className={cx("mt-4 rounded-[10px] p-3", full && delta === 0 ? "bg-ink text-paper" : "bg-paper-2")} style={{ animation: "aui221-in .3s cubic-bezier(.16,1,.3,1) both" }}>
+          <div className={cx("mt-4 p-3.5", full && delta === 0 ? "rounded-[10px] bg-[color-mix(in_srgb,var(--color-brand)_7%,var(--color-paper))] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_22%,transparent)]" : WELL)} style={{ animation: "aui221-in .3s cubic-bezier(.16,1,.3,1) both" }}>
             {full && delta === 0 && (
-              <p className="mb-2.5 flex items-start gap-2 text-[12.5px]">
-                <Icon d={WARN} className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <p className="mb-3 flex items-start gap-2 text-[13px] font-medium text-ink">
+                <Icon d={WARN} className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 Every seat is taken. Add seats to invite more people.
               </p>
             )}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className={cx("flex items-center rounded-[8px]", full && delta === 0 ? "bg-paper/10" : "bg-paper shadow-[inset_0_0_0_1px_var(--color-line)]")} role="group" aria-label="Seats">
+              <div className="flex items-center rounded-[8px] bg-paper text-ink shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" role="group" aria-label="Seats">
                 <button type="button" aria-label="Remove a seat" disabled={draft <= minSeats || saving} onClick={() => setDraft((d) => d - 1)} className="grid h-8 w-8 place-items-center rounded-l-[8px] text-[16px] outline-none hover:bg-[color-mix(in_srgb,currentColor_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35">
                   −
                 </button>
@@ -285,7 +288,7 @@ export function TeamSeats({
               </div>
               {delta !== 0 ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-[12.5px] tabular-nums text-ink-2">
+                  <span className="whitespace-nowrap text-[12.5px] font-medium tabular-nums text-ink">
                     {delta > 0 ? "+" : "−"}
                     {formatPrice(Math.abs(delta) * seatPrice)}/mo
                   </span>
@@ -298,10 +301,14 @@ export function TeamSeats({
                   </button>
                 </div>
               ) : (
-                <span className="text-[12px] opacity-80">{formatPrice(seatPrice)} per seat a month</span>
+                <span className="whitespace-nowrap text-[12px] tabular-nums text-ink-2">{formatPrice(seatPrice)} per seat a month</span>
               )}
             </div>
-            {delta !== 0 && <p className="mt-2 text-[12px] text-mute">New total {formatPrice(draft * seatPrice)} a month, prorated from today.</p>}
+            {delta !== 0 && (
+              <p className="mt-2.5 text-pretty text-[12px] tabular-nums text-mute">
+                New total <span className="whitespace-nowrap font-medium text-ink">{formatPrice(draft * seatPrice)}</span> a month, prorated from today.
+              </p>
+            )}
             {error && (
               <p role="alert" className="mt-2 text-[12.5px] font-medium text-ink">
                 {error}
@@ -310,7 +317,7 @@ export function TeamSeats({
           </div>
         )}
         {!full && delta === 0 && (
-          <button type="button" onClick={() => setDraft(seats + 1)} className="mt-4 block rounded-[5px] text-[12.5px] font-medium text-ink-2 underline-offset-4 outline-none hover:text-ink hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+          <button type="button" onClick={() => setDraft(seats + 1)} className={cx(buttonClass({ variant: "outline", size: "sm" }), "mt-4")}>
             Change seat count
           </button>
         )}

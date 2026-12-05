@@ -41,6 +41,26 @@ const MEMBERS: BulkMember[] = [
   { id: "7", name: "Wulan Sari", email: "wulan@kopikita.id", role: "Viewer", lastActive: "Never signed in" },
 ];
 
+/** Tracks whether a horizontal scroller has more content to the right, for the edge fade. */
+function useEdgeFade<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [right, setRight] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, []);
+  return [ref, right] as const;
+}
+
 const BTN =
   "inline-flex h-8 shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-medium outline-none transition-[background-color,color,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-45";
 
@@ -56,11 +76,11 @@ function Box({ checked, mixed, label, onChange, disabled }: { checked: boolean; 
         aria-hidden
         className={cx(
           "grid h-4 w-4 place-items-center rounded-[4px] transition-[background-color,box-shadow] duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50 peer-disabled:opacity-35",
-          checked || mixed ? "bg-ink text-paper" : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
+          checked || mixed ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-brand)_40%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
         )}
       >
         {(checked || mixed) && (
-          <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d={mixed && !checked ? "M4 8h8" : "m3.5 8.5 3 3 6-7"} />
           </svg>
         )}
@@ -85,6 +105,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
   const [msg, setMsg] = useState("");
   // A failed bulk action, shown inside the bar so it sits next to the buttons.
   const [err, setErr] = useState("");
+  const [scroller, fade] = useEdgeFade<HTMLDivElement>();
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -163,12 +184,18 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
   const count = (r: string | null) => members.filter((m) => !r || m.role === r).length;
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui222 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui222 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-team-members-aui-222" precedence="asta">{CSS}</style>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-3 pt-4 sm:px-5">
-        <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
-          Members <span className="font-normal text-mute">{members.length}</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-6">
+        <h3 id={`${uid}-t`} className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.015em] text-ink">
+          Members
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{members.length}</span>
         </h3>
+        <span className="relative w-full sm:w-[220px]">
+          <svg viewBox="0 0 16 16" className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="m10.5 10.5 3 3" />
+          </svg>
         <input
           type="search"
           name="member-search"
@@ -177,28 +204,33 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
           placeholder="Search name or email"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="h-8 w-full rounded-[8px] bg-paper-2 px-3 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:w-[220px] sm:text-[13px]"
+          className="h-9 w-full rounded-[9px] bg-paper-2 pl-8 pr-3 text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-mute focus-visible:bg-paper focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:h-8 sm:text-[13px]"
         />
+        </span>
       </div>
-      <div role="group" aria-label="Filter by role" className="flex gap-1 overflow-x-auto px-4 pb-3 sm:px-5">
+      <div className="px-5 pb-4 sm:px-6">
+      <div role="group" aria-label="Filter by role" className="flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {[null, ...roles].map((r) => (
           <button
             key={r ?? "all"}
             type="button"
             aria-pressed={role === r}
             onClick={() => setRole(r)}
-            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-ink aria-pressed:text-paper"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
           >
             {r ?? "Everyone"}
-            <span className="tabular-nums opacity-70">{count(r)}</span>
+            <span className="tabular-nums text-mute">{count(r)}</span>
           </button>
         ))}
       </div>
+      </div>
 
-      <div className="overflow-x-auto">
+      <div className="relative">
+      <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[2] w-10 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", fade ? "opacity-100" : "opacity-0")} />
+      <div ref={scroller} className="overflow-x-auto">
         <table className="w-full min-w-[480px] border-t border-line text-[13px]">
           <thead>
-            <tr className="border-b border-line text-left text-[12px] text-mute">
+            <tr className="border-b border-line bg-paper-2/50 text-left text-[12px] text-mute">
               <th scope="col" className="w-12 pl-3 sm:pl-4">
                 <Box checked={allOn} mixed={someOn && !allOn} label={allOn ? "Deselect all shown" : "Select all shown"} onChange={toggleAll} disabled={!selectable.length} />
               </th>
@@ -208,7 +240,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
               <th scope="col" className="font-medium">
                 Role
               </th>
-              <th scope="col" className="pr-5 text-right font-medium">
+              <th scope="col" className="pr-5 text-right font-medium sm:pr-6">
                 Last active
               </th>
             </tr>
@@ -225,7 +257,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
             {rows.map((m) => {
               const on = picked.has(m.id);
               return (
-                <tr key={m.id} className={cx("border-b border-line transition-[background-color] duration-150 last:border-0", on ? "bg-brand/[0.05]" : "hover:bg-paper-2/50")}>
+                <tr key={m.id} className={cx("h-[52px] border-b border-line transition-[background-color] duration-150 last:border-0", on ? "bg-[color-mix(in_srgb,var(--color-brand)_5%,transparent)]" : "hover:bg-paper-2/70")}>
                   <td className="pl-3 sm:pl-4">
                     <Box checked={on} label={`Select ${m.name}`} onChange={() => toggle(m.id)} disabled={m.owner} />
                   </td>
@@ -237,22 +269,25 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
                       <span className="min-w-0">
                         <span className="block truncate font-medium text-ink">
                           {m.name}
-                          {m.owner && <span className="ml-1.5 text-[11.5px] font-normal text-mute">Owner</span>}
+                          {m.owner && <span className="ml-1.5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">Owner</span>}
                         </span>
                         <span className="block truncate text-[12px] text-mute">{m.email}</span>
                       </span>
                     </span>
                   </td>
-                  <td className="text-ink-2">{m.role}</td>
-                  <td className="pr-5 text-right text-[12.5px] text-mute">{m.lastActive}</td>
+                  <td>
+                    <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{m.role}</span>
+                  </td>
+                  <td className="whitespace-nowrap pr-5 text-right text-[12.5px] tabular-nums text-mute sm:pr-6">{m.lastActive}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      </div>
 
-      <p className={cx("px-4 py-2.5 text-[12.5px] text-mute sm:px-5", n ? "min-h-[72px]" : "min-h-[40px]")} aria-live="polite">
+      <p className={cx("border-t border-line px-5 py-3 text-[12.5px] tabular-nums text-mute sm:px-6", n ? "min-h-[76px]" : "min-h-[44px]")} aria-live="polite">
         {n ? `${people(n)} selected` : msg}
       </p>
 
@@ -260,7 +295,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
         <div
           role="toolbar"
           aria-label="Bulk actions"
-          className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2 rounded-[12px] bg-ink px-3 py-2 text-paper shadow-[0_12px_32px_-12px_rgb(0_0_0/0.5)]"
+          className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2 rounded-[12px] bg-ink px-3 py-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_0_0_1px_rgb(0_0_0/0.2),0_16px_36px_-12px_rgb(0_0_0/0.5)]"
           style={{ animation: "aui222-bar .3s cubic-bezier(.16,1,.3,1) both" }}
           onKeyDown={(e) => e.key === "Escape" && (confirm ? setConfirm(false) : clear())}
         >
@@ -306,7 +341,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
                 Remove
               </button>
               <button type="button" aria-label="Clear selection" className={cx(BTN, "h-7 w-7 px-0 hover:bg-paper/10 focus-visible:ring-paper/60")} onClick={clear}>
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                   <path d="M4 4l8 8M12 4l-8 8" />
                 </svg>
               </button>

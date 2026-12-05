@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { WebhookEndpointForm, type EndpointDraft } from "@/components/kit/variants/webhooks-aui-078";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -24,17 +25,18 @@ export default function Demo() {
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       {closed ? (
         <div className="text-center">
-          <p className="text-[14px] text-ink">Back on the webhooks page.</p>
-          <button
-            type="button"
+          <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Back on the webhooks page</p>
+          <p className="mt-1 text-[13px] text-mute">api.astabyte.com/hooks/billing is live.</p>
+          <Button
+            size="sm"
+            className="mt-4"
             onClick={() => {
               setClosed(false);
               setKey((k) => k + 1);
             }}
-            className="mt-3 h-9 rounded-[8px] bg-ink px-4 text-[13.5px] font-medium text-paper outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Add another endpoint
-          </button>
+          </Button>
         </div>
       ) : (
         <WebhookEndpointForm key={key} defaultUrl="https://api.astabyte.com/hooks/billing" onCreate={create} onTest={test} onClose={() => setClosed(true)} />

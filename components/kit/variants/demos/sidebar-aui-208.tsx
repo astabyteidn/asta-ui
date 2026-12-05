@@ -85,7 +85,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[560px] w-full items-center justify-center p-3 sm:p-8">
-      <div className="flex h-[520px] w-full max-w-[880px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]">
+      <div className="flex h-[520px] w-full max-w-[880px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
         <RailPanelSidebar
           className="shrink-0"
           apps={APPS}
@@ -98,32 +98,47 @@ export default function Demo() {
           onNavigate={setPage}
           panelOpen={open}
           onPanelOpenChange={setOpen}
-          logo={<span className="grid h-8 w-8 place-items-center rounded-[8px] bg-ink text-[13px] font-semibold text-paper">A</span>}
+          logo={<span className="grid h-8 w-8 place-items-center rounded-[8px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[13px] font-semibold text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">A</span>}
           railFooter={
-            <button type="button" aria-label="Account, Rani Putri" className="mt-1 grid h-8 w-8 place-items-center rounded-full bg-paper text-[11px] font-semibold text-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
+            <button type="button" aria-label="Account, Rani Putri" className="mt-1 grid h-8 w-8 place-items-center rounded-full bg-paper text-[11px] font-medium text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] outline-none transition-transform duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50">
               RP
             </button>
           }
           panelAction={
-            <button type="button" aria-label={`New in ${a.label}`} className="grid h-8 w-8 place-items-center rounded-[7px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <button type="button" aria-label={`New in ${a.label}`} className="grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[color,transform] duration-150 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 <path d="M12 5v14M5 12h14" />
               </svg>
             </button>
           }
         />
-        <main className={`min-w-0 flex-1 flex-col p-6 sm:flex ${open ? "hidden" : "flex"}`}>
-          <p className="text-[12.5px] text-mute">
+        <main className={`min-w-0 flex-1 flex-col overflow-y-auto p-6 sm:flex sm:p-8 ${open ? "hidden" : "flex"}`}>
+          <p className="text-[12px] text-mute">
             {a.label}
             {p ? ` / ${p.label}` : ""}
           </p>
-          <h2 className="mt-1 text-[22px] font-normal tracking-[-0.025em] text-ink">{p?.label ?? a.label}</h2>
-          <div className="mt-5 flex flex-col gap-2.5" aria-hidden>
-            {[92, 78, 85, 60, 88, 70].map((w, i) => (
-              <span key={i} className="h-2.5 rounded-full bg-paper-2" style={{ width: `${w}%` }} />
-            ))}
+          <h2 className="mt-1 text-balance text-[22px] font-normal tracking-[-0.025em] text-ink">{p?.label ?? a.label}</h2>
+          <div className="mt-3 flex items-center gap-2 text-[12px] text-mute">
+            <span className="flex -space-x-1.5" aria-hidden>
+              {["RP", "DA", "NH"].map((x) => (
+                <span key={x} className="grid h-6 w-6 place-items-center rounded-full bg-paper-2 text-[10px] font-medium text-ink-2 shadow-[0_0_0_2px_var(--color-paper)]">
+                  {x}
+                </span>
+              ))}
+            </span>
+            Edited by Rani Putri · 2 hours ago
           </div>
-          <p className="mt-auto pt-6 text-[12.5px] text-mute">Pick the current app on the rail again to fold the panel.</p>
+          <p className="mt-5 max-w-[520px] text-pretty text-[13.5px] leading-relaxed text-ink-2">
+            Billing v2 moves invoices to one ledger per workspace. Seats, usage and add-ons post as line items, so a mid-month upgrade shows up as a single prorated row instead of a second invoice.
+          </p>
+          <div className="mt-4 max-w-[520px] rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <p className="text-[12px] text-mute">Open questions</p>
+            <ul className="mt-2 flex flex-col gap-1.5 text-[13px] text-ink-2">
+              <li>Do annual plans keep a separate invoice?</li>
+              <li>Who approves credits above Rp 5.000.000?</li>
+            </ul>
+          </div>
+          <p className="mt-auto pt-6 text-[12px] text-mute">Pick the current app on the rail again to fold the panel.</p>
         </main>
       </div>
     </div>

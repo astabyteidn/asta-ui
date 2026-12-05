@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/kit/button";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -46,7 +47,7 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
   const uid = useId();
   const [asking, setAsking] = useState<string | null>(null);
   const refs = useRef(new Map<string, HTMLButtonElement>());
-  const keepRef = useRef<HTMLButtonElement>(null);
+  const keepRef = useRef<HTMLSpanElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const active = tabs.find((t) => t.id === activeId) ?? tabs[0];
   const askingTab = tabs.find((t) => t.id === asking);
@@ -61,7 +62,7 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
     else if (el.offsetLeft + el.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = el.offsetLeft + el.offsetWidth - strip.clientWidth;
   }, [activeKey]);
   useEffect(() => {
-    if (askingTab) keepRef.current?.focus();
+    if (askingTab) keepRef.current?.querySelector("button")?.focus();
   }, [askingTab]);
 
   const close = (t: FileTab) => {
@@ -115,7 +116,7 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
   return (
     <div className={cx("aui138 flex w-full flex-col", className)}>
       <style href="asta-aui138" precedence="asta">{CSS}</style>
-      <div className="flex items-stretch border-b border-line bg-paper-2">
+      <div className="flex items-stretch border-b border-line bg-paper-2 shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_4%,transparent)]">
         <div ref={stripRef} role="tablist" aria-label={label} onKeyDown={onKey} className="relative flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">
           {tabs.map((t) => {
             const on = t.id === active?.id;
@@ -134,7 +135,7 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
                   on ? "bg-paper" : "hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,transparent)]",
                 )}
               >
-                {on && <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-brand animate-[aui138-bar_.3s_cubic-bezier(.16,1,.3,1)_both]" />}
+                {on && <span aria-hidden className="absolute inset-x-2 top-0 h-[2px] rounded-b-full bg-brand animate-[aui138-bar_.3s_cubic-bezier(.16,1,.3,1)_both]" />}
                 {on && <span aria-hidden className="absolute inset-x-0 -bottom-px h-px bg-paper" />}
                 <button
                   ref={(el) => {
@@ -150,11 +151,11 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
                   tabIndex={on ? 0 : -1}
                   onClick={() => onSelect(t.id)}
                   className={cx(
-                    "flex h-full items-center gap-2 pl-3 pr-8 font-mono text-[12.5px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 [&_svg]:size-3.5",
+                    "flex h-full items-center gap-2 pl-3.5 pr-8 font-mono text-[12.5px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 [&_svg]:size-3.5",
                     on ? "text-ink" : "text-mute hover:text-ink-2",
                   )}
                 >
-                  {t.icon && <span className="flex shrink-0">{t.icon}</span>}
+                  {t.icon && <span className={cx("flex shrink-0", on ? "text-brand" : "text-mute")}>{t.icon}</span>}
                   <span className={cx(t.dirty && "italic")}>{t.title}</span>
                   {t.dirty && <span className="sr-only">, unsaved</span>}
                 </button>
@@ -166,7 +167,7 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
                   onClick={() => close(t)}
                   className="absolute right-1.5 flex size-5 items-center justify-center rounded-[5px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
                 >
-                  {t.dirty && <span aria-hidden className="size-2 rounded-full bg-ink transition-opacity duration-150 group-hover/ft:opacity-0" />}
+                  {t.dirty && <span aria-hidden className="size-[7px] rounded-full bg-ink-2 transition-opacity duration-150 group-hover/ft:opacity-0" />}
                   <svg
                     viewBox="0 0 16 16"
                     fill="none"
@@ -202,18 +203,23 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
           role="alertdialog"
           aria-labelledby={`${uid}-ask`}
           onKeyDown={(e) => e.key === "Escape" && keep()}
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper px-3 py-2 animate-[aui138-bar_.3s_cubic-bezier(.16,1,.3,1)_both]"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper-2 px-3 py-2.5 animate-[aui138-bar_.3s_cubic-bezier(.16,1,.3,1)_both]"
         >
-          <p id={`${uid}-ask`} className="text-[13px] text-ink">
+          <p id={`${uid}-ask`} className="flex items-center gap-2 text-[13px] text-ink">
+            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
+            <span>
             Discard unsaved changes to <span className="font-mono text-[12.5px]">{askingTab.title}</span>?
+            </span>
           </p>
           <div className="flex gap-1.5">
-            <button ref={keepRef} type="button" onClick={keep} className="h-8 rounded-[7px] px-3 text-[12.5px] font-medium text-ink-2 outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
-              Keep editing
-            </button>
-            <button type="button" onClick={discard} className="h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+            <span ref={keepRef} className="contents">
+              <Button variant="ghost" size="sm" onClick={keep}>
+                Keep editing
+              </Button>
+            </span>
+            <Button variant="solid" size="sm" onClick={discard}>
               Discard changes
-            </button>
+            </Button>
           </div>
         </div>
       )}

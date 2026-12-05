@@ -5,7 +5,7 @@ import { FolderCard } from "@/components/kit/variants/file-card-aui-174";
 
 const Sheet = ({ title, rows }: { title: string; rows: string[] }) => (
   <span className="block p-2">
-    <span className="block truncate text-[8px] font-semibold text-ink">{title}</span>
+    <span className="block truncate text-[8px] font-medium text-ink">{title}</span>
     {rows.map((r) => (
       <span key={r} className="mt-1 flex justify-between gap-1 text-[6.5px] tabular-nums text-ink-2">
         <span className="truncate">{r.split("|")[0]}</span>
@@ -21,13 +21,15 @@ export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="w-full max-w-[760px]">
-        <div className="mb-3 flex items-baseline justify-between gap-3">
-          <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Astabyte Drive</p>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1">
+          <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">
+            Astabyte Drive <span className="font-normal text-mute">/ Team</span>
+          </p>
           <p className="text-[12.5px] text-mute" aria-live="polite">
             {opened ? `Opening ${opened}…` : "Drop files on a folder to move them"}
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(3,minmax(0,1fr))]">
           <FolderCard
             name="Brand · 2026"
             count={48}

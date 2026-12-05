@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { UploadQueueProgress, type UploadItem } from "@/components/kit/variants/progress-aui-105";
 
 const START: UploadItem[] = [
@@ -65,7 +66,7 @@ export default function Demo() {
 
   return (
     <div ref={root} className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[420px]">
+      <div className="w-full max-w-[440px]">
         <UploadQueueProgress
           title="Uploading to Brand assets"
           files={files}
@@ -76,15 +77,11 @@ export default function Demo() {
           onClearDone={() => setFiles((l) => l.filter((f) => f.status !== "done"))}
         />
         <div className="mt-3 flex min-h-8 items-center justify-between gap-3 px-1">
-          <p className="text-[12.5px] text-mute">Files keep uploading while you browse the workspace.</p>
+          <p className="text-[12px] text-mute">Files keep uploading while you browse the workspace.</p>
           {(allDone || files.length === 0) && (
-            <button
-              type="button"
-              onClick={() => setFiles(START)}
-              className="h-8 shrink-0 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
+            <Button size="sm" variant="outline" onClick={() => setFiles(START)}>
               Upload again
-            </button>
+            </Button>
           )}
         </div>
       </div>

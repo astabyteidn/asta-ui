@@ -110,17 +110,17 @@ export function RulerScrub({ label, value, defaultValue, onChange, min = 0, max 
       <style href="asta-aui134" precedence="asta">{CSS}</style>
       {name && <input type="hidden" name={name} value={v} />}
       <div className="flex items-baseline justify-between gap-3">
-        <span id={`${uid}-l`} className="text-[12.5px] font-medium text-ink-2">
+        <span id={`${uid}-l`} className="text-[12px] text-mute">
           {label}
         </span>
-        <span className="text-right">
-          <span key={v} className="inline-block text-[22px] font-medium tabular-nums tracking-[-0.02em] text-ink" style={{ animation: dragging ? undefined : "aui134-num .25s cubic-bezier(.16,1,.3,1) both" }}>
+        <span className="whitespace-nowrap text-right">
+          <span key={v} className="inline-block text-[28px] font-medium leading-none tabular-nums tracking-[-0.035em] text-ink" style={{ animation: dragging ? undefined : "aui134-num .25s cubic-bezier(.16,1,.3,1) both" }}>
             {show(v)}
           </span>
-          {unit && <span className="ml-0.5 text-[14px] text-mute">{unit}</span>}
+          {unit && <span className="ml-0.5 text-[15px] text-mute">{unit}</span>}
         </span>
       </div>
-      {caption && <p className="-mt-0.5 text-right text-[12px] text-mute">{caption(v)}</p>}
+      {caption && <p className="mt-1.5 text-right text-[12px] tabular-nums text-mute">{caption(v)}</p>}
 
       <div
         role="slider"
@@ -137,25 +137,25 @@ export function RulerScrub({ label, value, defaultValue, onChange, min = 0, max 
         onPointerCancel={up}
         onKeyDown={keys}
         className={cx(
-          "relative mt-2 h-[58px] touch-none select-none overflow-hidden rounded-[10px] bg-paper-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50",
-          "[mask-image:linear-gradient(90deg,transparent,black_18%,black_82%,transparent)]",
+          "relative mt-3 h-[60px] touch-none select-none rounded-[10px] bg-paper-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50",
           disabled ? "cursor-not-allowed" : dragging ? "cursor-grabbing" : "cursor-grab",
         )}
       >
-        {/* The strip starts at the centre and slides under the needle. */}
+        {/* The strip starts at the centre and slides under the needle. Edges fade inside the well. */}
+        <div aria-hidden className="absolute inset-0 overflow-hidden rounded-[10px] [mask-image:linear-gradient(90deg,transparent,black_18%,black_82%,transparent)]">
         <div
-          aria-hidden
           className={cx("absolute bottom-2 left-1/2 top-0 ease-[cubic-bezier(.16,1,.3,1)] will-change-transform", dragging ? "transition-none" : "transition-[transform] duration-300 motion-reduce:transition-none")}
           style={{ transform: `translateX(${-index * gap}px)`, width: count * gap }}
         >
           {ticks}
         </div>
-        <span aria-hidden className="absolute bottom-1.5 left-1/2 top-3 w-[2px] -translate-x-1/2 rounded-full bg-brand" />
+        </div>
+        <span aria-hidden className="absolute bottom-1.5 left-1/2 top-3 w-[2px] -translate-x-1/2 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]" />
         <span aria-hidden className="absolute left-1/2 top-1.5 h-0 w-0 -translate-x-1/2 border-x-[4px] border-t-[5px] border-x-transparent border-t-brand" />
       </div>
 
       {presets && presets.length > 0 && (
-        <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label={`${label} presets`}>
+        <div className="mt-3 flex flex-wrap gap-0.5 rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:w-fit" role="group" aria-label={`${label} presets`}>
           {presets.map((p) => {
             const on = p === v;
             return (
@@ -166,8 +166,8 @@ export function RulerScrub({ label, value, defaultValue, onChange, min = 0, max 
                 aria-pressed={on}
                 onClick={() => set(p)}
                 className={cx(
-                  "h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.96]",
-                  on ? "bg-ink text-paper" : "bg-paper text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:text-ink",
+                  "h-7 flex-1 whitespace-nowrap rounded-[6px] px-2.5 text-[12px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.97] sm:flex-none",
+                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink",
                 )}
               >
                 {show(p)}

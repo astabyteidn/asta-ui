@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -75,32 +76,32 @@ export function RatingBreakdown({
   const positive = total ? Math.round(((counts[3] + counts[4]) / total) * 100) : 0;
 
   return (
-    <section aria-labelledby={`${uid}-h`} aria-busy={loading} className={cx("aui104 w-full rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-h`} aria-busy={loading} className={cx("aui104 w-full rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-rating-aui-104" precedence="asta">
         {CSS}
       </style>
-      <h2 id={`${uid}-h`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
+      <h2 id={`${uid}-h`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
         {title}
       </h2>
 
-      <div className="mt-4 grid gap-6 sm:grid-cols-[150px_1fr] sm:gap-8">
-        <div className="flex flex-row items-center gap-4 sm:flex-col sm:items-start sm:gap-1.5">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6">
+        <div className="flex flex-row items-center gap-4 rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:flex-col sm:items-start sm:gap-3">
           {loading ? (
-            <span className="block h-11 w-20 rounded-[8px] bg-paper-2" />
+            <span className="block h-9 w-16 rounded-[8px] bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" />
           ) : (
-            <p className="text-[44px] font-normal leading-none tracking-[-0.03em] tabular-nums text-ink">
+            <p className="text-[36px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink">
               {total ? avg.toFixed(1) : "—"}
               <span className="sr-only"> out of 5 stars</span>
             </p>
           )}
           <div className="flex flex-col gap-1">
             <Stars value={loading ? 0 : avg} />
-            <p className="text-[12.5px] text-mute">{loading ? "Loading reviews…" : total ? `${nf.format(total)} reviews · ${positive}% positive` : "No reviews yet"}</p>
+            <p className="text-[12px] leading-snug text-mute">{loading ? "Loading reviews…" : total ? `${nf.format(total)} reviews · ${positive}% positive` : "No reviews yet"}</p>
           </div>
         </div>
 
         <div>
-          <ul className="flex flex-col gap-1" aria-label="Filter by rating">
+          <ul className="flex flex-col gap-0.5" aria-label="Filter by rating">
             {[5, 4, 3, 2, 1].map((stars, row) => {
               const n = counts[stars - 1];
               const share = total ? n / total : 0;
@@ -116,8 +117,8 @@ export function RatingBreakdown({
                     onClick={() => set(on ? null : stars)}
                     aria-label={`${stars} star${stars > 1 ? "s" : ""}: ${nf.format(n)} reviews, ${pct}%. ${on ? "Showing only these. Press to show all." : "Show only these."}`}
                     className={cx(
-                      "group grid w-full grid-cols-[44px_1fr_44px] items-center gap-3 rounded-[8px] px-2 py-1.5 text-left outline-none transition-[background-color,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-default",
-                      on ? "bg-paper-2" : "hover:bg-paper-2",
+                      "group grid min-h-9 w-full grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-3 rounded-[8px] px-2 py-1.5 text-left outline-none transition-[background-color,box-shadow,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-default",
+                      on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper-2/70",
                       dim && "opacity-55 hover:opacity-100",
                     )}
                   >
@@ -127,23 +128,23 @@ export function RatingBreakdown({
                         <path d={STAR} fill="currentColor" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
                       </svg>
                     </span>
-                    <span className="relative block h-2 overflow-hidden rounded-full bg-paper-2 group-hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                    <span className="relative block h-2 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
                       {!loading && (
                         <span
-                          className={cx("absolute inset-0 origin-left rounded-full", on || active === null ? "bg-brand" : "bg-ink/30")}
+                          className={cx("absolute inset-0 origin-left rounded-full", on || active === null ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]")}
                           style={{ transform: `scaleX(${share})`, ["--aui104-w" as string]: share, animation: `aui104-grow .8s ${EASE} ${row * 60}ms both` }}
                         />
                       )}
                     </span>
-                    <span className="text-right text-[12.5px] tabular-nums text-mute">{loading ? "" : `${pct}%`}</span>
+                    <span className="text-right text-[12px] tabular-nums text-mute">{loading ? "" : `${pct}%`}</span>
                   </button>
                 </li>
               );
             })}
           </ul>
 
-          <div className="mt-3 flex min-h-8 flex-wrap items-center justify-between gap-2">
-            <p className="text-[12.5px] text-ink-2" aria-live="polite">
+          <div className="mt-4 flex min-h-8 flex-wrap items-center justify-between gap-2">
+            <p className="text-[12px] text-mute" aria-live="polite">
               {active !== null ? (
                 <>
                   Showing {nf.format(counts[active - 1])} {active}-star review{counts[active - 1] === 1 ? "" : "s"}.{" "}
@@ -156,13 +157,9 @@ export function RatingBreakdown({
               )}
             </p>
             {onWriteReview && (
-              <button
-                type="button"
-                onClick={onWriteReview}
-                className="inline-flex h-8 items-center rounded-[7px] px-3 text-[12.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
-              >
+              <Button size="sm" variant="outline" onClick={onWriteReview}>
                 Write a review
-              </button>
+              </Button>
             )}
           </div>
         </div>

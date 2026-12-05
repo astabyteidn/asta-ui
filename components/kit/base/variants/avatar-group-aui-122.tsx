@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { avatarFill, initials } from "@/components/kit/base/avatar";
+import { Button } from "@/components/kit/base/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -31,6 +32,8 @@ export interface AssigneeStackProps {
   /** What is being assigned, for screen readers, e.g. "Assignees". */
   label?: string;
   disabled?: boolean;
+  /** Which edge of the trigger the picker lines up with. Use "end" when the stack sits at the right of a row. */
+  align?: "start" | "end";
   className?: string;
 }
 
@@ -56,7 +59,7 @@ function Face({ p, size }: { p: Assignee; size: number }) {
  * a picker with search, where Space or a click toggles a person and the stack updates in place. Arrow keys move,
  * Escape closes and gives focus back.
  */
-export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onChange, max = 3, me, label = "Assignees", disabled, className }: AssigneeStackProps) {
+export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onChange, max = 3, me, label = "Assignees", disabled, align = "start", className }: AssigneeStackProps) {
   const uid = useId();
   const [inner, setInner] = useState(defaultValue);
   const ids = value ?? inner;
@@ -123,7 +126,7 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
         aria-expanded={open}
         aria-label={summary}
         onClick={() => (open ? close() : (setActive(0), setOpen(true)))}
-        className="group/as inline-flex h-9 items-center gap-2 rounded-[8px] px-1.5 text-[13px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45 aria-expanded:bg-paper-2"
+        className="group/as inline-flex h-10 items-center gap-2 rounded-[9px] px-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45 aria-expanded:bg-paper-2"
       >
         {chosen.length ? (
           <span className="flex items-center">
@@ -132,7 +135,7 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
                 <Face p={p} size={26} />
               </span>
             ))}
-            {rest > 0 && <span className="-ml-1.5 grid h-[26px] min-w-[26px] place-items-center rounded-full bg-paper px-1 text-[11px] tabular-nums text-ink-2 shadow-[0_0_0_2px_var(--color-paper),inset_0_0_0_1px_var(--color-line)]">+{rest}</span>}
+            {rest > 0 && <span className="-ml-1.5 grid h-[26px] min-w-[26px] place-items-center rounded-full bg-paper-2 px-1 text-[11px] font-medium tabular-nums text-ink-2 shadow-[0_0_0_2px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">+{rest}</span>}
           </span>
         ) : (
           <>
@@ -148,11 +151,11 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
 
       {open && (
         <div
-          className="absolute left-0 top-full z-30 mt-1.5 w-[min(272px,calc(100vw-40px))] rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.28),0_4px_10px_-6px_rgb(0_0_0/0.12)]"
-          style={{ animation: "aui122-pop .2s cubic-bezier(.16,1,.3,1) both", transformOrigin: "top left" }}
+          className={cx("absolute top-full z-30 mt-1.5 w-[min(280px,calc(100vw-40px))] rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]", align === "end" ? "right-0" : "left-0")}
+          style={{ animation: "aui122-pop .2s cubic-bezier(.16,1,.3,1) both", transformOrigin: align === "end" ? "top right" : "top left" }}
           onKeyDown={(e) => e.key === "Escape" && e.target !== input.current && close()}
         >
-          <div className="border-b border-line p-1.5">
+          <div className="p-1.5 pb-0">
             <input
               ref={input}
               type="search"
@@ -170,7 +173,7 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
               aria-activedescendant={list[cur] ? `${uid}-${list[cur].id}` : undefined}
               aria-label="Search people"
               placeholder="Search by name or team"
-              className="h-8 w-full rounded-[7px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13px]"
+              className="h-9 w-full rounded-[8px] bg-paper-2 px-2.5 text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-mute focus:bg-paper focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] sm:text-[13px]"
             />
           </div>
           <ul id={`${uid}-lb`} role="listbox" aria-multiselectable aria-label={label} className="max-h-[232px] overflow-y-auto overscroll-contain p-1.5">
@@ -186,17 +189,17 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
                   onPointerDown={(e) => e.preventDefault()}
                   onClick={() => toggle(p.id)}
                   onPointerMove={() => setActive(i)}
-                  className={cx("flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5", i === cur && "bg-paper-2")}
+                  className={cx("flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 transition-[background-color] duration-100", i === cur && "bg-paper-2")}
                 >
-                  <Face p={p} size={24} />
+                  <Face p={p} size={28} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] text-ink">
+                    <span className="block truncate text-[13px] font-medium tracking-[-0.01em] text-ink">
                       {p.name}
-                      {p.id === me && <span className="text-mute"> (you)</span>}
+                      {p.id === me && <span className="font-normal text-mute"> (you)</span>}
                     </span>
                     {p.team && <span className="block truncate text-[11.5px] text-mute">{p.team}</span>}
                   </span>
-                  <span aria-hidden className={cx("grid h-4 w-4 place-items-center rounded-[4px] transition-[background-color] duration-150", on ? "bg-ink text-paper" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]")}>
+                  <span aria-hidden className={cx("grid h-[18px] w-[18px] place-items-center rounded-[5px] transition-[background-color,box-shadow] duration-150", on ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
                     {on && (
                       <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="m3.5 8.5 3 3 6-7" />
@@ -207,18 +210,18 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
               );
             })}
           </ul>
-          <div className="flex items-center justify-between gap-2 border-t border-line px-2.5 py-2 text-[12px]">
+          <div className="flex items-center justify-between gap-2 border-t border-line px-1.5 py-1.5 text-[12px]">
             {me && !ids.includes(me) ? (
-              <button type="button" onClick={() => toggle(me)} className="h-6 rounded-[5px] px-1.5 font-medium text-ink outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+              <Button variant="ghost" size="xs" onClick={() => toggle(me)} className="text-ink">
                 Assign to me
-              </button>
+              </Button>
             ) : (
-              <span className="text-mute">{chosen.length} assigned</span>
+              <span className="px-1.5 tabular-nums text-mute">{chosen.length} assigned</span>
             )}
             {chosen.length > 0 && (
-              <button type="button" onClick={() => set([])} className="h-6 rounded-[5px] px-1.5 font-medium text-ink-2 outline-none hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+              <Button variant="ghost" size="xs" onClick={() => set([])}>
                 Clear all
-              </button>
+              </Button>
             )}
           </div>
         </div>

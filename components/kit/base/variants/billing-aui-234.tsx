@@ -60,7 +60,7 @@ const PLAN: UpgradePlan = { name: "Studio", monthly: 24, yearly: 20 };
 /** Rolls a number in when it changes. */
 function Roll({ text, className }: { text: string; className?: string }) {
   return (
-    <span className={cx("inline-flex overflow-hidden", className)}>
+    <span className={cx("inline-flex overflow-hidden whitespace-nowrap", className)}>
       <span key={text} className="inline-block" style={{ animation: "aui234-roll .35s cubic-bezier(.16,1,.3,1) both" }}>
         {text}
       </span>
@@ -144,49 +144,52 @@ export function UpgradeSummary({
     }
   };
 
-  const row = "flex items-baseline justify-between gap-3 text-[13px] [&>:first-child]:min-w-0";
+  const row = "flex items-baseline justify-between gap-3 text-[13px] [&>:first-child]:min-w-0 [&>:last-child]:shrink-0";
 
   if (state === "done")
     return (
-      <div className={cx("aui234 w-full rounded-[14px] bg-paper p-6 text-center text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)} role="status" style={{ animation: "aui234-done .4s cubic-bezier(.16,1,.3,1) both" }}>
+      <div className={cx("aui234 w-full rounded-[14px] bg-paper p-6 text-center text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-8", className)} role="status" style={{ animation: "aui234-done .4s cubic-bezier(.16,1,.3,1) both" }}>
         <style href="asta-aui234" precedence="asta">{CSS}</style>
-        <span aria-hidden className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand">
-          <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <span aria-hidden className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-on-brand shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-brand)_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.25)]">
+          <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="m3.5 8.5 3 3 6-7" />
           </svg>
         </span>
-        <p className="mt-3 text-[16px] font-medium tracking-[-0.015em]">You&apos;re on {plan.name}</p>
-        <p className="mt-1 text-[13px] text-mute">
+        <p className="mt-4 text-balance text-[17px] font-medium tracking-[-0.02em]">You&apos;re on {plan.name}</p>
+        <p className="mx-auto mt-1.5 max-w-[320px] text-pretty text-[13px] leading-relaxed text-mute">
           {money(total)} charged for {seats} seats, billed {cycle}. A receipt is on its way.
         </p>
       </div>
     );
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui234 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui234 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui234" precedence="asta">{CSS}</style>
-      <div className="grid gap-4 border-b border-line p-4 sm:p-5">
-        <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em]">
-          Upgrade to {plan.name}
-        </h3>
+      <div className="grid gap-5 p-5 sm:p-6">
+        <div>
+          <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em]">
+            Upgrade to {plan.name}
+          </h3>
+          <p className="mt-0.5 text-[13px] text-mute">Review today&apos;s charge before you pay.</p>
+        </div>
 
         <fieldset>
-          <legend className="mb-1.5 text-[12.5px] font-medium text-ink-2">Billing</legend>
-          <div className="grid grid-cols-2 gap-1.5">
+          <legend className="mb-2 text-[12px] text-mute">Billing</legend>
+          <div className="grid grid-cols-2 gap-1 rounded-[11px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {(["monthly", "yearly"] as const).map((c) => {
               const on = c === cycle;
               return (
                 <label
                   key={c}
                   className={cx(
-                    "relative cursor-pointer rounded-[10px] px-3 py-2.5 transition-[box-shadow,background-color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                    on ? "shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2",
+                    "relative cursor-pointer rounded-[8px] px-3 py-2.5 transition-[box-shadow,background-color] duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
+                    on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/50",
                   )}
                 >
                   <input type="radio" name={`${uid}-cycle`} value={c} checked={on} onChange={() => setCycle(c)} className="sr-only" />
                   <span className="flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] font-medium">{c === "monthly" ? "Monthly" : "Yearly"}</span>
-                    {c === "yearly" && save > 0 && <span className="rounded-full bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11px] font-medium text-brand">Save {save}%</span>}
+                    <span className={cx("text-[13.5px] font-medium tracking-[-0.01em]", on ? "text-ink" : "text-ink-2")}>{c === "monthly" ? "Monthly" : "Yearly"}</span>
+                    {c === "yearly" && save > 0 && <span className="whitespace-nowrap rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-brand">Save {save}%</span>}
                   </span>
                   <span className="mt-0.5 block text-[12px] tabular-nums text-mute">{money(c === "yearly" ? plan.yearly : plan.monthly)} per seat a month</span>
                 </label>
@@ -196,13 +199,13 @@ export function UpgradeSummary({
         </fieldset>
 
         <div className="flex items-center justify-between gap-3">
-          <label htmlFor={`${uid}-s`} className="text-[12.5px] font-medium text-ink-2">
+          <label htmlFor={`${uid}-s`} className="text-[13.5px] font-medium tracking-[-0.01em] text-ink">
             Seats
             <span className="block text-[12px] font-normal text-mute">{minSeats > 1 ? `At least ${minSeats}, one per member` : "One per member"}</span>
           </label>
-          <div className="flex items-center rounded-[9px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
-            <button type="button" aria-label="Remove a seat" disabled={seats <= minSeats} onClick={() => setSeatCount(seats - 1)} className="grid h-9 w-9 place-items-center rounded-l-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35">
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+          <div className="flex items-center rounded-[10px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <button type="button" aria-label="Remove a seat" disabled={seats <= minSeats} onClick={() => setSeatCount(seats - 1)} className="grid h-8 w-8 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35">
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                 <path d="M3.5 8h9" />
               </svg>
             </button>
@@ -222,10 +225,10 @@ export function UpgradeSummary({
                   setSeatCount(seats + (e.key === "ArrowUp" ? 1 : -1));
                 }
               }}
-              className="h-9 w-12 bg-transparent text-center text-[16px] font-medium tabular-nums text-ink outline-none focus-visible:bg-paper-2 sm:text-[14px]"
+              className="h-8 w-11 rounded-[6px] bg-transparent text-center text-[16px] font-medium tabular-nums text-ink outline-none focus-visible:bg-paper sm:text-[14px]"
             />
-            <button type="button" aria-label="Add a seat" disabled={seats >= maxSeats} onClick={() => setSeatCount(seats + 1)} className="grid h-9 w-9 place-items-center rounded-r-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35">
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+            <button type="button" aria-label="Add a seat" disabled={seats >= maxSeats} onClick={() => setSeatCount(seats + 1)} className="grid h-8 w-8 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35">
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                 <path d="M3.5 8h9M8 3.5v9" />
               </svg>
             </button>
@@ -233,7 +236,7 @@ export function UpgradeSummary({
         </div>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-2 bg-paper-2 p-4 sm:p-5">
+      <div className="mx-5 grid grid-cols-[minmax(0,1fr)] gap-2.5 rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:mx-6">
         <div className={row}>
           <span className="text-ink-2">
             {plan.name} × {seats} {seats === 1 ? "seat" : "seats"} × {months} {months === 1 ? "month" : "months"}
@@ -243,9 +246,9 @@ export function UpgradeSummary({
         {promo && (
           <div className={row} style={{ animation: "aui234-in .3s cubic-bezier(.16,1,.3,1) both" }}>
             <span className="flex items-center gap-1.5 text-ink-2">
-              Promo <span className="rounded-[5px] bg-paper px-1.5 py-0.5 font-mono text-[11.5px] text-ink">{promo.code}</span> {promo.percent}% off
+              Promo <span className="rounded-[6px] px-1.5 py-0.5 font-mono text-[11.5px] text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{promo.code}</span> {promo.percent}% off
               <button type="button" onClick={() => setPromo(null)} aria-label={`Remove promo ${promo.code}`} className="grid h-6 w-6 place-items-center rounded-[5px] text-mute outline-none hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
-                <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                   <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
                 </svg>
               </button>
@@ -265,18 +268,18 @@ export function UpgradeSummary({
             <Roll text={money(tax)} className="tabular-nums text-ink" />
           </div>
         )}
-        <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-line pt-3">
-          <span className="text-[13.5px] font-medium">Due today</span>
-          <Roll text={money(total)} className="text-[20px] font-medium tabular-nums tracking-[-0.02em]" />
+        <div className="mt-1.5 flex items-end justify-between gap-3 border-t border-line pt-3.5">
+          <span className="pb-0.5 text-[13.5px] font-medium">Due today</span>
+          <Roll text={money(total)} className="text-[28px] font-medium leading-none tabular-nums tracking-[-0.035em]" />
         </div>
-        <p className="text-right text-[12px] text-mute">
+        <p className="text-right text-[12px] tabular-nums text-mute">
           Then {money(perSeat * seats * months * (1 + taxRate))} {cycle === "yearly" ? "a year" : "a month"}
           {renewsOn && ` from ${renewsOn}`}. Cancel any time.
         </p>
 
         {!promo && onApplyPromo && (
           <form onSubmit={apply} className="mt-1">
-            <label htmlFor={`${uid}-p`} className="text-[12.5px] font-medium text-ink-2">
+            <label htmlFor={`${uid}-p`} className="text-[12px] text-mute">
               Promo code
             </label>
             <div className="mt-1 flex gap-1.5">
@@ -297,8 +300,8 @@ export function UpgradeSummary({
                 aria-describedby={promoState === "bad" ? `${uid}-pe` : undefined}
                 placeholder="STUDIO10"
                 className={cx(
-                  "h-9 min-w-0 flex-1 rounded-[8px] bg-paper px-3 font-mono text-[16px] uppercase text-ink outline-none placeholder:normal-case placeholder:text-mute sm:text-[13px]",
-                  promoState === "bad" ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand)]",
+                  "h-9 min-w-0 flex-1 rounded-[8px] bg-paper px-3 font-mono text-[16px] uppercase text-ink outline-none transition-[box-shadow] duration-150 placeholder:normal-case placeholder:text-mute sm:text-[13px]",
+                  promoState === "bad" ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
                 )}
               />
               <Button type="submit" size="sm" variant="outline" loading={promoState === "checking"} className="!h-9">
@@ -314,8 +317,8 @@ export function UpgradeSummary({
         )}
       </div>
 
-      <div className="grid gap-2 border-t border-line p-4 sm:p-5">
-        <Button size="md" variant="accent" loading={state === "paying"} onClick={pay} className="w-full">
+      <div className="grid gap-2.5 p-5 sm:p-6">
+        <Button size="lg" variant="accent" loading={state === "paying"} onClick={pay} className="w-full">
           Pay {money(total)} and upgrade
         </Button>
         <p className="min-h-[18px] text-center text-[12px]" aria-live="polite">

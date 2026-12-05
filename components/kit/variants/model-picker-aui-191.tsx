@@ -112,7 +112,7 @@ export function ModelModeSwitch({ modes = MODES, value, defaultValue, onChange, 
         {/* The thumb. Every segment is the same width, so a translate by its own width lands on the next one. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-[3px] left-[3px] top-[3px] rounded-[7px] bg-paper shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.08),0_4px_10px_-6px_rgb(0_0_0/0.2)] transition-transform duration-[380ms]"
+          className="pointer-events-none absolute bottom-[3px] left-[3px] top-[3px] rounded-[7px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-transform duration-[380ms]"
           style={{ width: `calc((100% - 6px) / ${modes.length})`, transform: `translateX(${index * 100}%)`, transitionTimingFunction: EASE }}
         />
         {modes.map((m, k) => {
@@ -151,15 +151,13 @@ export function ModelModeSwitch({ modes = MODES, value, defaultValue, onChange, 
         })}
       </div>
       {showDetail && mode && (
-        <p id={`${uid}-d`} aria-live="polite" className="mt-2 flex min-h-[18px] flex-wrap items-center gap-x-1.5 px-0.5 text-[12px] text-mute">
-          <span key={mode.id} className="aui191-in inline-flex flex-wrap items-center gap-x-1.5">
+        <p id={`${uid}-d`} aria-live="polite" className="mt-2.5 flex min-h-[22px] flex-wrap items-center gap-x-2 gap-y-1 px-0.5 text-[12px] text-mute">
+          <span key={mode.id} className="aui191-in inline-flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-medium text-ink-2">{mode.model}</span>
-            <span aria-hidden>·</span>
-            <span className="tabular-nums">
-              {mode.credits} {mode.credits === 1 ? "credit" : "credits"} per run
+            <span className="inline-flex items-center whitespace-nowrap rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+              {mode.credits} {mode.credits === 1 ? "credit" : "credits"} / run
             </span>
-            <span aria-hidden>·</span>
-            <span>{mode.hint}</span>
+            <span className="text-pretty">{mode.hint}</span>
           </span>
         </p>
       )}

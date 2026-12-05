@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -30,7 +31,7 @@ const CSS = `
 `;
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const FIELD =
-  "block rounded-[8px] bg-transparent px-2 -mx-2 text-ink outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-mute hover:bg-paper-2 focus:bg-paper focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]";
+  "block rounded-[8px] bg-transparent px-2 -mx-2 text-ink outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-mute hover:bg-paper-2/70 focus:bg-paper focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]";
 
 /**
  * aui-124 · A page title and description that save themselves. Type, pause, and it saves, with the state in words
@@ -138,21 +139,27 @@ export function InlineTitleEditor({
   };
 
   return (
-    <header className={cx("aui124 w-full rounded-[14px] bg-paper px-5 py-5 sm:px-7 sm:py-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <header className={cx("aui124 w-full rounded-[14px] bg-paper px-5 py-5 sm:px-7 sm:py-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-inline-edit-aui-124" precedence="asta">
         {CSS}
       </style>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-[12.5px] text-mute">{eyebrow}</p>
-        <div className="flex min-h-7 items-center gap-2 text-[12.5px]" role="status" aria-live="polite">
-          <span key={status} className={cx("inline-flex items-center gap-1.5", status === "error" ? "font-medium text-ink" : "text-mute")} style={{ animation: `aui124-in .25s ${EASE} both` }}>
+        <p className="flex min-w-0 items-center gap-1.5 text-[12px] text-mute">
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 2.5h5L12.5 6v7.5H4z" />
+            <path d="M9 2.5V6h3.5" />
+          </svg>
+          <span className="truncate">{eyebrow}</span>
+        </p>
+        <div className="flex min-h-7 items-center gap-1.5 text-[12px]" role="status" aria-live="polite">
+          <span key={status} className={cx("inline-flex h-6 items-center gap-1.5 rounded-[6px] bg-paper-2 px-2 text-[11.5px] font-medium shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", status === "error" ? "text-ink" : "text-ink-2")} style={{ animation: `aui124-in .25s ${EASE} both` }}>
             {status === "saving" ? (
               <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" fill="none" aria-hidden>
                 <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" />
                 <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             ) : status === "pending" ? (
-              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden />
+              <span className="h-1.5 w-1.5 rounded-full bg-ink shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]" aria-hidden />
             ) : status === "error" ? (
               <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
                 <circle cx="8" cy="8" r="6" />
@@ -166,18 +173,14 @@ export function InlineTitleEditor({
             {label[status]}
           </span>
           {status === "error" && (
-            <button
-              type="button"
-              onClick={() => persist({ title: draft.title.trim() || saved.current.title, description: draft.description.trim() })}
-              className="h-7 rounded-[6px] px-2 font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
-              Retry
-            </button>
+            <Button variant="outline" size="xs" onClick={() => persist({ title: draft.title.trim() || saved.current.title, description: draft.description.trim() })}>
+              Retry save
+            </Button>
           )}
           {status === "saved" && previous && (
-            <button type="button" onClick={undo} className="h-7 rounded-[6px] px-2 font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+            <Button variant="ghost" size="xs" onClick={undo}>
               Undo
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -195,7 +198,7 @@ export function InlineTitleEditor({
         onBlur={blur}
         onKeyDown={(e) => keys("title", e)}
         placeholder="Untitled page"
-        className={cx(FIELD, "mt-2 h-12 w-[calc(100%+16px)] text-[26px] font-normal tracking-[-0.025em] sm:text-[30px]")}
+        className={cx(FIELD, "mt-3 h-12 w-[calc(100%+16px)] text-[26px] font-medium tracking-[-0.03em] sm:text-[30px]")}
       />
       <label htmlFor={`${uid}-d`} className="sr-only">
         Description
@@ -210,9 +213,9 @@ export function InlineTitleEditor({
         onBlur={blur}
         onKeyDown={(e) => keys("description", e)}
         placeholder="Add a short description"
-        className={cx(FIELD, "mt-1 min-h-[52px] w-[calc(100%+16px)] resize-none py-1.5 text-[16px] leading-relaxed text-ink-2 [field-sizing:content] sm:text-[14.5px]")}
+        className={cx(FIELD, "mt-1 min-h-[52px] w-[calc(100%+16px)] resize-none text-pretty py-1.5 text-[16px] leading-relaxed text-ink-2 [field-sizing:content] sm:text-[14px]")}
       />
-      <div className="mt-1.5 flex min-h-5 justify-between gap-3 text-[12px] text-mute">
+      <div className="mt-3 flex min-h-5 justify-between gap-3 text-[12px] text-mute">
         <span aria-live="polite">{note || "Changes save as you type. Esc puts a field back."}</span>
         <span className="tabular-nums">
           {draft.description.length}/{descriptionMaxLength}

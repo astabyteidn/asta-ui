@@ -94,19 +94,20 @@ export function TopUpAmountInput({
   return (
     <div className={cx("aui147 flex w-full flex-col gap-2", className)}>
       <style href="asta-aui147" precedence="asta">{KEYFRAMES}</style>
-      <label htmlFor={fieldId} className="text-[13px] font-medium text-ink">
+      <label htmlFor={fieldId} className="text-[12px] font-medium text-mute">
         {label}
       </label>
       <div
         className={cx(
-          "flex h-16 items-center gap-2 rounded-[10px] bg-paper px-4 transition-[box-shadow] duration-150",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_22%,transparent)]",
-          shownError && "shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
+          "flex h-[68px] cursor-text items-center gap-2.5 rounded-[12px] bg-paper-2 px-4 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(.16,1,.3,1)]",
+          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
+          "focus-within:bg-paper focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+          shownError && "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
           disabled && "opacity-50",
         )}
         onClick={() => input.current?.focus()}
       >
-        <span aria-hidden className="text-[20px] font-medium text-mute">
+        <span aria-hidden className="pt-1 text-[16px] font-medium tracking-[-0.01em] text-mute">
           {currency}
         </span>
         <input
@@ -129,7 +130,7 @@ export function TopUpAmountInput({
           }}
           onBlur={() => setBlurred(true)}
           onFocus={() => error === undefined && setBlurred(false)}
-          className="min-w-0 flex-1 bg-transparent text-[28px] font-medium tracking-[-0.025em] tabular-nums text-ink outline-none placeholder:text-mute"
+          className="min-w-0 flex-1 bg-transparent text-[32px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink outline-none placeholder:text-mute disabled:cursor-not-allowed"
         />
         {amount !== null && !disabled && (
           <button
@@ -140,9 +141,9 @@ export function TopUpAmountInput({
               set(null);
               input.current?.focus();
             }}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
               <path d="m6 6 12 12M18 6 6 18" />
             </svg>
           </button>
@@ -166,7 +167,7 @@ export function TopUpAmountInput({
       )}
 
       {presets.length > 0 && (
-        <div role="group" aria-label="Quick amounts" className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        <div role="group" aria-label="Quick amounts" className="mt-1 grid grid-cols-2 gap-1 rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:grid-cols-4">
           {presets.map((p) => (
             <button
               key={p}
@@ -178,13 +179,13 @@ export function TopUpAmountInput({
                 setBlurred(true);
               }}
               className={cx(
-                "h-10 rounded-[8px] text-[13px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50",
+                "h-9 whitespace-nowrap rounded-[7px] text-[13px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50",
                 amount === p
-                  ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.16)]"
-                  : "bg-paper-2 text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] hover:text-ink",
+                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                  : "text-ink-2 hover:bg-paper/60 hover:text-ink",
               )}
             >
-              {currency} {fmt(p)}
+              <span className="text-mute">{currency}</span> {fmt(p)}
             </button>
           ))}
         </div>

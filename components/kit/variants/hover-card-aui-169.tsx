@@ -123,26 +123,26 @@ export function LinkPreviewCard({ href, children, preview, openDelay = 450, clos
             tabIndex={-1}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            className="block overflow-hidden rounded-[12px] bg-paper text-left no-underline shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-14px_rgb(0_0_0/0.3)]"
+            className="block overflow-hidden rounded-[12px] bg-paper p-1.5 text-left no-underline shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]"
           >
             {preview.image ? (
-              <img src={preview.image.src} width={preview.image.width} height={preview.image.height} alt={preview.image.alt ?? ""} loading="lazy" decoding="async" className="block aspect-[1.91/1] w-full bg-paper-2 object-cover" />
+              <img src={preview.image.src} width={preview.image.width} height={preview.image.height} alt={preview.image.alt ?? ""} loading="lazy" decoding="async" className="block aspect-[1.91/1] w-full rounded-[8px] bg-paper-2 object-cover" />
             ) : (
               // No cover: a quiet tile with the site's initial on a dot grid.
-              <span aria-hidden className="relative flex aspect-[2.6/1] w-full items-center justify-center bg-paper-2 bg-[radial-gradient(color-mix(in_srgb,var(--color-ink)_14%,transparent)_1px,transparent_1px)] bg-[length:12px_12px]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-paper text-[16px] font-semibold text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_4px_12px_-4px_rgb(0_0_0/0.2)]">
+              <span aria-hidden className="relative flex aspect-[2.6/1] w-full items-center justify-center rounded-[8px] bg-paper-2 bg-[radial-gradient(color-mix(in_srgb,var(--color-ink)_12%,transparent)_1px,transparent_1px)] bg-[length:12px_12px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-paper text-[16px] font-medium tracking-[-0.02em] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_6px_16px_-6px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]">
                   {domain.charAt(0).toUpperCase()}
                 </span>
               </span>
             )}
-            <span className="block p-3.5">
-              <span className="line-clamp-2 block text-[14px] font-medium leading-snug tracking-[-0.01em] text-ink">{preview.title}</span>
-              {preview.description && <span className="mt-1 line-clamp-2 block text-[12.5px] leading-relaxed text-ink-2">{preview.description}</span>}
-              <span className="mt-2.5 flex items-center gap-1.5 text-[11.5px] text-mute">
-                <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+            <span className="block px-2.5 pb-2 pt-3">
+              <span className="line-clamp-2 block text-balance text-[14px] font-medium leading-snug tracking-[-0.01em] text-ink">{preview.title}</span>
+              {preview.description && <span className="mt-1 line-clamp-2 block text-pretty text-[13px] leading-relaxed text-mute">{preview.description}</span>}
+              <span className="mt-3 flex items-center gap-1.5 border-t border-line pt-2.5 text-[11.5px] text-mute">
+                <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                   <path d="M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM1.5 8h13M8 1.5c1.8 1.9 2.6 4 2.6 6.5S9.8 12.6 8 14.5C6.2 12.6 5.4 10.5 5.4 8S6.2 3.4 8 1.5Z" />
                 </svg>
-                <span className="truncate">{domain}</span>
+                <span className="truncate font-medium text-ink-2">{domain}</span>
                 {preview.meta && (
                   <>
                     <span aria-hidden>·</span>

@@ -143,13 +143,13 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
       aria-orientation="vertical"
       onKeyDown={onRailKey}
       className={cx(
-        "aui177 relative inline-flex w-12 flex-col items-center gap-0.5 rounded-[12px] bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_10px_28px_-14px_rgb(0_0_0/0.3)]",
+        "aui177 relative inline-flex w-12 flex-col items-center gap-0.5 p-1.5 rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui177" precedence="asta">{CSS}</style>
       {tools.map((t, k) => {
-        if (t === "separator") return <span key={`sep-${k}`} aria-hidden className="my-1 h-px w-6 bg-line" />;
+        if (t === "separator") return <span key={`sep-${k}`} aria-hidden className="my-1.5 h-px w-5 bg-line" />;
         const idx = slots.indexOf(t);
         const face = shown(t);
         const on = current === face.id || current === t.id || !!t.options?.some((o) => o.id === current);
@@ -171,7 +171,9 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
               onClick={() => pick(face.id)}
               className={cx(
                 "relative flex size-9 items-center justify-center rounded-[8px] outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 [&_svg]:size-[18px]",
-                on ? "bg-ink text-paper" : "text-ink-2 hover:bg-paper-2 hover:text-ink",
+                on
+                  ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.16),inset_0_0_0_1px_rgb(0_0_0/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]"
+                  : "text-mute hover:bg-paper-2/70 hover:text-ink",
               )}
             >
               {face.icon}
@@ -192,11 +194,11 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
             {!open && (
               <span
                 role="presentation"
-                className="pointer-events-none absolute left-full top-1/2 z-30 ml-2 flex -translate-x-1 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-[7px] bg-ink px-2 py-1 text-[12px] text-paper opacity-0 transition-[opacity,transform] duration-150 group-hover/rt:translate-x-0 group-hover/rt:opacity-100 group-hover/rt:delay-300 group-has-[:focus-visible]/rt:translate-x-0 group-has-[:focus-visible]/rt:opacity-100"
+                className="pointer-events-none absolute left-full top-1/2 z-30 ml-2.5 flex -translate-x-1 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-[8px] bg-ink px-2 py-1 text-[12px] font-medium text-paper opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_8px_20px_-8px_color-mix(in_srgb,var(--color-ink)_45%,transparent)] transition-[opacity,transform] duration-150 group-hover/rt:translate-x-0 group-hover/rt:opacity-100 group-hover/rt:delay-300 group-has-[:focus-visible]/rt:translate-x-0 group-has-[:focus-visible]/rt:opacity-100"
               >
                 {face.label}
                 {face.shortcut && <kbd className="rounded-[4px] bg-[rgb(255_255_255/0.16)] px-1 font-sans text-[11px]">{face.shortcut}</kbd>}
-                {t.options?.length ? <span className="text-[11px] opacity-70">→ more</span> : null}
+                {t.options?.length ? <span className="text-[11px] font-normal opacity-70">→ more</span> : null}
               </span>
             )}
             {open && (
@@ -204,7 +206,7 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
                 role="menu"
                 aria-label={`${t.label} tools`}
                 onKeyDown={onMenuKey(t)}
-                className="absolute left-full top-0 z-30 ml-2 w-52 origin-left rounded-[10px] bg-paper p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_14px_36px_-12px_rgb(0_0_0/0.35)] animate-[aui177-fly_.2s_cubic-bezier(.16,1,.3,1)_both]"
+                className="absolute left-full top-0 z-30 ml-2.5 w-56 origin-left rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] animate-[aui177-fly_.2s_cubic-bezier(.16,1,.3,1)_both]"
               >
                 {t.options!.map((o, j) => {
                   const sel = choice[t.id] === o.id;
@@ -222,12 +224,18 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
                         pick(o.id);
                         closeFly();
                       }}
-                      className="flex h-9 w-full items-center gap-2.5 rounded-[7px] px-2 text-left text-[13px] text-ink-2 outline-none transition-[background-color] duration-100 hover:bg-paper-2 focus-visible:bg-paper-2 focus-visible:text-ink [&_svg]:size-4"
+                      className="flex h-9 w-full items-center gap-2.5 rounded-[8px] px-2 text-left text-[13px] text-ink-2 outline-none transition-[background-color] duration-100 hover:bg-paper-2/70 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink aria-checked:text-ink [&_svg]:size-4"
                     >
-                      <span className="flex w-4 justify-center text-brand">{sel && "✓"}</span>
-                      <span className="flex text-ink">{o.icon}</span>
+                      <span className="flex w-4 justify-center text-brand">
+                        {sel && (
+                          <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
+                          </svg>
+                        )}
+                      </span>
+                      <span className="flex text-mute">{o.icon}</span>
                       <span className="flex-1">{o.label}</span>
-                      {o.shortcut && <kbd className="rounded-[4px] bg-paper-2 px-1.5 font-sans text-[11px] text-mute">{o.shortcut}</kbd>}
+                      {o.shortcut && <kbd className="min-w-5 rounded-[5px] bg-paper px-1.5 text-center font-sans text-[11px] leading-[18px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{o.shortcut}</kbd>}
                     </button>
                   );
                 })}

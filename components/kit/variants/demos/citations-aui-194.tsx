@@ -7,7 +7,7 @@ const CLAIMS: CheckedClaim[] = [
     id: "c1",
     claim: "Self-serve revenue grew 23% in Q3.",
     verdict: "supported",
-    quote: "Self-serve revenue reached $412K in Q3, up 23% on Q2.",
+    quote: "Self-serve revenue reached Rp 6,4 miliar in Q3, up 23% on Q2.",
     source: "finance.astabyte.com",
   },
   {
@@ -43,7 +43,7 @@ const CLAIMS: CheckedClaim[] = [
 export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <ClaimCheck className="max-w-[600px]" title="Fact check · Q3 growth summary" claims={CLAIMS} />
+      <ClaimCheck className="max-w-[580px]" title="Fact check · Q3 growth summary" claims={CLAIMS} />
     </div>
   );
 }

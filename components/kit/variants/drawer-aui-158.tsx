@@ -103,7 +103,7 @@ export function SnapSheet({ expanded, defaultExpanded = false, onExpandedChange,
         ref={overlay}
         aria-hidden
         onClick={() => set(false)}
-        className={cx("absolute inset-0 bg-[color-mix(in_srgb,var(--color-ink)_28%,transparent)] motion-reduce:!transition-none", open ? "pointer-events-auto opacity-100" : "opacity-0")}
+        className={cx("absolute inset-0 bg-[color-mix(in_srgb,var(--color-ink)_24%,transparent)] motion-reduce:!transition-none", open ? "pointer-events-auto opacity-100" : "opacity-0")}
         style={{ transition: `opacity .45s ${EASE}` }}
       />
       <div
@@ -111,7 +111,7 @@ export function SnapSheet({ expanded, defaultExpanded = false, onExpandedChange,
         role="region"
         aria-labelledby={`${uid}-h`}
         onKeyDown={onKey}
-        className="pointer-events-auto absolute inset-x-0 bottom-0 mx-auto flex max-h-[calc(100%-40px)] max-w-[560px] flex-col rounded-t-[16px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_-12px_40px_-16px_rgb(0_0_0/0.3)] will-change-transform motion-reduce:!transition-none"
+        className="pointer-events-auto absolute inset-x-0 bottom-0 mx-auto flex max-h-[calc(100%-40px)] max-w-[560px] flex-col rounded-t-[18px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_-1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_-16px_40px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] will-change-transform motion-reduce:!transition-none"
         style={{ transform: `translateY(calc(${base}))`, transition: `transform .5s ${EASE}` }}
       >
         <div onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} className="shrink-0 cursor-grab select-none [touch-action:none] active:cursor-grabbing">
@@ -128,15 +128,15 @@ export function SnapSheet({ expanded, defaultExpanded = false, onExpandedChange,
               }
               set(!open);
             }}
-            className="group/h flex w-full justify-center pb-1 pt-2.5 outline-none"
+            className="group/h flex w-full justify-center pb-2 pt-3 outline-none"
           >
-            <span className="h-1 w-10 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)] transition-[transform,background-color] duration-200 group-hover/h:bg-[color-mix(in_srgb,var(--color-ink)_30%,transparent)] group-focus-visible/h:bg-brand group-focus-visible/h:scale-x-125" />
+            <span className="h-[5px] w-9 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] transition-[transform,background-color] duration-200 group-hover/h:bg-[color-mix(in_srgb,var(--color-ink)_30%,transparent)] group-focus-visible/h:bg-brand group-focus-visible/h:scale-x-125" />
           </button>
-          <div className="px-5 pb-4" style={{ minHeight: peek - 22 }}>
+          <div className="px-5 pb-4 sm:px-6" style={{ minHeight: peek - 26 }}>
             {summary}
           </div>
         </div>
-        <div id={`${uid}-b`} inert={!open || undefined} className={cx("min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 transition-opacity duration-300", !open && "opacity-0")}>
+        <div id={`${uid}-b`} inert={!open || undefined} className={cx("min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 transition-opacity duration-300 sm:px-6", !open && "opacity-0")}>
           {children}
         </div>
       </div>

@@ -132,13 +132,13 @@ export function ResendCountdown({
             onClick={resend}
             aria-disabled={waiting || busy || undefined}
             className={cx(
-              "inline-flex h-8 items-center gap-2 rounded-[7px] px-2 -mx-0.5 font-medium outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-              waiting || busy ? "cursor-default text-mute" : "text-brand hover:bg-brand/10",
+              "inline-flex h-8 items-center gap-2 rounded-[7px] px-2 -mx-0.5 font-medium tracking-[-0.01em] outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+              waiting || busy ? "cursor-default text-ink-2" : "text-brand hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] active:scale-[0.97]",
             )}
           >
             {waiting && !busy && (
               <svg viewBox="0 0 18 18" className="h-[18px] w-[18px] -rotate-90" aria-hidden>
-                <circle cx="9" cy="9" r={R} fill="none" strokeWidth="2" style={{ stroke: "color-mix(in srgb, var(--color-ink) 10%, transparent)" }} />
+                <circle cx="9" cy="9" r={R} fill="none" strokeWidth="2" style={{ stroke: "color-mix(in srgb, var(--color-ink) 9%, transparent)" }} />
                 <circle
                   cx="9"
                   cy="9"
@@ -171,7 +171,7 @@ export function ResendCountdown({
           </button>
         )}
       </div>
-      {locked && <p className="text-[12.5px] text-mute">{lockedHint}</p>}
+      {locked && <p className="text-pretty text-[12.5px] text-mute">{lockedHint}</p>}
       {error && (
         <p role="alert" className="text-[12.5px] font-medium text-ink">
           <span aria-hidden>! </span>
@@ -179,7 +179,7 @@ export function ResendCountdown({
         </p>
       )}
       {!locked && sent > 0 && sent < maxResends && (
-        <p className="text-[12px] tabular-nums text-mute">
+        <p className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {maxResends - sent} {maxResends - sent === 1 ? "resend" : "resends"} left
         </p>
       )}

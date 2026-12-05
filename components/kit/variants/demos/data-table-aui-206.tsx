@@ -28,8 +28,8 @@ export default function Demo() {
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="w-full max-w-[760px]">
         <div className="mb-3 px-1">
-          <h3 className="text-[15px] font-medium tracking-[-0.01em] text-ink">Receivables, Q4</h3>
-          <p className="text-[12.5px] text-mute">Astabyte Studio · 8 invoices</p>
+          <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Receivables, Q4</h3>
+          <p className="text-[13px] text-mute">Astabyte Studio · 8 invoices · Rp 15.385.000 billed</p>
         </div>
         <GroupedDataTable
           label="Receivables"

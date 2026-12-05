@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { WhatsNewStackCard, type StackUpdate } from "@/components/kit/variants/whats-new-aui-086";
 
 const UPDATES: StackUpdate[] = [
@@ -19,13 +20,13 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="flex w-full max-w-[640px] overflow-hidden max-sm:flex-col rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)]">
-        <aside className="flex min-h-[440px] w-[248px] shrink-0 flex-col bg-paper-2 p-3 max-sm:min-h-[400px] max-sm:w-full">
+      <div className="flex w-full max-w-[640px] overflow-hidden max-sm:flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <aside className="flex min-h-[440px] w-[248px] shrink-0 flex-col bg-paper-2 p-3 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-sm:min-h-[400px] max-sm:w-full max-sm:shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           <div className="flex items-center gap-2 px-2 py-1.5">
-            <span aria-hidden className="grid h-6 w-6 place-items-center rounded-[6px] bg-ink text-[11px] font-semibold text-paper">
+            <span aria-hidden className="grid h-6 w-6 place-items-center rounded-[6px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[11px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">
               A
             </span>
-            <span className="text-[13.5px] font-medium text-ink">Astabyte Books</span>
+            <span className="text-[13.5px] font-medium tracking-[-0.01em] text-ink">Astabyte Books</span>
           </div>
           <nav aria-label="Workspace" className="mt-3 flex flex-col gap-0.5">
             {NAV.map((n, i) => (
@@ -34,7 +35,7 @@ export default function Demo() {
                 href="#"
                 onClick={(e) => e.preventDefault()}
                 aria-current={i === 2 ? "page" : undefined}
-                className="rounded-[7px] px-2 py-1.5 text-[13px] text-ink-2 outline-none transition-colors hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:bg-paper aria-[current=page]:font-medium aria-[current=page]:text-ink"
+                className="rounded-[7px] px-2 py-1.5 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:bg-paper aria-[current=page]:font-medium aria-[current=page]:text-ink aria-[current=page]:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
               >
                 {n}
               </a>
@@ -51,24 +52,29 @@ export default function Demo() {
             />
           </div>
         </aside>
-        <main className="flex flex-1 flex-col justify-between gap-4 p-5">
+        <main className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
           <div>
-            <h3 className="text-[15px] font-medium tracking-[-0.01em] text-ink">Invoices</h3>
-            <p className="mt-1 text-[13px] text-mute" aria-live="polite">
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Invoices</h3>
+            <p className="mt-3 text-[28px] font-medium leading-none tracking-[-0.035em] tabular-nums whitespace-nowrap text-ink">
+              <span className="mr-1 text-[0.55em] text-mute">Rp</span>18.420.000
+            </p>
+            <p className="mt-1.5 text-[12px] text-mute">Outstanding across 14 invoices</p>
+            <p className="mt-4 text-[13px] text-ink-2" aria-live="polite">
               {note}
             </p>
           </div>
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="sm"
+            className="self-start"
             onClick={() => {
               setUpdates(UPDATES);
               setRound((r) => r + 1);
               setNote("Pick an update to read it.");
             }}
-            className="h-8 self-start rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Reset updates
-          </button>
+          </Button>
         </main>
       </div>
     </div>

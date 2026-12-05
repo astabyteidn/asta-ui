@@ -18,28 +18,29 @@ export default function Demo() {
   const s = STATS[cur.project];
   return (
     <div className="flex min-h-[460px] w-full items-start justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.28)]">
-        <header className="flex h-14 items-center gap-3 border-b border-line px-3">
-          <span aria-hidden className="grid size-7 place-items-center rounded-[7px] bg-brand text-[12px] font-medium text-on-brand">
+      <div className="w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <header className="flex h-14 items-center gap-2 border-b border-line px-3 sm:px-4">
+          <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-[12px] font-medium text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]">
             A
           </span>
           <ProjectSwitcher value={cur} onChange={setCur} onCreateProject={(t) => setNote(`New project in ${t}: this demo doesn't create it.`)} />
         </header>
-        <div className="p-5">
-          <p className="text-[12.5px] text-mute">Overview</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        <div className="p-5 sm:p-6">
+          <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Overview</p>
+          <p className="mt-0.5 text-[13px] text-mute">Last 7 days · production</p>
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[repeat(3,minmax(0,1fr))]">
             {[
               ["Visits, 7 days", s.visits],
               ["Deploys", s.deploys],
               ["Latest deploy", s.status === "Ready" ? "✓ Ready" : s.status === "Failed" ? "✕ Failed" : "… Building"],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-[10px] bg-paper-2/70 p-3">
+              <div key={k} className="rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                 <p className="text-[12px] text-mute">{k}</p>
-                <p className="mt-1 text-[16px] tabular-nums text-ink">{v}</p>
+                <p className="mt-1.5 truncate whitespace-nowrap text-[22px] font-medium leading-none tracking-[-0.03em] tabular-nums text-ink">{v}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 min-h-[20px] text-[12.5px] text-mute" aria-live="polite">
+          <p className="mt-5 min-h-[20px] text-[12.5px] text-mute" aria-live="polite">
             {note || "Open either half of the breadcrumb. Hover a team to preview its projects."}
           </p>
         </div>

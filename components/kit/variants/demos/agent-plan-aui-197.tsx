@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { AgentProgressPill, type PillStep } from "@/components/kit/variants/agent-plan-aui-197";
 
 const LABELS = [
@@ -54,10 +55,17 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="flex w-full max-w-[520px] flex-col gap-4">
-        <div className="self-end rounded-[12px] rounded-br-[4px] bg-ink px-3.5 py-2.5 text-[13.5px] text-paper">Switch invoices to usage-based pricing and open a PR.</div>
+      <div className="flex w-full max-w-[520px] flex-col gap-5">
+        <div className="flex items-end justify-end gap-2">
+          <div className="max-w-[85%] text-pretty rounded-[14px] rounded-br-[5px] bg-ink px-3.5 py-2.5 text-[13.5px] leading-relaxed text-paper shadow-[0_1px_2px_rgb(0_0_0/0.12),0_8px_20px_-12px_rgb(0_0_0/0.4)]">Switch invoices to usage-based pricing and open a PR.</div>
+          <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-paper-2 text-[11px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">RP</span>
+        </div>
         <div className="flex flex-col gap-2">
-          <p className="text-[12px] text-mute">Astabyte Agent</p>
+          <p className="flex items-center gap-2 text-[12px] text-mute">
+            <span aria-hidden className="flex size-5 items-center justify-center rounded-[6px] bg-ink text-[10px] font-semibold text-paper">A</span>
+            <span className="font-medium text-ink-2">Astabyte Agent</span>
+            <span>· now</span>
+          </p>
           <AgentProgressPill
             title="Usage-based invoices"
             steps={steps}
@@ -69,21 +77,22 @@ export default function Demo() {
             }}
           />
           {stopped && (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="xs"
+              className="self-start"
               onClick={() => {
                 setStopped(false);
                 setAt(0);
                 setStart(undefined);
               }}
-              className="self-start rounded-[6px] px-1.5 py-1 text-[12.5px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               Run it again
-            </button>
+            </Button>
           )}
         </div>
         <div className="flex flex-col gap-2">
-          <p className="text-[12px] text-mute">Earlier · staging reset</p>
+          <p className="mt-2 text-[12px] text-mute">Earlier today · 15:00 · staging reset</p>
           <AgentProgressPill title="Reset staging" steps={FAILED} startedAt={Date.UTC(2026, 11, 5, 8, 0)} finishedAt={Date.UTC(2026, 11, 5, 8, 1, 27)} onRetry={() => undefined} defaultOpen />
         </div>
       </div>

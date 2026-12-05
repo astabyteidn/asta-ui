@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -86,8 +87,8 @@ export function EditablePath({ path = "/projects/asta-ui/components", onNavigate
     }
   };
 
-  const crumbBtn = "h-7 max-w-[160px] truncate rounded-[6px] px-1.5 text-[13.5px] outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50";
-  const iconBtn = "flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50";
+  const crumbBtn = "h-7 max-w-[160px] truncate rounded-[6px] px-1.5 text-[13.5px] tracking-[-0.005em] outline-none transition-[background-color,color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50";
+  const iconBtn = "flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50";
 
   return (
     <div
@@ -104,17 +105,19 @@ export function EditablePath({ path = "/projects/asta-ui/components", onNavigate
       </style>
       <div
         className={cx(
-          "flex h-10 min-w-0 items-center gap-1 rounded-[9px] bg-paper pl-1.5 pr-1 transition-[box-shadow] duration-150",
+          "@container flex h-11 min-w-0 items-center gap-1 rounded-[10px] pl-1.5 pr-1 transition-[box-shadow,background-color] duration-150",
           editing
             ? error
-              ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
-              : "shadow-[inset_0_0_0_1.5px_var(--color-brand)]"
-            : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
+              ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+              : "bg-paper shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
+            : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
         )}
       >
-        <svg viewBox="0 0 16 16" className="ml-1 h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-          <path d="M1.75 4.25c0-.6.5-1 1-1h3.5l1.5 1.5h5.5c.55 0 1 .45 1 1v6.5c0 .55-.45 1-1 1h-10.5c-.55 0-1-.45-1-1v-8Z" />
-        </svg>
+        <span aria-hidden className="ml-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
+          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+            <path d="M1.75 4.25c0-.6.5-1 1-1h3.5l1.5 1.5h5.5c.55 0 1 .45 1 1v6.5c0 .55-.45 1-1 1h-10.5c-.55 0-1-.45-1-1v-8Z" />
+          </svg>
+        </span>
 
         {editing ? (
           <form onSubmit={submit} className="flex min-w-0 flex-1 items-center animate-[asta-path-in_.16s_cubic-bezier(.16,1,.3,1)]">
@@ -148,24 +151,35 @@ export function EditablePath({ path = "/projects/asta-ui/components", onNavigate
               }}
               className="h-8 min-w-0 flex-1 bg-transparent px-1.5 font-mono text-[16px] text-ink outline-none sm:text-[13px]"
             />
-            <button type="submit" className="h-7 shrink-0 rounded-[6px] bg-ink px-2.5 text-[12.5px] font-medium text-paper outline-none transition-[transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50">
+            <Button type="submit" size="xs" variant="solid">
               Go
-            </button>
+            </Button>
           </form>
         ) : (
           <>
-            <nav aria-label="Path" className="min-w-0 flex-1">
+            <nav aria-label="Path" className="min-w-0 flex-[0_1_auto]">
               <ol className="flex min-w-0 items-center overflow-hidden">
                 <li className="shrink-0">
                   <button type="button" onClick={() => onNavigate?.("/")} className={cx(crumbBtn, parts.length ? "text-ink-2 hover:text-ink" : "font-medium text-ink")} aria-current={parts.length ? undefined : "page"}>
                     {rootLabel}
                   </button>
                 </li>
+                {parts.length > 1 && (
+                  // In a narrow bar the middle crumbs fold into one button that opens the full path.
+                  <li className="flex shrink-0 items-center @[340px]:hidden">
+                    <span aria-hidden className="px-0.5 text-[13px] text-[color-mix(in_srgb,var(--color-ink)_25%,transparent)]">
+                      /
+                    </span>
+                    <button type="button" onClick={start} aria-label="Show the full path" className={cx(crumbBtn, "text-ink-2 hover:text-ink")}>
+                      …
+                    </button>
+                  </li>
+                )}
                 {parts.map((p, i) => {
                   const last = i === parts.length - 1;
-                  // Middle crumbs shrink first on narrow screens, the current folder keeps its name.
+                  // Middle crumbs shrink first, and fold into "…" when the bar is narrow. The current folder keeps its name.
                   return (
-                    <li key={i} className={cx("flex min-w-0 items-center", last ? "shrink-0" : "shrink")}>
+                    <li key={i} className={cx("min-w-0 items-center", last ? "flex shrink" : "hidden shrink-[2] @[340px]:flex")}>
                       <span aria-hidden className="px-0.5 text-[13px] text-[color-mix(in_srgb,var(--color-ink)_25%,transparent)]">
                         /
                       </span>
@@ -183,7 +197,7 @@ export function EditablePath({ path = "/projects/asta-ui/components", onNavigate
               </ol>
             </nav>
             {/* The empty end of the bar opens the field too, like a file manager. */}
-            <button type="button" tabIndex={-1} aria-hidden onClick={start} className="h-8 min-w-6 flex-1 cursor-text" />
+            <button type="button" tabIndex={-1} aria-hidden onClick={start} className="h-8 min-w-2 flex-1 cursor-text" />
             <button
               ref={edit}
               type="button"
@@ -204,7 +218,7 @@ export function EditablePath({ path = "/projects/asta-ui/components", onNavigate
           </>
         )}
       </div>
-      <p id={editing && error ? `${uid}-e` : `${uid}-h`} role={error ? "alert" : undefined} className={cx("mt-1.5 min-h-[18px] text-[12.5px]", error ? "text-ink" : "text-mute")}>
+      <p id={editing && error ? `${uid}-e` : `${uid}-h`} role={error ? "alert" : undefined} className={cx("mt-2 min-h-[18px] text-[12px]", error ? "text-ink" : "text-mute")}>
         {error ? (
           <>
             <span className="font-medium">Not found. </span>

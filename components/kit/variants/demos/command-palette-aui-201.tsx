@@ -38,21 +38,37 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-start justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[720px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)]">
+      <div className="w-full max-w-[720px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
         <header className="flex items-center gap-3 border-b border-line px-3 py-2.5 sm:px-4">
-          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-ink text-[14px] font-semibold text-paper">
+          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[13px] font-semibold text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">
             A
           </span>
           <ScopedSearch items={ITEMS} onSelect={setPicked} defaultRecent={["invoice", "rani"]} slashToFocus={false} placeholder="Search Astabyte" />
+          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-sm:hidden">
+            RP
+          </span>
         </header>
-        <div className="min-h-[300px] px-5 py-6">
+        <div className="px-5 py-6 sm:px-6">
           <p className="text-[12px] text-mute">Astabyte Studio</p>
-          <h3 className="mt-1 text-[20px] tracking-[-0.02em] text-ink">{picked ? picked.label : "Overview"}</h3>
-          <p className="mt-2 max-w-[460px] text-[13.5px] leading-relaxed text-ink-2" aria-live="polite">
+          <h3 className="mt-1 text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">{picked ? picked.label : "Overview"}</h3>
+          <p className="mt-1.5 max-w-[480px] text-pretty text-[13.5px] leading-relaxed text-ink-2" aria-live="polite">
             {picked
               ? `You opened a ${picked.scope === "page" ? "page" : picked.scope}. In your app this navigates or runs the command.`
-              : "Click the search field. Type @ for people, # for projects or > for commands. In your app, / focuses it (off here, the docs use /)."}
+              : "Type @ for people, # for projects or > for commands. In your app, / focuses the field."}
           </p>
+          <dl className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-3">
+            {[
+              ["Requests this month", "1,284,310", "+12.4%"],
+              ["Active projects", "14", "+2"],
+              ["Spend", "Rp 4.860.000", "of Rp 6.000.000"],
+            ].map(([l, v, d]) => (
+              <div key={l} className="rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <dt className="text-[12px] text-mute">{l}</dt>
+                <dd className="mt-1.5 whitespace-nowrap text-[20px] font-medium leading-none tracking-[-0.03em] text-ink tabular-nums">{v}</dd>
+                <dd className="mt-1.5 text-[11.5px] tabular-nums text-mute">{d}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </div>

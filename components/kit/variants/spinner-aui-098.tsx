@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -84,7 +85,7 @@ export function LoadingOverlay({ loading, label = "Loading", delay = 250, minDur
           <div
             data-rise
             role="status"
-            className="flex max-w-[280px] flex-col items-center rounded-[12px] bg-paper px-5 py-4 text-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_12px_32px_-14px_rgb(0_0_0/0.35)] animate-[aui098-rise_.4s_cubic-bezier(.16,1,.3,1)_both]"
+            className="flex max-w-[288px] flex-col items-center rounded-[12px] bg-paper px-5 py-4 text-center shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[aui098-rise_.4s_cubic-bezier(.16,1,.3,1)_both]"
           >
             {/* Two arcs: the outer one turns, the inner one breathes against it. */}
             <span className="relative size-7 text-ink" aria-hidden>
@@ -100,16 +101,12 @@ export function LoadingOverlay({ loading, label = "Loading", delay = 250, minDur
                 </svg>
               </span>
             </span>
-            <p className="mt-3 text-[13.5px] font-medium text-ink">{label}…</p>
-            {slow && <p className="mt-1 text-[12.5px] leading-snug text-mute animate-[aui098-fade_.3s_both]">This is taking longer than usual. You can keep waiting or try again later.</p>}
+            <p className="mt-3 text-[13.5px] font-medium tracking-[-0.01em] text-ink">{label}…</p>
+            {slow && <p className="mt-1 text-pretty text-[12.5px] leading-snug text-mute animate-[aui098-fade_.3s_both]">This is taking longer than usual. You can keep waiting or try again later.</p>}
             {onCancel && (
-              <button
-                type="button"
-                onClick={onCancel}
-                className="mt-3 h-8 rounded-[7px] px-3 text-[12.5px] font-medium text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
-              >
-                Cancel
-              </button>
+              <Button size="xs" variant="outline" className="mt-3" onClick={onCancel}>
+                Cancel refresh
+              </Button>
             )}
           </div>
         </div>

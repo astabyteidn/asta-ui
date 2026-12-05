@@ -88,13 +88,13 @@ export function StatusDotBadge({
       className={cx(
         "inline-flex shrink-0 items-center whitespace-nowrap font-medium tracking-[-0.005em]",
         size === "sm" ? "gap-1.5 text-[11.5px]" : "gap-2 text-[12.5px]",
-        appearance === "chip" && cx("rounded-[7px]", size === "sm" ? "h-6 px-2" : "h-7 px-2.5"),
+        appearance === "chip" && cx("rounded-[6px]", size === "sm" ? "h-[22px] px-1.5" : "h-[26px] px-2"),
         appearance === "chip" &&
           (status === "operational"
-            ? "bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] text-ink"
+            ? "bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
             : status === "outage"
-              ? "bg-ink text-paper"
-              : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]"),
+              ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]"
+              : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"),
         appearance === "plain" && "text-ink",
         className,
       )}

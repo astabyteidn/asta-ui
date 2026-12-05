@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { EditableDataTable, type CellChange, type EditableColumn, type EditableRow } from "@/components/kit/variants/data-table-aui-205";
 
+const KBD = "grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
 const rupiah = (v: string | number) => `Rp ${Number(v).toLocaleString("id-ID")}`;
 
 const COLUMNS: EditableColumn[] = [
@@ -34,12 +35,12 @@ export default function Demo() {
       <div className="w-full max-w-[720px]">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2 px-1">
           <div>
-            <h3 className="text-[15px] font-medium tracking-[-0.01em] text-ink">Inventory</h3>
-            <p className="text-[12.5px] text-mute">Astabyte Store · 5 products</p>
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Inventory</h3>
+            <p className="text-[13px] text-mute">Astabyte Store · 5 products</p>
           </div>
-          <p className="text-[12px] text-mute max-sm:hidden">
-            <kbd className="rounded-[4px] px-1 font-sans shadow-[inset_0_0_0_1px_var(--color-line)]">↵</kbd> edit ·{" "}
-            <kbd className="rounded-[4px] px-1 font-sans shadow-[inset_0_0_0_1px_var(--color-line)]">Esc</kbd> cancel
+          <p className="flex items-center gap-3 text-[12px] text-mute max-sm:hidden">
+            <span className="inline-flex items-center gap-1.5"><kbd className={KBD}>↵</kbd>Edit</span>
+            <span className="inline-flex items-center gap-1.5"><kbd className={KBD}>Esc</kbd>Cancel</span>
           </p>
         </div>
         <EditableDataTable
@@ -58,7 +59,7 @@ export default function Demo() {
           }
         />
         {log.length > 0 && (
-          <p className="mt-2 truncate px-1 text-[12px] text-mute">
+          <p className="mt-1 truncate px-1 text-[12px] text-mute">
             Last save: {log.map((c) => `${c.key} on ${ROWS.find((r) => r.id === c.id)?.sku}`).join(", ")}
           </p>
         )}

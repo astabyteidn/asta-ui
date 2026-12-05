@@ -67,12 +67,12 @@ const initials = (n: string) =>
     .map((p) => p[0]!.toUpperCase())
     .join("");
 const Mark = ({ name, size = "sm" }: { name: string; size?: "sm" | "md" }) => (
-  <span aria-hidden className={cx("grid shrink-0 place-items-center rounded-[6px] bg-ink font-medium text-paper", size === "sm" ? "size-5 text-[9.5px]" : "size-6 text-[10.5px]")}>
+  <span aria-hidden className={cx("grid shrink-0 place-items-center rounded-[6px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]", size === "sm" ? "size-5 text-[9.5px]" : "size-6 text-[10.5px]")}>
     {initials(name)}
   </span>
 );
 const Check = () => (
-  <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
   </svg>
 );
@@ -172,8 +172,8 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
     setActive(0);
     search.current?.focus();
   };
-  const crumb = "inline-flex h-8 min-w-0 items-center gap-2 rounded-[7px] px-2 text-[13.5px] font-medium text-ink transition-[background-color] duration-150 hover:bg-paper-2 aria-expanded:bg-paper-2";
-  const row = (on: boolean) => cx("flex w-full items-center gap-2.5 rounded-[7px] px-2 py-1.5 text-left text-[13px] transition-[background-color] duration-100", on ? "bg-paper-2 text-ink" : "text-ink-2 hover:bg-paper-2/70");
+  const crumb = "inline-flex h-8 min-w-0 items-center gap-2 rounded-[8px] px-2 text-[13.5px] font-medium tracking-[-0.01em] text-ink transition-[background-color,box-shadow] duration-150 hover:bg-paper-2 aria-expanded:bg-paper aria-expanded:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
+  const row = (on: boolean) => cx("flex min-h-10 w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left text-[13px] transition-[background-color] duration-100", on ? "bg-paper-2 text-ink" : "text-ink-2 hover:bg-paper-2/70");
 
   return (
     <div ref={root} className={cx("aui176 relative inline-flex min-w-0 items-center gap-0.5", className)}>
@@ -183,14 +183,14 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
       <button type="button" data-part="team" aria-haspopup="dialog" aria-expanded={open === "team"} onClick={() => (open === "team" ? close() : openMenu("team"))} className={cx(crumb, FOCUS)}>
         <Mark name={team?.name ?? ""} />
         <span className="truncate max-sm:max-w-[90px]">{team?.name}</span>
-        {team?.plan && <span className="rounded-[5px] bg-paper-2 px-1.5 py-px text-[11px] font-medium text-ink-2 max-sm:hidden">{team.plan}</span>}
+        {team?.plan && <span className="rounded-[6px] bg-paper-2 px-1.5 py-px text-[11px] font-medium tracking-normal text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-sm:hidden">{team.plan}</span>}
       </button>
-      <span aria-hidden className="select-none text-[16px] text-line">
+      <span aria-hidden className="select-none text-[16px] text-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]">
         /
       </span>
       <button type="button" data-part="project" aria-haspopup="dialog" aria-expanded={open === "project"} onClick={() => (open === "project" ? close() : openMenu("project"))} className={cx(crumb, FOCUS)}>
         <span className="truncate max-sm:max-w-[110px]">{project?.name}</span>
-        <svg viewBox="0 0 16 16" className="size-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 16 16" className="size-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="m5 6 3-3 3 3M5 10l3 3 3-3" />
         </svg>
       </button>
@@ -203,10 +203,14 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
           onBlur={(e) => {
             if (e.relatedTarget && !root.current?.contains(e.relatedTarget as Node)) close(false);
           }}
-          className="absolute left-0 top-full z-50 mt-2 w-[min(480px,calc(100vw-32px))] origin-top-left overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_2px_4px_rgb(0_0_0/0.04),0_18px_40px_-14px_rgb(0_0_0/0.32)]"
+          className="absolute left-0 top-full z-50 mt-2 w-[min(480px,calc(100vw-32px))] origin-top-left overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]"
           style={{ animation: `aui176-in .2s ${EASE} both` }}
         >
-          <div className="border-b border-line p-2">
+          <div className="flex items-center gap-1 border-b border-line px-3">
+            <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="m10.5 10.5 3 3" />
+            </svg>
             <label htmlFor={`${id}-q`} className="sr-only">
               Find a team or project
             </label>
@@ -228,12 +232,12 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
               aria-autocomplete="list"
               aria-controls={`${id}-list`}
               aria-activedescendant={items.length ? `${id}-${pane === "team" ? "t" : "p"}-${Math.min(active, items.length - 1)}` : undefined}
-              className="h-9 w-full rounded-[7px] bg-transparent px-2 text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
+              className="h-11 w-full bg-transparent px-2 text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
             />
           </div>
           <div id={`${id}-list`} className="grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] max-sm:grid-cols-1">
-            <div className={cx("border-r border-line p-1.5 max-sm:border-r-0 max-sm:border-b", open === "project" && "max-sm:hidden")}>
-              <p className="px-2 pb-1 pt-1 text-[11.5px] font-medium text-mute">Teams</p>
+            <div className={cx("border-r border-line bg-[color-mix(in_srgb,var(--color-paper-2)_45%,var(--color-paper))] p-1.5 max-sm:border-r-0 max-sm:border-b", open === "project" && "max-sm:hidden")}>
+              <p className="px-2 pb-1.5 pt-1.5 text-[11.5px] text-mute">Teams</p>
               <ul role="listbox" aria-label="Teams" className="max-h-[260px] overflow-y-auto overscroll-contain">
                 {teamList.map((t, i) => {
                   const on = pane === "team" && i === active;
@@ -255,7 +259,7 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
                           <span className="sr-only">(current)</span>
                         </>
                       ) : (
-                        <span className="text-[11.5px] text-mute">{t.projects.length}</span>
+                        <span className="rounded-[5px] bg-paper px-1.5 text-[11px] leading-[18px] tabular-nums text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{t.projects.length}</span>
                       )}
                     </li>
                   );
@@ -263,7 +267,7 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
               </ul>
             </div>
             <div className="p-1.5">
-              <p className="truncate px-2 pb-1 pt-1 text-[11.5px] font-medium text-mute">{peekTeam ? `Projects in ${peekTeam.name}` : "Projects"}</p>
+              <p className="truncate px-2 pb-1.5 pt-1.5 text-[11.5px] text-mute">{peekTeam ? `Projects in ${peekTeam.name}` : "Projects"}</p>
               {projList.length ? (
                 <ul role="listbox" aria-label="Projects" className="max-h-[260px] overflow-y-auto overscroll-contain">
                   {projList.map((p, i) => {
@@ -295,8 +299,8 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
                 <p className="px-2 py-6 text-center text-[12.5px] text-mute">{needle ? `No project matches “${q.trim()}”.` : "No projects yet."}</p>
               )}
               {onCreateProject && peekTeam && (
-                <button type="button" onClick={() => onCreateProject(peekTeam.id)} className={cx("mt-1 flex w-full items-center gap-2 rounded-[7px] px-2 py-2 text-left text-[13px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink", FOCUS)}>
-                  <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+                <button type="button" onClick={() => onCreateProject(peekTeam.id)} className={cx("mt-1 flex h-10 w-full items-center gap-2 rounded-[8px] px-2 text-left text-[13px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", FOCUS)}>
+                  <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                     <path d="M8 3.5v9M3.5 8h9" />
                   </svg>
                   New project
@@ -304,7 +308,19 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
               )}
             </div>
           </div>
-          <p className="border-t border-line px-3 py-2 text-[11.5px] text-mute">↑ ↓ to move · ← → to switch panes · Enter to open · Esc to close</p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line bg-[color-mix(in_srgb,var(--color-paper-2)_50%,var(--color-paper))] px-3 py-2 text-[11.5px] text-mute">
+            {[
+              ["↑↓", "move"],
+              ["←→", "panes"],
+              ["↵", "open"],
+              ["Esc", "close"],
+            ].map(([k, w]) => (
+              <span key={w} className="inline-flex items-center gap-1">
+                <kbd className="rounded-[4px] bg-paper px-1 font-sans leading-[16px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{k}</kbd>
+                {w}
+              </span>
+            ))}
+          </p>
         </div>
       )}
     </div>

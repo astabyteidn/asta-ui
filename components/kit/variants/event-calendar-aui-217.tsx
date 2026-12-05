@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -118,22 +119,23 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
     dayBtns.current[n]?.focus();
   };
 
-  const navBtn = "flex size-8 items-center justify-center rounded-[7px] text-ink-2 outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50";
+  const navBtn = "flex size-7 items-center justify-center rounded-[6px] text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:ring-2 focus-visible:ring-brand/50";
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui217 flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui217 flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui217" precedence="asta">{CSS}</style>
-      <header className="flex items-center gap-2 px-4 pb-2 pt-3.5">
+      <header className="flex items-center gap-2 px-5 pb-3 pt-5">
         <div className="min-w-0 flex-1">
           <h2 id={`${uid}-h`} className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink" aria-live="polite">
             {range}
           </h2>
-          <p className="text-[12px] text-mute">
+          <p className="mt-0.5 text-[13px] tabular-nums text-mute">
             {total} {total === 1 ? "event" : "events"} this week
           </p>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="sm"
           onClick={() => {
             const w = startOfWeek(today, weekStartsOn);
             setDir(w > week ? 1 : -1);
@@ -145,23 +147,25 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
             }
           }}
           disabled={key(startOfWeek(today, weekStartsOn)) === key(week) && key(selected) === key(today)}
-          className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[background-color] duration-150 hover:bg-paper-2 disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           Today
-        </button>
-        <button type="button" aria-label="Previous week" onClick={() => shift(-1)} className={navBtn}>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-            <path d="M10 3.5 5.5 8l4.5 4.5" />
-          </svg>
-        </button>
-        <button type="button" aria-label="Next week" onClick={() => shift(1)} className={navBtn}>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-            <path d="m6 3.5 4.5 4.5L6 12.5" />
-          </svg>
-        </button>
+        </Button>
+        <div className="flex items-center gap-0.5 rounded-[8px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+          <button type="button" aria-label="Previous week" onClick={() => shift(-1)} className={navBtn}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+              <path d="M10 3.5 5.5 8l4.5 4.5" />
+            </svg>
+          </button>
+          <button type="button" aria-label="Next week" onClick={() => shift(1)} className={navBtn}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+              <path d="m6 3.5 4.5 4.5L6 12.5" />
+            </svg>
+          </button>
+        </div>
       </header>
 
-      <div role="group" aria-label="Days of the week" onKeyDown={onStripKey} key={key(week)} style={{ ["--aui217-dx" as string]: `${dir * 12}px` }} className="grid grid-cols-7 gap-1 px-3 pb-3 animate-[aui217-in_.35s_cubic-bezier(.16,1,.3,1)_both]">
+      <div className="px-4 pb-4 sm:px-5">
+      <div role="group" aria-label="Days of the week" onKeyDown={onStripKey} key={key(week)} style={{ ["--aui217-dx" as string]: `${dir * 12}px` }} className="grid grid-cols-7 gap-0.5 rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] animate-[aui217-in_.35s_cubic-bezier(.16,1,.3,1)_both]">
         {days.map((d, i) => {
           const n = byDay.get(key(d))?.length ?? 0;
           const sel = key(d) === key(selected);
@@ -178,16 +182,21 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
               aria-label={`${fmt({ weekday: "long", day: "numeric", month: "long" }, d)}${isToday ? ", today" : ""}, ${n} ${n === 1 ? "event" : "events"}`}
               onClick={() => jump(d)}
               className={cx(
-                "flex flex-col items-center gap-0.5 rounded-[9px] py-1.5 outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-                sel ? "bg-ink text-paper" : "text-ink hover:bg-paper-2",
+                "flex min-w-0 flex-col items-center gap-0.5 rounded-[8px] py-1.5 outline-none transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/50",
+                sel ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2 hover:text-ink",
               )}
             >
-              <span className={cx("text-[11px] uppercase tracking-[0.04em]", sel ? "text-paper/80" : "text-mute")}>{fmt({ weekday: "short" }, d).slice(0, 2)}</span>
-              <span className={cx("flex size-7 items-center justify-center rounded-full text-[14px] tabular-nums", isToday && !sel && "shadow-[inset_0_0_0_1.5px_var(--color-brand)] font-medium text-brand")}>{d.getDate()}</span>
-              <span className={cx("text-[10.5px] tabular-nums", sel ? "text-paper/80" : "text-mute")}>{n ? n : "–"}</span>
+              <span className="text-[11px] text-mute">{fmt({ weekday: "short" }, d).slice(0, 2)}</span>
+              <span className={cx("flex size-7 items-center justify-center rounded-full text-[14px] font-medium tabular-nums", isToday && "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]")}>{d.getDate()}</span>
+              <span aria-hidden className="flex h-1.5 items-center gap-0.5">
+                {Array.from({ length: Math.min(n, 3) }, (_, j) => (
+                  <span key={j} className={cx("size-1 rounded-full", sel ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_30%,transparent)]")} />
+                ))}
+              </span>
             </button>
           );
         })}
+      </div>
       </div>
 
       <div ref={list} className="relative max-h-[300px] overflow-y-auto overscroll-contain border-t border-line">
@@ -203,42 +212,43 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
               }}
               aria-label={fmt({ weekday: "long", day: "numeric", month: "long" }, d)}
             >
-              <h3 className={cx("sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-paper px-4 py-1.5 text-[12px] font-medium", key(d) === key(selected) ? "text-ink" : "text-mute")}>
+              <h3 className={cx("sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-paper/95 px-5 py-2 text-[12px] font-medium tabular-nums", key(d) === key(selected) ? "text-ink" : "text-mute")}>
                 {fmt({ weekday: "short", day: "numeric", month: "short" }, d)}
-                {isToday && <span className="rounded-[4px] bg-brand px-1.5 text-[10.5px] leading-[16px] text-on-brand">Today</span>}
+                {isToday && <span className="rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-px text-[11px] text-brand">Today</span>}
+                {evs.length > 0 && <span className="ml-auto font-normal text-mute">{evs.length}</span>}
               </h3>
               {evs.length === 0 ? (
-                <div className="flex items-center justify-between gap-3 px-4 py-3">
+                <div className="flex min-h-[44px] items-center justify-between gap-3 px-5 py-2">
                   <p className="text-[13px] text-mute">Nothing scheduled</p>
                   {onAdd && (
-                    <button type="button" onClick={() => onAdd(d)} className="rounded-[6px] px-1.5 py-1 text-[12.5px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+                    <Button variant="ghost" size="xs" onClick={() => onAdd(d)} className="text-brand" iconLeft={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden><path d="M8 3.5v9M3.5 8h9" /></svg>}>
                       Add event
-                    </button>
+                    </Button>
                   )}
                 </div>
               ) : (
-                <ul className="py-1">
+                <ul className="px-2 py-1.5">
                   {evs.map((e) => (
                     <li key={e.id}>
                       <button
                         type="button"
                         onClick={() => onEventClick?.(e)}
-                        className="flex w-full items-stretch gap-3 px-4 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,transparent)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50"
+                        className="flex min-h-[48px] w-full items-stretch gap-3 rounded-[8px] px-3 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50"
                       >
-                        <span className="w-[74px] shrink-0 pt-px text-[12.5px] tabular-nums text-ink-2">
+                        <span className="w-[64px] shrink-0 pt-px text-[12.5px] font-medium tabular-nums text-ink-2">
                           {e.start ? (
                             <>
                               {e.start}
-                              {e.end && <span className="block text-[11.5px] text-mute">{e.end}</span>}
+                              {e.end && <span className="block text-[11.5px] font-normal text-mute">{e.end}</span>}
                             </>
                           ) : (
                             "All day"
                           )}
                         </span>
-                        <span aria-hidden className={cx("w-[3px] shrink-0 rounded-full", e.accent ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_25%,transparent)]")} />
+                        <span aria-hidden className={cx("w-[3px] shrink-0 rounded-full", e.accent ? "bg-brand shadow-[0_0_0_2px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]")} />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13.5px] font-medium text-ink">{e.title}</span>
-                          {e.location && <span className="block truncate text-[12px] text-mute">{e.location}</span>}
+                          <span className="block truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{e.title}</span>
+                          {e.location && <span className="mt-0.5 block truncate text-[12px] text-mute">{e.location}</span>}
                         </span>
                       </button>
                     </li>

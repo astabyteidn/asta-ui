@@ -90,7 +90,7 @@ export function TableFooterPager({
         setNote("");
       }}
       className={cx(
-        "grid h-8 w-8 place-items-center rounded-[7px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] disabled:pointer-events-none disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:h-10 max-sm:w-10",
+        "grid h-8 w-8 place-items-center rounded-[7px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:h-10 max-sm:w-10",
         extra,
       )}
     >
@@ -115,7 +115,7 @@ export function TableFooterPager({
                 commit(Math.floor((from - 1) / s) + 1, s);
                 setNote("");
               }}
-              className="h-8 appearance-none rounded-[7px] bg-paper pl-2.5 pr-7 text-[13px] tabular-nums text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50"
+              className="h-8 appearance-none rounded-[7px] bg-paper pl-2.5 pr-7 text-[13px] font-medium tabular-nums text-ink outline-none shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50"
             >
               {pageSizes.map((s) => (
                 <option key={s} value={s}>
@@ -142,7 +142,7 @@ export function TableFooterPager({
           )}
         </p>
 
-        <div className="flex items-center gap-1 max-sm:w-full max-sm:justify-between">
+        <div className="flex items-center gap-0.5 rounded-[10px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-sm:w-full max-sm:justify-between">
           {nav("First page", "M11.5 4 7.5 8l4 4M4.5 4v8", 1, current === 1, "max-sm:hidden")}
           {nav("Previous page", "M10 3.5 5.5 8l4.5 4.5", current - 1, current === 1)}
           <label htmlFor={`${id}-page`} className="mx-1 flex items-center gap-2">
@@ -175,7 +175,7 @@ export function TableFooterPager({
                 }
               }}
               style={{ width: `${Math.max(2, String(pages).length) + 2.2}ch` }}
-              className="h-8 rounded-[7px] bg-paper px-1 text-center text-[16px] tabular-nums text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand)] focus-visible:ring-2 focus-visible:ring-brand/30 disabled:opacity-50 sm:text-[13px]"
+              className="h-8 rounded-[7px] bg-paper px-1 text-center text-[16px] font-medium tabular-nums text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] disabled:opacity-50 sm:text-[13px]"
             />
             <span className="whitespace-nowrap text-mute">of {fmt(pages)}</span>
           </label>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -54,7 +55,11 @@ function Mark({ status, size = "sm" }: { status: WidgetStatus; size?: "sm" | "md
       className={cx(
         "grid shrink-0 place-items-center rounded-full",
         size === "md" ? "h-5 w-5" : "h-4 w-4",
-        status === "operational" ? "bg-brand text-on-brand" : status === "outage" ? "bg-ink text-paper" : "text-ink shadow-[inset_0_0_0_1.5px_currentColor]",
+        status === "operational"
+          ? "bg-brand text-on-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
+          : status === "outage"
+            ? "bg-ink text-paper shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]"
+            : "bg-paper text-ink shadow-[inset_0_0_0_1.5px_currentColor,0_0_0_3px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
       )}
     >
       <svg viewBox="0 0 24 24" className={size === "md" ? "h-3 w-3" : "h-2.5 w-2.5"} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
@@ -162,7 +167,7 @@ export function StatusWidget({ services = SERVICES, checkedAt, onRefresh, href =
           if (at === null) setAt(t);
           setOpen(!open);
         }}
-        className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-paper px-3 text-[13px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+        className="inline-flex h-9 items-center gap-2.5 rounded-[8px] bg-paper pl-2.5 pr-2.5 text-[13px] font-medium tracking-[-0.005em] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2"
       >
         <Mark status={worst} />
         {META[worst].banner}
@@ -178,66 +183,64 @@ export function StatusWidget({ services = SERVICES, checkedAt, onRefresh, href =
           aria-label="Service status"
           style={{ animation: "aui083-in .22s cubic-bezier(.16,1,.3,1) both", ["--aui083-y" as string]: side === "top" ? "4px" : "-4px" }}
           className={cx(
-            "absolute left-0 z-20 w-[min(320px,calc(100vw-32px))] overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-18px_rgb(0_0_0/0.35)]",
+            "absolute left-0 z-20 w-[min(340px,calc(100vw-32px))] overflow-hidden overscroll-contain rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
             side === "top" ? "bottom-[calc(100%+8px)] origin-bottom-left" : "top-[calc(100%+8px)] origin-top-left",
           )}
         >
-          <div className="flex items-start gap-3 border-b border-line px-4 py-3.5">
+          <div className="flex items-start gap-3 px-4 pb-2 pt-4">
             <Mark status={worst} size="md" />
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-medium text-ink">{META[worst].banner}</p>
-              <p className="mt-0.5 text-[12.5px] text-mute" aria-live="polite">
+              <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{META[worst].banner}</p>
+              <p className="mt-0.5 text-[12px] tabular-nums text-mute" aria-live="polite">
                 {affected ? `${affected} of ${list.length} services affected` : `${list.length} services checked`}
                 {at !== null && now !== null && ` · ${ago(now - at)}`}
               </p>
             </div>
           </div>
 
-          <ul className={cx("px-2 py-2 transition-opacity duration-200", busy && "opacity-50")} aria-busy={busy}>
+          <ul className={cx("mx-2 my-2 rounded-[10px] p-1 transition-opacity duration-200", "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", busy && "opacity-50")} aria-busy={busy}>
             {list.map((s) => (
-              <li key={s.name} className="flex items-start gap-2.5 rounded-[8px] px-2 py-2">
+              <li key={s.name} className={cx("flex items-start gap-2.5 rounded-[7px] px-2.5 py-2.5", s.status !== "operational" && "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]")}>
                 <span className="mt-0.5">
                   <Mark status={s.status} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="truncate text-[13.5px] text-ink">{s.name}</span>
-                    <span className={cx("shrink-0 text-[12px]", s.status === "operational" ? "text-mute" : "font-medium text-ink")}>{META[s.status].word}</span>
+                    <span className="truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{s.name}</span>
+                    <span className={cx("shrink-0 text-[12px]", s.status === "operational" ? "text-mute" : "rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>{META[s.status].word}</span>
                   </div>
-                  {s.note && <p className="mt-0.5 text-[12.5px] leading-snug text-ink-2">{s.note}</p>}
+                  {s.note && <p className="mt-1 text-pretty text-[12.5px] leading-snug text-ink-2">{s.note}</p>}
                 </div>
               </li>
             ))}
           </ul>
 
           {error && (
-            <p role="alert" className="mx-4 mb-2 rounded-[8px] bg-paper-2 px-3 py-2 text-[12.5px] text-ink">
+            <p role="alert" className="mx-3 mb-2 flex items-start gap-2 text-pretty rounded-[8px] px-2 py-1 text-[12.5px] leading-snug text-ink">
+              <svg viewBox="0 0 24 24" className="mt-px h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 8v5M12 16.5h.01M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z" />
+              </svg>
               Couldn&apos;t reach the status service. Check your connection and refresh again.
             </p>
           )}
 
-          <div className="flex items-center justify-between gap-2 border-t border-line px-3 py-2.5">
+          <div className="flex items-center justify-between gap-2 px-2 pb-2 pt-0.5">
             {onRefresh ? (
-              <button
-                type="button"
-                onClick={refresh}
-                disabled={busy}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60"
-              >
+              <Button variant="ghost" size="sm" onClick={refresh} disabled={busy}>
                 <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5", busy && "animate-spin motion-reduce:animate-none")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
                   <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v2.8h-2.8" />
                 </svg>
                 {busy ? "Checking…" : "Refresh status"}
-              </button>
+              </Button>
             ) : (
               <span />
             )}
             <a
               href={href}
-              className="inline-flex h-8 items-center gap-1 rounded-[7px] px-2.5 text-[12.5px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="group/link inline-flex h-8 items-center gap-1 rounded-[7px] px-2.5 text-[13px] font-medium text-brand outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               Open status page
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover/link:-translate-y-px group-hover/link:translate-x-px" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                 <path d="M6 4h6v6M12 4 4.5 11.5" />
               </svg>
             </a>

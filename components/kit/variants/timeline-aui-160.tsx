@@ -83,26 +83,26 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
     <section
       aria-labelledby={`${id}-t`}
       className={cx(
-        "w-full max-w-[680px] rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] text-ink",
         className,
       )}
     >
       <style href="asta-timeline-aui-160" precedence="asta">
         {CSS}
       </style>
-      <header className="flex items-baseline justify-between gap-3 px-5 pt-5">
-        <h3 id={`${id}-t`} className="text-[15px] font-medium tracking-[-0.01em]">
+      <header className="flex items-center justify-between gap-3 px-5 pt-5 sm:px-6">
+        <h3 id={`${id}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em]">
           {title}
         </h3>
-        <span className="text-[12.5px] tabular-nums text-mute">
+        <span className="shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {milestones.filter((x) => x.state === "done").length} of {n} done
         </span>
       </header>
 
-      <div className="overflow-x-auto overscroll-x-contain px-5 pb-1 pt-6 [scrollbar-width:thin]">
+      <div className="overflow-x-auto overscroll-x-contain px-5 pb-2 pt-7 [scrollbar-width:thin] sm:px-6">
         <div role="toolbar" aria-label="Milestones" onKeyDown={onKey} className="relative grid min-w-[520px]" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
           {/* Track between the first and last dot, and its fill. */}
-          <span aria-hidden className="absolute top-[9px] h-0.5 rounded-full bg-line" style={{ left: `${50 / n}%`, right: `${50 / n}%` }} />
+          <span aria-hidden className="absolute top-[9px] h-0.5 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" style={{ left: `${50 / n}%`, right: `${50 / n}%` }} />
           <span
             aria-hidden
             className="absolute top-[9px] h-0.5 origin-left rounded-full bg-brand transition-transform duration-700 motion-reduce:transition-none"
@@ -122,51 +122,52 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
                 aria-controls={`${id}-p`}
                 aria-label={`${x.title}, ${x.date}, ${WORD[x.state]}`}
                 onClick={() => pick(i)}
-                className="group relative flex flex-col items-center gap-2 rounded-[8px] px-1 pb-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="group relative flex flex-col items-center gap-2 rounded-[10px] px-1 pb-2.5 pt-0.5 outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <span
                   aria-hidden
                   className={cx(
                     "relative grid size-5 place-items-center rounded-full transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none",
                     x.state === "done" && "bg-brand text-on-brand",
-                    x.state === "current" && "bg-paper shadow-[inset_0_0_0_2px_var(--color-brand)]",
-                    x.state === "upcoming" && "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
-                    on && "scale-110 shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]",
+                    x.state === "current" && "bg-paper shadow-[inset_0_0_0_2px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
+                    x.state === "upcoming" && "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
+                    on && "scale-110 shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
                   )}
                   style={{ transitionTimingFunction: EASE }}
                 >
                   {x.state === "done" && (
-                    <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m3.5 8.5 3 3 6-7" />
                     </svg>
                   )}
                   {x.state === "current" && <span className="size-2 rounded-full bg-brand" />}
                 </span>
-                <span className={cx("text-[13px] leading-tight", on ? "font-medium text-ink" : "text-ink-2")}>{x.title}</span>
+                <span className={cx("text-[13px] leading-tight tracking-[-0.005em]", on ? "font-medium text-ink" : "text-ink-2")}>{x.title}</span>
                 <span className="text-[11.5px] tabular-nums text-mute">{x.date}</span>
-                <span aria-hidden className={cx("absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-ink transition-[transform,opacity] duration-300", on ? "opacity-100" : "scale-x-50 opacity-0")} />
+                
               </button>
             );
           })}
         </div>
       </div>
 
-      <div id={`${id}-p`} aria-live="polite" className="border-t border-line">
-        <div key={m.id} className="aui160-panel grid gap-4 p-5 sm:grid-cols-[1fr_200px]" style={{ animation: `aui160-in .35s ${EASE} both` }}>
+      <div id={`${id}-p`} aria-live="polite" className="px-3 pb-3 sm:px-4 sm:pb-4">
+        <div key={m.id} className="aui160-panel grid grid-cols-[minmax(0,1fr)] gap-5 rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:grid-cols-[minmax(0,1fr)_210px] sm:p-5" style={{ animation: `aui160-in .35s ${EASE} both` }}>
           <div>
             <p className="flex items-center gap-2 text-[12px]">
               <span
                 className={cx(
-                  "rounded-[5px] px-1.5 py-px font-medium",
-                  m.state === "done" ? "bg-brand/10 text-brand" : m.state === "current" ? "bg-ink text-paper" : "bg-paper-2 text-ink-2",
+                  "inline-flex items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium",
+                  m.state === "upcoming" ? "bg-paper text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand",
                 )}
               >
+                {m.state === "current" && <span aria-hidden className="size-1.5 rounded-full bg-brand" />}
                 {WORD[m.state]}
               </span>
               <span className="tabular-nums text-mute">{m.state === "done" ? `Finished ${m.date}` : `Target ${m.date}`}</span>
             </p>
-            <p className="mt-2 text-[16px] font-medium tracking-[-0.015em]">{m.title}</p>
-            {m.description && <p className="mt-1 text-[13.5px] leading-relaxed text-ink-2">{m.description}</p>}
+            <p className="mt-2.5 text-[15px] font-medium tracking-[-0.015em]">{m.title}</p>
+            {m.description && <p className="mt-1 text-pretty text-[13.5px] leading-relaxed text-ink-2">{m.description}</p>}
           </div>
           <div>
             {tasks.length ? (
@@ -177,14 +178,18 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
                     {finished}/{tasks.length}
                   </span>
                 </p>
-                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-paper-2">
-                  <div className="h-full origin-left rounded-full bg-ink transition-transform duration-500" style={{ transform: `scaleX(${finished / tasks.length})`, transitionTimingFunction: EASE }} />
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
+                  <div className="h-full origin-left rounded-full bg-brand transition-transform duration-500" style={{ transform: `scaleX(${finished / tasks.length})`, transitionTimingFunction: EASE }} />
                 </div>
                 <ul className="mt-2.5 space-y-1.5">
                   {tasks.map((t) => (
-                    <li key={t.label} className={cx("flex items-start gap-2 text-[12.5px]", t.done ? "text-mute" : "text-ink")}>
-                      <span aria-hidden className="mt-px">
-                        {t.done ? "✓" : "○"}
+                    <li key={t.label} className={cx("flex items-start gap-2 text-[13px]", t.done ? "text-mute" : "text-ink")}>
+                      <span aria-hidden className={cx("mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full", t.done ? "bg-brand text-on-brand" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]")}>
+                        {t.done && (
+                          <svg viewBox="0 0 16 16" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="m3.5 8.5 3 3 6-7" />
+                          </svg>
+                        )}
                       </span>
                       <span className={t.done ? "line-through decoration-mute/70" : undefined}>
                         {t.label}

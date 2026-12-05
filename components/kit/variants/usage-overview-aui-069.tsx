@@ -117,20 +117,21 @@ export function CreditBalance({
       aria-busy={loading || undefined}
       className={cx(
         "w-full max-w-[460px] rounded-[14px] bg-paper p-5 sm:p-6",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
+      <style href="asta-credit-balance" precedence="asta">{`@keyframes asta-cb-roll{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.asta-cb-roll{display:inline-block;animation:asta-cb-roll .35s ${EASE} both}@media (prefers-reduced-motion:reduce){.asta-cb-roll{animation:none}}`}</style>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
+          <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
             {title}
           </h3>
-          <p className="mt-0.5 text-[12.5px] text-mute">Prepaid, never expires</p>
+          <p className="mt-0.5 text-[13px] text-mute">Prepaid, never expires</p>
         </div>
         {!loading && !error && (
-          <span className={cx("inline-flex items-center gap-1.5 rounded-[6px] px-2 py-1 text-[12px] font-medium", low ? "bg-ink text-paper" : "bg-paper-2 text-ink-2")}>
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <span className={cx("inline-flex shrink-0 items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium", low ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               {low ? <path d="M8 2.5 14 13H2L8 2.5ZM8 6.5v3M8 11.2v.1" /> : <path d="M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM8 4.5V8l2.5 1.5" />}
             </svg>
             {low ? "Running low" : "Healthy"}
@@ -146,7 +147,7 @@ export function CreditBalance({
             <div className="h-4 w-60 animate-pulse rounded-[6px] bg-paper-2 motion-reduce:animate-none" />
           </div>
         ) : error ? (
-          <div role="alert" className="rounded-[10px] bg-paper-2 p-3.5">
+          <div role="alert" className="rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <p className="text-[13.5px] font-medium text-ink">Couldn&apos;t load your balance</p>
             <p className="mt-0.5 text-[13px] text-ink-2">{error}</p>
             {onRetry && (
@@ -157,11 +158,12 @@ export function CreditBalance({
           </div>
         ) : (
           <>
-            <p className="flex items-baseline gap-2">
-              <span className="text-[34px] font-medium leading-none tracking-[-0.03em] text-ink tabular-nums">{num(balance)}</span>
-              <span className="text-[14px] text-mute">credits · worth {rp(balance * creditPrice)}</span>
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span key={balance} className="asta-cb-roll text-[36px] font-medium leading-none tracking-[-0.035em] text-ink tabular-nums">{num(balance)}</span>
+              <span className="text-[13px] text-mute">credits</span>
+              <span className="ml-auto whitespace-nowrap rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">≈ {rp(balance * creditPrice)}</span>
             </p>
-            <p className="mt-2 text-[13.5px] text-ink-2">
+            <p className="mt-2.5 text-pretty text-[13.5px] leading-relaxed text-ink-2">
               {days === Infinity ? (
                 "No usage yet, so this balance won't run out."
               ) : (
@@ -176,18 +178,18 @@ export function CreditBalance({
 
       {/* Daily burn. Bars grow with scaleY so nothing reflows. */}
       {daily.length > 0 && (
-      <figure className="mt-4">
-        <div className="flex h-16 items-end gap-[3px]" role="img" aria-label={`Credits used per day over the last ${daily.length} days, from ${num(Math.min(...daily))} to ${num(max)}.`}>
+      <figure className="mt-4 rounded-[10px] bg-paper-2 px-3 pb-2.5 pt-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+        <div className="flex h-16 items-end gap-[3px] bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-ink)_6%,transparent)_1px,transparent_1px)] bg-[length:100%_33.3%]" role="img" aria-label={`Credits used per day over the last ${daily.length} days, from ${num(Math.min(...daily))} to ${num(max)}.`}>
           {daily.map((d, i) => (
             <span
               key={i}
               aria-hidden
-              className={cx("h-full flex-1 origin-bottom rounded-t-[3px] transition-transform duration-500 motion-reduce:transition-none", loading ? "bg-paper-2" : i === daily.length - 1 ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]")}
+              className={cx("h-full flex-1 origin-bottom rounded-[3px] transition-transform duration-500 motion-reduce:transition-none", loading ? "bg-paper-2" : i === daily.length - 1 ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]")}
               style={{ transform: `scaleY(${loading ? 0.3 : Math.max(0.04, d / max)})`, transitionTimingFunction: EASE }}
             />
           ))}
         </div>
-        <figcaption className="mt-1.5 flex justify-between text-[11.5px] text-mute">
+        <figcaption className="mt-2 flex justify-between text-[11px] tabular-nums text-mute">
           <span>{daily.length} days ago</span>
           <span>Today</span>
         </figcaption>
@@ -196,10 +198,10 @@ export function CreditBalance({
 
       <fieldset className="mt-5 border-t border-line pt-4" disabled={loading || !!error}>
         <legend className="sr-only">Top-up pack</legend>
-        <p className="text-[13px] font-medium text-ink" id={`${uid}-p`}>
+        <p className="text-[13px] font-medium tracking-[-0.01em] text-ink" id={`${uid}-p`}>
           Top up
         </p>
-        <div role="radiogroup" aria-labelledby={`${uid}-p`} className="mt-2 grid grid-cols-3 gap-2">
+        <div role="radiogroup" aria-labelledby={`${uid}-p`} className="mt-2 grid grid-cols-3 gap-1 rounded-[12px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {packs.map((p, i) => {
             const on = p.id === pick;
             return (
@@ -215,13 +217,13 @@ export function CreditBalance({
                 onClick={() => setPick(p.id)}
                 onKeyDown={(e) => onKey(e, i)}
                 className={cx(
-                  "rounded-[10px] p-2.5 text-left outline-none transition-[box-shadow,background-color,transform] duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45",
-                  on ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "bg-paper-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper-2))]",
+                  "min-w-0 rounded-[9px] px-2.5 py-2 text-left outline-none transition-[box-shadow,background-color,transform] duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/60",
                 )}
               >
-                <span className="block text-[14px] font-medium tabular-nums text-ink">{num(p.credits)}</span>
-                <span className="block text-[12px] tabular-nums text-ink-2">{rp(p.price)}</span>
-                <span className={cx("mt-0.5 block text-[11.5px]", on ? "text-brand" : "text-mute")}>{p.note ?? " "}</span>
+                <span className="block text-[14px] font-medium tracking-[-0.01em] tabular-nums text-ink">{num(p.credits)}</span>
+                <span className="block whitespace-nowrap text-[12px] tabular-nums text-ink-2">{rp(p.price)}</span>
+                <span className={cx("mt-0.5 block text-[11px] font-medium", on ? "text-brand" : "text-mute")}>{p.note ?? "\u00a0"}</span>
               </button>
             );
           })}
@@ -235,7 +237,7 @@ export function CreditBalance({
         </p>
 
         {/* Auto-recharge: a plain switch with its own label. */}
-        <div className="mt-2 flex items-center justify-between gap-4 rounded-[10px] bg-paper-2 px-3.5 py-3">
+        <div className="mt-2 flex items-center justify-between gap-4 rounded-[10px] bg-paper-2 px-3.5 py-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           <div className="min-w-0">
             <p id={`${uid}-a`} className="text-[13px] font-medium text-ink">
               Auto-recharge
@@ -254,7 +256,7 @@ export function CreditBalance({
               onAutoRechargeChange?.(!auto);
             }}
             className={cx(
-              "relative h-6 w-10 shrink-0 rounded-full outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45",
+              "relative h-6 w-10 shrink-0 rounded-full outline-none transition-[background-color] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45",
               auto ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
             )}
           >

@@ -5,6 +5,8 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
+const TAG =
+  "absolute inline-flex items-center gap-1 rounded-[7px] bg-paper/95 px-2 py-1 text-[11.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_2px_8px_-2px_rgb(0_0_0/0.25)]";
 
 export interface WipeCompareProps {
   /** Image URL used for both layers. Style each layer with `topFilter` / `bottomFilter`, or pass two URLs. */
@@ -107,7 +109,7 @@ export function WipeCompare({
         onPointerMove={move}
         onPointerUp={end}
         onPointerCancel={end}
-        className="relative w-full cursor-row-resize select-none overflow-hidden rounded-[12px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+        className="relative w-full cursor-row-resize select-none overflow-hidden rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         <div className="absolute inset-0">{img(bottomSrc ?? src, bottomFilter, `${alt}, ${bottomLabel.toLowerCase()}`)}</div>
@@ -118,16 +120,23 @@ export function WipeCompare({
           </div>
         </div>
 
-        <span className={cx("absolute left-3 top-3 rounded-[6px] bg-ink/80 px-2 py-1 text-[11.5px] font-medium text-paper transition-opacity duration-200", pos < 12 && "opacity-0")}>
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[10px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" />
+        <span className={cx(TAG, "left-3 top-3 transition-opacity duration-200", pos < 12 && "opacity-0")}>
+          <svg viewBox="0 0 16 16" className="h-3 w-3 text-mute" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m4 10 4-4 4 4" />
+          </svg>
           {topLabel}
         </span>
-        <span className={cx("absolute bottom-3 left-3 rounded-[6px] bg-paper/90 px-2 py-1 text-[11.5px] font-medium text-ink transition-opacity duration-200", pos > 88 && "opacity-0")}>
+        <span className={cx(TAG, "bottom-3 left-3 transition-opacity duration-200", pos > 88 && "opacity-0")}>
+          <svg viewBox="0 0 16 16" className="h-3 w-3 text-brand" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m4 6 4 4 4-4" />
+          </svg>
           {bottomLabel}
         </span>
 
         {/* The divider rides a full-height layer that moves with transform. */}
         <div className="pointer-events-none absolute inset-0 motion-reduce:!transition-none" style={{ transform: `translateY(${pos}%)`, transition: glide }}>
-          <div className="absolute inset-x-0 top-0 h-0.5 -translate-y-1/2 bg-paper shadow-[0_0_0_1px_rgb(0_0_0/0.18)]" />
+          <div className="absolute inset-x-0 top-0 h-0.5 -translate-y-1/2 bg-paper shadow-[0_0_0_0.5px_rgb(0_0_0/0.2),0_2px_8px_rgb(0_0_0/0.25)]" />
           <div
             role="slider"
             data-wipe-handle
@@ -140,32 +149,34 @@ export function WipeCompare({
             aria-valuetext={`${Math.round(pos)}% ${topLabel.toLowerCase()}`}
             onKeyDown={onKey}
             className={cx(
-              "pointer-events-auto absolute right-4 top-0 grid h-8 w-11 touch-none -translate-y-1/2 place-items-center rounded-[8px] bg-paper text-ink shadow-[0_0_0_1px_rgb(0_0_0/0.14),0_6px_16px_-6px_rgb(0_0_0/0.4)] outline-none transition-transform duration-150 focus-visible:ring-2 focus-visible:ring-brand/60",
-              drag && "scale-105",
+              "pointer-events-auto absolute right-4 top-0 grid h-8 w-11 cursor-grab touch-none -translate-y-1/2 place-items-center rounded-[9px] bg-paper text-ink shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_rgb(0_0_0/0.16),0_1px_2px_rgb(0_0_0/0.12),0_8px_20px_-6px_rgb(0_0_0/0.45)] outline-none transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:transition-none",
+              drag && "scale-[1.06] cursor-grabbing",
             )}
           >
-            <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m5 6 3-3 3 3M5 10l3 3 3-3" />
             </svg>
           </div>
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <div role="group" aria-label="Jump to" className="flex rounded-[8px] bg-paper-2 p-0.5">
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div role="group" aria-label="Jump to" className="flex rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {stops.map((s) => (
             <button
               key={s}
               type="button"
               aria-pressed={Math.round(pos) === s}
               onClick={() => set(s)}
-              className="rounded-[6px] px-2.5 py-1 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+              className="h-7 whitespace-nowrap rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
             >
               {s === 0 ? "All after" : s === 100 ? "All before" : `${s}%`}
             </button>
           ))}
         </div>
-        <span className="text-[12px] tabular-nums text-mute">{Math.round(pos)}% before</span>
+        <span className="whitespace-nowrap text-[12px] tabular-nums text-mute">
+          <span className="font-medium text-ink">{Math.round(pos)}%</span> before
+        </span>
       </div>
     </div>
   );

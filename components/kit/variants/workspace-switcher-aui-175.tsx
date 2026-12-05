@@ -43,7 +43,13 @@ const initials = (n: string) =>
     .slice(0, 2)
     .map((p) => p[0]!.toUpperCase())
     .join("");
-const FILLS = ["bg-ink text-paper", "bg-brand text-on-brand", "bg-paper-2 text-ink", "bg-[color-mix(in_srgb,var(--color-brand)_14%,var(--color-paper))] text-brand"];
+// Each fill carries the tactile key look: a lit top edge and a soft drop.
+const FILLS = [
+  "bg-ink text-paper bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18),inset_0_0_0_1px_rgb(0_0_0/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
+  "bg-brand text-on-brand bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.14),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
+  "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_#fff]",
+  "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_18%,transparent),inset_0_1px_0_rgb(255_255_255/0.7)]",
+];
 const fill = (n: string) => FILLS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % FILLS.length];
 
 /**
@@ -68,7 +74,7 @@ export function WorkspaceRail({ workspaces = WORKSPACES, value, defaultValue, on
   };
 
   return (
-    <nav aria-label={label} className={cx("flex h-full w-[72px] shrink-0 flex-col items-center gap-2 bg-paper-2 py-3", className)}>
+    <nav aria-label={label} className={cx("flex h-full w-[72px] shrink-0 flex-col items-center gap-2 bg-paper-2 py-3 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", className)}>
       <ul className="flex flex-col items-center gap-2">
         {workspaces.map((w, i) => {
           const on = w.id === current;
@@ -96,9 +102,9 @@ export function WorkspaceRail({ workspaces = WORKSPACES, value, defaultValue, on
                 onClick={() => pick(w.id)}
                 onKeyDown={(e) => onKey(e, i)}
                 className={cx(
-                  "peer relative grid size-11 place-items-center overflow-visible text-[14px] font-medium outline-none transition-[border-radius,transform,box-shadow] duration-200 active:scale-[.95]",
+                  "peer relative grid size-11 place-items-center overflow-visible text-[14px] font-medium tracking-[-0.01em] transition-[border-radius,transform,outline-color] duration-200 active:scale-[.95]",
                   w.logo ? "bg-paper text-ink" : fill(w.name),
-                  on ? "rounded-[12px] shadow-[0_0_0_2px_var(--color-paper-2),0_0_0_3.5px_var(--color-ink)]" : "rounded-[14px] hover:rounded-[12px]",
+                  on ? "rounded-[12px] outline outline-[1.5px] outline-offset-2 outline-ink" : "rounded-[14px] outline outline-[1.5px] outline-offset-2 outline-transparent hover:rounded-[12px]",
                   "focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2",
                 )}
                 style={{ transitionTimingFunction: EASE }}
@@ -114,7 +120,7 @@ export function WorkspaceRail({ workspaces = WORKSPACES, value, defaultValue, on
               {/* Name tag. Hidden from screen readers, the button label already says it. */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute left-[64px] top-1/2 z-20 -translate-y-1/2 translate-x-[-4px] whitespace-nowrap rounded-[8px] bg-ink px-2.5 py-1.5 text-[12.5px] font-medium text-paper opacity-0 shadow-[0_8px_20px_-8px_rgb(0_0_0/0.4)] transition-[opacity,transform] duration-150 group-hover/ws:translate-x-0 group-hover/ws:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100"
+                className="pointer-events-none absolute left-[64px] top-1/2 z-20 -translate-y-1/2 translate-x-[-4px] whitespace-nowrap rounded-[8px] bg-ink px-2.5 py-1.5 text-[12.5px] font-medium text-paper opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_8px_20px_-8px_color-mix(in_srgb,var(--color-ink)_45%,transparent)] transition-[opacity,transform] duration-150 group-hover/ws:translate-x-0 group-hover/ws:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100"
                 style={{ transitionTimingFunction: EASE }}
               >
                 {w.name}
@@ -132,9 +138,9 @@ export function WorkspaceRail({ workspaces = WORKSPACES, value, defaultValue, on
             onClick={onCreate}
             aria-label="Create workspace"
             title="Create workspace"
-            className="grid size-11 place-items-center rounded-[14px] bg-paper text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] outline-none transition-[border-radius,background-color,color,transform] duration-200 hover:rounded-[12px] hover:bg-ink hover:text-paper active:scale-[.95] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2"
+            className="grid size-11 place-items-center rounded-[14px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_22%,transparent)] text-mute outline-none transition-[border-radius,background-color,color,transform,border-color] duration-200 hover:rounded-[12px] hover:border-transparent hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[.95] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2"
           >
-            <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
               <path d="M8 3.5v9M3.5 8h9" />
             </svg>
           </button>

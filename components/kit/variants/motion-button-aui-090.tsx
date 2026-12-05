@@ -11,6 +11,12 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .asta-submit, .asta-submit * { animation: none !important } }
 `;
 
+// The kit Button's tactile recipes: a lit top edge, an inner ring and a two-layer drop.
+const LIFT =
+  "bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]";
+const OUTLINE =
+  "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]";
+
 export type SubmitPhase = "idle" | "pending" | "success" | "error";
 
 export interface SubmitStateButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "onClick"> {
@@ -25,7 +31,8 @@ export interface SubmitStateButtonProps extends Omit<ButtonHTMLAttributes<HTMLBu
   resetAfter?: number;
   /** Called with each new phase, e.g. to show a message elsewhere. */
   onPhaseChange?: (phase: SubmitPhase) => void;
-  variant?: "solid" | "accent";
+  /** `outline` for a secondary action next to the main one. */
+  variant?: "solid" | "accent" | "outline";
   size?: "sm" | "md" | "lg";
 }
 
@@ -117,9 +124,15 @@ export function SubmitStateButton({
       className={cx(
         "asta-submit relative inline-grid select-none place-items-center whitespace-nowrap font-medium tracking-[-0.01em] outline-none",
         "transition-[transform,background-color,color,box-shadow] duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45",
-        "bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
-        size === "sm" ? "h-8 rounded-[7px] px-3 text-[13px]" : size === "lg" ? "h-12 rounded-[9px] px-5 text-[15px]" : "h-10 rounded-[8px] px-4 text-[14px]",
-        phase === "success" ? "bg-brand text-on-brand" : variant === "accent" ? "bg-brand text-on-brand" : "bg-ink text-paper",
+        size === "sm" ? "h-8 rounded-md px-3 text-[13px]" : size === "lg" ? "h-12 rounded-[9px] px-5 text-[15px]" : "h-10 rounded-lg px-4 text-[14px]",
+        variant === "outline" && phase !== "success" ? OUTLINE : LIFT,
+        phase === "success"
+          ? "bg-brand text-on-brand"
+          : variant === "accent"
+            ? "bg-brand text-on-brand hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]"
+            : variant === "outline"
+              ? "bg-paper text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))]"
+              : "bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]",
         phase === "error" && "animate-[asta-submit-shake_.4s_cubic-bezier(.16,1,.3,1)]",
         phase === "pending" && "cursor-progress",
         className,

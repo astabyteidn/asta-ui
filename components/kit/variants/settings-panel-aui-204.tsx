@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { buttonClass } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -32,11 +33,11 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .aui204 * { animation: none !important; transition: none !important } }
 `;
 const EASE = "cubic-bezier(.16,1,.3,1)";
-const BTN = "relative inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium outline-none transition-[background-color,opacity,transform] duration-150 active:scale-[.98] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40";
-const OUTLINE = `${BTN} text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)] hover:bg-paper-2`;
-const SOLID = `${BTN} bg-ink text-paper hover:opacity-90`;
+// The kit Button's look on native buttons, so refs work for focus return.
+const OUTLINE = buttonClass({ variant: "outline", size: "sm" });
+const SOLID = buttonClass({ variant: "solid", size: "sm" });
 const FIELD =
-  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[14px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]";
+  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[14px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]";
 
 const MEMBERS: DangerMember[] = [
   { id: "u1", name: "Dimas Arya", email: "dimas@astabyte.com" },
@@ -121,13 +122,19 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
     }
   };
 
-  const card = "w-full rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]";
+  const card =
+    "w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 
   if (deleted) {
     return (
-      <section className={cx("aui204 px-5 py-10 text-center", card, className)} role="status">
-        <p className="text-[15px] font-medium text-ink">{workspace} was deleted</p>
-        <p className="mt-1 text-[13px] text-mute">We sent a receipt to the owner&apos;s email. Backups are removed within 30 days.</p>
+      <section className={cx("aui204 px-5 py-12 text-center sm:px-6", card, className)} role="status">
+        <span aria-hidden className="mx-auto mb-4 grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m3.5 8.5 3 3 6-7" />
+          </svg>
+        </span>
+        <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">{workspace} was deleted</p>
+        <p className="mx-auto mt-1 max-w-[360px] text-pretty text-[13px] text-mute">We sent a receipt to the owner&apos;s email. Backups are removed within 30 days.</p>
       </section>
     );
   }
@@ -145,33 +152,43 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
       <style href="asta-settings-panel-aui-204" precedence="asta">
         {CSS}
       </style>
-      <header className="flex items-center gap-2.5 border-b border-line px-5 py-4">
-        <span aria-hidden className="grid h-7 w-7 place-items-center rounded-[8px] bg-ink text-paper">
-          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <header className="flex items-center gap-3 px-5 pb-2 pt-5 sm:px-6 sm:pt-6">
+        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M7.1 2.6 1.9 11.8A1 1 0 0 0 2.8 13.3h10.4a1 1 0 0 0 .9-1.5L8.9 2.6a1 1 0 0 0-1.8 0ZM8 6.5v3M8 11.5h.01" />
           </svg>
         </span>
         <div>
-          <h2 id={`${uid}-h`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
+          <h2 id={`${uid}-h`} className="text-[15px] font-medium tracking-[-0.015em] text-ink">
             Danger zone
           </h2>
-          <p className="text-[12.5px] text-mute">Owner-only actions for {workspace}</p>
+          <p className="text-[13px] text-mute">
+            Owner-only actions for <span className="font-mono text-[12px] text-ink-2">{workspace}</span>
+          </p>
         </div>
       </header>
 
-      <ul>
+      <ul className="px-2 pb-2 sm:px-3 sm:pb-3">
         {rows.map((r) => {
           const on = open === r.id;
           return (
-            <li key={r.id} className="border-b border-line px-5 py-4 last:border-b-0">
+            <li key={r.id} className={cx("rounded-[10px] px-3 py-4 transition-[background-color] duration-150 [&+&]:mt-px", on ? "bg-paper-2/60" : "hover:bg-paper-2/50")}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                 <div className="min-w-0">
-                  <h3 className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-ink">
+                  <h3 className="flex flex-wrap items-center gap-2 text-[14px] font-medium tracking-[-0.01em] text-ink">
                     {r.title}
-                    {r.permanent && <span className="rounded-[5px] bg-ink px-1.5 py-px text-[11px] font-medium text-paper">Can&apos;t be undone</span>}
-                    {r.id === "archive" && archived && <span className="rounded-[5px] bg-paper-2 px-1.5 py-px text-[11px] text-ink-2">Archived</span>}
+                    {r.permanent && (
+                      <span className="inline-flex items-center gap-1 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
+                        <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                          <circle cx="8" cy="8" r="6" />
+                          <path d="M8 5v3.5M8 11h.01" />
+                        </svg>
+                        Can&apos;t be undone
+                      </span>
+                    )}
+                    {r.id === "archive" && archived && <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Archived</span>}
                   </h3>
-                  <p className="mt-0.5 text-[13px] leading-snug text-ink-2">{r.text}</p>
+                  <p className="mt-1 text-pretty text-[13px] leading-snug text-mute">{r.text}</p>
                 </div>
                 <button
                   ref={(el) => {
@@ -182,7 +199,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
                   aria-controls={`${uid}-${r.id}`}
                   onClick={() => start(r.id)}
                   disabled={busy}
-                  className={cx(r.permanent ? SOLID : OUTLINE, "self-start sm:self-auto")}
+                  className={cx(on ? buttonClass({ variant: "ghost", size: "sm" }) : r.permanent ? SOLID : OUTLINE, "self-start sm:self-auto")}
                 >
                   {on ? "Cancel" : `${r.action}…`}
                 </button>
@@ -198,7 +215,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
               )}
 
               {on && (
-                <form id={`${uid}-${r.id}`} onSubmit={(e) => run(e, r.id)} onKeyDown={(e) => e.key === "Escape" && !busy && cancel()} noValidate className="mt-4 rounded-[12px] bg-paper-2 p-4" style={{ animation: `aui204-in .3s ${EASE} both` }}>
+                <form id={`${uid}-${r.id}`} onSubmit={(e) => run(e, r.id)} onKeyDown={(e) => e.key === "Escape" && !busy && cancel()} noValidate className="mt-4 rounded-[10px] bg-paper p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]" style={{ animation: `aui204-in .3s ${EASE} both` }}>
                   {r.id === "transfer" && (
                     <>
                       <label htmlFor={`${uid}-owner`} className="text-[13px] font-medium text-ink">
@@ -238,7 +255,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
                   {r.id === "delete" && (
                     <>
                       <label htmlFor={`${uid}-confirm`} className="text-[13px] text-ink">
-                        Type <span className="rounded-[4px] bg-paper px-1 font-mono text-[12.5px] font-medium">{workspace}</span> to confirm
+                        Type <span className="rounded-[4px] bg-paper-2 px-1 py-0.5 font-mono text-[12.5px] font-medium shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{workspace}</span> to confirm
                       </label>
                       <input
                         ref={(el) => {
@@ -270,7 +287,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
                   )}
 
                   <div className="mt-4 flex flex-wrap justify-end gap-2">
-                    <button type="button" onClick={cancel} disabled={busy} className={OUTLINE}>
+                    <button type="button" onClick={cancel} disabled={busy} className={buttonClass({ variant: "ghost", size: "sm" })}>
                       Keep it
                     </button>
                     <button

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -115,42 +116,49 @@ export function FeaturedTestimonial({ stories = STORIES, label = "Customer stori
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${i}`}
-        className="grid overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.28)] md:grid-cols-[1.6fr_1fr]"
+        className="grid overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
       >
-        <figure key={`q-${i}`} className="flex flex-col justify-between gap-8 p-6 sm:p-8">
+        <figure key={`q-${i}`} className="flex min-w-0 flex-col justify-between gap-8 p-6 sm:p-8">
           <div>
-            <svg viewBox="0 0 32 24" className="h-6 w-8 text-brand" fill="currentColor" aria-hidden>
+            <svg viewBox="0 0 32 24" className="h-5 w-7 text-brand" fill="currentColor" aria-hidden>
               <path d="M0 24V14C0 6 4.4 1.4 12 0l1.4 3.2C9 4.8 7 7.6 7 11h6v13H0Zm18 0V14c0-8 4.4-12.6 12-14l1.4 3.2C27 4.8 25 7.6 25 11h6v13H18Z" opacity=".9" />
             </svg>
-            <blockquote className="mt-5 text-[19px] leading-[1.5] tracking-[-0.015em] text-ink sm:text-[22px]" style={{ animation: `aui235-in .5s ${EASE} both` }}>
+            <blockquote className="mt-5 text-pretty text-[19px] leading-[1.5] tracking-[-0.018em] text-ink sm:text-[21px]" style={{ animation: `aui235-in .5s ${EASE} both` }}>
               {s.quote}
             </blockquote>
           </div>
           <figcaption className="flex items-center gap-3" style={{ animation: `aui235-fade .5s ${EASE} 80ms both` }}>
             <Face s={s} size="lg" />
             <span>
-              <span className="block text-[14px] font-medium text-ink">{s.name}</span>
+              <span className="block text-[14px] font-medium tracking-[-0.01em] text-ink">{s.name}</span>
               <span className="block text-[13px] text-mute">{s.title}</span>
             </span>
           </figcaption>
         </figure>
         {s.metric && (
-          <div key={`m-${i}`} className="flex flex-col justify-end gap-2 border-t border-line bg-paper-2/70 p-6 sm:p-8 md:border-l md:border-t-0">
-            {s.company && <p className="text-[12.5px] font-medium text-mute">{s.company}</p>}
-            <p className="text-[44px] leading-none tracking-[-0.04em] tabular-nums text-ink sm:text-[56px]" style={{ animation: `aui235-in .55s ${EASE} 60ms both` }}>
+          <div key={`m-${i}`} className="flex flex-col justify-end p-3 pt-0 md:pl-0 md:pt-3">
+            <div className="flex h-full flex-col justify-end gap-2 rounded-[10px] bg-paper-2 p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:p-6">
+            {s.company && (
+              <p className="inline-flex items-center gap-1.5 text-[12px] font-medium text-mute">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
+                {s.company}
+              </p>
+            )}
+            <p className="whitespace-nowrap text-[44px] font-medium leading-none tracking-[-0.04em] tabular-nums text-ink sm:text-[52px]" style={{ animation: `aui235-in .55s ${EASE} 60ms both` }}>
               {s.metric}
             </p>
             {s.metricLabel && (
-              <p className="max-w-[220px] text-[14px] leading-snug text-ink-2" style={{ animation: `aui235-fade .5s ${EASE} 120ms both` }}>
+              <p className="max-w-[220px] text-pretty text-[13.5px] leading-snug text-ink-2" style={{ animation: `aui235-fade .5s ${EASE} 120ms both` }}>
                 {s.metricLabel}
               </p>
             )}
+            </div>
           </div>
         )}
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <div role="tablist" aria-label={label} onKeyDown={onKey} className="flex min-w-0 gap-1.5 overflow-x-auto p-1">
+        <div role="tablist" aria-label={label} onKeyDown={onKey} className="flex min-w-0 gap-1 overflow-x-auto rounded-[12px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {stories.map((t, n) => {
             const on = n === i;
             return (
@@ -167,8 +175,8 @@ export function FeaturedTestimonial({ stories = STORIES, label = "Customer stori
                 tabIndex={on ? 0 : -1}
                 onClick={() => go(n)}
                 className={cx(
-                  "flex shrink-0 items-center gap-2.5 rounded-[10px] py-1.5 pl-1.5 pr-3 text-left transition-[background-color,box-shadow,opacity] duration-200",
-                  on ? "bg-paper opacity-100 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)]" : "opacity-70 hover:bg-paper-2 hover:opacity-100",
+                  "flex shrink-0 items-center gap-2.5 rounded-[9px] py-1.5 pl-1.5 pr-3 text-left transition-[background-color,box-shadow,opacity] duration-200 max-sm:pr-1.5",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] opacity-100" : "opacity-70 hover:bg-paper/60 hover:opacity-100",
                   FOCUS,
                 )}
               >
@@ -182,24 +190,18 @@ export function FeaturedTestimonial({ stories = STORIES, label = "Customer stori
           })}
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="mr-1 text-[12.5px] tabular-nums text-mute" aria-hidden>
+          <span className="mr-1.5 text-[12px] tabular-nums text-mute" aria-hidden>
             {i + 1} / {stories.length}
           </span>
           {[
             { d: "M10 3.5 5.5 8l4.5 4.5", label: "Previous story", step: -1 },
             { d: "m6 3.5 4.5 4.5L6 12.5", label: "Next story", step: 1 },
           ].map((b) => (
-            <button
-              key={b.label}
-              type="button"
-              aria-label={b.label}
-              onClick={() => go(i + b.step)}
-              className={cx("grid size-9 place-items-center rounded-[8px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)] transition-[background-color,transform] duration-150 hover:bg-paper-2 active:scale-[.95]", FOCUS)}
-            >
-              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <Button key={b.label} variant="outline" size="sm" iconOnly aria-label={b.label} onClick={() => go(i + b.step)}>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d={b.d} />
               </svg>
-            </button>
+            </Button>
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -159,7 +160,7 @@ function TaskToast({ item: t, onDismiss }: { item: Item; onDismiss: () => void }
   return (
     <li
       role={t.phase === "error" ? "alert" : "status"}
-      className="overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_30px_-14px_rgb(0_0_0/0.35)] transition-[transform,opacity] duration-200"
+      className="relative overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] transition-[transform,opacity] duration-200"
       style={{
         animation: `aui146-in .4s ${EASE} both`,
         opacity: t.leaving ? 0 : 1,
@@ -171,47 +172,47 @@ function TaskToast({ item: t, onDismiss }: { item: Item; onDismiss: () => void }
         <span
           aria-hidden
           className={cx(
-            "relative mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full transition-[background-color,color] duration-300",
-            t.phase === "success" && "bg-brand text-on-brand",
-            t.phase === "error" && "bg-ink text-paper",
-            t.phase === "loading" && "text-brand",
+            "relative grid h-8 w-8 shrink-0 place-items-center rounded-[8px] transition-[background-color,color,box-shadow] duration-300",
+            t.phase === "success" && "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
+            t.phase === "error" && "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]",
+            t.phase === "loading" && "bg-paper-2 text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
           )}
         >
           {t.phase === "loading" ? (
-            <svg viewBox="0 0 16 16" className="h-5 w-5 animate-spin motion-reduce:animate-none" fill="none" strokeWidth="1.8" strokeLinecap="round">
+            <svg viewBox="0 0 16 16" className="h-4 w-4 animate-spin motion-reduce:animate-none" fill="none" strokeWidth="1.8" strokeLinecap="round">
               <circle cx="8" cy="8" r="6.2" style={{ stroke: "color-mix(in srgb, var(--color-ink) 10%, transparent)" }} />
               <path d="M8 1.8a6.2 6.2 0 0 1 6.2 6.2" stroke="currentColor" />
             </svg>
           ) : (
-            <svg key={t.phase} viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ animation: `aui146-icon .4s ${EASE} both` }}>
+            <svg key={t.phase} viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ animation: `aui146-icon .4s ${EASE} both` }}>
               <path d={ICON[t.phase]} />
             </svg>
           )}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13.5px] font-medium leading-5 tracking-[-0.01em] text-ink">
+          <p className="pt-[7px] text-pretty text-[13.5px] font-medium leading-[18px] tracking-[-0.01em] text-ink">
             <span className="sr-only">{t.phase === "loading" ? "In progress: " : t.phase === "success" ? "Done: " : "Failed: "}</span>
             {t.title}
           </p>
-          {t.description && <p className="mt-0.5 text-[12.5px] leading-snug text-mute">{t.description}</p>}
+          {t.description && <p className="mt-1 text-pretty text-[12.5px] leading-snug text-mute">{t.description}</p>}
           {(t.retry || t.action) && (
-            <div className="mt-2 flex gap-1.5">
+            <div className="mt-2.5 flex gap-1.5">
               {t.retry && (
-                <button type="button" onClick={t.retry} className="h-7 rounded-[7px] bg-ink px-2.5 text-[12px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50">
+                <Button variant="solid" size="xs" onClick={t.retry}>
                   Try again
-                </button>
+                </Button>
               )}
               {t.action && (
-                <button
-                  type="button"
+                <Button
+                  variant="outline"
+                  size="xs"
                   onClick={() => {
                     t.action!.onClick();
                     onDismiss();
                   }}
-                  className="h-7 rounded-[7px] px-2.5 text-[12px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   {t.action.label}
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -221,17 +222,17 @@ function TaskToast({ item: t, onDismiss }: { item: Item; onDismiss: () => void }
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss"
-            className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
               <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
             </svg>
           </button>
         )}
       </div>
       {t.phase === "loading" && (
-        <span aria-hidden className="block h-[2px] overflow-hidden bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-          <span className="block h-full w-1/3 bg-brand motion-reduce:hidden" style={{ animation: `aui146-sweep 1.3s ${EASE} infinite` }} />
+        <span aria-hidden className="absolute inset-x-0 bottom-0 block h-[2px] overflow-hidden bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+          <span className="block h-full w-1/3 rounded-full bg-brand motion-reduce:hidden" style={{ animation: `aui146-sweep 1.3s ${EASE} infinite` }} />
         </span>
       )}
     </li>

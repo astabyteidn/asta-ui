@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { SettingsSidebar, type SettingsNavGroup } from "@/components/kit/variants/sidebar-aui-207";
 
 const icon = (d: string) => (
@@ -56,7 +57,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[600px] w-full items-center justify-center p-3 sm:p-8">
-      <div className="flex w-full max-w-[860px] flex-col gap-4 overflow-hidden rounded-[14px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] sm:flex-row sm:gap-6 sm:p-5">
+      <div className="flex w-full max-w-[860px] flex-col gap-4 overflow-hidden rounded-[14px] bg-paper-2 p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:flex-row sm:gap-6 sm:p-5">
         <SettingsSidebar
           className="sm:w-[228px] sm:shrink-0"
           groups={GROUPS}
@@ -64,29 +65,36 @@ export default function Demo() {
           onChange={setSection}
           onBack={() => setLeft(true)}
           footer={
-            <button type="button" className="h-8 w-full rounded-md px-2 text-left text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+            <button type="button" className="flex h-9 w-full items-center gap-2.5 rounded-[8px] px-2 text-left text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+              <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-paper text-[10px] font-medium text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">RP</span>
               Sign out of Astabyte
             </button>
           }
         />
-        <section aria-labelledby="ss-demo-title" className="min-w-0 flex-1 rounded-[12px] bg-paper p-5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent),0_1px_2px_rgb(0_0_0/0.04)] sm:p-6">
+        <section aria-labelledby="ss-demo-title" className="flex min-w-0 flex-1 flex-col rounded-[12px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_8px_24px_-14px_color-mix(in_srgb,var(--color-ink)_18%,transparent)] sm:p-6">
           {left && (
-            <p role="status" className="mb-4 rounded-[8px] bg-paper-2 px-3 py-2 text-[12.5px] text-ink-2">
+            <p role="status" className="mb-4 rounded-[10px] bg-paper-2 px-3 py-2 text-[12.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               This is where Back would leave settings.
             </p>
           )}
-          <h2 id="ss-demo-title" className="text-[18px] font-normal tracking-[-0.02em] text-ink">
+          <h2 id="ss-demo-title" className="text-balance text-[18px] font-normal tracking-[-0.025em] text-ink">
             {c.title}
           </h2>
-          <p className="mt-1 text-[13px] text-mute">{c.body}</p>
-          <dl className="mt-5 divide-y divide-line">
+          <p className="mt-1 text-pretty text-[13px] text-mute">{c.body}</p>
+          <dl className="mt-5 divide-y divide-line rounded-[10px] bg-paper-2 px-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {c.fields.map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                <dt className="text-[13px] text-ink-2">{k}</dt>
-                <dd className="text-[13.5px] text-ink">{v}</dd>
+              <div key={k} className="flex min-h-12 flex-col justify-center gap-0.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <dt className="text-[12.5px] text-mute">{k}</dt>
+                <dd className="text-[13.5px] font-medium tracking-[-0.005em] tabular-nums text-ink">{v}</dd>
               </div>
             ))}
           </dl>
+          <div className="mt-auto flex justify-end gap-2 pt-5">
+            <Button variant="ghost" size="sm">
+              Cancel
+            </Button>
+            <Button size="sm">Save changes</Button>
+          </div>
         </section>
       </div>
     </div>

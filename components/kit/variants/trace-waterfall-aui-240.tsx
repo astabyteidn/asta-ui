@@ -103,28 +103,28 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
     <section
       aria-labelledby={`${id}-t`}
       className={cx(
-        "aui240 w-full max-w-[640px] rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "aui240 w-full max-w-[640px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-trace-waterfall-aui-240" precedence="asta">
         {CSS}
       </style>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
         <h3 id={`${id}-t`} className="text-[15px] font-medium tracking-[-0.01em]">
           {title}
         </h3>
-        <div className="flex items-center gap-2">
-          <div role="group" aria-label="Filter traces" className="flex rounded-[8px] bg-paper-2 p-0.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Filter traces" className="flex rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {(["all", "errors", "slow"] as const).map((f) => (
               <button
                 key={f}
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                className="rounded-[6px] px-2 py-1 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+                className="rounded-[7px] px-2.5 py-1 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
               >
-                {f} <span className="tabular-nums opacity-70">{counts[f]}</span>
+                {f} <span className="ml-0.5 tabular-nums text-mute">{counts[f]}</span>
               </button>
             ))}
           </div>
@@ -132,7 +132,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
             type="button"
             aria-pressed={byDuration}
             onClick={() => setByDuration((b) => !b)}
-            className="h-7 rounded-[7px] px-2 text-[12px] font-medium text-mute outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:shadow-none"
+            className="h-7 rounded-[7px] bg-paper px-2.5 text-[12px] font-medium text-ink-2 outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,transform] duration-150 hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_24%,transparent)]"
           >
             {byDuration ? "↓ Slowest first" : "Sort by duration"}
           </button>
@@ -140,9 +140,9 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
       </header>
 
       {loading ? (
-        <ul aria-busy="true" aria-label="Loading traces" className="divide-y divide-line">
+        <ul aria-busy="true" aria-label="Loading traces" className="divide-y divide-line border-t border-line">
           {[0, 1, 2].map((i) => (
-            <li key={i} className="flex items-center gap-3 px-4 py-3.5">
+            <li key={i} className="flex h-[52px] items-center gap-3 px-5 sm:px-6">
               <span className="h-3 w-14 animate-pulse rounded bg-paper-2" />
               <span className="h-3 flex-1 animate-pulse rounded bg-paper-2" />
               <span className="h-3 w-12 animate-pulse rounded bg-paper-2" />
@@ -150,9 +150,9 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
           ))}
         </ul>
       ) : list.length === 0 ? (
-        <p className="px-4 py-10 text-center text-[13px] text-mute">{filter === "errors" ? "No failed traces in this window." : filter === "slow" ? `Nothing slower than ${ms(slowAfter)}.` : "No traces yet. Send a request to see one here."}</p>
+        <p className="border-t border-line px-5 py-12 text-center text-[13px] text-mute">{filter === "errors" ? "No failed traces in this window." : filter === "slow" ? `Nothing slower than ${ms(slowAfter)}.` : "No traces yet. Send a request to see one here."}</p>
       ) : (
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-line border-t border-line">
           {list.map((t) => {
             const dur = total(t);
             const err = failed(t);
@@ -165,15 +165,15 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
                   aria-expanded={isOpen}
                   aria-controls={pid}
                   onClick={() => toggle(t.id)}
-                  className="grid w-full grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:bg-paper-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:grid-cols-[64px_minmax(0,1fr)_140px_auto]"
+                  className="grid w-full grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2/70 sm:px-6 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:grid-cols-[64px_minmax(0,1fr)_140px_auto]"
                 >
-                  <span className={cx("inline-flex items-center gap-1 text-[12px] font-medium", err ? "text-ink" : "text-mute")}>
-                    <span aria-hidden>{err ? "✕" : "✓"}</span>
+                  <span className={cx("inline-flex items-center gap-1.5 text-[12px] font-medium", err ? "text-ink" : "text-mute")}>
+                    <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", err ? "bg-ink shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]" : "bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]")} />
                     {err ? "Error" : "OK"}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-mono text-[12.5px] text-ink">{t.name}</span>
-                    <span className="block truncate text-[11.5px] text-mute">
+                    <span className="block truncate font-mono text-[13px] text-ink">{t.name}</span>
+                    <span className="mt-0.5 block truncate text-[12px] tabular-nums text-mute">
                       {t.id} · {t.spans.length} spans · {t.when}
                     </span>
                   </span>
@@ -192,15 +192,15 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
                       {dur >= slowAfter && <span className="sr-only">Slow, </span>}
                       {ms(dur)}
                     </span>
-                    <svg viewBox="0 0 16 16" className={cx("size-3.5 text-mute transition-transform duration-200", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                    <svg viewBox="0 0 16 16" className={cx("size-3.5 text-mute transition-transform duration-200", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="m4 6 4 4 4-4" />
                     </svg>
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div id={pid} className="bg-paper-2/60 px-4 pb-4 pt-1" style={{ animation: `aui240-in .25s ${EASE} both` }}>
-                    <ol aria-label={`Spans of ${t.name}`} className="space-y-1">
+                  <div id={pid} className="px-5 pb-4 sm:px-6" style={{ animation: `aui240-in .25s ${EASE} both` }}>
+                    <ol aria-label={`Spans of ${t.name}`} className="space-y-1.5 rounded-[10px] bg-paper-2 p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                       {t.spans.map((s, i) => (
                         <li key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_64px] items-center gap-3 text-[12px]">
                           <span className="flex min-w-0 items-center gap-1.5" style={{ paddingLeft: s.depth * 12 }}>
@@ -213,9 +213,9 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
                             <span className="shrink-0 text-[11px] text-mute max-sm:hidden">{s.service}</span>
                             {s.error && <span className="sr-only">, failed</span>}
                           </span>
-                          <span className="relative h-2.5 rounded-[2px] bg-paper">
+                          <span className="relative h-2 rounded-full bg-paper">
                             <span
-                              className={cx("absolute inset-y-0 rounded-[2px]", s.error ? "bg-ink" : s.depth === 0 ? "bg-[color-mix(in_srgb,var(--color-ink)_30%,var(--color-paper))]" : "bg-brand")}
+                              className={cx("absolute inset-y-0 origin-left rounded-full", s.error ? "bg-ink" : s.depth === 0 ? "bg-[color-mix(in_srgb,var(--color-ink)_18%,var(--color-paper))]" : "bg-brand")}
                               style={{ left: `${(s.start / dur) * 100}%`, width: `max(2px, ${(s.duration / dur) * 100}%)` }}
                             />
                           </span>

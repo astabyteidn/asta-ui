@@ -150,7 +150,7 @@ export function TimeWindowSlider({
       aria-valuetext={`${hhmm(part === "start" ? a : b)} ${zone}`}
       onKeyDown={onKey(part)}
       className={cx(
-        "absolute top-1/2 z-20 flex h-10 w-5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-[6px] bg-paper outline-none shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent),0_2px_6px_rgb(0_0_0/0.16)] transition-[transform,box-shadow] duration-150 [touch-action:none] focus-visible:shadow-[0_0_0_1px_var(--color-ink),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_35%,transparent)]",
+        "absolute top-1/2 z-20 flex h-10 w-5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-[7px] bg-paper outline-none shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_10px_-2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] transition-[transform,box-shadow] duration-150 [touch-action:none] focus-visible:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_25%,transparent)]",
         active === part && "scale-105",
       )}
       style={{ left: pct(part === "start" ? a : b) }}
@@ -162,16 +162,21 @@ export function TimeWindowSlider({
   return (
     <div role="group" aria-labelledby={`${uid}-l`} className={cx("w-full", className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p id={`${uid}-l`} className="text-[13px] font-medium text-mute">
+        <p id={`${uid}-l`} className="text-[12px] font-medium text-mute">
           {label}
         </p>
         <p className="text-[12px] text-mute">
           {len(minLength)} to {len(maxLength)}
         </p>
       </div>
-      <p className="mt-1 text-[22px] font-normal tracking-[-0.02em] tabular-nums text-ink" aria-live="polite">
-        {hhmm(a)} – {hhmm(b)} <span className="text-[13px] text-mute">{zone}</span>
-        <span className="ml-2 text-[14px] text-ink-2">· {len(b - a)}</span>
+      <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 whitespace-nowrap" aria-live="polite">
+        <span className="text-[28px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink">
+          {hhmm(a)}
+          <span className="mx-1.5 text-mute">–</span>
+          {hhmm(b)}
+        </span>
+        <span className="text-[13px] font-medium text-mute">{zone}</span>
+        <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{len(b - a)}</span>
       </p>
 
       <div
@@ -180,7 +185,7 @@ export function TimeWindowSlider({
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={onUp}
-        className="relative mt-4 h-12 select-none rounded-[10px] bg-paper-2 [touch-action:none]"
+        className="relative mt-5 h-12 select-none rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] [touch-action:none]"
       >
         {busy.map((x) => (
           <span
@@ -204,7 +209,7 @@ export function TimeWindowSlider({
           aria-valuetext={`${hhmm(a)} to ${hhmm(b)} ${zone}`}
           onKeyDown={onKey("band")}
           className={cx(
-            "absolute inset-y-1 z-10 rounded-[7px] bg-[color-mix(in_srgb,var(--color-brand)_16%,transparent)] shadow-[inset_0_0_0_1.5px_var(--color-brand)] outline-none [touch-action:none] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+            "absolute inset-y-1 z-10 rounded-[7px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] shadow-[inset_0_0_0_1.5px_var(--color-brand),inset_0_1px_0_rgb(255_255_255/0.5)] outline-none [touch-action:none] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
             active === "band" ? "cursor-grabbing" : "cursor-grab",
           )}
           style={{ left: pct(a), width: pct(b - a) }}
@@ -220,7 +225,7 @@ export function TimeWindowSlider({
         ))}
       </div>
 
-      <p className="mt-3 flex items-start gap-2 text-[13px]" aria-live="polite">
+      <p className="mt-4 flex items-start gap-2 text-pretty text-[13px] leading-[1.5]" aria-live="polite">
         {hits.length ? (
           <>
             <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-paper" aria-hidden>
@@ -241,7 +246,7 @@ export function TimeWindowSlider({
       </p>
 
       {presets.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Presets">
+        <div className="mt-5 flex w-fit max-w-full flex-wrap gap-0.5 rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" role="group" aria-label="Presets">
           {presets.map((p) => {
             const on = p.value[0] === a && p.value[1] === b;
             return (
@@ -253,10 +258,10 @@ export function TimeWindowSlider({
                   set(p.value);
                   onCommit?.(p.value);
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[background-color,color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:shadow-none"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] px-2.5 text-[12.5px] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] aria-pressed:text-ink"
               >
                 <span className="font-medium">{p.label}</span>
-                <span className="tabular-nums opacity-80">
+                <span className="tabular-nums text-mute">
                   {hhmm(p.value[0])}–{hhmm(p.value[1])}
                 </span>
               </button>

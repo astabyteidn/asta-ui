@@ -125,38 +125,48 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
   };
 
   const iconBtn =
-    "grid h-7 w-7 place-items-center rounded-[6px] bg-paper text-ink shadow-[0_1px_3px_rgb(0_0_0/0.18)] outline-none transition-[transform,opacity] duration-150 hover:scale-105 focus-visible:ring-2 focus-visible:ring-brand disabled:pointer-events-none disabled:opacity-0";
+    "grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_4px_10px_-4px_rgb(0_0_0/0.25),inset_0_1px_0_#fff] outline-none transition-[transform,opacity,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand disabled:pointer-events-none disabled:opacity-0";
 
   return (
     <div className={cx("aui154 w-full", className)}>
       <style href="asta-aui154" precedence="asta">{CSS}</style>
-      <div className="mb-2 flex items-baseline justify-between gap-3">
-        <p id={`${uid}-l`} className="text-[13.5px] font-medium text-ink">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <p id={`${uid}-l`} className="text-[13.5px] font-medium tracking-[-0.01em] text-ink">
           {label}
         </p>
-        <p className="text-[12px] tabular-nums text-mute">
+        <p className="flex items-center gap-2 text-[12px] tabular-nums text-mute">
+          <span aria-hidden className="flex gap-0.5">
+            {Array.from({ length: max }, (_, i) => (
+              <span key={i} className={cx("h-1 w-2.5 rounded-full transition-[background-color] duration-200", i < images.length ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]")} />
+            ))}
+          </span>
           {images.length} of {max}
         </p>
       </div>
 
-      <ul aria-labelledby={`${uid}-l`} className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+      <ul aria-labelledby={`${uid}-l`} className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
         {images.map((im, i) => {
           const up = im.status === "uploading";
           const err = im.status === "error";
           return (
             <li
               key={im.id}
-              className={cx("group/tile relative aspect-square overflow-hidden rounded-[10px] bg-paper-2", i === 0 && "col-span-2 row-span-2", err && "shadow-[inset_0_0_0_2px_var(--color-ink)]")}
+              className={cx("group/tile relative aspect-square overflow-hidden rounded-[10px] bg-paper-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[10px] after:shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]", i === 0 && "col-span-2 row-span-2", err && "ring-2 ring-ink")}
               style={{ animation: "aui154-tile .35s cubic-bezier(.16,1,.3,1) both" }}
             >
               <img src={im.src} alt={im.name} width={320} height={320} loading="lazy" decoding="async" className={cx("h-full w-full object-cover transition-opacity duration-300", (up || err) && "opacity-55")} />
-              {i === 0 && <span className="absolute left-2 top-2 rounded-[6px] bg-ink px-1.5 py-0.5 text-[11px] font-medium text-paper">Cover</span>}
+              {i === 0 && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
+                  <svg viewBox="0 0 16 16" className="h-3 w-3 text-brand" fill="currentColor" aria-hidden>
+                    <path d="M8 1.8 9.9 5.6l4.2.6-3 2.9.7 4.2L8 11.3l-3.8 2 .7-4.2-3-2.9 4.2-.6z" />
+                  </svg>
+                  Cover
+                </span>}
               {up && (
-                <span className="absolute inset-x-2 bottom-2 h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-paper)_70%,transparent)]" role="progressbar" aria-label={`Uploading ${im.name}`} aria-valuenow={Math.round((im.progress ?? 0) * 100)} aria-valuemin={0} aria-valuemax={100}>
+                <span className="absolute inset-x-2.5 bottom-2.5 h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-paper)_75%,transparent)] shadow-[0_1px_2px_rgb(0_0_0/0.2)]" role="progressbar" aria-label={`Uploading ${im.name}`} aria-valuenow={Math.round((im.progress ?? 0) * 100)} aria-valuemin={0} aria-valuemax={100}>
                   <span className="block h-full origin-left bg-brand transition-[transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]" style={{ transform: `scaleX(${im.progress ?? 0})` }} />
                 </span>
               )}
-              {err && <span className="absolute inset-x-2 bottom-2 rounded-[6px] bg-paper px-1.5 py-1 text-center text-[11px] font-medium text-ink">! Upload failed</span>}
+              {err && <span className="absolute inset-x-2 bottom-2 rounded-[7px] bg-paper px-1.5 py-1 text-center text-[11.5px] font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0/0.18)]">! Upload failed</span>}
               {/* Tools show on hover or focus, and always on touch screens. */}
               <div className="absolute right-1.5 top-1.5 flex gap-1 opacity-0 transition-opacity duration-150 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 [@media(hover:none)]:opacity-100">
                 <button type="button" className={iconBtn} disabled={i === 0} onClick={() => move(i, i - 1)} aria-label={`Move ${im.name} earlier`}>
@@ -179,7 +189,7 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
                 <button
                   type="button"
                   onClick={() => move(i, 0)}
-                  className="absolute inset-x-1.5 bottom-1.5 h-7 rounded-[6px] bg-paper text-[11.5px] font-medium text-ink opacity-0 shadow-[0_1px_3px_rgb(0_0_0/0.18)] outline-none transition-opacity duration-150 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand group-hover/tile:opacity-100 [@media(hover:none)]:hidden"
+                  className="absolute inset-x-1.5 bottom-1.5 h-7 rounded-[7px] bg-paper text-[11.5px] font-medium text-ink opacity-0 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent),inset_0_1px_0_#fff] outline-none transition-opacity duration-150 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand group-hover/tile:opacity-100 [@media(hover:none)]:hidden"
                 >
                   Make cover
                 </button>
@@ -201,16 +211,16 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
               onDrop={drop}
               aria-describedby={`${uid}-h`}
               className={cx(
-                "flex w-full flex-col items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed text-center outline-none transition-[background-color,border-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+                "flex w-full flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed text-center outline-none transition-[background-color,border-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
                 images.length === 0 ? "min-h-[180px] px-6" : "aspect-square px-2",
-                over ? "border-brand bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] text-brand" : "border-[color-mix(in_srgb,var(--color-ink)_22%,transparent)] text-ink-2 hover:border-[color-mix(in_srgb,var(--color-ink)_40%,transparent)] hover:bg-paper-2 hover:text-ink",
+                over ? "border-brand bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] text-brand" : "border-[color-mix(in_srgb,var(--color-ink)_20%,transparent)] bg-paper-2/50 text-ink-2 hover:border-[color-mix(in_srgb,var(--color-ink)_36%,transparent)] hover:bg-paper-2 hover:text-ink",
               )}
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-                <path d="m3.5 16 5-5 4 4 2.5-2.5 5.5 5.5" />
-                <circle cx="15.5" cy="9" r="1.5" />
-              </svg>
+              <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M8 3.5v9M3.5 8h9" />
+                </svg>
+              </span>
               <span className="text-[12.5px] font-medium">{over ? "Drop to add" : images.length === 0 ? "Add product photos" : "Add photos"}</span>
               {images.length === 0 && <span className="text-[12px] text-mute">Drop images here or pick files. The first one is the cover.</span>}
             </button>
@@ -218,7 +228,7 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
         )}
       </ul>
 
-      <p id={`${uid}-h`} className="mt-2 min-h-[18px] text-[12px] text-mute">
+      <p id={`${uid}-h`} className="mt-3 min-h-[18px] text-[12px] text-mute">
         {notice ? (
           <span className="font-medium text-ink" style={{ animation: "aui154-msg .3s cubic-bezier(.16,1,.3,1) both" }}>
             ! {notice}

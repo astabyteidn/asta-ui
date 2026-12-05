@@ -146,19 +146,18 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
   return (
     <div
       className={cx(
-        "aui171 w-full rounded-[12px] bg-paper",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-22px_rgb(0_0_0/0.25)]",
+        "aui171 w-full min-w-0 overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui171" precedence="asta">
         {CSS}
       </style>
-      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
-        <p id={`${uid}-l`} className="truncate text-[13px] font-medium text-ink">
+      <div className="flex h-12 items-center justify-between gap-2 border-b border-line pl-4 pr-2">
+        <p id={`${uid}-l`} className="truncate text-[13.5px] font-medium tracking-[-0.01em] text-ink">
           {label}
         </p>
-        <div className="flex shrink-0 gap-1">
+        <div className="flex shrink-0 gap-0.5 rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {[
             { t: "Expand all", f: () => setOpen(new Set(allPaths(root, Infinity))) },
             { t: "Collapse", f: () => setOpen(new Set()) },
@@ -167,14 +166,14 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
               key={b.t}
               type="button"
               onClick={b.f}
-              className="h-7 rounded-[7px] px-2 text-[12px] text-ink-2 outline-none transition-[background-color,color] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="h-6 rounded-[7px] px-2 text-[12px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               {b.t}
             </button>
           ))}
         </div>
       </div>
-      <div ref={box} role="tree" aria-labelledby={`${uid}-l`} className="max-h-[340px] overflow-auto overscroll-contain py-1.5 font-mono text-[12.5px] leading-[1.6]">
+      <div ref={box} role="tree" aria-labelledby={`${uid}-l`} className="max-h-[340px] overflow-auto overscroll-contain px-1.5 py-2 font-mono text-[12.5px] leading-[1.6]">
         {rows.map((r, i) => {
           const isOpen = open.has(r.path);
           const isArr = Array.isArray(r.value);
@@ -196,10 +195,10 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
                 if (r.branch) toggle(r.path);
               }}
               className={cx(
-                "aui171-in group/row relative flex min-h-7 cursor-default items-start gap-1 pr-2 outline-none",
-                "focus-visible:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:shadow-[inset_2px_0_0_var(--color-brand)] hover:bg-paper-2",
+                "aui171-in group/row relative flex min-h-7 cursor-default items-start gap-1 rounded-[7px] pr-1 outline-none transition-[background-color] duration-150",
+                "hover:bg-paper-2/70 focus-visible:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]",
               )}
-              style={{ paddingLeft: 8 + r.depth * 16 }}
+              style={{ paddingLeft: 6 + r.depth * 16 }}
             >
               <span aria-hidden className="grid h-[22px] w-4 shrink-0 place-items-center text-mute">
                 {r.branch && (
@@ -239,7 +238,7 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
                   void copy(r.path);
                 }}
                 className={cx(
-                  "mt-[1px] h-6 shrink-0 rounded-[6px] px-1.5 font-sans text-[11px] text-mute opacity-0 outline-none transition-opacity duration-150 hover:bg-paper hover:text-ink group-hover/row:opacity-100 group-focus-visible/row:opacity-100 max-sm:opacity-100",
+                  "mt-[1px] h-6 shrink-0 rounded-[6px] px-1.5 font-sans text-[11px] text-mute opacity-0 outline-none transition-[opacity,color,background-color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] group-hover/row:opacity-100 group-focus-visible/row:opacity-100 max-sm:opacity-100",
                   copied === r.path && "text-brand opacity-100",
                 )}
               >
@@ -249,8 +248,9 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
           );
         })}
       </div>
-      <p className="border-t border-line px-3 py-2 font-mono text-[11.5px] text-mute" role="status">
-        {copied ? `Copied ${copied}` : active}
+      <p className="flex items-center gap-2 truncate border-t border-line bg-[color-mix(in_srgb,var(--color-paper-2)_50%,var(--color-paper))] px-4 py-2.5 font-mono text-[11.5px] text-mute" role="status">
+        <span aria-hidden className={cx("size-1.5 shrink-0 rounded-full", copied ? "bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_20%,transparent)]")} />
+        <span className="truncate">{copied ? `Copied ${copied}` : active}</span>
       </p>
     </div>
   );

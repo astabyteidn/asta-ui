@@ -77,9 +77,9 @@ export function DeltaBadge({
         className={cx(
           "inline-flex items-center gap-1 overflow-hidden rounded-[6px] font-medium tabular-nums tracking-[-0.01em]",
           size === "sm" ? "h-5 px-1.5 text-[11.5px]" : "h-6 px-2 text-[12.5px]",
-          better === true && "bg-[color-mix(in_srgb,var(--color-brand)_11%,transparent)] text-brand",
+          better === true && "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
           better === false && "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
-          better === null && "bg-paper-2 text-mute",
+          better === null && "bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]",
         )}
       >
         {/* Keyed on the value, so a new number rises into place instead of swapping. */}

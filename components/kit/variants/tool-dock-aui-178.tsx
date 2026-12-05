@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -54,7 +55,7 @@ const toUrl = (v: string) => {
 };
 
 const BTN =
-  "relative flex h-8 min-w-8 items-center justify-center rounded-[7px] px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-ink aria-pressed:text-paper";
+  "relative flex h-8 min-w-8 items-center justify-center rounded-[8px] px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color,transform,box-shadow] duration-150 hover:bg-paper-2/70 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
 
 /**
  * aui-178 · The small toolbar that floats over selected text. Switch the block type, toggle marks, add a link
@@ -131,7 +132,9 @@ export function SelectionToolbar({ marks: marksProp, onToggleMark, block: blockP
 
   // Fixed positions in the bar: blocks, marks, link, ask.
   const tab = (me: number) => ({ "data-tb": "", tabIndex: me === focusAt ? 0 : -1, onFocus: () => setFocusAt(me) });
-  const sep = <span aria-hidden className="mx-0.5 h-5 w-px shrink-0 bg-line" />;
+  const sep = <span aria-hidden className="mx-1 h-4 w-px shrink-0 bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]" />;
+  // Toggle buttons sit in a recessed well so the pressed ones read as raised keys.
+  const well = "flex shrink-0 gap-0.5 rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 
   return (
     <div
@@ -140,7 +143,7 @@ export function SelectionToolbar({ marks: marksProp, onToggleMark, block: blockP
       aria-label={label}
       onKeyDown={onKey}
       className={cx(
-        "aui178 inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[10px] bg-paper p-1 [scrollbar-width:none] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.35)] animate-[aui178-in_.25s_cubic-bezier(.16,1,.3,1)_both]",
+        "aui178 inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[12px] bg-paper p-1 [scrollbar-width:none] shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] animate-[aui178-in_.25s_cubic-bezier(.16,1,.3,1)_both]",
         className,
       )}
     >
@@ -179,33 +182,34 @@ export function SelectionToolbar({ marks: marksProp, onToggleMark, block: blockP
             aria-invalid={bad}
             aria-describedby={bad ? `${uid}-err` : undefined}
             placeholder="astabyte.com/pricing"
-            className="h-8 w-[min(220px,52vw)] rounded-[7px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 aria-invalid:ring-2 aria-invalid:ring-ink sm:text-[13px]"
+            className="h-8 w-[min(220px,52vw)] rounded-[8px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 aria-invalid:ring-2 aria-invalid:ring-ink sm:text-[13px]"
           />
           {bad && (
             <span id={`${uid}-err`} className="sr-only">
               Enter a web address like astabyte.com/pricing.
             </span>
           )}
-          <button type="submit" className="h-8 rounded-[7px] bg-ink px-2.5 text-[12.5px] font-medium text-paper outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-1 focus-visible:ring-offset-paper">
-            Apply
-          </button>
+          <Button type="submit" variant="solid" size="sm">
+            Apply link
+          </Button>
           {link && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 setLink(null);
                 closeLink();
               }}
-              className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               Remove link
-            </button>
+            </Button>
           )}
           <span className="hidden whitespace-nowrap px-1 text-[11.5px] text-mute sm:inline">{bad ? "Not a web address" : "Esc to go back"}</span>
         </form>
       ) : (
         <>
-          <div role="group" aria-label="Block type" className="flex gap-0.5">
+          <div role="group" aria-label="Block type" className={well}>
             {BLOCKS.map((b, i) => (
               <button key={b.id} type="button" {...tab(i)} aria-pressed={block === b.id} aria-label={b.label} onClick={() => setBlock(b.id)} className={cx(BTN, "font-medium")}>
                 {b.short}
@@ -213,21 +217,23 @@ export function SelectionToolbar({ marks: marksProp, onToggleMark, block: blockP
             ))}
           </div>
           {sep}
-          {MARKS.map((m, i) => (
-            <button key={m.id} type="button" {...tab(BLOCKS.length + i)} aria-pressed={marks.includes(m.id)} aria-label={m.label} aria-keyshortcuts={m.key} onClick={() => toggle(m.id)} className={BTN}>
-              {m.icon}
-            </button>
-          ))}
+          <div role="group" aria-label="Text style" className={well}>
+            {MARKS.map((m, i) => (
+              <button key={m.id} type="button" {...tab(BLOCKS.length + i)} aria-pressed={marks.includes(m.id)} aria-label={m.label} aria-keyshortcuts={m.key} onClick={() => toggle(m.id)} className={BTN}>
+                {m.icon}
+              </button>
+            ))}
+          </div>
           {sep}
           <button ref={linkBtn} type="button" {...tab(BLOCKS.length + MARKS.length)} aria-pressed={!!link} aria-label={link ? `Edit link, ${link}` : "Add link"} onClick={openLink} className={BTN}>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden className="size-4">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden className="size-4">
               <path d="M7 9a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9 7a3 3 0 0 0-4.2 0l-2 2A3 3 0 0 0 7 13.2l.8-.8" />
             </svg>
           </button>
           {onAsk && (
             <>
               {sep}
-              <button type="button" {...tab(BLOCKS.length + MARKS.length + 1)} onClick={onAsk} className={cx(BTN, "gap-1.5 whitespace-nowrap font-medium text-brand hover:text-brand")}>
+              <button type="button" {...tab(BLOCKS.length + MARKS.length + 1)} onClick={onAsk} className={cx(BTN, "gap-1.5 whitespace-nowrap font-medium text-brand hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] hover:text-brand")}>
                 <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className="size-3.5">
                   <path d="M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8l5.1-1.4z" />
                 </svg>

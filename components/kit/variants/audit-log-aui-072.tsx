@@ -1,16 +1,15 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const CSS = `
 @keyframes aui072-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
-@keyframes aui072-spin { to { transform: rotate(360deg) } }
 .aui072-in { animation: aui072-in .4s ${EASE} both }
-.aui072-spin { animation: aui072-spin .8s linear infinite }
-@media (prefers-reduced-motion: reduce) { .aui072-in { animation: none } .aui072-spin { animation-duration: 2.4s } }
+@media (prefers-reduced-motion: reduce) { .aui072-in { animation: none } }
 `;
 
 export interface VersionChange {
@@ -97,7 +96,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
 
   if (!v)
     return (
-      <div className={cx("w-full rounded-[14px] bg-paper p-8 text-center text-[13px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]", className)}>
+      <div className={cx("w-full rounded-[14px] bg-paper p-8 text-center text-[13.5px] text-mute shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
         No history yet. Changes show up here after the first save.
       </div>
     );
@@ -107,24 +106,29 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
       aria-labelledby={`${uid}-t`}
       className={cx(
         "w-full overflow-hidden rounded-[14px] bg-paper",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui072" precedence="asta">
         {CSS}
       </style>
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <div className="min-w-0">
-          <h3 id={`${uid}-t`} className="truncate text-[15px] font-medium tracking-[-0.01em] text-ink">
-            {record}
-          </h3>
-          <p className="text-[12px] text-mute">{versions.length} versions</p>
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5V5H5M8 5v3l2 1.5" /></svg>
+          </span>
+          <div className="min-w-0">
+            <h3 id={`${uid}-t`} className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">
+              {record}
+            </h3>
+            <p className="text-[13px] tabular-nums text-mute">{versions.length} versions · newest first</p>
+          </div>
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-[220px_1fr]">
-        <div role="listbox" aria-label="Versions" aria-orientation="vertical" onKeyDown={onKey} className="flex gap-1 overflow-x-auto border-b border-line p-2 sm:max-h-[340px] sm:flex-col sm:overflow-y-auto sm:border-b-0 sm:border-r">
+      <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[232px_minmax(0,1fr)]">
+        <div role="listbox" aria-label="Versions" aria-orientation="vertical" onKeyDown={onKey} className="flex gap-1 overflow-x-auto overscroll-contain border-b border-line bg-[color-mix(in_srgb,var(--color-paper-2)_55%,var(--color-paper))] p-2 [scrollbar-width:none] sm:max-h-[380px] sm:flex-col sm:overflow-y-auto sm:border-b-0 sm:border-r">
           {versions.map((x, i) => {
             const on = i === index;
             return (
@@ -139,15 +143,15 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
                 tabIndex={on ? 0 : -1}
                 onClick={() => choose(i)}
                 className={cx(
-                  "relative shrink-0 rounded-[9px] px-3 py-2 text-left outline-none transition-[background-color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:w-[170px]",
-                  on ? "bg-paper-2" : "hover:bg-paper-2/70",
+                  "relative shrink-0 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:w-[176px]",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper-2/70",
                 )}
               >
-                {on && <span aria-hidden className="absolute bottom-2 left-0 top-2 w-[2px] rounded-full bg-brand max-sm:hidden" />}
                 <span className="flex items-center gap-1.5 text-[13px] font-medium text-ink">
+                  {i === 0 && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />}
                   <span className="truncate">{x.summary}</span>
                 </span>
-                <span className="mt-0.5 block truncate text-[11.5px] text-mute">
+                <span className="mt-0.5 block truncate text-[11.5px] tabular-nums text-mute">
                   {i === 0 ? "Live · " : ""}
                   {day.format(new Date(x.at))} · {x.author}
                 </span>
@@ -156,37 +160,37 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
           })}
         </div>
 
-        <div key={v.id} className="aui072-in min-w-0 p-4">
+        <div key={v.id} className="aui072-in min-w-0 p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <p className="text-[14px] font-medium text-ink">{v.summary}</p>
-              <p className="mt-0.5 text-[12px] text-mute">
+              <p className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">{v.summary}</p>
+              <p className="mt-0.5 text-[12px] tabular-nums text-mute">
                 {v.author} · <time dateTime={v.at}>{fmt.format(new Date(v.at))}</time>
               </p>
             </div>
-            {live && <span className="inline-flex h-6 items-center rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_11%,transparent)] px-2 text-[11.5px] font-medium text-brand">Live version</span>}
+            {live && <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />Live version</span>}
           </div>
 
-          <dl className="mt-4 space-y-3">
+          <dl className="mt-5 space-y-2.5">
             {v.changes.map((c) => (
-              <div key={c.field} className="rounded-[10px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]">
-                <dt className="border-b border-line px-3 py-1.5 text-[12px] font-medium text-ink-2">{c.field}</dt>
-                <dd className="space-y-px p-1.5 font-mono text-[12.5px]">
+              <div key={c.field} className="rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <dt className="px-2.5 pb-1 pt-1.5 text-[12px] text-mute">{c.field}</dt>
+                <dd className="space-y-1 font-mono text-[12.5px]">
                   {c.before !== undefined && c.before !== "" && (
-                    <p className="flex gap-2 rounded-[6px] bg-paper-2 px-2 py-1 text-mute">
+                    <p className="flex gap-2 rounded-[7px] px-2.5 py-1.5 text-mute">
                       <span aria-hidden className="w-3 shrink-0 select-none text-center">−</span>
                       <span className="sr-only">Before: </span>
                       <span className="min-w-0 break-all line-through decoration-mute/70">{c.before}</span>
                     </p>
                   )}
                   {c.after !== undefined && c.after !== "" ? (
-                    <p className="flex gap-2 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] px-2 py-1 text-ink">
+                    <p className="flex gap-2 rounded-[7px] bg-paper px-2.5 py-1.5 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_2px_0_0_var(--color-brand)]">
                       <span aria-hidden className="w-3 shrink-0 select-none text-center text-brand">+</span>
                       <span className="sr-only">After: </span>
                       <span className="min-w-0 break-all">{c.after}</span>
                     </p>
                   ) : (
-                    <p className="px-2 py-1 font-sans text-[12px] italic text-mute">Cleared</p>
+                    <p className="px-2.5 py-1.5 font-sans text-[12px] text-mute">Cleared</p>
                   )}
                 </dd>
               </div>
@@ -194,51 +198,47 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
           </dl>
 
           {!live && (
-            <div className="mt-4 border-t border-line pt-3">
+            <div className="mt-5 border-t border-line pt-4">
               {state === "done" ? (
-                <p role="status" className="text-[12.5px] font-medium text-ink">
+                <p role="status" className="flex items-center gap-2 text-[13px] font-medium text-ink">
+                  <svg viewBox="0 0 16 16" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m3.5 8.5 3 3 6-7" /></svg>
                   Restored. It&apos;s now the live version, saved as a new entry.
                 </p>
               ) : confirm || state === "saving" || state === "error" ? (
                 <div className="aui072-in flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[12.5px] text-ink">
+                  <p className="min-w-0 flex-1 text-pretty text-[13px] text-ink-2">
                     {state === "error" ? "Couldn't restore. Check your connection and try again." : `Restore the version from ${day.format(new Date(v.at))}? The live one stays in history.`}
                   </p>
                   <div className="flex gap-1.5">
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       onClick={() => {
                         setConfirm(false);
                         setState("idle");
                       }}
                       disabled={state === "saving"}
-                      className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none hover:bg-paper-2 hover:text-ink disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-brand/50"
                     >
                       Cancel
-                    </button>
-                    <button
-                      type="button"
-                      autoFocus
-                      onClick={restore}
-                      disabled={state === "saving"}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.96] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-brand/50"
-                    >
-                      {state === "saving" && <span aria-hidden className="aui072-spin h-3 w-3 rounded-full border-[1.5px] border-current border-t-transparent" />}
-                      {state === "saving" ? "Restoring" : state === "error" ? "Try again" : "Restore version"}
-                    </button>
+                    </Button>
+                    <Button variant="solid" size="sm" autoFocus onClick={restore} loading={state === "saving"}>
+                      {state === "error" ? "Try again" : "Restore version"}
+                    </Button>
                   </div>
                 </div>
               ) : (
-                <button
-                  type="button"
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={() => setConfirm(true)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-[background-color] hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                  iconLeft={
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v2.5h2.5" />
+                    </svg>
+                  }
                 >
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v2.5h2.5" />
-                  </svg>
                   Restore this version
-                </button>
+                </Button>
               )}
             </div>
           )}

@@ -81,25 +81,28 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "flex w-full max-w-[400px] flex-col rounded-[14px] bg-paper",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]",
+        "flex w-full max-w-[420px] flex-col overflow-hidden rounded-[14px] bg-paper",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui071" precedence="asta">
         {CSS}
       </style>
-      <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3.5">
-        <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
-          {title}
-        </h3>
+      <div className="flex items-start justify-between gap-3 px-5 pb-4 pt-5">
+        <div className="min-w-0">
+          <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
+            {title}
+          </h3>
+          <p className="mt-0.5 text-[13px] text-mute">Every change in the workspace</p>
+        </div>
         <button
           type="button"
           onClick={() => setPaused(!paused)}
-          className="inline-flex h-7 items-center gap-2 rounded-[7px] px-2.5 text-[12px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[background-color] hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="inline-flex h-8 shrink-0 items-center gap-2 rounded-[8px] bg-paper px-2.5 text-[12px] font-medium text-ink outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <span aria-hidden className="relative grid h-2 w-2 place-items-center">
-            {!paused && <span className="aui071-ping absolute inset-0 rounded-full bg-brand" />}
+            {!paused && <span className="aui071-ping absolute inset-0 rounded-full bg-brand" />/* perf-ok: a live dot ripple */}
             {paused ? <span className="flex gap-[2px]"><span className="h-2 w-[2.5px] rounded-[1px] bg-ink-2" /><span className="h-2 w-[2.5px] rounded-[1px] bg-ink-2" /></span> : <span className="relative h-2 w-2 rounded-full bg-brand" />}
           </span>
           {paused ? "Paused" : "Live"}
@@ -107,7 +110,8 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
         </button>
       </div>
 
-      <div role="radiogroup" aria-label="Filter events" className="flex gap-1 overflow-x-auto px-4 pb-3">
+      <div className="px-5 pb-4">
+      <div role="radiogroup" aria-label="Filter events" className="flex gap-0.5 overflow-x-auto rounded-[10px] bg-paper-2 p-0.5 [scrollbar-width:none] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {(["all", "members", "billing", "security", "api"] as const).map((c) => (
           <button
             key={c}
@@ -116,13 +120,14 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
             aria-checked={filter === c}
             onClick={() => setFilter(c)}
             className={cx(
-              "h-7 shrink-0 rounded-[7px] px-2.5 text-[12px] font-medium outline-none transition-[background-color,color] focus-visible:ring-2 focus-visible:ring-brand/50",
-              filter === c ? "bg-ink text-paper" : "bg-paper-2 text-ink-2 hover:text-ink",
+              "h-7 flex-1 shrink-0 rounded-[8px] px-2.5 text-[12px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+              filter === c ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink" : "text-mute hover:text-ink",
             )}
           >
             {c === "all" ? "All" : CAT[c]}
           </button>
         ))}
+      </div>
       </div>
 
       <div className="relative border-t border-line">
@@ -135,9 +140,9 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
                 list.current?.scrollTo({ top: 0, behavior: "smooth" });
                 setAnchor(null);
               }}
-              className="aui071-in pointer-events-auto inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-brand px-2.5 text-[12px] font-medium text-on-brand shadow-[0_6px_16px_-6px_rgb(0_0_0/0.4)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
+              className="aui071-in pointer-events-auto inline-flex h-7 items-center gap-1.5 rounded-[8px] bg-brand px-2.5 text-[12px] font-medium tabular-nums text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.15),0_8px_20px_-8px_color-mix(in_srgb,var(--color-brand)_70%,transparent)] outline-none transition-transform duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
             >
-              <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M6 9.5v-7M2.8 5.5 6 2.3l3.2 3.2" />
               </svg>
               {paused ? `${arrived} new · Resume` : `${unseen} new`}
@@ -153,49 +158,51 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
             if (top > 12 && !anchor && visible[0]) setAnchor(visible[0].id);
             else if (top <= 12 && anchor) setAnchor(null);
           }}
-          className="h-[300px] overflow-y-auto overscroll-contain [overflow-anchor:auto]"
+          className="h-[312px] overflow-y-auto overscroll-contain px-2 py-1.5 [overflow-anchor:auto]"
         >
           {loading && visible.length === 0 &&
             Array.from({ length: 5 }, (_, i) => (
-              <li key={i} aria-hidden className="flex gap-3 px-4 py-3">
-                <span className="h-7 w-7 shrink-0 rounded-full bg-paper-2" />
-                <span className="flex-1 space-y-1.5 pt-1">
-                  <span className="block h-2.5 w-4/5 rounded bg-paper-2" />
-                  <span className="block h-2.5 w-1/3 rounded bg-paper-2" />
+              <li key={i} aria-hidden className="flex gap-3 px-3 py-3">
+                <span className="h-8 w-8 shrink-0 animate-pulse rounded-full bg-paper-2 motion-reduce:animate-none" />
+                <span className="flex-1 space-y-2 pt-1">
+                  <span className="block h-2.5 w-4/5 animate-pulse rounded-[4px] bg-paper-2 motion-reduce:animate-none" />
+                  <span className="block h-2.5 w-1/3 animate-pulse rounded-[4px] bg-paper-2 motion-reduce:animate-none" />
                 </span>
               </li>
             ))}
           {!loading && visible.length === 0 && (
-            <li className="px-6 py-14 text-center">
+            <li className="flex flex-col items-center px-6 py-14 text-center">
+              <span aria-hidden className="mb-3 grid h-8 w-8 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M2 8h3l1.5-4 3 8L11 8h3" /></svg>
+              </span>
               <p className="text-[13.5px] font-medium text-ink">Nothing yet</p>
               <p className="mt-1 text-[12.5px] text-mute">{filter === "all" ? "New activity shows up here as it happens." : `No ${CAT[filter].toLowerCase()} events so far.`}</p>
             </li>
           )}
           {visible.map((e) => (
-            <li key={e.id} className="aui071-in border-b border-line last:border-b-0">
+            <li key={e.id} className="aui071-in">
               <button
                 type="button"
                 onClick={() => onOpen?.(e)}
-                className="flex w-full gap-3 px-4 py-2.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:bg-paper-2 focus-visible:shadow-[inset_2px_0_0_var(--color-brand)]"
+                className="flex min-h-[52px] w-full gap-3 rounded-[10px] px-3 py-2.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
               >
-                <span aria-hidden className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper-2 text-[10.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                   {initials(e.actor.name)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] leading-snug text-ink-2">
+                  <span className="block text-pretty text-[13px] leading-snug text-ink-2">
                     <span className="font-medium text-ink">{e.actor.name}</span> {e.action}
                     {e.target && <span className="font-medium text-ink"> {e.target}</span>}
                   </span>
-                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11.5px] text-mute">
-                    <span>{CAT[e.category]}</span>
-                    <span aria-hidden>·</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] text-mute">
+                    <span className="rounded-[5px] bg-paper-2 px-1.5 py-px text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{CAT[e.category]}</span>
                     <time dateTime={e.at} className="tabular-nums">
                       {time.format(new Date(e.at))}
                     </time>
                     {e.meta && (
                       <>
                         <span aria-hidden>·</span>
-                        <span className="truncate font-mono">{e.meta}</span>
+                        <span className="max-w-[160px] truncate font-mono text-[11px]">{e.meta}</span>
                       </>
                     )}
                   </span>

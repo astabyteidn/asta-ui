@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { IconRowContextMenu } from "@/components/kit/variants/context-menu-aui-167";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -46,12 +47,15 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[480px] w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-[600px] rounded-[14px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)] sm:p-5">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Marketing files</p>
-          <p className="text-[12.5px] tabular-nums text-mute">{files.length} files</p>
+      <div className="w-full max-w-[600px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-5 sm:p-6">
+        <div className="mb-4 flex items-end justify-between gap-3">
+          <div>
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Marketing files</p>
+            <p className="mt-0.5 text-[13px] text-mute">Astabyte Studio · shared drive</p>
+          </div>
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{files.length} files</span>
         </div>
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 sm:grid-cols-[repeat(3,minmax(0,1fr))]">
           {files.map((f) => (
             <li key={f.id}>
               <IconRowContextMenu
@@ -81,9 +85,9 @@ export default function Demo() {
                 ]}
                 className="block rounded-[10px]"
               >
-                <div className="flex h-full select-none flex-col gap-3 rounded-[10px] bg-paper-2 p-3 transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper-2))]">
+                <div className="flex h-full select-none flex-col gap-4 rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,var(--color-paper-2))]">
                   <div className="flex items-start justify-between">
-                    <span className="grid h-9 w-9 place-items-center rounded-[8px] bg-paper text-[10px] font-semibold tracking-[0.02em] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                    <span className="grid h-9 w-9 place-items-center rounded-[8px] bg-paper font-mono text-[10px] font-medium tracking-[0.02em] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
                       {f.kind.slice(0, 3).toUpperCase()}
                     </span>
                     {f.starred && (
@@ -94,8 +98,8 @@ export default function Demo() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-medium text-ink">{f.name}</p>
-                    <p className="text-[12px] text-mute">
+                    <p className="truncate text-[13px] font-medium tracking-[-0.005em] text-ink">{f.name}</p>
+                    <p className="mt-0.5 text-[12px] tabular-nums text-mute">
                       {f.kind} · {f.size}
                     </p>
                   </div>
@@ -104,22 +108,22 @@ export default function Demo() {
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex min-h-8 flex-wrap items-center justify-between gap-2">
+        <div className="mt-4 flex min-h-8 flex-wrap items-center justify-between gap-2">
           <p className="text-[12.5px] text-mute" aria-live="polite">
             {say}
           </p>
           {removed && (
-            <button
-              type="button"
+            <Button
+              variant="outline"
+              size="xs"
               onClick={() => {
                 setFiles((fs) => [...fs.slice(0, removed.at), removed.file, ...fs.slice(removed.at)]);
                 setSay(`${removed.file.name} restored`);
                 setRemoved(null);
               }}
-              className="h-8 rounded-md px-2.5 text-[12.5px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               Undo
-            </button>
+            </Button>
           )}
         </div>
       </div>

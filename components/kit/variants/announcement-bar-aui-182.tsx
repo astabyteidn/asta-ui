@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const CSS = `@keyframes aui182-in { from { opacity: 0; transform: translateY(-6px) } }
 @keyframes aui182-chip { from { opacity: 0; transform: scale(.94) } }
-@keyframes aui182-spin { to { transform: rotate(360deg) } }
-@media (prefers-reduced-motion: reduce) { .aui182, .aui182 * { animation-duration: 0s !important; transition-duration: 0s !important } .aui182 [data-spin] { animation: none !important } }`;
+@media (prefers-reduced-motion: reduce) { .aui182, .aui182 * { animation-duration: 0s !important; transition-duration: 0s !important } }`;
 
 export interface TrialBarProps {
   /** Whole days left. 0 or less shows the ended state. */
@@ -25,7 +25,7 @@ export interface TrialBarProps {
 }
 
 const Icon = ({ d, className = "h-3.5 w-3.5" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -88,11 +88,13 @@ export function TrialBar({ daysLeft, totalDays = 14, plan = "Pro", onUpgrade, on
           type="button"
           onClick={() => fold(false)}
           aria-label={`${plan} trial, ${days} left. Show details`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-paper-2 px-2.5 text-[12.5px] font-medium text-ink outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-paper px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[background-color,transform] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
           style={{ animation: "aui182-chip .3s cubic-bezier(.16,1,.3,1) both" }}
         >
-          <Icon d={CLOCK} />
-          Trial: {days}
+          <span className="text-brand">
+            <Icon d={CLOCK} />
+          </span>
+          Trial <span className="tabular-nums text-mute">· {days}</span>
         </button>
       </div>
     );
@@ -110,17 +112,26 @@ export function TrialBar({ daysLeft, totalDays = 14, plan = "Pro", onUpgrade, on
       tabIndex={-1}
       role="region"
       aria-label="Trial"
-      className={cx("aui182 w-full outline-none", dark ? "bg-ink text-paper" : "bg-paper-2 text-ink", className)}
+      className={cx("aui182 w-full outline-none", dark
+          ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.07),transparent)] text-paper"
+          : "bg-paper-2 text-ink shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]", className)}
       style={{ animation: "aui182-in .4s cubic-bezier(.16,1,.3,1) both" }}
     >
       <style href="asta-announcement-bar-aui-182" precedence="asta">{CSS}</style>
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-5 gap-y-2.5 px-4 py-2.5 sm:px-5">
         <div className="flex min-w-0 flex-[1_1_300px] items-start gap-3 sm:items-center">
-          <span className={cx("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[6px] sm:mt-0", dark ? "bg-paper/10" : "bg-paper")}>
+          <span
+            className={cx(
+              "mt-px grid h-7 w-7 shrink-0 place-items-center rounded-[7px] sm:mt-0",
+              dark
+                ? "bg-paper/10 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_rgb(255_255_255/0.12)]"
+                : "bg-paper text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
+            )}
+          >
             <Icon d={ended ? LOCK : CLOCK} />
           </span>
           <p className="min-w-0 text-[13px] leading-snug">
-            <span className="font-medium">{title}</span> <span className={dark ? "opacity-80" : "text-ink-2"}>{body}</span>
+            <span className="font-medium tracking-[-0.005em]">{title}</span> <span className={dark ? "text-paper/75" : "text-ink-2"}>{body}</span>
           </p>
         </div>
 
@@ -131,13 +142,15 @@ export function TrialBar({ daysLeft, totalDays = 14, plan = "Pro", onUpgrade, on
                 <span
                   key={i}
                   className={cx(
-                    "h-3.5 w-[5px] rounded-[2px]",
+                    "h-3.5 w-[5px] rounded-full",
                     i < used ? (dark ? "bg-paper/25" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]") : dark ? "bg-paper" : "bg-brand",
                   )}
                 />
               ))}
             </span>
-            <span className={cx("text-[12px] tabular-nums", dark ? "opacity-80" : "text-mute")}>{days} left</span>
+            <span className={cx("whitespace-nowrap text-[12px] tabular-nums", dark ? "text-paper/75" : "text-mute")}>
+              <span className={cx("font-medium", dark ? "text-paper" : "text-ink")}>{used}</span>/{totalDays} days used
+            </span>
           </div>
         )}
 
@@ -147,31 +160,23 @@ export function TrialBar({ daysLeft, totalDays = 14, plan = "Pro", onUpgrade, on
               type="button"
               onClick={() => fold(true)}
               className={cx(
-                "h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color] duration-150 focus-visible:ring-2 max-sm:flex-1",
-                dark ? "hover:bg-paper/10 focus-visible:ring-paper/60" : "text-ink-2 hover:bg-paper hover:text-ink focus-visible:ring-brand/50",
+                "h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-2 active:scale-[0.97] max-sm:flex-1",
+                dark ? "text-paper/80 hover:bg-paper/10 hover:text-paper focus-visible:ring-paper/60" : "text-ink-2 hover:bg-paper hover:text-ink focus-visible:ring-brand/50",
               )}
             >
               Remind me tomorrow
             </button>
           )}
-          <button
-            type="button"
+          <Button
+            variant={dark ? "outline" : "solid"}
+            size="sm"
             onClick={upgrade}
-            disabled={pending}
-            aria-busy={pending || undefined}
-            className={cx(
-              "inline-flex h-8 items-center justify-center gap-1.5 rounded-[7px] px-3 text-[12.5px] font-medium outline-none transition-[background-color,transform,opacity] duration-150 focus-visible:ring-2 active:scale-[0.97] disabled:opacity-70 max-sm:flex-1",
-              dark ? "bg-paper text-ink hover:bg-paper-2 focus-visible:ring-paper/60" : "bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] focus-visible:ring-brand/50",
-            )}
+            loading={pending}
+            aria-label={pending ? "Opening checkout" : undefined}
+            className="max-sm:flex-1"
           >
-            {pending && (
-              <svg data-spin viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden style={{ animation: "aui182-spin .8s linear infinite" }}>
-                <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity=".3" strokeWidth="2" />
-                <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            )}
-            {pending ? "Opening checkout" : ended ? "Pick a plan" : "Choose a plan"}
-          </button>
+            {ended ? "Pick a plan" : "Choose a plan"}
+          </Button>
         </div>
       </div>
     </div>

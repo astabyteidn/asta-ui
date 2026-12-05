@@ -39,13 +39,15 @@ export interface NestedPaletteProps {
 
 type Row = { cmd: NestedCommand; path: string[] };
 
+const KBD = "grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
+
 /** Every command under `list`, with the labels of the pages it sits in. Used to search all pages from the top. */
 function flatten(list: NestedCommand[], path: string[] = []): Row[] {
   return list.flatMap((c) => [{ cmd: c, path }, ...(c.children ? flatten(c.children, [...path, c.label]) : [])]);
 }
 
 const Chevron = () => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="m6 3.5 4.5 4.5L6 12.5" />
   </svg>
 );
@@ -155,25 +157,25 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
   return (
     <div className={cx("aui202 z-50", contained ? "absolute inset-0" : "fixed inset-0")}>
       <style href="asta-command-palette-aui-202" precedence="asta">{CSS}</style>
-      <div aria-hidden onClick={close} className="absolute inset-0 bg-ink/25" style={{ animation: "aui202-fade .2s cubic-bezier(.16,1,.3,1) both" }} />
+      <div aria-hidden onClick={close} className="absolute inset-0 bg-ink/20" style={{ animation: "aui202-fade .2s cubic-bezier(.16,1,.3,1) both" }} />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
         className={cx(
-          "relative mx-auto mt-[12vh] w-[calc(100%-32px)] max-w-[540px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_24px_60px_-20px_rgb(0_0_0/0.4)]",
+          "relative mx-auto mt-[12vh] w-[calc(100%-32px)] max-w-[540px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_28px_64px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
           contained && "mt-10",
           className,
         )}
         style={{ animation: "aui202-pop .22s cubic-bezier(.16,1,.3,1) both" }}
       >
-        <div className="flex flex-wrap items-center gap-1 px-3 pt-3" aria-label="Location">
+        <div className="flex flex-wrap items-center gap-0.5 px-3 pt-3" aria-label="Location">
           <button type="button" tabIndex={-1} onClick={() => {
               if (!stack.length) return;
               setDir("back");
               setStack([]);
               setQ("");
-            }} className="h-6 rounded-[6px] px-1.5 text-[12px] font-medium text-mute hover:bg-paper-2 hover:text-ink">
+            }} className={cx("inline-flex h-6 items-center rounded-[6px] px-1.5 text-[12px] font-medium transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", stack.length ? "text-mute" : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
             Home
           </button>
           {stack.map((s, i) => (
@@ -187,14 +189,18 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
                   setStack(stack.slice(0, i + 1));
                   setQ("");
                 }}
-                className={cx("h-6 rounded-[6px] px-1.5 text-[12px] font-medium hover:bg-paper-2", i === stack.length - 1 ? "text-ink" : "text-mute hover:text-ink")}
+                className={cx("h-6 rounded-[6px] px-1.5 text-[12px] font-medium transition-[background-color,color] duration-150 hover:bg-paper-2", i === stack.length - 1 ? "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" : "text-mute hover:text-ink")}
               >
                 {s.label}
               </button>
             </span>
           ))}
         </div>
-        <div className="border-b border-line px-4 pb-3 pt-1.5">
+        <div className="flex items-center gap-2.5 border-b border-line px-4 pb-2.5 pt-1.5">
+          <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="m10.5 10.5 3 3" />
+          </svg>
           <input
             ref={input}
             type="text"
@@ -214,7 +220,7 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
             }}
             onKeyDown={onKey}
             placeholder={placeholderNow}
-            className="h-9 w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[15px]"
+            className="h-10 min-w-0 flex-1 bg-transparent text-[16px] tracking-[-0.01em] text-ink outline-none placeholder:text-mute sm:text-[15px]"
           />
         </div>
         <div
@@ -226,7 +232,7 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
           className="max-h-[min(340px,50vh)] overflow-y-auto overscroll-contain p-1.5"
           style={{ animation: `aui202-${dir} .22s cubic-bezier(.16,1,.3,1) both` }}
         >
-          {rows.length === 0 && <p className="px-3 py-10 text-center text-[13px] text-mute">No command matches “{q.trim()}”.</p>}
+          {rows.length === 0 && <p className="text-pretty px-3 py-10 text-center text-[13px] text-mute">No command matches “{q.trim()}”. Try a shorter word.</p>}
           {rows.map((row, i) => (
             <div
               key={`${row.path.join("/")}/${row.cmd.id}`}
@@ -236,22 +242,22 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
               onPointerDown={(e) => e.preventDefault()}
               onPointerMove={() => setActive(i)}
               onClick={() => choose(row)}
-              className={cx("flex h-10 cursor-pointer items-center gap-3 rounded-[9px] px-2.5 text-[13.5px] text-ink", i === cur && "bg-paper-2")}
+              className={cx("flex h-11 cursor-pointer items-center gap-3 rounded-[9px] px-2 text-[13.5px] text-ink transition-[background-color] duration-150", i === cur && "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}
             >
-              {row.cmd.icon && <span className="inline-flex h-4 w-4 shrink-0 text-ink-2 [&_svg]:h-4 [&_svg]:w-4">{row.cmd.icon}</span>}
+              {row.cmd.icon && <span className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-[7px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color] duration-150 [&_svg]:h-4 [&_svg]:w-4", i === cur ? "bg-paper text-ink" : "bg-paper-2 text-mute")}>{row.cmd.icon}</span>}
               <span className="min-w-0 flex-1 truncate">
                 {row.path.length > 0 && <span className="text-mute">{row.path.join(" › ")} › </span>}
                 {row.cmd.label}
               </span>
-              {row.cmd.hint && <span className="shrink-0 text-[12px] text-mute">{row.cmd.hint}</span>}
+              {row.cmd.hint && <span className="max-w-[45%] shrink-0 truncate text-[12px] tabular-nums text-mute">{row.cmd.hint}</span>}
               {row.cmd.children && <Chevron />}
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-3 border-t border-line px-4 py-2 text-[11.5px] text-mute">
-          <span>Enter to {rows[cur]?.cmd.children ? "open" : "run"}</span>
-          <span>{stack.length ? "Backspace to go back" : "Esc to close"}</span>
-          <span className="ml-auto max-sm:hidden">↑↓ to move</span>
+        <div className="flex items-center gap-4 border-t border-line bg-paper-2/60 px-4 py-2 text-[11.5px] text-mute">
+          <span className="inline-flex items-center gap-1.5"><kbd className={KBD}>↵</kbd>{rows[cur]?.cmd.children ? "Open" : "Run"}</span>
+          <span className="inline-flex items-center gap-1.5"><kbd className={KBD}>{stack.length ? "⌫" : "Esc"}</kbd>{stack.length ? "Back" : "Close"}</span>
+          <span className="ml-auto inline-flex items-center gap-1.5 max-sm:hidden"><kbd className={KBD}>↑↓</kbd>Move</span>
         </div>
       </div>
     </div>

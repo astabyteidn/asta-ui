@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -54,9 +55,6 @@ export function FeedPlaceholder({ rows = 4 }: { rows?: number }) {
   );
 }
 
-const BTN =
-  "inline-flex h-8 shrink-0 items-center justify-center rounded-md px-3 text-[13px] font-medium outline-none transition-[background-color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50";
-
 /**
  * A placeholder that tells the truth about waiting. It breathes (opacity only) instead of shimmering. If loading
  * runs past `slowAfter`, a quiet line says it is taking longer than usual, with a retry. An error replaces the
@@ -93,18 +91,18 @@ export function SlowLoadSkeleton({ status, children, placeholder, rows = 4, slow
             {slow ? `${label} is taking longer than usual` : `Loading ${label.toLowerCase()}`}
           </p>
           {slow && (
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-paper-2 px-3 py-2" style={{ animation: "aui102-note .35s cubic-bezier(.16,1,.3,1) both" }}>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-paper-2 py-2 pl-3 pr-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" style={{ animation: "aui102-note .35s cubic-bezier(.16,1,.3,1) both" }}>
               <p className="flex items-center gap-2 text-[12.5px] text-ink-2">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                   <circle cx="12" cy="12" r="8.5" />
                   <path d="M12 7.5V12l3 2" />
                 </svg>
                 Taking longer than usual. You can keep waiting.
               </p>
               {onRetry && (
-                <button type="button" onClick={retry} className={cx(BTN, "h-7 px-2.5 text-[12.5px] text-ink hover:bg-paper")}>
+                <Button size="xs" variant="outline" onClick={retry}>
                   Try again
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -113,17 +111,19 @@ export function SlowLoadSkeleton({ status, children, placeholder, rows = 4, slow
       )}
       {status === "error" && (
         <div className="flex min-h-[220px] flex-col items-center justify-center gap-1 px-4 text-center" style={{ animation: "aui102-in .35s cubic-bezier(.16,1,.3,1) both" }}>
-          <span aria-hidden className="mb-2 grid h-9 w-9 place-items-center rounded-full bg-paper-2 text-[15px] font-semibold text-ink">
-            !
+          <span aria-hidden className="mb-3 grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4.5 12.5h7a3 3 0 0 0 .4-6 4.5 4.5 0 0 0-8.5 1A2.5 2.5 0 0 0 4.5 12.5ZM8 6.5v2.5M8 10.8v.1" />
+            </svg>
           </span>
-          <p role="alert" className="text-[14px] font-medium text-ink">
+          <p role="alert" className="text-balance text-[14px] font-medium tracking-[-0.01em] text-ink">
             {error}
           </p>
-          <p className="text-[12.5px] text-mute">Nothing was lost. Load it again when you&apos;re ready.</p>
+          <p className="text-pretty text-[13px] text-mute">Nothing was lost. Load it again when you&apos;re ready.</p>
           {onRetry && (
-            <button type="button" onClick={retry} className={cx(BTN, "mt-3 bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]")}>
+            <Button size="sm" variant="solid" className="mt-4" onClick={retry}>
               Load {label.toLowerCase()} again
-            </button>
+            </Button>
           )}
         </div>
       )}

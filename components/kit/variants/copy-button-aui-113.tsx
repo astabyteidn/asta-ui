@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -88,21 +89,28 @@ export function CopyField({ label, value, secret, keepEnd = 4, hint, timeout = 1
     <div className={cx("aui113 w-full", className)}>
       <style href="asta-aui113" precedence="asta">{CSS}</style>
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <label htmlFor={`${uid}-f`} className="text-[12.5px] font-medium text-ink-2">
+        <label htmlFor={`${uid}-f`} className="text-[12px] font-medium text-ink-2">
           {label}
         </label>
         {onRegenerate && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="xs"
             onClick={regenerate}
-            disabled={regen === "busy"}
-            className="rounded-[6px] px-1.5 py-0.5 text-[12px] font-medium text-mute outline-none transition-[color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50"
+            loading={regen === "busy"}
+            aria-label={regen === "busy" ? `Regenerating ${label}` : undefined}
+            className="-mr-1.5 text-mute"
+            iconLeft={
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" />
+              </svg>
+            }
           >
-            {regen === "busy" ? "Regenerating…" : "Regenerate"}
-          </button>
+            Regenerate
+          </Button>
         )}
       </div>
-      <div className="relative flex h-10 items-stretch overflow-hidden rounded-[9px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--color-brand)]">
+      <div className="relative flex h-11 items-stretch gap-0.5 overflow-hidden rounded-[10px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
         {flash > 0 && <span key={flash} aria-hidden className="pointer-events-none absolute inset-0 bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)]" style={{ animation: "aui113-flash .7s cubic-bezier(.16,1,.3,1) both" }} />}
         <input
           ref={field}
@@ -115,7 +123,7 @@ export function CopyField({ label, value, secret, keepEnd = 4, hint, timeout = 1
           value={shown ? value : mask(value, keepEnd)}
           onFocus={(e) => shown && e.currentTarget.select()}
           aria-describedby={hint ? `${uid}-h` : undefined}
-          className="relative min-w-0 flex-1 bg-transparent px-3 font-mono text-[16px] tracking-[-0.01em] text-ink outline-none sm:text-[13px]"
+          className="relative min-w-0 flex-1 bg-transparent pl-2.5 pr-1 font-mono text-[16px] tracking-[-0.01em] text-ink outline-none sm:text-[12.5px]"
         />
         {secret && (
           <button
@@ -123,7 +131,7 @@ export function CopyField({ label, value, secret, keepEnd = 4, hint, timeout = 1
             onClick={() => setShown((s) => !s)}
             aria-pressed={shown}
             aria-label={shown ? `Hide ${label}` : `Show ${label}`}
-            className="relative grid w-10 shrink-0 place-items-center text-mute outline-none transition-[color] duration-150 hover:text-ink focus-visible:text-ink focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand)]"
+            className="relative grid w-9 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[color,background-color] duration-150 hover:bg-paper/70 hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:text-ink"
           >
             <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" />
@@ -136,9 +144,9 @@ export function CopyField({ label, value, secret, keepEnd = 4, hint, timeout = 1
           type="button"
           onClick={copy}
           className={cx(
-            "relative flex shrink-0 items-center gap-1.5 px-3 text-[13px] font-medium outline-none transition-[background-color,color] duration-150 focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand)] active:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
-            "shadow-[inset_1px_0_0_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
-            done ? "bg-paper text-brand" : "bg-paper text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper))]",
+            "relative flex shrink-0 items-center gap-1.5 rounded-[7px] px-3 text-[13px] font-medium tracking-[-0.01em] outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]",
+            "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
+            done ? "text-brand" : "text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))]",
           )}
         >
           <span className="relative h-4 w-4" aria-hidden>
@@ -158,7 +166,7 @@ export function CopyField({ label, value, secret, keepEnd = 4, hint, timeout = 1
           </span>
         </button>
       </div>
-      <p id={`${uid}-h`} className="mt-1.5 min-h-[18px] text-[12px] text-mute" aria-live="polite">
+      <p id={`${uid}-h`} className="mt-2 min-h-[18px] text-pretty text-[12px] leading-[1.5] text-mute" aria-live="polite">
         {state === "failed" ? (
           <span className="font-medium text-ink">! Couldn&apos;t reach the clipboard. The value is selected, press Ctrl+C.</span>
         ) : regen === "error" ? (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { StarterEmptyState, type StarterTask } from "@/components/kit/variants/empty-state-aui-165";
 
 const TASKS: StarterTask[] = [
@@ -35,13 +36,16 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[880px] rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] sm:p-7">
-        <div className="mb-6 flex items-center justify-between gap-3 border-b border-line pb-4">
-          <p className="text-[13px] font-medium text-ink">Astabyte CRM · Pipeline</p>
-          <span className="text-[12.5px] text-mute">0 deals</span>
+      <div className="w-full max-w-[880px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-5 sm:p-7">
+        <div className="mb-7 flex items-center justify-between gap-3 border-b border-line pb-4">
+          <p className="text-[13px] text-mute">
+            Astabyte CRM · <span className="font-medium text-ink">Pipeline</span>
+          </p>
+          <span className="text-[12.5px] tabular-nums text-mute">0 deals</span>
         </div>
         <StarterEmptyState
-          tasks={TASKS.map((t) => ({ ...t, done: done.includes(t.id), actionLabel: busy === t.id ? "Working…" : t.actionLabel }))}
+          tasks={TASKS.map((t) => ({ ...t, done: done.includes(t.id) }))}
+          pendingId={busy}
           onAction={act}
           secondary={{ label: "Use sample data", onClick: () => setNote("Added 12 sample deals. Remove them any time from Settings.") }}
           onFinish={() => setNote("Opening your pipeline.")}
@@ -51,16 +55,16 @@ export default function Demo() {
             {note}
           </p>
           {done.length === TASKS.length && (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 setDone([]);
                 setNote("");
               }}
-              className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               Start over
-            </button>
+            </Button>
           )}
         </div>
       </div>

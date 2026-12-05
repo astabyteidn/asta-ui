@@ -101,17 +101,22 @@ export function UndoSnackbar({
       }}
     >
       <style href="asta-aui145" precedence="asta">{CSS}</style>
-      <div className="relative flex items-center gap-2 overflow-hidden rounded-[12px] bg-ink py-2 pl-4 pr-2 text-paper shadow-[0_14px_34px_-14px_rgb(0_0_0/0.5),inset_0_1px_0_rgb(255_255_255/0.08)]">
-        <p className="min-w-0 flex-1 truncate text-[13.5px]">{shown}</p>
+      <div className="relative flex items-center gap-1.5 overflow-hidden rounded-[12px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.06),transparent)] py-2 pl-2 pr-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(0_0_0/0.25),0_2px_4px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_45%,transparent)]">
+        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[rgb(255_255_255/0.08)] text-paper/80 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
+          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
+          </svg>
+        </span>
+        <p className="ml-1 min-w-0 flex-1 truncate text-[13.5px] tracking-[-0.005em]">{shown}</p>
         {onUndo && (
           <button
             type="button"
             onClick={() => onUndo()}
-            className="inline-flex h-8 shrink-0 items-center gap-2 rounded-[7px] px-2.5 text-[13px] font-medium text-paper outline-none transition-colors hover:bg-[rgb(255_255_255/0.1)] focus-visible:ring-2 focus-visible:ring-brand/70"
+            className="inline-flex h-8 shrink-0 items-center gap-2 rounded-[8px] bg-[rgb(255_255_255/0.1)] px-2.5 text-[13px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_0_0_1px_rgb(255_255_255/0.08)] outline-none transition-[background-color,transform] duration-150 hover:bg-[rgb(255_255_255/0.16)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/70"
           >
             {actionLabel}
             {shortcut && (
-              <kbd aria-hidden className="rounded-[4px] px-1 font-sans text-[11px] text-paper/70 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] max-sm:hidden">
+              <kbd aria-hidden className="rounded-[4px] bg-[rgb(255_255_255/0.1)] px-1 font-sans text-[11px] leading-[1.6] text-paper/75 max-sm:hidden">
                 {mac ? "⌘Z" : "Ctrl Z"}
               </kbd>
             )}
@@ -121,9 +126,9 @@ export function UndoSnackbar({
           type="button"
           onClick={() => onClose?.()}
           aria-label="Dismiss"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-paper/70 outline-none transition-colors hover:bg-[rgb(255_255_255/0.1)] hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/70"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-paper/70 outline-none transition-[background-color,color] duration-150 hover:bg-[rgb(255_255_255/0.1)] hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/70"
         >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
             <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
           </svg>
         </button>
@@ -133,7 +138,7 @@ export function UndoSnackbar({
             key={id}
             aria-hidden
             onAnimationEnd={() => close.current?.()}
-            className="aui145-bar absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand"
+            className="aui145-bar absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-brand"
             style={{ animation: `aui145-drain ${duration}ms linear both`, animationPlayState: paused ? "paused" : "running" }}
           />
         )}

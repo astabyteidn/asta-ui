@@ -27,7 +27,7 @@ export default function Demo() {
   };
 
   return (
-    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-4 bg-paper-2/50 p-5 sm:p-8">
+    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-4 p-5 sm:p-8">
       <IntegrationConsent key={run} onAuthorize={authorize} onCancel={() => setNote("Cancelled. Nothing was shared.")} onDone={restart} />
       <p className="text-center text-[12.5px] text-mute" aria-live="polite">
         {note}

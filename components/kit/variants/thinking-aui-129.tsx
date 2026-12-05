@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -82,7 +83,7 @@ function Mark({ status }: { status: AgentStepStatus }) {
     );
   if (status === "done")
     return (
-      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-ink text-paper">
+      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]">
         <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="m3.5 8.5 3 3 6-7" />
         </svg>
@@ -160,15 +161,15 @@ export function AgentSteps({ steps, title = "Working on it", onStop, onRetry, co
       ref={root}
       aria-labelledby={`${uid}-h`}
       className={cx(
-        "asta-steps w-full max-w-[460px] rounded-[12px] bg-paper",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_12px_30px_-18px_rgb(0_0_0/0.25)]",
+        "asta-steps w-full max-w-[460px] rounded-[14px] bg-paper",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-agent-steps" precedence="asta">
         {CSS}
       </style>
-      <div className="flex items-center gap-2 px-3.5 py-3">
+      <div className="flex items-center gap-2 px-4 pb-3 pt-3.5">
         <button
           type="button"
           aria-expanded={open}
@@ -177,10 +178,10 @@ export function AgentSteps({ steps, title = "Working on it", onStop, onRetry, co
           className="group/st -mx-1 flex min-w-0 flex-1 items-center gap-2 rounded-[7px] px-1 py-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <Mark status={failed ? "failed" : finished ? "done" : running ? "running" : "pending"} />
-          <span id={`${uid}-h`} className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink">
+          <span id={`${uid}-h`} className="min-w-0 flex-1 truncate text-[14px] font-medium tracking-[-0.01em] text-ink">
             {heading}
           </span>
-          <span className="shrink-0 text-[12px] tabular-nums text-mute">
+          <span className="shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {done} of {steps.length}
             {running && ` · ${fmt(total)}`}
           </span>
@@ -189,41 +190,41 @@ export function AgentSteps({ steps, title = "Working on it", onStop, onRetry, co
           </svg>
         </button>
         {running && onStop && (
-          <button type="button" onClick={onStop} className="h-7 shrink-0 rounded-[6px] px-2 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+          <Button variant="outline" size="xs" onClick={onStop} iconLeft={<span aria-hidden className="block h-2 w-2 rounded-[2px] bg-current" />}>
             Stop
-          </button>
+          </Button>
         )}
         {failed && onRetry && (
-          <button type="button" onClick={onRetry} className="h-7 shrink-0 rounded-[6px] bg-ink px-2.5 text-[12.5px] font-medium text-paper outline-none transition-transform active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50">
+          <Button size="xs" onClick={onRetry}>
             Retry step
-          </button>
+          </Button>
         )}
       </div>
 
       {/* Progress: a scaled bar, so it never reflows. */}
-      <div className="mx-3.5 h-[3px] overflow-hidden rounded-full bg-paper-2">
-        <div className={cx("h-full origin-left transition-transform duration-500", failed ? "bg-ink" : "bg-brand")} style={{ transform: `scaleX(${steps.length ? done / steps.length : 0})`, transitionTimingFunction: EASE }} />
+      <div className="mx-4 h-1 overflow-hidden rounded-full bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]">
+        <div className={cx("h-full origin-left rounded-full transition-transform duration-500", failed ? "bg-ink" : "bg-brand")} style={{ transform: `scaleX(${steps.length ? done / steps.length : 0})`, transitionTimingFunction: EASE }} />
       </div>
 
-      <ol id={`${uid}-l`} hidden={!open} className="px-3.5 pb-3 pt-2.5">
+      <ol id={`${uid}-l`} hidden={!open} className="px-4 pb-4 pt-3.5">
         {steps.map((s, i) => {
           const t = times[s.id];
           const ms = t?.start ? (t.end ?? now) - t.start : 0;
           return (
-            <li key={s.id} className="relative flex gap-3 pb-3 last:pb-0 animate-[asta-steps-in_.3s_cubic-bezier(.16,1,.3,1)_both]" style={{ animationDelay: `${i * 30}ms` }}>
+            <li key={s.id} className="relative flex gap-3 pb-3.5 last:pb-0 animate-[asta-steps-in_.3s_cubic-bezier(.16,1,.3,1)_both]" style={{ animationDelay: `${i * 30}ms` }}>
               {i < steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-[7.5px] top-5 w-px bg-line" />}
               <span className="relative mt-0.5 shrink-0">
                 <Mark status={s.status} />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className={cx("min-w-0 text-[13.5px]", s.status === "pending" ? "text-ink-2" : "text-ink", s.status === "running" && "font-medium")}>
+                  <p className={cx("min-w-0 text-[13.5px] tracking-[-0.005em]", s.status === "pending" ? "text-mute" : "text-ink", s.status === "running" && "font-medium")}>
                     {s.label}
                     <span className="sr-only">, {WORD[s.status]}</span>
                   </p>
                   <span className="shrink-0 text-[12px] tabular-nums text-mute">{s.status === "failed" ? "Failed" : ms ? fmt(ms) : s.status === "pending" ? "" : "<1s"}</span>
                 </div>
-                {s.detail && <p className="mt-0.5 truncate font-mono text-[12px] text-mute">{s.detail}</p>}
+                {s.detail && <p className="mt-1 w-fit max-w-full truncate rounded-[5px] bg-paper-2 px-1.5 py-px font-mono text-[11.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]">{s.detail}</p>}
               </div>
             </li>
           );

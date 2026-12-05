@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -58,6 +59,30 @@ const SAMPLE_ROWS: EditableRow[] = [
   { id: "3", sku: "AB-103", name: "Laptop sleeve 14in", stock: 42, status: "Active" },
 ];
 
+/** Tracks whether a horizontal scroller has more content to the left or right, for the edge fades. */
+function useEdgeFade<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [edge, setEdge] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const l = el.scrollLeft > 2;
+      const r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      setEdge((p) => (p.l === l && p.r === r ? p : { l, r }));
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, []);
+  return [ref, edge] as const;
+}
+
 interface Edit {
   r: number;
   c: number;
@@ -81,6 +106,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
   // Set when a key already closed the edit, so the blur that follows doesn't commit it again.
   const closed = useRef(false);
   const errId = useId();
+  const [scroller, edge] = useEdgeFade<HTMLDivElement>();
 
   // Move real focus to the active cell after keyboard moves or an edit closes.
   useEffect(() => {
@@ -178,8 +204,9 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
   return (
     <div className={cx("aui205 flex w-full min-w-0 flex-col gap-3", className)}>
       <style href="asta-aui205" precedence="asta">{CSS}</style>
-      <div className="overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
-        <div className="overflow-x-auto">
+      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[3] w-10 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
+        <div ref={scroller} className="overflow-x-auto overscroll-x-contain">
           <table role="grid" aria-label={label} aria-rowcount={data.length + 1} onKeyDown={onGridKey} className="w-full min-w-[520px] border-collapse text-[13.5px]">
             <thead>
               <tr>
@@ -188,7 +215,11 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
                     key={c.key}
                     scope="col"
                     style={{ width: c.width }}
-                    className={cx("whitespace-nowrap border-b border-line bg-paper-2 px-3 py-2.5 text-[12px] font-medium text-mute", c.align === "right" ? "text-right" : "text-left")}
+                    className={cx(
+                      "whitespace-nowrap border-b border-line bg-paper-2 px-3 py-2.5 text-[12px] font-normal text-mute first:sticky first:left-0 first:z-[2] first:pl-4",
+                      c.align === "right" ? "text-right" : "text-left",
+                      edge.l && "first:shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]",
+                    )}
                   >
                     {c.header}
                     {c.readOnly && <span className="sr-only"> (read only)</span>}
@@ -198,7 +229,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
             </thead>
             <tbody>
               {data.map((row, r) => (
-                <tr key={row.id}>
+                <tr key={row.id} className="group/row last:[&>td]:border-b-0">
                   {columns.map((col, c) => {
                     const isActive = active.r === r && active.c === c;
                     const isEdit = edit?.r === r && edit.c === c;
@@ -217,11 +248,13 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
                         onClick={() => setActive({ r, c })}
                         onDoubleClick={() => open(r, c)}
                         className={cx(
-                          "relative h-11 whitespace-nowrap border-b border-line px-3 outline-none transition-[background-color] duration-100",
+                          "relative h-12 whitespace-nowrap border-b border-line bg-paper px-3 outline-none transition-[background-color] duration-150 group-hover/row:bg-[color-mix(in_srgb,var(--color-paper-2)_60%,var(--color-paper))]",
+                          c === 0 && "sticky left-0 z-[1] pl-4",
+                          c === 0 && edge.l && "shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]",
                           col.align === "right" ? "text-right tabular-nums" : "text-left",
-                          col.readOnly ? "font-mono text-[12.5px] text-mute" : "cursor-cell text-ink-2",
-                          changed && !isEdit && "bg-brand/5 text-ink",
-                          isActive && !isEdit && "shadow-[inset_0_0_0_2px_var(--color-brand)]",
+                          col.readOnly ? "font-mono text-[12.5px] text-mute" : "cursor-cell text-ink",
+                          changed && !isEdit && "!bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))] font-medium",
+                          isActive && !isEdit && "rounded-[4px] shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
                         )}
                       >
                         {isEdit ? (
@@ -267,7 +300,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
                                 id={errId}
                                 role="alert"
                                 className={cx(
-                                  "absolute left-0 z-10 whitespace-nowrap rounded-[7px] bg-ink px-2 py-1 text-[12px] font-medium text-paper shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]",
+                                  "absolute left-0 z-10 whitespace-nowrap rounded-[8px] bg-ink px-2.5 py-1.5 text-[12px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_10px_24px_-10px_rgb(0_0_0/0.5)]",
                                   r === data.length - 1 ? "bottom-full mb-1" : "top-full mt-1",
                                 )}
                               >
@@ -280,7 +313,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
                             {show(col, row[col.key])}
                             {changed && (
                               <>
-                                <span aria-hidden className="absolute right-0 top-0 h-0 w-0 border-l-[7px] border-t-[7px] border-l-transparent border-t-brand" />
+                                <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
                                 <span className="sr-only"> (edited, was {show(col, orig(row.id, col.key) ?? "")})</span>
                               </>
                             )}
@@ -297,10 +330,13 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
       </div>
 
       <div className="flex min-h-10 flex-wrap items-center justify-between gap-3 px-1">
-        <p className="text-[12.5px] text-mute" aria-live="polite">
+        <p className="flex items-center gap-2 text-[12.5px] text-mute" aria-live="polite">
           {changes.length ? (
             <>
-              <span className="font-medium tabular-nums text-ink">{changes.length}</span> unsaved {changes.length === 1 ? "change" : "changes"}
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
+              <span>
+                <span className="font-medium tabular-nums text-ink">{changes.length}</span> unsaved {changes.length === 1 ? "change" : "changes"}
+              </span>
             </>
           ) : (
             status || "Double-click a cell, or select it and start typing."
@@ -308,26 +344,21 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
         </p>
         {changes.length > 0 && (
           <div className="flex gap-2" style={{ animation: `aui205-bar .35s ${EASE} both` }}>
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               disabled={saving}
               onClick={() => {
                 setData(base);
                 setEdit(null);
                 setStatus("Changes discarded.");
               }}
-              className="h-9 rounded-[8px] px-3 text-[13px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50"
             >
               Discard
-            </button>
-            <button
-              type="button"
-              onClick={save}
-              disabled={saving}
-              className="h-9 min-w-[118px] rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60"
-            >
-              {saving ? "Saving…" : "Save changes"}
-            </button>
+            </Button>
+            <Button size="sm" onClick={save} loading={saving} className="min-w-[118px]">
+              Save changes
+            </Button>
           </div>
         )}
       </div>

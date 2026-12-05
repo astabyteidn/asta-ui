@@ -32,7 +32,7 @@ export default function Demo() {
             setNote("Added focus time, 09:00–11:00.");
           }}
         />
-        <p className="min-h-[18px] px-1 text-[12.5px] text-mute" aria-live="polite">
+        <p className="min-h-[18px] px-1 text-[12.5px] tabular-nums text-ink-2" aria-live="polite">
           {note}
         </p>
       </div>

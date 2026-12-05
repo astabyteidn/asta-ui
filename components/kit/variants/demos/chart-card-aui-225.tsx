@@ -19,8 +19,8 @@ type Range = keyof typeof RANGES;
 function metrics(range: Range): TabMetric[] {
   const { n, k } = RANGES[range];
   return [
-    { id: "revenue", label: "Revenue", value: range === "7d" ? "Rp 48,2 jt" : "Rp 196 jt", delta: range === "7d" ? 12.4 : 8.1, data: wave(n, 6_800_000, 1_400_000, 1, 90_000), previous: wave(n, 6_100_000, 1_100_000, 4), format: rp },
-    { id: "orders", label: "Orders", value: range === "7d" ? "1,284" : "5,402", delta: range === "7d" ? 6.3 : 3.9, data: wave(n, 180, 34, 2, 2), previous: wave(n, 170, 30, 5) },
+    { id: "revenue", label: "Revenue", value: range === "7d" ? "Rp 48,2 jt" : "Rp 196,4 jt", delta: range === "7d" ? 12.4 : 8.1, data: wave(n, 6_800_000, 1_400_000, 1, 90_000), previous: wave(n, 6_100_000, 1_100_000, 4), format: rp },
+    { id: "orders", label: "Orders", value: range === "7d" ? "1.284" : "5.402", delta: range === "7d" ? 6.3 : 3.9, data: wave(n, 180, 34, 2, 2), previous: wave(n, 170, 30, 5) },
     { id: "conversion", label: "Conversion", value: range === "7d" ? "3.42%" : "3.18%", delta: range === "7d" ? -0.8 : 1.2, data: wave(n, 340, 30, 3), previous: wave(n, 345, 26, 6), format: pct, type: "line" },
     { id: "refunds", label: "Refund rate", value: range === "7d" ? "1.06%" : "1.21%", delta: -18.5 / k, lowerIsBetter: true, data: wave(n, 110, 18, 7, -1), previous: wave(n, 130, 20, 8), format: pct, type: "line" },
   ];
@@ -31,7 +31,7 @@ export default function Demo() {
   const [metric, setMetric] = useState("revenue");
 
   return (
-    <div className="flex min-h-[420px] w-full items-center justify-center p-3 sm:p-8">
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <MetricTabsChart
         className="w-full max-w-[880px]"
         title="Astabyte Store"
@@ -40,14 +40,14 @@ export default function Demo() {
         defaultMetric={metric}
         onMetricChange={setMetric}
         actions={
-          <div role="group" aria-label="Range" className="inline-flex rounded-[8px] bg-paper-2 p-0.5">
+          <div role="group" aria-label="Range" className="inline-flex rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {(Object.keys(RANGES) as Range[]).map((r) => (
               <button
                 key={r}
                 type="button"
                 aria-pressed={range === r}
                 onClick={() => setRange(r)}
-                className="h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+                className="h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
               >
                 {r === "7d" ? "7 days" : "30 days"}
               </button>

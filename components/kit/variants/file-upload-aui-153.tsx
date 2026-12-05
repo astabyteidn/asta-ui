@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/kit/button";
 import { useEffect, useId, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -152,7 +153,7 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
       }}
       onDrop={drop}
       className={cx(
-        "aui153 relative w-full rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_6px_20px_-12px_rgb(0_0_0/0.25)] has-[textarea:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_6px_20px_-12px_rgb(0_0_0/0.25)]",
+        "aui153 relative w-full rounded-[14px] bg-paper transition-[box-shadow] duration-200 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] has-[textarea:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         disabled && "opacity-50",
         className,
       )}
@@ -160,17 +161,17 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
       <style href="asta-aui153" precedence="asta">{CSS}</style>
 
       {items.length > 0 && (
-        <ul aria-label="Attachments" className="flex flex-wrap gap-1.5 px-2.5 pt-2.5">
+        <ul aria-label="Attachments" className="flex flex-wrap gap-2 px-3 pt-3">
           {items.map((it) => {
             const err = it.status === "error";
             const up = it.status === "uploading";
             return (
               <li
                 key={it.id}
-                className={cx("flex h-11 max-w-full items-center gap-2 rounded-[9px] py-1 pl-1 pr-1.5 sm:max-w-[240px]", err ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-paper-2")}
+                className={cx("flex h-12 max-w-full items-center gap-2.5 rounded-[10px] py-1.5 pl-1.5 pr-1.5 sm:max-w-[248px]", err ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}
                 style={{ animation: "aui153-chip .3s cubic-bezier(.16,1,.3,1) both" }}
               >
-                <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[7px] bg-paper text-[9.5px] font-semibold tracking-[0.02em] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
+                <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-paper text-[9.5px] font-semibold tracking-[0.04em] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
                   {up ? (
                     <svg viewBox="0 0 36 36" className="h-7 w-7 -rotate-90" aria-hidden>
                       <circle cx="18" cy="18" r="14" fill="none" strokeWidth="3" className="stroke-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" />
@@ -181,8 +182,8 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[12.5px] font-medium text-ink">{it.file.name}</span>
-                  <span className="block truncate text-[11.5px] text-mute">
+                  <span className="block truncate text-[12.5px] font-medium tracking-[-0.005em] text-ink">{it.file.name}</span>
+                  <span className="block truncate text-[11.5px] tabular-nums text-mute">
                     {up ? `Uploading ${Math.round(it.progress * 100)}%` : err ? it.reason : size(it.file.size)}
                   </span>
                 </span>
@@ -222,17 +223,17 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submit();
         }}
         placeholder={placeholder}
-        className="block w-full resize-none bg-transparent px-3.5 pt-3 text-[16px] leading-[1.5] text-ink outline-none placeholder:text-mute sm:text-[14px]"
+        className="block w-full resize-none bg-transparent px-4 pt-3.5 text-[16px] leading-[1.55] text-ink outline-none placeholder:text-mute sm:text-[14px]"
       />
 
-      <div className="flex items-center justify-between gap-2 px-2 pb-2 pt-1">
+      <div className="flex items-center justify-between gap-2 px-2.5 pb-2.5 pt-1.5">
         <div className="flex min-w-0 items-center gap-1.5">
           <button
             type="button"
             disabled={disabled || items.length >= maxFiles}
             onClick={() => picker.current?.click()}
             aria-label="Attach files"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
           >
             <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m13 7.5-5.3 5.3a3.2 3.2 0 0 1-4.5-4.5l5.6-5.6a2.1 2.1 0 0 1 3 3L6.3 11.2a1.1 1.1 0 0 1-1.5-1.5l5-5" />
@@ -242,14 +243,9 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
             {notice ? <span className="font-medium text-ink">! {notice}</span> : failed ? "Retry or remove the failed file to send." : busy ? "Uploading…" : items.length ? `${items.length} of ${maxFiles} files` : "Drop or paste files"}
           </span>
         </div>
-        <button
-          type="submit"
-          disabled={!canSend}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[7px] bg-ink px-3 text-[13px] font-medium text-paper outline-none transition-[opacity,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.97] disabled:opacity-35"
-        >
-          {sending ? "Sending…" : "Send reply"}
-          <kbd className="hidden font-sans text-[11px] text-[color-mix(in_srgb,var(--color-paper)_65%,transparent)] sm:inline">⌘↵</kbd>
-        </button>
+        <Button type="submit" size="sm" disabled={!canSend} loading={sending} kbd="⌘↵" className="[&_kbd]:hidden sm:[&_kbd]:inline">
+          Send reply
+        </Button>
       </div>
 
       <input
@@ -269,10 +265,15 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
       {over && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 grid place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--color-paper)_88%,transparent)] shadow-[inset_0_0_0_2px_var(--color-brand)]"
+          className="pointer-events-none absolute inset-0 grid place-items-center rounded-[14px] bg-[color-mix(in_srgb,var(--color-paper)_90%,transparent)] shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent)]"
           style={{ animation: "aui153-drop .2s cubic-bezier(.16,1,.3,1) both" }}
         >
-          <span className="text-[13.5px] font-medium text-brand">Drop to attach</span>
+          <span className="flex flex-col items-center gap-2 text-[13.5px] font-medium text-brand">
+            <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M8 10.5V2.5M5 5.5l3-3 3 3M2.5 10v2a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-2" />
+            </svg>
+            Drop to attach
+          </span>
         </div>
       )}
     </form>

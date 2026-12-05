@@ -31,13 +31,13 @@ const move = <T,>(list: T[], from: number, to: number) => {
 };
 
 const Arrow = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
 
 const BTN =
-  "grid h-9 w-9 shrink-0 place-items-center rounded-md text-ink-2 outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-paper-2 hover:text-ink active:scale-90 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-25 sm:h-8 sm:w-8";
+  "grid h-9 w-9 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-25 sm:h-8 sm:w-8";
 
 /**
  * A ranking you set with buttons instead of dragging: up, down and to the top. It works the same with a thumb,
@@ -109,15 +109,17 @@ export function RankedList<T extends { id: string }>({ items, onReorder, renderI
                 }}
                 onKeyDown={(e) => onRowKey(e, i)}
                 className={cx(
-                  "relative flex items-center gap-3 rounded-[10px] bg-paper py-2 pl-2 pr-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04)]",
+                  "relative flex min-h-[56px] items-center gap-3 rounded-[10px] bg-paper py-2 pl-2.5 pr-1.5 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-within:ring-2 focus-within:ring-brand/30",
                   disabled && "opacity-60",
                 )}
               >
                 <span
                   aria-hidden
                   className={cx(
-                    "grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-[8px] text-[14px] font-semibold tabular-nums",
-                    above ? "bg-ink text-paper" : "bg-paper-2 text-ink-2",
+                    "grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[8px] text-[13px] font-medium tabular-nums transition-[background-color,color] duration-200",
+                    above
+                      ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]"
+                      : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                   )}
                 >
                   <span key={i} className="block animate-[aui187-rank_.36s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none">
@@ -138,10 +140,10 @@ export function RankedList<T extends { id: string }>({ items, onReorder, renderI
                 </div>
               </li>
               {cutoff !== undefined && i === cutoff - 1 && i < items.length - 1 && (
-                <li aria-hidden className="flex items-center gap-2.5 px-1 py-1">
-                  <span className="h-px flex-1 [background:repeating-linear-gradient(90deg,var(--color-ink)_0_4px,transparent_4px_8px)]" />
-                  <span className="shrink-0 text-[11.5px] font-medium text-ink-2">{cutoffLabel}</span>
-                  <span className="h-px flex-1 [background:repeating-linear-gradient(90deg,var(--color-ink)_0_4px,transparent_4px_8px)]" />
+                <li aria-hidden className="flex items-center gap-2.5 px-1 py-1.5">
+                  <span className="h-px flex-1 [background:repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-brand)_55%,transparent)_0_4px,transparent_4px_8px)]" />
+                  <span className="shrink-0 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">{cutoffLabel}</span>
+                  <span className="h-px flex-1 [background:repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-brand)_55%,transparent)_0_4px,transparent_4px_8px)]" />
                 </li>
               )}
             </Fragment>

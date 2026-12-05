@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { IntegrationGlyph, type IntegrationShape } from "@/components/kit/integrations";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const CSS = `@keyframes aui082-spin { to { transform: rotate(360deg) } }
-@keyframes aui082-in { from { opacity: 0; transform: translateY(6px) scale(.98) } }
+const CSS = `@keyframes aui082-in { from { opacity: 0; transform: translateY(6px) scale(.98) } }
 @keyframes aui082-flow { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
 @media (prefers-reduced-motion: reduce) { .aui082 * { animation: none !important; transition-duration: 0s !important } }`;
 
@@ -57,7 +57,7 @@ const SCOPES: ConsentScope[] = [
 ];
 
 const Icon = ({ d, className = "h-3.5 w-3.5" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -66,15 +66,14 @@ const LOCK = "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3";
 const WARN = "M12 8v5M12 16.5h.01M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z";
 const CHEV = "m7 10 5 5 5-5";
 
-const BTN =
-  "inline-flex h-10 select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-[14px] font-medium outline-none transition-[background-color,color,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45";
-const SOLID = `${BTN} bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.16),0_6px_14px_-8px_rgb(0_0_0/0.45)] hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`;
-const GHOST = `${BTN} text-ink-2 hover:bg-paper-2 hover:text-ink`;
+const CARD =
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const WELL = "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 
 /** The product side of the link: a plain monogram on ink. */
 function ProductMark({ name }: { name: string }) {
   return (
-    <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-ink text-[18px] font-semibold tracking-[-0.03em] text-paper">
+    <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[18px] font-medium tracking-[-0.03em] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2),0_6px_14px_-6px_rgb(0_0_0/0.35)]">
       {name.trim()[0]}
     </span>
   );
@@ -132,14 +131,14 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
   return (
     <section
       aria-labelledby={`${id}-t`}
-      className={cx("aui082 w-full max-w-[440px] rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_24px_48px_-28px_rgb(0_0_0/0.35)] sm:p-6", className)}
+      className={cx("aui082 w-full max-w-[440px] p-5 sm:p-6", CARD, className)}
     >
       <style href="asta-integrations-aui-082" precedence="asta">{CSS}</style>
-      <div className="flex items-center justify-center gap-3" aria-hidden>
+      <div className={cx("-mx-1 flex items-center justify-center gap-3 rounded-[10px] py-5", WELL)} aria-hidden>
         <IntegrationGlyph name={app.name} mark={app.mark} shape={app.shape} filled={app.filled} className="h-12 w-12 rounded-[12px]" />
-        <span className="relative h-px w-14 overflow-hidden bg-line">
+        <span className="relative h-px w-14 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
           {(pending || phase === "done") && (
-            <span className={cx("absolute inset-0 bg-ink", pending && "[animation:aui082-flow_1s_cubic-bezier(.16,1,.3,1)_infinite]")} />
+            <span className={cx("absolute inset-0", phase === "done" ? "bg-brand" : "bg-ink", pending && "[animation:aui082-flow_1s_cubic-bezier(.16,1,.3,1)_infinite]")} />
           )}
         </span>
         <ProductMark name={product} />
@@ -147,36 +146,36 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
 
       {phase === "done" ? (
         <div className="mt-5 text-center" style={{ animation: "aui082-in .4s cubic-bezier(.16,1,.3,1) both" }}>
-          <span className="mx-auto grid h-9 w-9 place-items-center rounded-full bg-paper-2 text-ink">
+          <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand)_6%,transparent)]">
             <Icon d={CHECK} className="h-4 w-4" />
           </span>
-          <h3 ref={doneRef} tabIndex={-1} id={`${id}-t`} className="mt-3 text-[17px] font-medium tracking-[-0.015em] text-ink outline-none">
+          <h3 ref={doneRef} tabIndex={-1} id={`${id}-t`} className="mt-4 text-balance text-[17px] font-medium tracking-[-0.02em] text-ink outline-none">
             {app.name} is connected
           </h3>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-mute">
+          <p className="mx-auto mt-1.5 max-w-[340px] text-pretty text-[13.5px] leading-relaxed text-mute">
             It can now use {granted.length} {granted.length === 1 ? "permission" : "permissions"} in {workspace}. Change them any time in Settings, Integrations.
           </p>
-          <button type="button" className={cx(SOLID, "mt-5 w-full")} onClick={onDone}>
+          <Button variant="solid" className="mt-6 w-full" onClick={onDone}>
             Open integration settings
-          </button>
+          </Button>
         </div>
       ) : (
         <>
           <div className="mt-5 text-center">
-            <h3 id={`${id}-t`} className="text-[17px] font-medium tracking-[-0.015em] text-ink">
+            <h3 id={`${id}-t`} className="text-balance text-[17px] font-medium tracking-[-0.02em] text-ink">
               Connect {app.name} to {product}
             </h3>
-            <p className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] text-mute">
+            <p className="mt-1.5 inline-flex flex-wrap items-center justify-center gap-1.5 text-[13px] text-mute">
               by {app.publisher}
               {app.reviewed && (
-                <span className="inline-flex items-center gap-1 font-medium text-ink-2">
+                <span className="inline-flex items-center gap-1 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">
                   <Icon d={CHECK} className="h-3 w-3" /> Reviewed
                 </span>
               )}
             </p>
           </div>
 
-          <label htmlFor={`${id}-ws`} className="mt-5 block text-[12.5px] font-medium text-ink">
+          <label htmlFor={`${id}-ws`} className="mt-6 block text-[12px] font-medium text-mute">
             Install into
           </label>
           <div className="relative mt-1.5">
@@ -186,7 +185,7 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
               value={workspace}
               disabled={pending}
               onChange={(e) => setWorkspace(e.target.value)}
-              className="h-10 w-full appearance-none rounded-lg bg-paper pl-3 pr-9 text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60 sm:text-[14px]"
+              className="h-10 w-full cursor-pointer appearance-none rounded-[8px] bg-paper pl-3 pr-9 text-[16px] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[box-shadow] duration-150 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60 sm:text-[14px]"
             >
               {workspaces.map((w) => (
                 <option key={w}>{w}</option>
@@ -196,13 +195,13 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
           </div>
 
           <fieldset className="mt-5" disabled={pending}>
-            <legend className="text-[12.5px] font-medium text-ink">
+            <legend className="text-[12px] font-medium text-mute">
               {app.name} will be able to
             </legend>
-            <ul className="mt-2 divide-y divide-line rounded-[10px] shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <ul className={cx("mt-1.5 rounded-[10px] p-1", WELL)}>
               {scopes.map((s) => (
                 <li key={s.id}>
-                  <label className={cx("flex gap-3 px-3 py-2.5", s.required ? "cursor-default" : "cursor-pointer hover:bg-paper-2/60")}>
+                  <label className={cx("flex gap-3 rounded-[7px] px-2.5 py-2.5 transition-[background-color,box-shadow] duration-150", s.required ? "cursor-default" : "cursor-pointer hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]")}>
                     <input
                       type="checkbox"
                       name="scope"
@@ -217,17 +216,17 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
                       aria-hidden
                       className={cx(
                         "mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-[4px] transition-[background-color,box-shadow] duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50",
-                        on.has(s.id) ? "bg-ink text-paper" : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
+                        on.has(s.id) ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                         s.required && "opacity-55",
                       )}
                     >
                       {on.has(s.id) && <Icon d={CHECK} className="h-3 w-3" />}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-x-2 text-[13.5px] text-ink">
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] font-medium tracking-[-0.005em] text-ink">
                         {s.label}
                         {s.required && (
-                          <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-mute">
+                          <span className="inline-flex items-center gap-1 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11px] font-medium text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
                             <Icon d={LOCK} className="h-3 w-3" /> Required
                           </span>
                         )}
@@ -245,27 +244,22 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
           </fieldset>
 
           {phase === "error" && (
-            <p role="alert" className="mt-4 flex items-start gap-2 rounded-[10px] bg-paper-2 px-3 py-2.5 text-[12.5px] text-ink">
+            <p role="alert" className={cx("mt-4 flex items-start gap-2 rounded-[10px] px-3 py-2.5 text-pretty text-[12.5px] leading-relaxed text-ink", WELL)} style={{ animation: "aui082-in .3s cubic-bezier(.16,1,.3,1) both" }}>
               <Icon d={WARN} className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               {error}
             </p>
           )}
 
-          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <button type="button" className={GHOST} onClick={onCancel} disabled={pending}>
+          <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <Button variant="ghost" onClick={onCancel} disabled={pending}>
               Cancel
-            </button>
-            <button type="button" className={SOLID} onClick={authorize} disabled={pending || !workspace} aria-busy={pending}>
-              {pending && (
-                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden style={{ animation: "aui082-spin .8s linear infinite" }}>
-                  <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity=".3" strokeWidth="2" />
-                  <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              )}
+            </Button>
+            <Button variant="solid" onClick={authorize} disabled={!workspace} loading={pending} className="sm:min-w-[168px]">
               {pending ? "Authorizing" : phase === "error" ? `Try again` : `Authorize ${app.name}`}
-            </button>
+            </Button>
           </div>
-          <p className="mt-4 text-center text-[12px] leading-relaxed text-mute">You can revoke access any time. {app.name} never sees your password.</p>
+          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] leading-relaxed text-mute">
+            <Icon d={LOCK} className="h-3 w-3 shrink-0" />You can revoke access any time. {app.name} never sees your password.</p>
         </>
       )}
     </section>

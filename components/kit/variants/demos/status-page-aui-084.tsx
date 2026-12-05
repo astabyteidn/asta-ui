@@ -10,7 +10,7 @@ export default function Demo() {
   const [note, setNote] = useState("");
   return (
     <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3 p-5 sm:p-8">
-      <MaintenanceSchedule className="max-w-[600px]" now={NOW} onAddToCalendar={(w) => setNote(`Saved “${w.title}” as a calendar file.`)} />
+      <MaintenanceSchedule className="max-w-[580px]" now={NOW} onAddToCalendar={(w) => setNote(`Saved “${w.title}” as a calendar file.`)} />
       <p className="min-h-[20px] text-[12.5px] text-mute" aria-live="polite">
         {note}
       </p>

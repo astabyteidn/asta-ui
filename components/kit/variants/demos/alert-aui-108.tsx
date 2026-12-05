@@ -1,12 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { DetailsAlert } from "@/components/kit/variants/alert-aui-108";
-
-const BTN =
-  "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium outline-none transition-[background-color,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-50";
-const SOLID = `${BTN} bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`;
-const QUIET = `${BTN} text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink`;
 
 const WARNINGS = [
   { title: "hero-banner.png is 2.4 MB", detail: "Export it as WebP under 400 KB to keep the landing page fast.", meta: "public/lab" },
@@ -32,19 +28,21 @@ export default function Demo() {
   const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
 
   return (
-    <div className="flex min-h-[520px] w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-[560px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4">
-          <div>
-            <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Deploy 1f9c2a7</p>
-            <p className="mt-0.5 text-[12.5px] text-mute">astabyte-web · production · 4 min ago</p>
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
+      <div className="w-full max-w-[560px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <div className="flex flex-wrap items-start justify-between gap-2 p-5 pb-0 sm:p-6 sm:pb-0">
+          <div className="min-w-0">
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">
+              Deploy <span className="font-mono text-[13.5px]">1f9c2a7</span>
+            </p>
+            <p className="mt-0.5 text-[13px] text-mute">astabyte-web · production · 4 min ago</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-2.5 py-1 text-[12px] font-medium text-ink">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+          <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
             Live
           </span>
         </div>
-        <div className="flex flex-col gap-3 p-4 sm:p-5">
+        <div className="flex flex-col gap-3 p-5 sm:p-6">
           <DetailsAlert
             tone="warning"
             title="The build passed with warnings"
@@ -52,9 +50,9 @@ export default function Demo() {
             defaultOpen
             actions={
               <>
-                <button
-                  type="button"
-                  className={SOLID}
+                <Button
+                  size="sm"
+                  variant="solid"
                   onClick={() => {
                     setCopied(true);
                     navigator.clipboard?.writeText(WARNINGS.map((w) => `${w.title} (${w.meta})`).join("\n")).catch(() => {});
@@ -62,10 +60,10 @@ export default function Demo() {
                   }}
                 >
                   {copied ? "Copied" : "Copy warnings"}
-                </button>
-                <button type="button" className={QUIET}>
+                </Button>
+                <Button size="sm" variant="ghost">
                   Open build log
-                </button>
+                </Button>
               </>
             }
           />
@@ -77,30 +75,30 @@ export default function Demo() {
               title="Domains are still verifying"
               items={DOMAINS}
               actions={
-                <button
-                  type="button"
-                  className={SOLID}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  loading={state === "checking"}
                   aria-busy={state === "checking"}
-                  disabled={state === "checking"}
                   onClick={() => {
                     setState("checking");
                     later(() => setState("done"), 1400);
                   }}
                 >
-                  {state === "checking" ? "Checking DNS…" : "Check again"}
-                </button>
+                  Check DNS again
+                </Button>
               }
             />
           )}
-          <div className="mt-1 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-1 grid grid-cols-3 gap-2">
             {[
               ["Build", "48 s"],
               ["Pages", "126"],
               ["Size", "1.8 MB"],
             ].map(([k, val]) => (
-              <div key={k} className="rounded-[10px] bg-paper-2 px-2 py-2.5">
-                <p className="text-[11.5px] text-mute">{k}</p>
-                <p className="mt-0.5 text-[14px] font-medium tabular-nums text-ink">{val}</p>
+              <div key={k} className="rounded-[10px] bg-paper-2 px-3 py-2.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <p className="text-[12px] text-mute">{k}</p>
+                <p className="mt-1 whitespace-nowrap text-[17px] font-medium leading-none tracking-[-0.02em] tabular-nums text-ink">{val}</p>
               </div>
             ))}
           </div>

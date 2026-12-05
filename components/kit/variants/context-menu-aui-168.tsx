@@ -54,7 +54,7 @@ function Mark({ text, q }: { text: string; q: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <span className="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-[3px]">{text.slice(i, i + q.length)}</span>
+      <span className="rounded-[3px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] font-medium text-ink">{text.slice(i, i + q.length)}</span>
       {text.slice(i + q.length)}
     </>
   );
@@ -240,16 +240,16 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
             }}
             className={cx(
               "aui168 fixed z-[80] flex w-[272px] flex-col overflow-hidden rounded-[12px] bg-paper text-ink",
-              "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.06),0_16px_36px_-12px_rgb(0_0_0/0.28)]",
+              "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
               !place && "invisible",
               place && (closing ? "animate-[aui168-out_.12s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[aui168-in_.18s_cubic-bezier(.16,1,.3,1)_both]"),
             )}
             style={place ? { left: place.left, top: place.top, transformOrigin: place.origin } : { left: 0, top: 0 }}
           >
             <style href="asta-aui168" precedence="asta">{KEYFRAMES}</style>
-            {heading && <p className="truncate px-3.5 pt-3 text-[12px] font-medium text-mute">{heading}</p>}
+            {heading && <p className="truncate px-3.5 pt-3 text-[12px] text-mute">{heading}</p>}
             <div className="flex items-center gap-2 border-b border-line px-3.5">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
                 <circle cx="11" cy="11" r="6.5" />
                 <path d="m16 16 4 4" />
               </svg>
@@ -273,7 +273,7 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
                 onKeyDown={onKey}
                 className="h-11 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
               />
-              {query && <span className="shrink-0 rounded-[5px] bg-paper-2 px-1.5 py-0.5 text-[11px] text-mute">Esc</span>}
+              {query && <kbd className="shrink-0 rounded-[5px] bg-paper px-1.5 font-sans text-[11px] leading-[18px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Esc</kbd>}
             </div>
             <div ref={listEl} id={`${uid}-list`} role="listbox" aria-label={label} className="max-h-[288px] overflow-y-auto overscroll-contain p-1.5">
               {flat.length === 0 && (
@@ -283,7 +283,7 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
               )}
               {shown.map((g, gi) => (
                 <div key={g.label} role="group" aria-label={g.label} className="pb-1 last:pb-0">
-                  <p aria-hidden className="px-2 pb-1 pt-2 text-[11.5px] font-medium text-mute first:pt-1">
+                  <p aria-hidden className="px-2 pb-1 pt-2.5 text-[11.5px] text-mute first:pt-1">
                     {g.label}
                   </p>
                   {g.items.map((it, k) => {
@@ -303,12 +303,12 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
                         onPointerDown={(e) => e.preventDefault()}
                         onClick={() => choose(i)}
                         className={cx(
-                          "flex h-9 cursor-default select-none items-center gap-2.5 rounded-[7px] px-2 text-[13.5px] transition-[background-color] duration-100 [&_svg]:shrink-0",
-                          on && "bg-paper-2",
-                          it.disabled ? "text-mute" : "text-ink-2",
+                          "group/o flex h-9 cursor-default select-none items-center gap-2.5 rounded-[8px] px-2 text-[13.5px] transition-[background-color,color] duration-100 [&_svg]:shrink-0",
+                          on && "bg-paper-2 text-ink",
+                          it.disabled ? "text-mute" : !on && "text-ink-2",
                         )}
                       >
-                        {it.icon && <span className="flex h-4 w-4 items-center justify-center text-ink-2 [&_svg]:h-4 [&_svg]:w-4">{it.icon}</span>}
+                        {it.icon && <span className={cx("flex h-4 w-4 items-center justify-center [&_svg]:h-4 [&_svg]:w-4", on ? "text-ink" : "text-mute")}>{it.icon}</span>}
                         <span className="flex-1 truncate">
                           <Mark text={it.label} q={q} />
                         </span>
@@ -326,8 +326,11 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
                 </div>
               ))}
             </div>
-            <p className="flex items-center justify-between gap-2 border-t border-line px-3.5 py-2 text-[11.5px] text-mute">
-              <span>↑↓ to move · Enter to pick</span>
+            <p className="flex items-center justify-between gap-2 border-t border-line bg-[color-mix(in_srgb,var(--color-paper-2)_50%,var(--color-paper))] px-3.5 py-2 text-[11.5px] text-mute">
+              <span className="inline-flex items-center gap-1">
+                <kbd className="rounded-[4px] bg-paper px-1 font-sans leading-[16px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">↑↓</kbd> move
+                <kbd className="ml-1.5 rounded-[4px] bg-paper px-1 font-sans leading-[16px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">↵</kbd> pick
+              </span>
               <span className="tabular-nums">{flat.length} shown</span>
             </p>
           </div>,

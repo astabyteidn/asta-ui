@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { ContextTurns, type ContextTurn } from "@/components/kit/variants/context-meter-aui-132";
 
 const START: ContextTurn[] = [
@@ -29,20 +30,20 @@ export default function Demo() {
           setTurns((ts) => ts.filter((t) => t.id !== id));
         }}
       />
-      <p className="flex min-h-8 items-center gap-2 text-[12.5px] text-mute" aria-live="polite">
+      <p className="flex min-h-8 items-center gap-2 text-[12px] text-mute" aria-live="polite">
         {last ? (
           <>
-            Dropped “{last}”.
-            <button
-              type="button"
+            <span className="max-w-[220px] truncate sm:max-w-[320px]">Dropped “{last}”.</span>
+            <Button
+              variant="ghost"
+              size="xs"
               onClick={() => {
                 setTurns(START);
                 setLast(null);
               }}
-              className="h-7 rounded-[7px] px-2 font-medium text-ink outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               Restore all
-            </button>
+            </Button>
           </>
         ) : (
           "Drop the heavy tool results to free room."

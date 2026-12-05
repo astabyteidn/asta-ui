@@ -196,8 +196,10 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
 
   const topCls = (on: boolean) =>
     cx(
-      "inline-flex h-9 items-center gap-1 rounded-[8px] px-3 text-[14px] outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-      on ? "bg-paper-2 text-ink" : "text-ink-2 hover:bg-paper-2 hover:text-ink",
+      "inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-[8px] px-2 text-[14px] sm:px-3 tracking-[-0.01em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+      on
+        ? "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
+        : "text-ink-2 hover:bg-paper-2/70 hover:text-ink",
     );
 
   let flat = -1;
@@ -207,7 +209,7 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
       <style href="asta-menubar-aui-183" precedence="asta">
         {CSS}
       </style>
-      <div role="menubar" aria-label={label} className="flex items-center gap-0.5">
+      <div role="menubar" aria-label={label} className="flex flex-wrap items-center gap-0.5 max-sm:-ml-2">
         {menus.map((menu, m) =>
           menu.href && !hasPanel(m) ? (
             <a
@@ -246,7 +248,7 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
               className={topCls(open === m)}
             >
               {menu.label}
-              <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open === m && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+              <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open === m && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                 <path d="m4 6 4 4 4-4" />
               </svg>
             </button>
@@ -260,14 +262,14 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
           id={`${uid}-p${open}`}
           role="menu"
           aria-labelledby={`${uid}-t${open}`}
-          className={cx("absolute top-[calc(100%+8px)] z-30 origin-top-left rounded-[14px]", anchor === "bar" ? "left-0 w-[min(680px,calc(100vw-32px))]" : "inset-x-2 sm:right-auto sm:w-[min(680px,calc(100%-16px))]", "bg-paper p-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_24px_48px_-20px_rgb(0_0_0/0.35)]")}
+          className={cx("absolute top-[calc(100%+8px)] z-30 origin-top-left rounded-[12px]", anchor === "bar" ? "left-0 w-[min(680px,calc(100vw-32px))]" : "inset-x-2 sm:right-auto sm:w-[min(680px,calc(100%-16px))]", "bg-paper p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_24px_48px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]")}
           style={{ animation: "aui183-in .24s cubic-bezier(.16,1,.3,1) both" }}
         >
-          <div className="grid gap-2 sm:grid-cols-[1fr_210px]">
-            <div className={cx("grid gap-x-2 gap-y-1", (menus[open].sections?.length ?? 0) > 1 && "sm:grid-cols-2")}>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[minmax(0,1fr)_220px]">
+            <div className={cx("grid gap-x-2 gap-y-1", (menus[open].sections?.length ?? 0) > 1 && "sm:grid-cols-[repeat(2,minmax(0,1fr))]")}>
               {menus[open].sections?.map((s) => (
                 <div key={s.title} role="group" aria-label={s.title} className="p-1">
-                  <p className="px-2.5 pb-1 pt-1.5 text-[11.5px] font-medium uppercase tracking-[0.06em] text-mute" aria-hidden>
+                  <p className="px-2.5 pb-1.5 pt-2 text-[12px] text-mute" aria-hidden>
                     {s.title}
                   </p>
                   {s.links.map((l) => {
@@ -287,15 +289,15 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
                           onNavigate?.(l.href, e);
                           close(false);
                         }}
-                        className="group flex items-start gap-3 rounded-[10px] px-2.5 py-2 outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="group flex items-start gap-3 rounded-[9px] px-2.5 py-2.5 outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
-                        {l.icon && <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-paper text-ink shadow-[inset_0_0_0_1px_var(--color-line)] [&_svg]:h-4 [&_svg]:w-4 group-hover:text-brand group-focus:text-brand">{l.icon}</span>}
+                        {l.icon && <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[color] duration-150 [&_svg]:h-4 [&_svg]:w-4 group-hover:text-brand group-focus:text-brand">{l.icon}</span>}
                         <span className="min-w-0">
-                          <span className="flex items-center gap-1.5 text-[13.5px] font-medium text-ink">
+                          <span className="flex items-center gap-1.5 text-[13.5px] font-medium tracking-[-0.005em] text-ink">
                             {l.label}
-                            {l.tag && <span className="rounded-[5px] bg-brand px-1.5 py-px text-[10.5px] font-medium text-on-brand">{l.tag}</span>}
+                            {l.tag && <span className="rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-px text-[11px] font-medium text-brand">{l.tag}</span>}
                           </span>
-                          {l.description && <span className="mt-0.5 block text-[12.5px] leading-snug text-mute">{l.description}</span>}
+                          {l.description && <span className="mt-0.5 block text-pretty text-[12.5px] leading-snug text-mute">{l.description}</span>}
                         </span>
                       </a>
                     );
@@ -317,15 +319,18 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
                   onNavigate?.(menus[open].feature!.href, e);
                   close(false);
                 }}
-                className="group flex flex-col justify-between gap-3 rounded-[10px] bg-paper-2 p-4 outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 sm:gap-6"
+                className="group relative flex flex-col justify-between gap-4 overflow-hidden rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper-2))] focus-visible:ring-2 focus-visible:ring-brand/50 sm:gap-8"
               >
                 <span>
-                  <span className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-mute">{menus[open].feature!.eyebrow}</span>
-                  <span className="mt-2 block text-[14px] leading-snug text-ink">{menus[open].feature!.title}</span>
+                  <span className="inline-flex items-center gap-1.5 text-[12px] text-mute">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
+                    {menus[open].feature!.eyebrow}
+                  </span>
+                  <span className="mt-2.5 block text-balance text-[15px] font-medium leading-snug tracking-[-0.015em] text-ink">{menus[open].feature!.title}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-brand">
                   {menus[open].feature!.cta}
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                     <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
                   </svg>
                 </span>

@@ -122,11 +122,11 @@ export function AvatarUploader({ name, src, maxSize = 2 * 1024 * 1024, accept = 
         aria-describedby={`${uid}-hint`}
         className={cx("group/up relative h-24 w-24 shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-default", round)}
       >
-        <span className={cx("absolute inset-[6px] overflow-hidden bg-paper-2", round)}>
+        <span className={cx("absolute inset-[6px] overflow-hidden bg-paper-2 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_6px_16px_-8px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]", round)}>
           {photo ? (
             <img key={photo} src={photo} alt="" width={84} height={84} loading="lazy" className="h-full w-full object-cover" style={{ animation: "aui093-img .45s cubic-bezier(.16,1,.3,1) both" }} />
           ) : (
-            <span aria-hidden className="grid h-full w-full place-items-center bg-ink text-[26px] font-medium tracking-[-0.03em] text-paper">
+            <span aria-hidden className="grid h-full w-full place-items-center bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-[26px] font-medium tracking-[-0.03em] text-paper">
               {initials(name)}
             </span>
           )}
@@ -164,15 +164,15 @@ export function AvatarUploader({ name, src, maxSize = 2 * 1024 * 1024, accept = 
         </svg>
         {shape === "square" && <span aria-hidden className={cx("absolute inset-0 rounded-[26%] transition-[box-shadow] duration-200", over ? "shadow-[inset_0_0_0_2px_var(--color-brand)]" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]")} />}
         {busy && (
-          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-ink px-2 py-0.5 text-[11px] font-medium tabular-nums text-paper">
+          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-ink px-2 py-0.5 text-[11px] font-medium tabular-nums text-paper shadow-[0_0_0_2px_var(--color-paper)]">
             {Math.round((progress ?? 0) * 100)}%
           </span>
         )}
       </button>
 
       <div className="min-w-0">
-        <p className="text-[14px] font-medium text-ink">{shape === "circle" ? "Profile photo" : "Workspace logo"}</p>
-        <p id={`${uid}-hint`} className="mt-0.5 text-[12.5px] text-mute">
+        <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{shape === "circle" ? "Profile photo" : "Workspace logo"}</p>
+        <p id={`${uid}-hint`} className="mt-0.5 text-pretty text-[13px] leading-relaxed text-mute">
           PNG, JPG or WebP, up to {mb(maxSize)}. Drop it on the photo or pick a file.
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">

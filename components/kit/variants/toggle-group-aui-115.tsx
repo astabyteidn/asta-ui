@@ -81,10 +81,10 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
 
   return (
     <div className={cx("flex w-full max-w-[380px] flex-col gap-2.5", disabled && "opacity-50", className)}>
-      <span id={`${id}-l`} className="text-[13px] font-medium text-ink">
+      <span id={`${id}-l`} className="text-[12px] font-medium text-ink-2">
         {label}
       </span>
-      <div role="toolbar" aria-labelledby={`${id}-l`} aria-describedby={`${id}-s`} className="flex justify-between gap-1.5">
+      <div role="toolbar" aria-labelledby={`${id}-l`} aria-describedby={`${id}-s`} className="flex justify-between gap-1 rounded-[12px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {ALL.map((d, i) => {
           const on = days.includes(d);
           return (
@@ -103,10 +103,10 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
               onClick={() => toggle(d)}
               onKeyDown={(e) => onKey(e, i)}
               className={cx(
-                "relative grid aspect-square w-full max-w-11 place-items-center rounded-full text-[13.5px] font-medium transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[.94]",
+                "relative grid aspect-square w-full max-w-11 place-items-center rounded-full text-[13px] font-medium transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[.94]",
                 on
-                  ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.12),0_4px_10px_-4px_rgb(0_0_0/0.3)]"
-                  : cx("bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2 hover:text-ink", d >= 5 ? "text-mute" : "text-ink-2"),
+                  ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
+                  : cx("hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]", d >= 5 ? "text-mute" : "text-ink-2"),
                 FOCUS,
               )}
               style={{ transitionTimingFunction: EASE }}
@@ -116,7 +116,7 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
           );
         })}
       </div>
-      <p id={`${id}-s`} aria-live="polite" className={cx("text-[13px]", invalid ? "font-medium text-ink" : "text-ink-2")}>
+      <p id={`${id}-s`} aria-live="polite" className={cx("min-h-5 text-[13px] tracking-[-0.005em]", invalid ? "font-medium text-ink" : "text-ink-2")}>
         {invalid ? (
           <span className="flex items-center gap-1.5">
             <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
@@ -130,7 +130,7 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
         )}
       </p>
       {presets && (
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick picks">
+        <div className="flex w-fit max-w-full flex-wrap gap-0.5 rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" role="group" aria-label="Quick picks">
           {PRESETS.map(([name, set_]) => {
             const on = same(days, set_);
             return (
@@ -144,8 +144,8 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
                   set(set_);
                 }}
                 className={cx(
-                  "h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium transition-[background-color,color,box-shadow] duration-150",
-                  on ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_35%,transparent)]" : "text-ink-2 hover:bg-paper-2 hover:text-ink",
+                  "h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-150",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink" : "text-mute hover:text-ink",
                   FOCUS,
                 )}
               >

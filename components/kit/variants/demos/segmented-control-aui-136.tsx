@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { CardSegmented } from "@/components/kit/variants/segmented-control-aui-136";
 
 const icon = (d: string) => (
@@ -21,31 +22,35 @@ export default function Demo() {
   const [speed, setSpeed] = useState("express");
   const subtotal = 386000;
   return (
-    <div className="flex min-h-[440px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[600px] rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.28)] sm:p-6">
-        <CardSegmented label="Delivery" hint="To Jl. Braga 21, Bandung" segments={SPEEDS} value={speed} onChange={setSpeed} />
-        <dl className="mt-5 space-y-1.5 border-t border-line pt-4 text-[13.5px]">
-          <div className="flex justify-between text-ink-2">
-            <dt>Subtotal · 2 items</dt>
-            <dd className="tabular-nums">{rp(subtotal)}</dd>
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
+      <div className="w-full max-w-[600px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6">
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Checkout</p>
+            <p className="text-[13px] text-mute">Step 2 of 3 · Shipping</p>
           </div>
-          <div className="flex justify-between text-ink-2">
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 font-mono text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">#AST-20481</span>
+        </div>
+        <CardSegmented label="Delivery" hint="To Jl. Braga 21, Bandung" segments={SPEEDS} value={speed} onChange={setSpeed} />
+        <dl className="mt-5 space-y-2 rounded-[10px] bg-paper-2 p-4 text-[13.5px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+          <div className="flex justify-between gap-3 text-ink-2">
+            <dt>Subtotal · 2 items</dt>
+            <dd className="whitespace-nowrap tabular-nums">{rp(subtotal)}</dd>
+          </div>
+          <div className="flex justify-between gap-3 text-ink-2">
             <dt>Delivery</dt>
-            <dd className="tabular-nums" aria-live="polite">
+            <dd className="whitespace-nowrap tabular-nums" aria-live="polite">
               {FEE[speed] ? rp(FEE[speed]) : "Free"}
             </dd>
           </div>
-          <div className="flex justify-between pt-1 text-[15px] font-medium text-ink">
+          <div className="flex justify-between gap-3 border-t border-line pt-2.5 text-[15px] font-medium tracking-[-0.01em] text-ink">
             <dt>Total</dt>
-            <dd className="tabular-nums">{rp(subtotal + FEE[speed])}</dd>
+            <dd className="whitespace-nowrap tabular-nums">{rp(subtotal + FEE[speed])}</dd>
           </div>
         </dl>
-        <button
-          type="button"
-          className="mt-4 h-11 w-full rounded-[9px] bg-ink text-[14px] font-medium text-paper outline-none transition-[transform] duration-150 active:scale-[.985] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
-        >
+        <Button variant="solid" size="lg" className="mt-5 w-full">
           Continue to payment
-        </button>
+        </Button>
       </div>
     </div>
   );

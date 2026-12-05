@@ -1,28 +1,33 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { ReleaseSpotlight, type SpotlightSlide } from "@/components/kit/variants/whats-new-aui-085";
 
-const card = "rounded-[10px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_14px_30px_-18px_rgb(0_0_0/0.35)]";
-const bar = (w: string, strong = false) => <span className={`block h-1.5 rounded-full ${strong ? "bg-[color-mix(in_srgb,var(--color-ink)_30%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]"}`} style={{ width: w }} />;
+const card =
+  "rounded-[10px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]";
 
 const Views = () => (
   <div className="flex h-full items-center justify-center p-6">
-    <div className={`${card} w-[78%] p-3`}>
-      <div className="flex items-center justify-between">
-        <span className="rounded-[5px] bg-brand/10 px-1.5 text-[10.5px] font-medium leading-5 text-brand">View · Overdue invoices</span>
-        <span className="flex -space-x-1.5">
+    <div className={`${card} w-[80%] p-3`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 text-[10.5px] font-medium leading-5 text-brand">View · Overdue invoices</span>
+        <span className="flex shrink-0 -space-x-1.5">
           {["NA", "RP", "DA"].map((n) => (
-            <span key={n} className="grid h-5 w-5 place-items-center rounded-full bg-paper-2 text-[8px] font-medium text-ink-2 ring-2 ring-paper">
+            <span key={n} className="grid h-5 w-5 place-items-center rounded-full bg-paper-2 text-[8px] font-medium text-ink-2 shadow-[0_0_0_2px_var(--color-paper)]">
               {n}
             </span>
           ))}
         </span>
       </div>
-      {["62%", "48%", "56%"].map((w, i) => (
-        <div key={i} className="mt-2.5 flex items-center justify-between gap-3">
-          {bar(w)}
-          <span className="text-[10px] tabular-nums text-mute">Rp {(i + 2) * 640}k</span>
+      {[
+        ["INV-2041 · Toko Naboe", "Rp 1.240.000"],
+        ["INV-2038 · Kopi Ruang", "Rp 860.000"],
+        ["INV-2027 · Studio Rani", "Rp 2.150.000"],
+      ].map(([t, v]) => (
+        <div key={t} className="mt-2 flex items-center justify-between gap-3 text-[10.5px]">
+          <span className="truncate text-ink-2">{t}</span>
+          <span className="whitespace-nowrap font-medium tabular-nums text-ink">{v}</span>
         </div>
       ))}
     </div>
@@ -31,34 +36,45 @@ const Views = () => (
 
 const Search = () => (
   <div className="flex h-full items-center justify-center p-6">
-    <div className={`${card} w-[78%] overflow-hidden`}>
+    <div className={`${card} w-[80%] overflow-hidden`}>
       <div className="flex items-center gap-2 border-b border-line px-3 py-2 text-[11px] text-ink">
-        <svg viewBox="0 0 16 16" className="h-3 w-3 text-mute" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+        <svg viewBox="0 0 16 16" className="h-3 w-3 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
           <circle cx="7" cy="7" r="4.5" />
           <path d="m10.5 10.5 3 3" />
         </svg>
         pricing
         <span className="h-3 w-px animate-pulse bg-brand motion-reduce:animate-none" />
+        <span className="ml-auto rounded-[4px] bg-paper-2 px-1 text-[9px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">/</span>
       </div>
-      {["Pricing page v3", "Yearly plans brief", "Comment: pricing copy"].map((t, i) => (
-        <div key={t} className={`px-3 py-1.5 text-[10.5px] ${i === 0 ? "bg-brand/10 text-ink" : "text-ink-2"}`}>
-          {t}
-        </div>
-      ))}
+      <div className="p-1">
+        {[
+          ["Pricing page v3", "Website"],
+          ["Yearly plans brief", "Docs"],
+          ["Comment on pricing copy", "Rani Putri"],
+        ].map(([t, m], i) => (
+          <div key={t} className={`flex items-center justify-between gap-2 rounded-[6px] px-2 py-1.5 text-[10.5px] ${i === 0 ? "bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] text-ink" : "text-ink-2"}`}>
+            <span className="truncate">{t}</span>
+            <span className="shrink-0 text-[9.5px] text-mute">{m}</span>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 );
 
 const Digest = () => (
   <div className="flex h-full items-center justify-center p-6">
-    <div className={`${card} w-[70%] p-3`}>
+    <div className={`${card} w-[72%] p-3`}>
       <p className="text-[10px] text-mute">Monday · Astabyte digest</p>
-      <p className="mt-1 text-[11.5px] font-medium text-ink">4 updates in 2 projects</p>
-      <div className="mt-2 space-y-1.5">
-        {bar("90%", true)}
-        {bar("70%")}
-        {bar("80%")}
-      </div>
+      <p className="mt-0.5 text-[11.5px] font-medium tracking-[-0.01em] text-ink">4 updates in 2 projects</p>
+      <ul className="mt-2 space-y-1 text-[10px] text-ink-2">
+        {["Dimas shipped Checkout v2", "Nadia left 3 comments", "Invoices view has 12 new rows"].map((t) => (
+          <li key={t} className="flex items-center gap-1.5 truncate">
+            <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-brand" />
+            {t}
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 );
@@ -79,17 +95,16 @@ export default function Demo() {
     <div className="relative flex min-h-[560px] w-full items-center justify-center overflow-hidden p-5 sm:p-8">
       <div className="flex w-full max-w-[520px] flex-col items-center gap-3 text-center">
         <p className="text-[13px] text-mute">Astabyte 2.4 shipped on 2 December.</p>
-        <button
-          type="button"
+        <Button
+          size="sm"
           onClick={() => {
             setNote("");
             setClicked(true);
             setOpen(true);
           }}
-          className="h-9 rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           Show what’s new
-        </button>
+        </Button>
         <p className="min-h-[18px] text-[12.5px] text-mute" aria-live="polite">
           {note}
         </p>

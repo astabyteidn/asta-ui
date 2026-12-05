@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -105,7 +106,7 @@ export function PaySheet({
     <section
       aria-label={`Pay ${merchant}`}
       className={cx(
-        "aui219 w-full max-w-[400px] rounded-[16px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_24px_60px_-28px_rgb(0_0_0/0.4)]",
+        "aui219 w-full max-w-[400px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -114,23 +115,29 @@ export function PaySheet({
       </style>
       {state === "paid" ? (
         <div className="flex flex-col items-center px-6 py-10 text-center" style={{ animation: `aui219-in .4s ${EASE} both` }} role="status">
-          <span className="grid size-12 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `aui219-pop .45s ${EASE} .05s both` }}>
-            <svg viewBox="0 0 16 16" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <span className="grid size-12 place-items-center rounded-full bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_0_0_6px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_6px_16px_-6px_color-mix(in_srgb,var(--color-brand)_50%,transparent)]" style={{ animation: `aui219-pop .45s ${EASE} .05s both` }}>
+            <svg viewBox="0 0 16 16" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m3.5 8.5 3 3 6-7" />
             </svg>
           </span>
-          <p className="mt-4 text-[18px] font-medium tracking-[-0.015em]">Paid {format(total)}</p>
-          <p className="mt-1 text-[13px] text-ink-2">
+          <p className="mt-5 text-[13px] text-mute">Payment complete</p>
+          <p className="mt-0.5 whitespace-nowrap text-[28px] font-medium tabular-nums tracking-[-0.025em]">{format(total)}</p>
+          <p className="mt-3 rounded-[6px] bg-paper-2 px-2 py-0.5 text-[12px] tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {m?.label} · Order #A-20481
           </p>
-          <p className="mt-4 text-[12.5px] text-mute">A receipt is on its way to your email. Delivery to {address.name} in 2–3 days.</p>
+          <p className="mt-4 max-w-[300px] text-pretty text-[13px] text-mute">A receipt is on its way to your email. Delivery to {address.name} in 2–3 days.</p>
         </div>
       ) : (
         <>
           <header className="flex items-start justify-between gap-3 px-5 pt-5">
             <div>
-              <p className="text-[12.5px] text-mute">{merchant}</p>
-              <p className="mt-0.5 text-[28px] font-medium tabular-nums tracking-[-0.025em]">{format(total)}</p>
+              <p className="flex items-center gap-2 text-[13px] text-mute">
+                <span aria-hidden className="grid size-5 place-items-center rounded-[6px] bg-ink text-[10px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]">
+                  {merchant[0]}
+                </span>
+                {merchant}
+              </p>
+              <p className="mt-2 whitespace-nowrap text-[32px] font-medium leading-none tabular-nums tracking-[-0.03em]">{format(total)}</p>
             </div>
             {onClose && (
               <button
@@ -147,20 +154,20 @@ export function PaySheet({
           </header>
 
           {/* The order, folded by default. */}
-          <div className="mx-5 mt-3 rounded-[10px] bg-paper-2">
+          <div className="mx-5 mt-4 rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <button
               type="button"
               aria-expanded={open}
               aria-controls={`${id}-items`}
               onClick={() => setOpen((o) => !o)}
-              className="flex h-10 w-full items-center justify-between rounded-[10px] px-3 text-[13px] text-ink-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="flex h-11 w-full items-center justify-between gap-2 rounded-[10px] px-3 text-[13px] text-ink-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
             >
-              <span>
+              <span className="min-w-0 truncate tabular-nums">
                 {count} items · shipping {format(shipping)}
               </span>
-              <span className="flex items-center gap-1 font-medium text-ink">
+              <span className="flex shrink-0 items-center gap-1 font-medium text-ink">
                 {open ? "Hide" : "Show"}
-                <svg viewBox="0 0 16 16" className={cx("size-3.5 transition-transform duration-200", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                <svg viewBox="0 0 16 16" className={cx("size-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                   <path d="m4 6 4 4 4-4" />
                 </svg>
               </span>
@@ -172,12 +179,12 @@ export function PaySheet({
                     <span className="min-w-0 truncate text-ink-2">
                       {it.qty} × {it.name}
                     </span>
-                    <span className="shrink-0 tabular-nums">{format(it.price * it.qty)}</span>
+                    <span className="shrink-0 whitespace-nowrap tabular-nums text-ink">{format(it.price * it.qty)}</span>
                   </li>
                 ))}
                 <li className="flex justify-between gap-3 border-t border-line pt-1.5 text-ink-2">
                   <span>Shipping</span>
-                  <span className="tabular-nums">{format(shipping)}</span>
+                  <span className="whitespace-nowrap tabular-nums">{format(shipping)}</span>
                 </li>
               </ul>
             )}
@@ -190,9 +197,9 @@ export function PaySheet({
               <p className="truncate text-ink-2">{address.line}</p>
             </div>
             {onChangeAddress && (
-              <button type="button" onClick={onChangeAddress} className="shrink-0 rounded-[4px] text-[12.5px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+              <Button variant="ghost" size="xs" onClick={onChangeAddress} className="shrink-0 text-brand">
                 Change
-              </button>
+              </Button>
             )}
           </div>
 
@@ -204,19 +211,23 @@ export function PaySheet({
                   key={x.id}
                   className={cx(
                     "flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[box-shadow,background-color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                    method === x.id ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2",
+                    method === x.id
+                      ? "bg-paper shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+                      : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] hover:bg-paper-2/70",
                   )}
                 >
                   <input type="radio" name={`${id}-method`} value={x.id} checked={method === x.id} onChange={() => setMethod(x.id)} className="sr-only" />
-                  <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-ink-2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden>
-                    <path d={ICON[x.kind]} />
-                  </svg>
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+                      <path d={ICON[x.kind]} />
+                    </svg>
+                  </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13.5px] font-medium">{x.label}</span>
                     {x.detail && <span className="block truncate text-[12px] text-mute">{x.detail}</span>}
                   </span>
-                  <span aria-hidden className={cx("grid size-4 shrink-0 place-items-center rounded-full", method === x.id ? "bg-ink" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]")}>
-                    {method === x.id && <span className="size-1.5 rounded-full bg-paper" />}
+                  <span aria-hidden className={cx("grid size-4 shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-150", method === x.id ? "bg-brand" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]")}>
+                    {method === x.id && <span className="size-1.5 rounded-full bg-paper" style={{ animation: `aui219-pop .25s ${EASE} both` }} />}
                   </span>
                 </label>
               ))}
@@ -225,24 +236,19 @@ export function PaySheet({
 
           <div className="p-5">
             {state === "declined" && (
-              <p role="alert" className="mb-3 rounded-[9px] bg-paper-2 px-3 py-2.5 text-[12.5px] leading-snug text-ink" style={{ animation: `aui219-in .3s ${EASE} both` }}>
-                <span className="font-medium">! Payment declined.</span> {m?.label} didn&apos;t go through and you weren&apos;t charged. Pick another method or try again.
+              <p role="alert" className="mb-3 flex gap-2 rounded-[10px] bg-paper-2 px-3 py-2.5 text-[12.5px] leading-snug text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" style={{ animation: `aui219-in .3s ${EASE} both` }}>
+                <svg viewBox="0 0 16 16" className="mt-px size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="M8 5v3.5M8 11h.01" />
+                </svg>
+                <span className="text-pretty">
+                  <span className="font-medium">Payment declined.</span> {m?.label} didn&apos;t go through and you weren&apos;t charged. Pick another method or try again.
+                </span>
               </p>
             )}
-            <button
-              type="button"
-              onClick={pay}
-              aria-busy={state === "paying" || undefined}
-              className="relative h-12 w-full rounded-[10px] bg-ink text-[15px] font-medium text-paper outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_6px_16px_-8px_rgb(0_0_0/0.5)] transition-[background-color,transform] duration-150 hover:bg-ink-2 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 active:scale-[0.98]"
-            >
-              <span className={cx("transition-opacity duration-150", state === "paying" && "opacity-0")}>Pay {format(total)}</span>
-              {state === "paying" && (
-                <span className="absolute inset-0 flex items-center justify-center gap-2">
-                  <span className="size-4 animate-spin rounded-full border-2 border-paper/30 border-t-paper motion-reduce:animate-none" aria-hidden />
-                  Processing…
-                </span>
-              )}
-            </button>
+            <Button size="lg" onClick={pay} loading={state === "paying"} aria-busy={state === "paying" || undefined} className="h-12 w-full text-[15px]">
+              {state === "paying" ? "Processing…" : <span className="whitespace-nowrap tabular-nums">Pay {format(total)}</span>}
+            </Button>
             <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[11.5px] text-mute">
               <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                 <rect x="3" y="7" width="10" height="7" rx="1.5" />

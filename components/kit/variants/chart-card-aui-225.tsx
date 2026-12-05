@@ -99,18 +99,18 @@ export function MetricTabsChart({ title = "Overview", metrics = SAMPLE, labels =
 
   if (!m)
     return (
-      <div className={cx("rounded-[12px] bg-paper p-6 text-center text-[13px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]", className)}>No metrics yet.</div>
+      <div className={cx("rounded-[14px] bg-paper p-6 text-center text-[13px] text-mute shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>No metrics yet. Connect a source to see this chart.</div>
     );
 
   return (
-    <section aria-label={title} className={cx("aui225 flex min-w-0 flex-col rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]", className)}>
+    <section aria-label={title} className={cx("aui225 flex min-w-0 flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui225" precedence="asta">{CSS}</style>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
-        <h3 className="text-[14px] font-medium tracking-[-0.01em] text-ink">{title}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+        <h3 className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">{title}</h3>
         {actions}
       </div>
 
-      <div role="tablist" aria-label={`${title} metrics`} onKeyDown={onKey} className={cx("mt-3 grid border-y border-line", metrics.length > 2 ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2")}>
+      <div role="tablist" aria-label={`${title} metrics`} onKeyDown={onKey} className={cx("mx-3 mt-4 grid gap-1 rounded-[12px] bg-paper-2 p-1 sm:mx-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", metrics.length > 2 ? "grid-cols-[repeat(2,minmax(0,1fr))] md:grid-cols-[repeat(4,minmax(0,1fr))]" : "grid-cols-[repeat(2,minmax(0,1fr))]")}>
         {metrics.map((x, i) => {
           const on = i === idx;
           const better = x.delta === undefined || x.delta === 0 ? null : (x.delta > 0) !== !!x.lowerIsBetter;
@@ -128,18 +128,19 @@ export function MetricTabsChart({ title = "Overview", metrics = SAMPLE, labels =
               tabIndex={on ? 0 : -1}
               onClick={() => pick(i)}
               className={cx(
-                "@container relative min-w-0 px-4 py-3 text-left outline-none transition-[background-color] duration-200 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:px-5",
-                "[&:not(:first-child)]:border-l [&:not(:first-child)]:border-line max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(n+3)]:border-t",
-                on ? "bg-paper" : "bg-paper-2/60 hover:bg-paper-2",
+                "@container relative min-w-0 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-200 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-brand/50 sm:px-3.5 sm:py-3",
+                on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-[color-mix(in_srgb,var(--color-paper)_55%,transparent)]",
               )}
             >
-              <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left bg-brand transition-transform duration-300" style={{ transform: `scaleX(${on ? 1 : 0.0001})`, transitionTimingFunction: EASE }} />
-              <span className="block truncate text-[12.5px] text-mute">{x.label}</span>
-              <span className="mt-1 flex items-end justify-between gap-2">
+                            <span className={cx("flex items-center gap-1.5 truncate text-[12px] transition-[color] duration-200", on ? "text-ink-2" : "text-mute")}>
+                <span aria-hidden className={cx("h-1.5 w-1.5 shrink-0 rounded-full transition-[background-color] duration-200", on ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]")} />
+                {x.label}
+              </span>
+              <span className="mt-1.5 flex items-end justify-between gap-2">
                 <span className="min-w-0">
-                  <span className={cx("block truncate text-[19px] font-medium leading-tight tracking-[-0.03em] tabular-nums", on ? "text-ink" : "text-ink-2")}>{x.value}</span>
+                  <span className={cx("block truncate whitespace-nowrap text-[20px] font-medium leading-none tracking-[-0.035em] tabular-nums", on ? "text-ink" : "text-ink-2")}>{x.value}</span>
                   {x.delta !== undefined && (
-                    <span className={cx("mt-0.5 block text-[12px] font-medium tabular-nums", better ? "text-brand" : "text-mute")}>
+                    <span className={cx("mt-1.5 block text-[11.5px] font-medium tabular-nums", better ? "text-brand" : "text-mute")}>
                       <span aria-hidden>{x.delta > 0 ? "▲" : x.delta < 0 ? "▼" : "•"} </span>
                       <span className="sr-only">{x.delta > 0 ? "Up" : x.delta < 0 ? "Down" : "No change"} </span>
                       {Math.abs(x.delta).toFixed(1)}%
@@ -156,10 +157,10 @@ export function MetricTabsChart({ title = "Overview", metrics = SAMPLE, labels =
         })}
       </div>
 
-      <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${m.id}`} className="px-3 pb-4 pt-4 sm:px-4">
+      <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${m.id}`} className="px-3 pb-4 pt-5 sm:px-4 sm:pb-5">
         <div key={m.id} style={{ animation: `aui225-in .45s ${EASE} both` }}>
           {m.previous && (
-            <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-1 px-1 text-[12px] text-mute">
+            <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-1 px-2 text-[12px] text-mute">
               <li className="flex items-center gap-1.5">
                 <span aria-hidden className="h-[3px] w-3.5 rounded-full bg-brand" />
                 This period

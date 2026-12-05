@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -66,7 +67,7 @@ function Highlight({ text, q }: { text: string; q: string }): ReactNode {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="rounded-[3px] bg-[color-mix(in_srgb,var(--color-brand)_16%,transparent)] text-ink underline decoration-brand decoration-1 underline-offset-2">{text.slice(at, at + q.length)}</mark>
+      <mark className="rounded-[3px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] font-medium text-ink">{text.slice(at, at + q.length)}</mark>
       {text.slice(at + q.length)}
     </>
   );
@@ -173,22 +174,22 @@ export function FolderPickerTree({
         }
       }}
       className={cx(
-        "aui172 flex w-full max-w-[420px] flex-col rounded-[14px] bg-paper",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_24px_50px_-24px_rgb(0_0_0/0.35)]",
+        "aui172 flex w-full max-w-[440px] flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui172" precedence="asta">
         {CSS}
       </style>
-      <div className="p-4 pb-3">
-        <h3 id={`${uid}-t`} className="truncate text-[16px] font-medium tracking-[-0.015em] text-ink">
+      <div className="px-5 pb-4 pt-5">
+        <h3 id={`${uid}-t`} className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">
           Move “{itemName}”
         </h3>
+        <p className="mt-0.5 text-[13px] text-mute">Pick a folder you can edit.</p>
         <label htmlFor={`${uid}-q`} className="sr-only">
           Search folders
         </label>
-        <div className="relative mt-3">
+        <div className="relative mt-4">
           <svg viewBox="0 0 16 16" className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
             <circle cx="7" cy="7" r="4.5" />
             <path d="m10.5 10.5 3 3" />
@@ -207,12 +208,12 @@ export function FolderPickerTree({
               }
             }}
             placeholder="Invoices"
-            className="h-9 w-full rounded-[8px] bg-paper-2 pl-8 pr-3 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13.5px]"
+            className="h-10 w-full rounded-[9px] bg-paper pl-8 pr-3 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-shadow duration-200 placeholder:text-mute focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:text-[13.5px]"
           />
         </div>
       </div>
 
-      <div ref={box} role="tree" aria-label="Folders" className="max-h-[260px] min-h-[180px] overflow-y-auto overscroll-contain border-y border-line px-2 py-1.5">
+      <div ref={box} role="tree" aria-label="Folders" className="mx-3 max-h-[260px] min-h-[180px] overflow-y-auto overscroll-contain rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {rows.length === 0 && (
           <p className="px-3 py-8 text-center text-[13px] text-mute">
             No folders match “{q.trim()}”. Check the spelling or clear the search.
@@ -242,7 +243,7 @@ export function FolderPickerTree({
               }}
               className={cx(
                 "aui172-in group/row relative flex h-9 cursor-pointer items-center gap-1.5 rounded-[8px] pr-2 text-[13.5px] outline-none transition-[background-color] duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50",
-                sel ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)]" : "hover:bg-paper-2",
+                sel ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/60",
                 !pickable(f) && "cursor-not-allowed",
               )}
               style={{ paddingLeft: 4 + r.depth * 18 }}
@@ -261,13 +262,13 @@ export function FolderPickerTree({
                   <path d="m4.5 2.5 3.5 3.5-3.5 3.5" />
                 </svg>
               </button>
-              <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0", sel ? "text-brand" : "text-ink-2")} fill={sel ? "currentColor" : "none"} fillOpacity={0.15} stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0", sel ? "text-brand" : "text-mute")} fill={sel ? "currentColor" : "none"} fillOpacity={0.15} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
                 <path d="M2 4.5c0-.6.4-1 1-1h3l1.5 1.5H13c.6 0 1 .4 1 1V12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z" />
               </svg>
               <span className={cx("min-w-0 flex-1 truncate", pickable(f) ? "text-ink" : "text-mute", sel && "font-medium")}>
                 <Highlight text={f.name} q={q.trim()} />
               </span>
-              {current && <span className="shrink-0 text-[11.5px] text-mute">Current</span>}
+              {current && <span className="shrink-0 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11px] font-medium text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Current</span>}
               {f.locked && (
                 <span className="flex shrink-0 items-center gap-1 text-[11.5px] text-mute">
                   <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
@@ -287,24 +288,15 @@ export function FolderPickerTree({
         })}
       </div>
 
-      <div className="flex items-center justify-end gap-2 p-3">
+      <div className="flex items-center justify-end gap-2 px-5 pb-5 pt-4">
         {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className="h-9 rounded-[8px] px-3 text-[13.5px] font-medium text-ink-2 outline-none transition-[background-color,color] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-          >
+          <Button variant="ghost" onClick={onCancel}>
             Cancel
-          </button>
+          </Button>
         )}
-        <button
-          type="button"
-          disabled={!target}
-          onClick={() => target && onConfirm?.(target.id)}
-          className="h-9 max-w-[220px] truncate rounded-[8px] bg-ink px-4 text-[13.5px] font-medium text-paper outline-none transition-[transform,opacity] duration-150 active:scale-[0.97] disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
-          {target ? `Move to ${target.name}` : "Pick a folder"}
-        </button>
+        <Button variant="solid" disabled={!target} onClick={() => target && onConfirm?.(target.id)} className="min-w-0 max-w-[240px]">
+          <span className="truncate">{target ? `Move to ${target.name}` : "Pick a folder"}</span>
+        </Button>
       </div>
     </section>
   );

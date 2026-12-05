@@ -104,31 +104,34 @@ export function ShadeScalePicker({ hue, defaultHue = 228, step, defaultStep = "6
       role="group"
       aria-labelledby={`${id}-l`}
       className={cx(
-        "w-full max-w-[460px] rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "w-full max-w-[460px] rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <p id={`${id}-l`} className="text-[14px] font-medium">
+        <p id={`${id}-l`} className="text-[15px] font-medium tracking-[-0.015em]">
           {label}
         </p>
-        <span className="font-mono text-[12.5px] text-ink-2">{hex}</span>
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-paper-2 py-0.5 pl-1 pr-1.5 font-mono text-[11.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+          <span aria-hidden className="h-3 w-3 rounded-[3px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] transition-[background-color] duration-200" style={{ backgroundColor: hex }} />
+          {hex}
+        </span>
       </div>
 
       {/* Preview: the shade as a real button and a link on white. */}
-      <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[10px] bg-paper-2 p-4">
+      <div className="mt-5 flex flex-wrap items-center gap-4 rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         <span
-          className="inline-flex h-9 items-center rounded-[8px] px-3.5 text-[13.5px] font-medium shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.15)] transition-[background-color,color] duration-200"
+          className="inline-flex h-9 items-center rounded-[8px] bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] px-3.5 text-[13.5px] font-medium tracking-[-0.01em] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.18),0_1px_2px_rgb(0_0_0/0.12),0_4px_12px_-4px_rgb(0_0_0/0.25)] transition-[background-color,color] duration-200"
           style={{ backgroundColor: hex, color: textOn }}
         >
           Start free trial
         </span>
-        <span className="text-[13.5px] font-medium underline underline-offset-2" style={{ color: hex }}>
+        <span className="text-[13.5px] font-medium underline decoration-1 underline-offset-[3px]" style={{ color: hex }}>
           View pricing
         </span>
       </div>
 
-      <label htmlFor={`${id}-h`} className="mt-5 flex items-baseline justify-between text-[12.5px]">
+      <label htmlFor={`${id}-h`} className="mt-6 flex items-baseline justify-between text-[12px]">
         <span className="font-medium text-ink-2">Hue</span>
         <span className="tabular-nums text-mute">{h}°</span>
       </label>
@@ -140,20 +143,20 @@ export function ShadeScalePicker({ hue, defaultHue = 228, step, defaultStep = "6
         value={h}
         onChange={(e) => setHue(Number(e.target.value))}
         className={cx(
-          "mt-2 h-3 w-full cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
-          "[&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-paper [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_rgb(0_0_0/0.2),0_2px_6px_rgb(0_0_0/0.25)]",
-          "[&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-paper [&::-moz-range-thumb]:shadow-[0_0_0_1px_rgb(0_0_0/0.2),0_2px_6px_rgb(0_0_0/0.25)]",
+          "mt-2.5 h-3 w-full cursor-pointer appearance-none rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+          "[&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-paper [&::-webkit-slider-thumb]:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(0_0_0/0.16),0_1px_2px_rgb(0_0_0/0.14),0_4px_10px_-2px_rgb(0_0_0/0.22)]",
+          "[&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-paper [&::-moz-range-thumb]:shadow-[0_0_0_1px_rgb(0_0_0/0.16),0_1px_2px_rgb(0_0_0/0.14),0_4px_10px_-2px_rgb(0_0_0/0.22)]",
         )}
         style={{ background: `linear-gradient(90deg, ${[0, 60, 120, 180, 240, 300, 360].map((x) => hslToHex(x, saturation, 52)).join(",")})` }}
       />
 
-      <p className="mt-5 text-[12.5px] font-medium text-ink-2" id={`${id}-s`}>
+      <p className="mt-6 text-[12px] font-medium text-ink-2" id={`${id}-s`}>
         Shade for buttons
       </p>
       <div
         role="radiogroup"
         aria-labelledby={`${id}-s`}
-        className="mt-2 grid grid-cols-10 overflow-hidden rounded-[9px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+        className="mt-2.5 grid grid-cols-10 gap-[3px] rounded-[10px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
         onKeyDown={(e) => {
           const i = keys.indexOf(st);
           const n = e.key === "ArrowRight" || e.key === "ArrowDown" ? i + 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? i - 1 : null;
@@ -176,7 +179,10 @@ export function ShadeScalePicker({ hue, defaultHue = 228, step, defaultStep = "6
               aria-label={`${k}, ${c}`}
               tabIndex={picked ? 0 : -1}
               onClick={() => setStep(k)}
-              className="relative grid h-12 place-items-end justify-center pb-1 text-[10px] font-medium tabular-nums outline-none transition-[background-color] duration-200 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+              className={cx(
+                "relative grid h-12 place-items-end justify-center rounded-[6px] pb-1 text-[10px] font-medium tabular-nums outline-none transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 focus-visible:ring-offset-paper motion-reduce:transition-none",
+                picked ? "z-[1] -translate-y-0.5 shadow-[0_0_0_2px_var(--color-paper),0_0_0_3px_color-mix(in_srgb,var(--color-ink)_30%,transparent),0_6px_14px_-6px_rgb(0_0_0/0.4)]" : "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] hover:-translate-y-px",
+              )}
               style={{ backgroundColor: c, color: ink }}
             >
               {picked && (
@@ -190,18 +196,18 @@ export function ShadeScalePicker({ hue, defaultHue = 228, step, defaultStep = "6
         })}
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 gap-2 text-[12.5px]">
+      <dl className="mt-5 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 text-[12px]">
         {[
           { name: "White text", ratio: onWhite },
           { name: "Black text", ratio: onBlack },
         ].map((r) => {
           const pass = r.ratio >= 4.5;
           return (
-            <div key={r.name} className="rounded-[9px] bg-paper-2 px-3 py-2.5">
+            <div key={r.name} className="rounded-[10px] bg-paper-2 px-3.5 py-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               <dt className="text-mute">{r.name}</dt>
-              <dd className="mt-0.5 flex items-baseline justify-between gap-2">
-                <span className="text-[14px] font-medium tabular-nums">{r.ratio.toFixed(2)}:1</span>
-                <span className={cx("rounded-[5px] px-1.5 py-px text-[11px] font-medium", pass ? "bg-brand/10 text-brand" : "bg-ink text-paper")}>
+              <dd className="mt-1 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <span className="whitespace-nowrap text-[18px] font-medium leading-none tracking-[-0.02em] tabular-nums">{r.ratio.toFixed(2)}:1</span>
+                <span className={cx("whitespace-nowrap rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium", pass ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]")}>
                   {pass ? "✓ AA pass" : "✕ Fails AA"}
                 </span>
               </dd>

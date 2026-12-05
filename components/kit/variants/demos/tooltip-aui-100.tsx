@@ -22,17 +22,20 @@ export default function Demo() {
   const [metric, setMetric] = useState<"requests" | "errors">("requests");
 
   return (
-    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3 p-5 sm:p-8">
+    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-4 p-5 sm:p-8">
       <div className="flex w-full max-w-[560px] items-center justify-between gap-3">
-        <p className="text-[12.5px] text-mute">Astabyte API · production</p>
-        <div role="group" aria-label="Metric" className="flex rounded-[8px] bg-paper-2 p-0.5">
+        <p className="flex items-center gap-2 text-[12.5px] text-mute">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
+          Astabyte API · production
+        </p>
+        <div role="group" aria-label="Metric" className="flex rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {(["requests", "errors"] as const).map((m) => (
             <button
               key={m}
               type="button"
               aria-pressed={metric === m}
               onClick={() => setMetric(m)}
-              className={`rounded-[6px] px-2.5 py-1 text-[12.5px] font-medium capitalize outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${metric === m ? "bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12)]" : "text-mute hover:text-ink"}`}
+              className={`h-7 rounded-[7px] px-3 text-[12.5px] font-medium capitalize outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${metric === m ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink"}`}
             >
               {m}
             </button>

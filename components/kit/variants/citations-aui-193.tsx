@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -69,7 +70,7 @@ export function FootnoteAnswer({ text, sources, loading, notesLabel = "Sources",
               href={`#${uid}-fn-${n}`}
               onClick={(e) => jump(e, `${uid}-fn-${n}`)}
               aria-label={`Source ${n}: ${sources[n - 1]!.title}`}
-              className="rounded-[3px] px-[2px] text-[0.72em] font-semibold tabular-nums text-brand no-underline outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="rounded-[4px] bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] px-[4px] py-px text-[0.7em] font-medium tabular-nums text-brand no-underline outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_16%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               {n}
             </a>
@@ -115,7 +116,7 @@ export function FootnoteAnswer({ text, sources, loading, notesLabel = "Sources",
         {[100, 94, 97, 62].map((w, i) => (
           <span key={i} className="mb-2.5 block h-3.5 rounded-full bg-paper-2" style={{ width: `${w}%`, animation: `aui193-pulse 1.4s ease-in-out ${i * 120}ms infinite` }} />
         ))}
-        <span className="mt-6 block h-px bg-line" />
+        <span className="mt-7 block h-3 w-16 rounded-full bg-paper-2" />
         {[0, 1].map((i) => (
           <span key={i} className="mt-3 block h-3 w-2/3 rounded-full bg-paper-2" style={{ animation: `aui193-pulse 1.4s ease-in-out ${i * 120}ms infinite` }} />
         ))}
@@ -125,7 +126,7 @@ export function FootnoteAnswer({ text, sources, loading, notesLabel = "Sources",
   return (
     <div ref={root} className={cx("aui193 w-full", className)}>
       <style href="asta-aui193" precedence="asta">{CSS}</style>
-      <div className="grid gap-3 text-[14.5px] leading-[1.7] text-ink">
+      <div className="grid gap-3.5 text-pretty text-[14.5px] leading-[1.7] tracking-[-0.005em] text-ink">
         {paragraphs.map((p, i) => (
           <p key={i} style={{ animation: `aui193-line .45s cubic-bezier(.16,1,.3,1) ${i * 60}ms both` }}>
             {p}
@@ -133,31 +134,36 @@ export function FootnoteAnswer({ text, sources, loading, notesLabel = "Sources",
         ))}
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-3">
-        <h4 className="text-[12px] font-medium uppercase tracking-[0.06em] text-mute">{notesLabel}</h4>
+      <div className="mt-6 flex items-center justify-between gap-3">
+        <h4 className="flex items-center gap-2 text-[12px] font-medium text-mute">
+          {notesLabel}
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11px] tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{sources.length}</span>
+        </h4>
         {copyable && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="xs"
             onClick={copy}
-            className="inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2 text-[12px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            iconLeft={
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                {copied === "ok" ? <path d="m3.5 8.5 3 3 6-7" /> : <><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" /></>}
+              </svg>
+            }
           >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-              {copied === "ok" ? <path d="m3.5 8.5 3 3 6-7" strokeLinecap="round" /> : <><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" /></>}
-            </svg>
             <span aria-live="polite">{copied === "ok" ? "Copied with sources" : copied === "fail" ? "Couldn't copy" : "Copy with sources"}</span>
-          </button>
+          </Button>
         )}
       </div>
 
-      <ol className="mt-2 grid gap-1">
+      <ol className="mt-2 grid gap-0.5 rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {sources.map((s, i) => {
           const n = i + 1;
           const id = `${uid}-fn-${n}`;
           const back = uses[n] ?? [];
           return (
-            <li key={id} id={id} tabIndex={-1} className="relative flex gap-2.5 rounded-[8px] px-2 py-1.5 text-[13px] leading-[1.5] outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
+            <li key={id} id={id} tabIndex={-1} className="relative flex gap-3 rounded-[8px] px-2.5 py-2 text-[13px] leading-[1.5] outline-none transition-[background-color] duration-150 hover:bg-paper/70 focus-visible:ring-2 focus-visible:ring-brand/50">
               {flash?.id === id && <span key={flash.n} aria-hidden className="pointer-events-none absolute inset-0 rounded-[8px] bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)]" style={{ animation: "aui193-flash 1.4s cubic-bezier(.16,1,.3,1) both" }} />}
-              <span className="relative w-4 shrink-0 text-right text-[12px] font-semibold tabular-nums text-brand">{n}.</span>
+              <span className="relative mt-px grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-paper text-[11px] font-medium tabular-nums text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{n}</span>
               <span className="relative min-w-0 flex-1">
                 {s.url ? (
                   <a href={s.url} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-[color-mix(in_srgb,var(--color-ink)_25%,transparent)] underline-offset-2 outline-none hover:decoration-ink focus-visible:ring-2 focus-visible:ring-brand/50">
@@ -171,7 +177,7 @@ export function FootnoteAnswer({ text, sources, loading, notesLabel = "Sources",
                   · {s.domain}
                   {s.date && ` · ${s.date}`}
                 </span>
-                {s.quote && <span className="mt-0.5 block text-ink-2">“{s.quote}”</span>}
+                {s.quote && <span className="mt-1 block text-pretty text-[12.5px] text-ink-2">“{s.quote}”</span>}
                 {back.length === 0 && <span className="mt-0.5 block text-[12px] text-mute">Read but not cited.</span>}
               </span>
               {back.length > 0 && (
@@ -182,7 +188,7 @@ export function FootnoteAnswer({ text, sources, loading, notesLabel = "Sources",
                       href={`#${ref}`}
                       onClick={(e) => jump(e, ref)}
                       aria-label={back.length > 1 ? `Back to citation ${letters[j]}` : "Back to the text"}
-                      className="grid h-5 min-w-5 place-items-center rounded-[4px] px-1 text-[11px] font-medium text-mute outline-none hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                      className="grid h-6 min-w-6 place-items-center rounded-[6px] px-1 text-[11px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                     >
                       {back.length > 1 ? letters[j] : "↩"}
                     </a>

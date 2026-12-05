@@ -31,8 +31,15 @@ export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="w-full max-w-[620px]">
-        <p className="text-[12.5px] text-mute">AST-221 · Billing</p>
-        <p className="mb-4 mt-0.5 text-[17px] font-medium tracking-[-0.015em] text-ink">Checkout rejects billing addresses with a leading zero</p>
+        <div className="mb-5 flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[12px] text-mute">AST-221</span>
+          <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+            In review
+          </span>
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Billing</span>
+          <p className="mt-1 w-full text-balance text-[18px] font-medium tracking-[-0.02em] text-ink">Checkout rejects billing addresses with a leading zero</p>
+        </div>
         <IssueActivity defaultItems={ITEMS} currentUser="Nadia Rahma" />
       </div>
     </div>

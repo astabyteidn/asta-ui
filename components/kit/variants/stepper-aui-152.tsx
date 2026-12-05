@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -45,7 +46,7 @@ const WORD: Record<StageStatus, string> = { queued: "Queued", running: "Running"
 function Mark({ status }: { status: StageStatus }) {
   if (status === "running")
     return (
-      <span className="relative grid h-7 w-7 place-items-center rounded-full bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]">
+      <span className="relative grid h-7 w-7 place-items-center rounded-full bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-brand)_22%,transparent),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_10%,transparent)]">
         <span className="aui152-spin absolute inset-0 rounded-full border-[1.5px] border-transparent border-t-brand" />
         <span className="h-2 w-2 rounded-full bg-brand" />
       </span>
@@ -56,10 +57,10 @@ function Mark({ status }: { status: StageStatus }) {
     <span
       className={cx(
         "grid h-7 w-7 place-items-center rounded-full",
-        status === "done" && "bg-brand text-on-brand",
-        status === "failed" && "bg-ink text-paper",
-        status === "skipped" && "bg-paper-2 text-mute",
-        status === "queued" && "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
+        status === "done" && "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]",
+        status === "failed" && "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+        status === "skipped" && "bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+        status === "queued" && "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
       )}
     >
       {icon && (
@@ -91,8 +92,8 @@ export function PipelineStepper({ stages, title = "Deploy", meta, onRetry, defau
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui152 w-full rounded-[14px] bg-paper p-4 sm:p-5",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]",
+        "aui152 w-full rounded-[14px] bg-paper p-5 sm:p-6",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -101,23 +102,28 @@ export function PipelineStepper({ stages, title = "Deploy", meta, onRetry, defau
       </style>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 id={`${uid}-t`} className="truncate text-[15px] font-medium tracking-[-0.01em] text-ink">
+          <h3 id={`${uid}-t`} className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">
             {title}
           </h3>
-          {meta && <p className="mt-0.5 truncate text-[12.5px] text-mute">{meta}</p>}
+          {meta && <p className="mt-0.5 truncate text-[13px] text-mute">{meta}</p>}
         </div>
         <p
           aria-live="polite"
           className={cx(
-            "inline-flex h-6 items-center rounded-[6px] px-2 text-[12px] font-medium",
-            failed ? "bg-ink text-paper" : overall === "Live" ? "bg-[color-mix(in_srgb,var(--color-brand)_11%,transparent)] text-brand" : "bg-paper-2 text-ink-2",
+            "inline-flex shrink-0 items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums",
+            failed
+              ? "bg-ink text-paper"
+              : overall === "Live" || running
+                ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand"
+                : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
           )}
         >
+          <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", failed ? "bg-paper" : overall === "Live" || running ? "bg-brand" : "bg-mute", running && !failed && "shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]")} />
           {overall} · {passed}/{stages.length}
         </p>
       </div>
 
-      <ol className="mt-5 flex flex-col gap-0 sm:flex-row sm:items-start">
+      <ol className="mt-6 flex flex-col gap-0 sm:flex-row sm:items-start">
         {stages.map((s, i) => {
           const last = i === stages.length - 1;
           const filled = s.status === "done" || s.status === "skipped";
@@ -127,7 +133,7 @@ export function PipelineStepper({ stages, title = "Deploy", meta, onRetry, defau
               {!last && (
                 <span
                   aria-hidden
-                  className="absolute left-[13px] top-8 h-[calc(100%-36px)] w-[2px] overflow-hidden rounded-full bg-paper-2 sm:left-[calc(50%+20px)] sm:right-[calc(-50%+20px)] sm:top-[13px] sm:h-[2px] sm:w-auto"
+                  className="absolute left-[13px] top-8 h-[calc(100%-36px)] w-[1.5px] overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)] sm:left-[calc(50%+22px)] sm:right-[calc(-50%+22px)] sm:top-[13.25px] sm:h-[1.5px] sm:w-auto"
                 >
                   <span
                     className="absolute inset-0 origin-top bg-brand transition-transform duration-500 sm:origin-left"
@@ -140,11 +146,14 @@ export function PipelineStepper({ stages, title = "Deploy", meta, onRetry, defau
                 onClick={() => setPicked(isOpen ? null : s.id)}
                 aria-expanded={isOpen}
                 aria-controls={`${uid}-log`}
-                className="group/st relative flex w-full items-center gap-3 rounded-[10px] py-1.5 pr-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:mb-2 sm:w-auto sm:flex-col sm:gap-2 sm:px-2 sm:text-center"
+                className={cx(
+                  "group/st relative flex w-full items-center gap-3 rounded-[10px] py-1.5 pl-0 pr-2 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:mb-2 sm:w-auto sm:flex-col sm:gap-2 sm:px-2.5 sm:pb-2 sm:text-center",
+                  isOpen ? "sm:bg-paper sm:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "sm:hover:bg-paper-2/70",
+                )}
               >
                 <Mark status={s.status} />
                 <span className="min-w-0">
-                  <span className={cx("block text-[13.5px] font-medium", s.status === "queued" ? "text-mute" : "text-ink", isOpen && "underline decoration-brand decoration-2 underline-offset-4")}>{s.label}</span>
+                  <span className={cx("block text-[13.5px] font-medium tracking-[-0.01em]", s.status === "queued" ? "text-mute" : "text-ink", isOpen && "max-sm:underline max-sm:decoration-brand max-sm:decoration-2 max-sm:underline-offset-4")}>{s.label}</span>
                   <span className="block text-[11.5px] tabular-nums text-mute">
                     {WORD[s.status]}
                     {s.duration && ` · ${s.duration}`}
@@ -158,19 +167,15 @@ export function PipelineStepper({ stages, title = "Deploy", meta, onRetry, defau
 
       <div id={`${uid}-log`} aria-live="polite">
         {open && (
-          <div key={open.id} className="aui152-in mt-3 rounded-[10px] bg-paper-2 p-3">
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <p className="text-[12.5px] font-medium text-ink">
+          <div key={open.id} className="aui152-in mt-4 rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <div className="mb-2.5 flex min-h-7 items-center justify-between gap-2">
+              <p className="text-[12px] font-medium text-ink">
                 {open.label} · {WORD[open.status]}
               </p>
               {open.status === "failed" && onRetry && (
-                <button
-                  type="button"
-                  onClick={() => onRetry(open.id)}
-                  className="h-7 rounded-[7px] bg-ink px-2.5 text-[12px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
-                >
+                <Button variant="outline" size="xs" onClick={() => onRetry(open.id)}>
                   Retry {open.label.toLowerCase()}
-                </button>
+                </Button>
               )}
             </div>
             {open.log?.length ? (

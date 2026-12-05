@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/kit/button";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -145,7 +146,7 @@ export function ProfileHoverCard({ children, person, load, openDelay = 450, clos
           if (!open) fetchIt();
           setOpen((o) => !o);
         }}
-        className={cx("rounded-[4px] bg-brand/8 px-0.5 font-medium text-brand underline-offset-2 hover:underline", FOCUS)}
+        className={cx("rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] px-1 py-px font-medium text-brand transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_15%,transparent)] aria-expanded:bg-[color-mix(in_srgb,var(--color-brand)_15%,transparent)]", FOCUS)}
       >
         {label}
       </button>
@@ -156,92 +157,95 @@ export function ProfileHoverCard({ children, person, load, openDelay = 450, clos
           aria-label={p ? `${p.name}, ${p.role}` : "Profile"}
           aria-busy={!p && !error}
           className={cx(
-            "absolute top-full z-50 block w-[min(300px,calc(100vw-32px))] pt-2 text-left",
+            "absolute top-full z-50 block w-[min(320px,calc(100vw-32px))] pt-2 text-left",
             align === "start" ? "left-0" : align === "end" ? "right-0" : "left-1/2 -translate-x-1/2",
           )}
         >
           {/* The pt-2 above is a bridge, so moving the pointer down into the card doesn't close it. */}
           <span
-            className="block origin-top rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_2px_4px_rgb(0_0_0/0.04),0_16px_36px_-12px_rgb(0_0_0/0.3)]"
+            className="block origin-top rounded-[12px] bg-paper p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] sm:p-5"
             style={{ animation: `aui156-in .2s ${EASE} both` }}
           >
             {error ? (
               <span className="flex min-h-[148px] flex-col items-start justify-center gap-2">
                 <span className="text-[13.5px] font-medium text-ink">Couldn&apos;t load this profile</span>
                 <span className="text-[12.5px] text-mute">Check your connection, then try again.</span>
-                <button type="button" onClick={fetchIt} className={cx("mt-1 h-8 rounded-[7px] px-3 text-[12.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2", FOCUS)}>
+                <Button variant="outline" size="sm" onClick={fetchIt} className="mt-1">
                   Try again
-                </button>
+                </Button>
               </span>
             ) : (
               <>
                 <span className="flex items-start gap-3">
                   <span className="relative shrink-0">
                     {p ? (
-                      <span className="grid size-11 place-items-center rounded-full bg-ink text-[14px] font-medium text-paper" style={{ animation: `aui156-fade .3s ${EASE} both` }}>
+                      <span className="grid size-11 place-items-center rounded-full bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[14px] font-medium tracking-[-0.01em] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]" style={{ animation: `aui156-fade .3s ${EASE} both` }}>
                         {initials(p.name)}
                       </span>
                     ) : (
                       <span className="block size-11 animate-pulse rounded-full bg-paper-2 motion-reduce:animate-none" />
                     )}
-                    {p?.status === "online" && <span aria-hidden className="absolute bottom-0 right-0 size-3 rounded-full bg-brand ring-2 ring-paper" />}
+                    {p?.status === "online" && <span aria-hidden className="absolute bottom-0 right-0 size-3 rounded-full bg-brand shadow-[0_0_0_2px_var(--color-paper)]" />}
                   </span>
                   <span className="min-w-0 flex-1">
                     {p ? (
                       <>
-                        <span className="block truncate text-[14px] font-medium text-ink">{p.name}</span>
-                        <span className="block truncate text-[12.5px] text-ink-2">
+                        <span className="block truncate text-[15px] font-medium tracking-[-0.015em] text-ink">{p.name}</span>
+                        <span className="mt-0.5 block truncate text-[13px] text-mute">
                           {p.role}
                           {p.team && ` · ${p.team}`}
                         </span>
-                        <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-mute">
-                          {p.status && <span>{STATUS[p.status]}</span>}
-                          {p.localTime && <span>· {p.localTime}</span>}
+                        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mute">
+                          {p.status && (
+                            <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                              <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", p.status === "online" ? "bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" : p.status === "away" ? "bg-[color-mix(in_srgb,var(--color-ink)_45%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]")} />
+                              {STATUS[p.status]}
+                            </span>
+                          )}
+                          {p.localTime && (
+                            <span className="inline-flex items-center gap-1 tabular-nums">
+                              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                <circle cx="8" cy="8" r="5.75" />
+                                <path d="M8 5v3l2 1.25" />
+                              </svg>
+                              {p.localTime}
+                            </span>
+                          )}
                         </span>
                       </>
                     ) : (
                       <>
-                        <span className="block h-4 w-28 animate-pulse rounded bg-paper-2 motion-reduce:animate-none" />
-                        <span className="mt-1.5 block h-3.5 w-40 animate-pulse rounded bg-paper-2 motion-reduce:animate-none" />
-                        <span className="mt-1.5 block h-3 w-24 animate-pulse rounded bg-paper-2 motion-reduce:animate-none" />
+                        <span className="block h-4 w-28 animate-pulse rounded-[4px] bg-paper-2 motion-reduce:animate-none" />
+                        <span className="mt-1.5 block h-3.5 w-40 animate-pulse rounded-[4px] bg-paper-2 motion-reduce:animate-none" />
+                        <span className="mt-2 block h-4 w-24 animate-pulse rounded-[6px] bg-paper-2 motion-reduce:animate-none" />
                       </>
                     )}
                   </span>
                 </span>
-                <span className="mt-3 grid grid-cols-2 gap-2">
+                <span className="mt-4 grid grid-cols-2 gap-2">
                   {(p?.stats ?? [
                     { label: "", value: "" },
                     { label: "", value: "" },
                   ]).slice(0, 2).map((s, i) => (
-                    <span key={i} className="block rounded-[8px] bg-paper-2/70 px-2.5 py-2">
+                    <span key={i} className="block rounded-[10px] bg-paper-2 px-3 py-2.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                       {p ? (
                         <>
-                          <span className="block text-[15px] tabular-nums text-ink">{s.value}</span>
-                          <span className="block truncate text-[11.5px] text-mute">{s.label}</span>
+                          <span className="block truncate text-[17px] font-medium leading-tight tracking-[-0.025em] tabular-nums text-ink">{s.value}</span>
+                          <span className="mt-0.5 block truncate text-[11.5px] text-mute">{s.label}</span>
                         </>
                       ) : (
-                        <span className="block h-[37px]" />
+                        <span className="block h-[41px]" />
                       )}
                     </span>
                   ))}
                 </span>
-                <span className="mt-3 flex gap-2">
-                  <button
-                    type="button"
-                    disabled={!p}
-                    onClick={() => p && onMessage?.(p)}
-                    className={cx("h-8 flex-1 rounded-[7px] bg-ink text-[12.5px] font-medium text-paper transition-[opacity,transform] duration-150 active:scale-[.97] disabled:opacity-45", FOCUS)}
-                  >
+                <span className="mt-4 flex gap-2">
+                  <Button size="sm" disabled={!p} onClick={() => p && onMessage?.(p)} className="flex-1">
                     Send message
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!p}
-                    onClick={() => p && onViewProfile?.(p)}
-                    className={cx("h-8 flex-1 rounded-[7px] text-[12.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2 disabled:opacity-45", FOCUS)}
-                  >
+                  </Button>
+                  <Button variant="outline" size="sm" disabled={!p} onClick={() => p && onViewProfile?.(p)} className="flex-1">
                     View profile
-                  </button>
+                  </Button>
                 </span>
               </>
             )}

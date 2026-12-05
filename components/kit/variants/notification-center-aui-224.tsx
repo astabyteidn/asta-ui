@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -120,28 +121,30 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
     onMute?.(g.id, next);
   };
 
-  const small = "h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40 disabled:pointer-events-none";
+  const small = "h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40 disabled:pointer-events-none";
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui224 w-full rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui224 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-notification-center-aui-224" precedence="asta">
         {CSS}
       </style>
-      <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
-        <h2 id={`${uid}-h`} className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.01em] text-ink">
-          {title}
-          <span className="text-[12.5px] font-normal tabular-nums text-mute" aria-live="polite">
-            {total ? `${total} unread` : "All read"}
-          </span>
-        </h2>
-        <button type="button" onClick={markAll} disabled={!total} className={small}>
-          Mark all as read
-        </button>
+      <header className="flex items-start justify-between gap-3 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
+        <div className="min-w-0">
+          <h2 id={`${uid}-h`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
+            {title}
+          </h2>
+          <p className="mt-0.5 text-[13px] tabular-nums text-mute" aria-live="polite">
+            {total ? `${total} unread across ${groups.filter((g) => !muted.includes(g.id) && unreadIn(g)).length} threads` : "You're all caught up"}
+          </p>
+        </div>
+        <Button variant="outline" size="sm" onClick={markAll} disabled={!total} className="shrink-0">
+          Mark all read
+        </Button>
       </header>
 
-      {groups.length === 0 && <p className="px-5 py-12 text-center text-[13px] text-mute">No activity yet. Updates from your pages show up here.</p>}
+      {groups.length === 0 && <p className="text-pretty px-5 py-12 text-center text-[13px] text-mute sm:px-6">No activity yet. Updates from your pages show up here.</p>}
 
-      <ul>
+      <ul className="space-y-0.5 px-2 pb-2 sm:px-3 sm:pb-3">
         {groups.map((g) => {
           const isMuted = muted.includes(g.id);
           const unread = isMuted ? 0 : unreadIn(g);
@@ -149,14 +152,14 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
           const people = [...new Set(g.entries.map((e) => e.actor))];
           const panel = `${uid}-${g.id}`;
           return (
-            <li key={g.id} className={cx("border-b border-line last:border-b-0", unread > 0 && "bg-[color-mix(in_srgb,var(--color-brand)_4%,transparent)]")}>
-              <div className="flex items-start gap-3 px-4 py-3.5 sm:px-5">
+            <li key={g.id} className={cx("rounded-[10px] transition-[background-color] duration-150", unread > 0 ? "bg-[color-mix(in_srgb,var(--color-brand)_4%,transparent)]" : "hover:bg-paper-2/70")}>
+              <div className="flex items-start gap-3 px-3 py-3.5">
                 {/* Up to three faces, the newest on top. */}
                 <span aria-hidden className="relative mt-0.5 flex h-9 w-12 shrink-0">
                   {people.slice(0, 3).map((p, i) => (
                     <span
                       key={p}
-                      className={cx("absolute top-0 grid h-7 w-7 place-items-center rounded-full text-[10.5px] font-medium shadow-[0_0_0_2px_var(--color-paper)]", i === 0 ? "bg-ink text-paper" : "bg-paper-2 text-ink")}
+                      className={cx("absolute top-0 grid h-7 w-7 place-items-center rounded-full text-[10.5px] font-medium shadow-[0_0_0_2px_var(--color-paper)]", i === 0 ? "bg-ink text-paper" : i === 1 ? "bg-[color-mix(in_srgb,var(--color-ink)_14%,var(--color-paper))] text-ink" : "bg-paper-2 text-ink-2")}
                       style={{ left: i * 9, top: i * 3, zIndex: 3 - i }}
                     >
                       {initials(p)}
@@ -173,21 +176,21 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
                     onClick={() => setOpen((o) => (on ? o.filter((x) => x !== g.id) : [...o, g.id]))}
                     className="group -mx-1.5 flex w-[calc(100%+12px)] items-start justify-between gap-3 rounded-[8px] px-1.5 py-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-default"
                   >
-                    <span className={cx("text-[13.5px] leading-snug", isMuted ? "text-mute" : "text-ink")}>
+                    <span className={cx("text-pretty text-[13.5px] leading-snug", isMuted ? "text-mute" : "text-ink")}>
                       <span className="font-medium">{who(g.entries)}</span> {g.verb} <span className="font-medium">{g.target}</span>
-                      <span className="mt-0.5 block text-[12px] text-mute">
+                      <span className="mt-1 block text-[12px] tabular-nums text-mute">
                         {isMuted ? "Muted · new updates won't show" : `${g.entries[0].time}${g.entries.length > 1 ? ` · ${g.entries.length} updates` : ""}`}
                       </span>
                     </span>
                     <span className="flex shrink-0 items-center gap-2 pt-0.5">
                       {unread > 0 && (
-                        <span className="rounded-full bg-brand px-1.5 text-[11px] font-medium tabular-nums text-on-brand">
+                        <span className="min-w-[20px] rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-center text-[11.5px] font-medium tabular-nums text-brand">
                           {unread}
                           <span className="sr-only"> unread</span>
                         </span>
                       )}
                       {!isMuted && g.entries.some((e) => e.excerpt) && (
-                        <svg viewBox="0 0 16 16" className={cx("h-4 w-4 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:text-ink", on && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                        <svg viewBox="0 0 16 16" className={cx("h-4 w-4 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:text-ink", on && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                           <path d="m4 6 4 4 4-4" />
                         </svg>
                       )}
@@ -196,7 +199,7 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
 
                   {on && !isMuted && (
                     <div id={panel} style={{ animation: `aui224-in .3s ${EASE} both` }}>
-                      <ol className="mt-2 border-l border-line pl-3">
+                      <ol className="mt-2.5 space-y-0.5 rounded-[10px] bg-paper-2 p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                         {g.entries.map((e) => {
                           const isNew = !read.includes(e.id);
                           return (
@@ -207,14 +210,14 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
                                   setRead((r) => (r.includes(e.id) ? r : [...r, e.id]));
                                   onOpen?.(g.id, e.id);
                                 }}
-                                className="-mx-2 flex w-[calc(100%+16px)] items-start gap-2 rounded-[8px] px-2 py-1.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                                className="flex w-full items-start gap-2 rounded-[8px] px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:ring-2 focus-visible:ring-brand/50"
                               >
                                 <span className="min-w-0 flex-1">
-                                  <span className="text-[12.5px] text-mute">
+                                  <span className="flex items-center gap-1.5 text-[12px] tabular-nums text-mute">
                                     <span className="font-medium text-ink">{e.actor}</span> · {e.time}
-                                    {isNew && <span className="ml-1.5 font-medium text-brand">New</span>}
+                                    {isNew && <span className="ml-auto rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-px text-[11px] font-medium text-brand">New</span>}
                                   </span>
-                                  {e.excerpt && <span className="mt-0.5 block text-[13px] leading-snug text-ink-2">{e.excerpt}</span>}
+                                  {e.excerpt && <span className="mt-1 block text-pretty text-[13px] leading-relaxed text-ink-2">{e.excerpt}</span>}
                                 </span>
                               </button>
                             </li>
@@ -224,14 +227,14 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
                     </div>
                   )}
 
-                  <div className="-ml-2.5 mt-1.5 flex flex-wrap gap-0.5">
+                  <div className="-ml-2.5 mt-2 flex flex-wrap gap-0.5">
                     {unread > 0 && (
                       <button type="button" onClick={() => markRead(g)} className={small}>
                         Mark as read
                       </button>
                     )}
                     <button type="button" aria-pressed={isMuted} onClick={() => toggleMute(g)} className={cx(small, "inline-flex items-center gap-1.5")}>
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d="M4 11.5V7a4 4 0 0 1 8 0v4.5l1 1H3zM6.75 14h2.5" />
                         {isMuted && <path d="m2.5 2.5 11 11" />}
                       </svg>

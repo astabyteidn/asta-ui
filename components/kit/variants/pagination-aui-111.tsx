@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -59,11 +60,11 @@ export function LoadMorePager({
   const fmt = (n: number) => n.toLocaleString("en-US");
 
   return (
-    <div className={cx("flex w-full flex-col items-center gap-3 py-4 text-center", className)}>
+    <div className={cx("flex w-full flex-col items-center gap-3 px-4 py-5 text-center", className)}>
       <style href="asta-aui111" precedence="asta">
         {CSS}
       </style>
-      <p id={`${id}-count`} className="text-[13px] text-mute" aria-live="polite">
+      <p id={`${id}-count`} className="text-[12.5px] text-mute" aria-live="polite">
         {total === 0 ? (
           <>No {itemLabel} yet</>
         ) : done ? (
@@ -82,7 +83,7 @@ export function LoadMorePager({
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={shown}
-        className="h-1 w-full max-w-[200px] overflow-hidden rounded-full bg-paper-2"
+        className="h-1.5 w-full max-w-[200px] overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
       >
         <div
           className={cx("h-full w-full origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", done ? "bg-ink" : "bg-brand")}
@@ -92,31 +93,33 @@ export function LoadMorePager({
 
       {error ? (
         <div role="alert" className="aui111-in flex flex-col items-center gap-2">
-          <p className="max-w-[320px] text-[13px] text-ink">
-            <span aria-hidden className="mr-1 font-medium">!</span>
+          <p className="flex max-w-[340px] items-start gap-2 text-pretty text-left text-[13px] leading-snug text-ink">
+            <svg aria-hidden viewBox="0 0 16 16" className="mt-px h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M8 5v3.3M8 10.8v.1" />
+            </svg>
             {error}
           </p>
-          <button
-            type="button"
-            onClick={onRetry ?? onLoadMore}
-            className="h-9 rounded-[8px] bg-ink px-4 text-[13.5px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
-          >
+          <Button size="sm" variant="solid" onClick={onRetry ?? onLoadMore}>
             Try again
-          </button>
+          </Button>
         </div>
       ) : done ? (
         total > 0 &&
         onBackToTop && (
-          <button
-            type="button"
+          <Button
+            size="sm"
+            variant="ghost"
             onClick={onBackToTop}
-            className="aui111-in inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13.5px] font-medium text-ink-2 outline-none transition-[background-color,color] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="aui111-in"
+            iconLeft={
+              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M8 13V3M4 7l4-4 4 4" />
+              </svg>
+            }
           >
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M8 13V3M4 7l4-4 4 4" />
-            </svg>
             Back to top
-          </button>
+          </Button>
         )
       ) : (
         <button
@@ -125,7 +128,7 @@ export function LoadMorePager({
           disabled={loading}
           aria-describedby={`${id}-count`}
           aria-busy={loading}
-          className="relative h-9 min-w-[150px] rounded-[8px] bg-paper px-4 text-[13.5px] font-medium text-ink outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[background-color,transform] duration-150 hover:bg-paper-2 active:scale-[0.97] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="relative h-9 min-w-[160px] rounded-[8px] bg-paper px-4 text-[13.5px] font-medium tracking-[-0.01em] text-ink outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.97] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         >
           <span className={cx("transition-opacity duration-150", loading && "opacity-0")}>
             Load {fmt(next)} more

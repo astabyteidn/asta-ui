@@ -73,7 +73,11 @@ function Box({ state, locked }: { state: boolean | "mixed"; locked?: boolean }) 
       aria-hidden
       className={cx(
         "grid h-[18px] w-[18px] place-items-center rounded-[5px] transition-[background-color,box-shadow] duration-150",
-        state ? (locked ? "bg-ink/35 text-paper" : "bg-brand text-on-brand") : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
+        state
+          ? locked
+            ? "bg-[color-mix(in_srgb,var(--color-ink)_30%,var(--color-paper))] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]"
+            : "bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]"
+          : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]",
       )}
     >
       {state === "mixed" ? (
@@ -151,15 +155,18 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
   const word = { idle: "Changes save on their own", saving: "Saving…", saved: "Saved", error: "Couldn't save that change. It was put back, try again." }[status];
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui203 w-full rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui203 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-settings-panel-aui-203" precedence="asta">
         {CSS}
       </style>
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 pb-3 pt-4 sm:px-5">
-        <h2 id={`${uid}-h`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
-          {title}
-        </h2>
-        <p key={status} role="status" className={cx("flex items-center gap-1.5 text-[12.5px]", status === "error" ? "font-medium text-ink" : "text-mute")} style={{ animation: `aui203-in .25s ${EASE} both` }}>
+      <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 pb-4 pt-5 sm:px-6">
+        <div className="min-w-0">
+          <h2 id={`${uid}-h`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
+            {title}
+          </h2>
+          <p className="mt-0.5 text-[13px] text-mute">Pick where each kind of update reaches you.</p>
+        </div>
+        <p key={status} role="status" className={cx("flex h-6 items-center gap-1.5 rounded-[6px] px-2 text-[12px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", status === "error" ? "bg-paper-2 font-medium text-ink" : status === "saved" ? "bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] text-brand" : "bg-paper-2 text-mute")} style={{ animation: `aui203-in .25s ${EASE} both` }}>
           {status === "saving" && (
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" fill="none" aria-hidden>
               <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" />
@@ -184,8 +191,8 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">{title}: which channels send each event</caption>
         <thead>
-          <tr className="border-y border-line bg-paper-2">
-            <th scope="col" className="px-4 py-2 text-[12px] font-medium text-mute sm:px-5">
+          <tr className="border-y border-line bg-paper-2/60">
+            <th scope="col" className="px-5 py-2 text-[12px] font-normal text-mute sm:px-6">
               Event
             </th>
             {channels.map((c) => {
@@ -198,7 +205,7 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
                     aria-checked={st}
                     aria-label={`${c.label} for every event`}
                     onClick={() => toggleColumn(c.id)}
-                    className="mx-auto flex flex-col items-center gap-1 rounded-[7px] px-2 py-1 text-[12px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="mx-auto flex flex-col items-center gap-1.5 rounded-[8px] px-2 py-1.5 text-[12px] font-medium text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     {c.label}
                     <Box state={st} />
@@ -211,15 +218,15 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
         {groups.map((g) => (
           <tbody key={g.title} className="border-b border-line last:border-b-0">
             <tr>
-              <th scope="colgroup" colSpan={channels.length + 1} className="px-4 pb-1 pt-3 text-[11.5px] font-medium uppercase tracking-[0.06em] text-mute sm:px-5">
+              <th scope="colgroup" colSpan={channels.length + 1} className="px-5 pb-1 pt-4 text-[12px] font-medium text-mute sm:px-6">
                 {g.title}
               </th>
             </tr>
             {g.events.map((ev) => (
               <tr key={ev.id} className="transition-[background-color] duration-150 hover:bg-paper-2/60">
-                <th scope="row" className="px-4 py-2.5 font-normal sm:px-5">
-                  <span className="block text-[13.5px] text-ink">{ev.label}</span>
-                  {ev.description && <span className="block text-[12px] leading-snug text-mute">{ev.description}</span>}
+                <th scope="row" className="px-5 py-2.5 font-normal sm:px-6">
+                  <span className="block text-[13.5px] font-medium tracking-[-0.005em] text-ink">{ev.label}</span>
+                  {ev.description && <span className="mt-0.5 block text-[12px] leading-snug text-mute">{ev.description}</span>}
                 </th>
                 {channels.map((c) => {
                   const on = has(ev.id, c.id);
@@ -252,8 +259,8 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
           </tbody>
         ))}
       </table>
-      <p className="flex items-center gap-1.5 border-t border-line px-4 py-3 text-[12px] text-mute sm:px-5">
-        <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <p className="flex items-center gap-2 border-t border-line bg-paper-2/60 px-5 py-3 text-[12px] text-mute sm:px-6">
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
           <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
           <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
         </svg>

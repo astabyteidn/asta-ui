@@ -156,8 +156,8 @@ export function ScrubSlider({ label, value, defaultValue, onChange, min = 0, max
         onPointerCancel={up}
         onKeyDown={keys}
         className={cx(
-          "group/ss relative flex h-10 touch-none select-none items-center overflow-hidden rounded-[9px] bg-paper-2 outline-none",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand)]",
+          "group/ss relative flex h-10 touch-none select-none items-center overflow-hidden rounded-[10px] bg-paper-2 outline-none transition-[box-shadow] duration-150",
+          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
           disabled ? "cursor-not-allowed opacity-50" : editing ? "cursor-text" : "cursor-ew-resize",
         )}
       >
@@ -165,7 +165,7 @@ export function ScrubSlider({ label, value, defaultValue, onChange, min = 0, max
         <span
           aria-hidden
           className={cx(
-            "absolute inset-0 origin-left bg-[color-mix(in_srgb,var(--color-brand)_16%,var(--color-paper-2))] ease-[cubic-bezier(.16,1,.3,1)]",
+            "absolute inset-0 origin-left bg-[color-mix(in_srgb,var(--color-brand)_14%,var(--color-paper-2))] bg-[image:linear-gradient(rgb(255_255_255/0.35),transparent)] ease-[cubic-bezier(.16,1,.3,1)]",
             dragging ? "transition-none" : "transition-[transform] duration-300",
             editing && "opacity-40",
           )}
@@ -176,10 +176,10 @@ export function ScrubSlider({ label, value, defaultValue, onChange, min = 0, max
           className={cx("pointer-events-none absolute inset-0 ease-[cubic-bezier(.16,1,.3,1)]", dragging ? "transition-none" : "transition-[transform] duration-300", editing && "opacity-0")}
           style={{ transform: `translateX(${ratio * 100}%)` }}
         >
-          <span className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-brand" style={{ transform: `translateX(-${ratio * 100}%)` }} />
+          <span className="absolute inset-y-2.5 left-0 w-[2px] rounded-full bg-brand shadow-[0_0_0_2px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]" style={{ transform: `translateX(-${ratio * 100}%)` }} />
         </span>
         <span className="relative flex w-full items-center justify-between gap-3 px-3">
-          <span className="truncate text-[13px] font-medium text-ink-2">{label}</span>
+          <span className="truncate text-[13px] text-ink-2">{label}</span>
           {editing ? (
             <label className="flex items-center gap-1" style={{ animation: "aui133-edit .2s cubic-bezier(.16,1,.3,1) both" }}>
               <span className="sr-only">Exact value for {label}</span>
@@ -208,19 +208,19 @@ export function ScrubSlider({ label, value, defaultValue, onChange, min = 0, max
                   if (!cancelled.current && editing) commit(true);
                   cancelled.current = false;
                 }}
-                className={cx("h-7 w-[72px] rounded-[6px] bg-paper px-2 text-right text-[16px] tabular-nums text-ink outline-none sm:text-[13px]", bad ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1.5px_var(--color-brand)]")}
+                className={cx("h-7 w-[72px] rounded-[6px] bg-paper px-2 text-right text-[16px] font-medium tabular-nums text-ink outline-none sm:text-[13px]", bad ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1.5px_var(--color-brand)]")}
               />
               {unit && <span className="text-[13px] text-mute">{unit}</span>}
             </label>
           ) : (
-            <span className="shrink-0 text-[13px] font-medium tabular-nums text-ink">
+            <span className="shrink-0 whitespace-nowrap text-[13px] font-medium tabular-nums tracking-[-0.01em] text-ink">
               {show(v)}
               {unit && <span className="ml-0.5 font-normal text-mute">{unit}</span>}
             </span>
           )}
         </span>
       </div>
-      <p id={`${uid}-h`} className="mt-1 min-h-[16px] text-[11.5px] text-mute">
+      <p id={`${uid}-h`} className="mt-1 min-h-[16px] px-0.5 text-[11.5px] text-mute">
         {bad ? (
           <span className="font-medium text-ink">
             ! Type a number from {show(min)} to {show(max)}.

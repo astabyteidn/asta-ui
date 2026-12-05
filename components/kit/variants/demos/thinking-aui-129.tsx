@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { AgentSteps, type AgentStep } from "@/components/kit/variants/thinking-aui-129";
 
 const PLAN: Omit<AgentStep, "status">[] = [
@@ -41,17 +42,19 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[480px] space-y-3">
-        <div className="ml-auto w-fit max-w-[85%] rounded-[12px] bg-ink px-3.5 py-2.5 text-[13.5px] text-paper">Invoices show Rp 1.239.999,50. Can you make them round to whole rupiah?</div>
+      <div className="w-full max-w-[480px] space-y-4">
+        <div className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[5px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.08),transparent)] px-3.5 py-2.5 text-pretty text-[13.5px] leading-relaxed text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_4px_12px_-6px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]">
+          Invoices show <span className="whitespace-nowrap tabular-nums">Rp 1.239.999,50</span>. Can you make them round to whole rupiah?
+        </div>
         <AgentSteps steps={steps} title="Fixing invoice rounding" onStop={() => setStopped(true)} onRetry={() => setFail(false)} />
-        {stopped && <p className="text-[12.5px] text-mute">Stopped. Nothing was changed after step {at}.</p>}
+        {stopped && <p className="text-[12px] text-mute">Stopped. Nothing was changed after step {at}.</p>}
         <div className="flex flex-wrap gap-2 pt-1">
-          <button type="button" onClick={() => restart(false)} className="h-8 rounded-[7px] bg-paper-2 px-3 text-[12.5px] font-medium text-ink outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] focus-visible:ring-2 focus-visible:ring-brand/50">
+          <Button variant="outline" size="sm" onClick={() => restart(false)}>
             Run again
-          </button>
-          <button type="button" onClick={() => restart(true)} className="h-8 rounded-[7px] bg-paper-2 px-3 text-[12.5px] font-medium text-ink outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] focus-visible:ring-2 focus-visible:ring-brand/50">
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => restart(true)}>
             Run with a failing step
-          </button>
+          </Button>
         </div>
       </div>
     </div>

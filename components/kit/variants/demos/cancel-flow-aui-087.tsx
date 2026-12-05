@@ -16,7 +16,7 @@ export default function Demo() {
   const [run, setRun] = useState(0);
 
   return (
-    <div className="flex min-h-[720px] w-full flex-col items-center justify-center gap-5 p-4 sm:p-8">
+    <div className="flex min-h-[720px] w-full flex-col items-center justify-center gap-5 p-5 sm:p-8">
       <CancelDowngradeOffer
         key={`${view.id}-${run}`}
         defaultStep={view.step}
@@ -30,7 +30,7 @@ export default function Demo() {
         onCancel={() => wait(900)}
         onUndo={() => wait(700)}
       />
-      <div role="group" aria-label="Preview state" className="flex flex-wrap justify-center gap-1 rounded-lg bg-paper-2 p-1">
+      <div role="group" aria-label="Preview state" className="flex flex-wrap justify-center gap-0.5 rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {VIEWS.map((v) => (
           <button
             key={v.id}
@@ -40,7 +40,7 @@ export default function Demo() {
               setView(v);
               setRun((n) => n + 1);
             }}
-            className="h-8 rounded-md px-3 text-[12.5px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:font-medium aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
+            className="h-8 rounded-[7px] px-3 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
           >
             {v.label}
           </button>

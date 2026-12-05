@@ -87,46 +87,56 @@ export function SeatUsage({
       aria-labelledby={`${uid}-t`}
       className={cx(
         "w-full max-w-[480px] rounded-[14px] bg-paper p-5 sm:p-6",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
+      <style href="asta-seat-usage" precedence="asta">{`@keyframes asta-su-grow{from{opacity:0;transform:scaleX(.92)}to{opacity:1;transform:none}}.asta-su-grow{transform-origin:left;animation:asta-su-grow .4s cubic-bezier(.16,1,.3,1) both}@media (prefers-reduced-motion:reduce){.asta-su-grow{animation:none}}`}</style>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
             {title}
           </h3>
-          <p className="mt-1 flex items-baseline gap-1.5">
-            <span className="text-[30px] font-medium leading-none tracking-[-0.03em] tabular-nums text-ink">{used}</span>
-            <span className="text-[14px] text-mute">of {seats} used</span>
-          </p>
+          <p className="mt-0.5 text-[13px] text-mute">Billed monthly per seat</p>
         </div>
-        <span className={cx("rounded-[6px] px-2 py-1 text-[12px] font-medium", waiting > 0 || used > seats ? "bg-ink text-paper" : "bg-paper-2 text-ink-2")}>{status}</span>
+        <span
+          className={cx(
+            "inline-flex shrink-0 items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium",
+            waiting > 0 || used > seats ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+          )}
+        >
+          <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", waiting > 0 || used > seats ? "bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_40%,transparent)]")} />
+          {status}
+        </span>
       </div>
+      <p className="mt-5 flex items-baseline gap-2">
+        <span className="text-[36px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink">{used}</span>
+        <span className="text-[13px] tabular-nums text-mute">of {seats} seats used</span>
+      </p>
 
       {/* One bar for the whole plan. The tick marks where paid seats end. */}
       <div className="relative mt-4">
         <div
           role="img"
           aria-label={`${used} seats used, ${pending} invites pending, ${seats} seats on the plan.`}
-          className="flex h-3.5 w-full gap-[2px] overflow-hidden rounded-[5px] bg-paper-2"
+          className="asta-su-grow flex h-3 w-full gap-[2px] overflow-hidden rounded-full bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
         >
           {groups.map((g, i) => (
-            <span key={g.id} aria-hidden className="h-full first:rounded-l-[5px]" style={{ width: pct(g.used), background: SHADES[Math.min(i, SHADES.length - 1)] }} />
+            <span key={g.id} aria-hidden className="h-full first:rounded-l-full" style={{ width: pct(g.used), background: SHADES[Math.min(i, SHADES.length - 1)] }} />
           ))}
-          {pending > 0 && <span aria-hidden className="h-full" style={{ width: pct(pending), background: HATCH }} />}
+          {pending > 0 && <span aria-hidden className="h-full rounded-r-full opacity-70" style={{ width: pct(pending), background: HATCH }} />}
         </div>
-        <span aria-hidden className="absolute -bottom-1 -top-1 w-[2px] rounded-full bg-ink" style={{ left: `calc(${pct(seats)} - 1px)` }} />
+        <span aria-hidden className="absolute -bottom-1.5 -top-1.5 w-[2px] rounded-full bg-ink shadow-[0_0_0_2px_var(--color-paper)]" style={{ left: `calc(${pct(seats)} - 1px)` }} />
       </div>
 
-      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
+      <ul className="mt-5 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-4 gap-y-3 sm:grid-cols-[repeat(4,minmax(0,1fr))]">
         {groups.map((g, i) => (
           <li key={g.id} className="min-w-0">
             <span className="flex items-center gap-1.5 text-[12px] text-mute">
               <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: SHADES[Math.min(i, SHADES.length - 1)] }} />
               <span className="truncate">{g.label}</span>
             </span>
-            <span className="text-[14px] font-medium tabular-nums text-ink">{g.used}</span>
+            <span className="mt-0.5 block text-[15px] font-medium tracking-[-0.01em] tabular-nums text-ink">{g.used}</span>
           </li>
         ))}
         <li className="min-w-0">
@@ -134,11 +144,11 @@ export function SeatUsage({
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: HATCH }} />
             Pending
           </span>
-          <span className="text-[14px] font-medium tabular-nums text-ink">{pending}</span>
+          <span className="mt-0.5 block text-[15px] font-medium tracking-[-0.01em] tabular-nums text-ink">{pending}</span>
         </li>
       </ul>
 
-      <p className="mt-4 rounded-[10px] bg-paper-2 px-3.5 py-2.5 text-[13px] text-ink-2">
+      <p className="mt-5 text-pretty rounded-[10px] bg-paper-2 px-3.5 py-3 text-[13px] leading-relaxed text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {used > seats ? (
           <>
             <span className="font-medium text-ink">{used - seats} over the plan.</span> Add seats before the next invoice.
@@ -154,27 +164,27 @@ export function SeatUsage({
         )}
       </p>
 
-      <div className="mt-5 border-t border-line pt-4">
+      <div className="mt-6 border-t border-line pt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p id={`${uid}-s`} className="text-[13px] font-medium text-ink">
+            <p id={`${uid}-s`} className="text-[13.5px] font-medium tracking-[-0.01em] text-ink">
               Add seats
             </p>
-            <p className="text-[12.5px] text-mute">{rp(seatPrice)} per seat a month</p>
+            <p className="mt-0.5 whitespace-nowrap text-[12px] tabular-nums text-mute">{rp(seatPrice)} per seat a month</p>
           </div>
-          <div role="group" aria-labelledby={`${uid}-s`} className="flex items-center rounded-[8px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]">
+          <div role="group" aria-labelledby={`${uid}-s`} className="flex items-center gap-0.5 rounded-[10px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <button
               type="button"
               aria-label="One seat fewer"
               disabled={add <= 1 || state === "busy"}
               onClick={() => setAdd((a) => a - 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-l-[8px] text-ink outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                 <path d="M3.5 8h9" />
               </svg>
             </button>
-            <output aria-live="polite" className="w-10 text-center text-[14px] font-medium tabular-nums text-ink">
+            <output aria-live="polite" className="w-10 text-center text-[15px] font-medium tabular-nums text-ink">
               {add}
             </output>
             <button
@@ -182,27 +192,27 @@ export function SeatUsage({
               aria-label="One seat more"
               disabled={add >= maxAdd || state === "busy"}
               onClick={() => setAdd((a) => a + 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-r-[8px] text-ink outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                 <path d="M3.5 8h9M8 3.5v9" />
               </svg>
             </button>
           </div>
         </div>
 
-        <dl className="mt-3 space-y-1 text-[13px]">
+        <dl className="mt-4 space-y-2 rounded-[10px] bg-paper-2 px-3.5 py-3 text-[13px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           <div className="flex justify-between gap-3">
             <dt className="text-ink-2">Due today, prorated</dt>
-            <dd className="font-medium tabular-nums text-ink">{rp(add * seatPrice * monthLeft)}</dd>
+            <dd className="whitespace-nowrap font-medium tabular-nums text-ink">{rp(add * seatPrice * monthLeft)}</dd>
           </div>
           <div className="flex justify-between gap-3">
             <dt className="text-ink-2">New monthly total</dt>
-            <dd className="tabular-nums text-ink">{rp((seats + add) * seatPrice)}</dd>
+            <dd className="whitespace-nowrap tabular-nums text-ink">{rp((seats + add) * seatPrice)}</dd>
           </div>
         </dl>
 
-        <Button variant="solid" className="mt-3 w-full" loading={state === "busy"} onClick={buy}>
+        <Button variant="solid" className="mt-4 w-full" loading={state === "busy"} onClick={buy}>
           Add {add} {add === 1 ? "seat" : "seats"}
         </Button>
         <p aria-live="polite" className="mt-2 min-h-[18px] text-[12.5px] text-mute">

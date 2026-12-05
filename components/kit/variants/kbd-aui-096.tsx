@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 import { Kbd } from "@/components/kit/kbd";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -142,28 +143,28 @@ export function ShortcutRecorder({ commands = COMMANDS, title = "Customise short
   };
 
   return (
-    <section aria-label={title} className={cx("aui096 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.28)]", className)}>
+    <section aria-label={title} className={cx("aui096 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui096" precedence="asta">
         {CSS}
       </style>
-      <header className="border-b border-line px-5 py-4">
-        <h2 className="text-[15px] font-medium tracking-[-0.01em] text-ink">{title}</h2>
+      <header className="p-5 pb-3 sm:p-6 sm:pb-3">
+        <h2 className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">{title}</h2>
         <p className="mt-0.5 text-[13px] text-mute">Click a shortcut, then press the new keys.</p>
       </header>
-      <ul className="divide-y divide-line">
+      <ul className="px-2 pb-2 sm:px-3">
         {list.map((c) => {
           const on = rec === c.id;
           const changed = !!c.defaultKeys && !same(c.keys, c.defaultKeys);
           const caps = on ? held : c.keys;
           return (
-            <li key={c.id} className="px-5 py-2.5">
+            <li key={c.id} className={cx("rounded-[10px] px-3 py-1.5 transition-[background-color] duration-150", on ? "bg-paper-2/70" : "hover:bg-paper-2/70")}>
               <div className="flex min-h-11 items-center gap-3">
-                <span className="min-w-0 flex-1 truncate text-[14px] text-ink">{c.label}</span>
+                <span className="min-w-0 flex-1 truncate text-[14px] tracking-[-0.01em] text-ink">{c.label}</span>
                 {changed && !on && (
                   <button
                     type="button"
                     onClick={() => commit(list.map((x) => (x.id === c.id ? { ...x, keys: x.defaultKeys ?? [] } : x)), `${c.label} is back to ${(c.defaultKeys ?? []).join(" ") || "no shortcut"}.`)}
-                    className={cx("h-8 rounded-[7px] px-2 text-[12.5px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink", FOCUS)}
+                    className={cx("h-8 rounded-[7px] px-2 text-[12.5px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-paper hover:text-ink", FOCUS)}
                   >
                     Reset
                   </button>
@@ -185,16 +186,16 @@ export function ShortcutRecorder({ commands = COMMANDS, title = "Customise short
                   onKeyUp={(e) => onKeyUp(e, c.id)}
                   onBlur={() => on && stop()}
                   className={cx(
-                    "inline-flex h-9 min-w-[132px] items-center justify-end gap-1 rounded-[8px] px-2 transition-[box-shadow,background-color] duration-150",
+                    "inline-flex h-9 min-w-[120px] items-center justify-end gap-1 rounded-[8px] px-2 transition-[box-shadow,background-color] duration-150",
                     on
                       ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]"
-                      : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+                      : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
                     FOCUS,
                   )}
                 >
                   {on && !caps.length && (
                     <span className="flex items-center gap-1.5 pr-1 text-[12.5px] text-brand">
-                      <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+                      <span aria-hidden className="size-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
                       Press keys
                     </span>
                   )}
@@ -207,23 +208,23 @@ export function ShortcutRecorder({ commands = COMMANDS, title = "Customise short
                 </button>
               </div>
               {clash?.id === c.id && (
-                <div role="alertdialog" aria-label="Shortcut already in use" className="mt-2 flex flex-wrap items-center gap-2 rounded-[10px] bg-paper-2 p-3 text-[13px] text-ink-2" style={{ animation: `aui096-in .3s ${EASE} both` }}>
+                <div role="alertdialog" aria-label="Shortcut already in use" className="mb-1.5 mt-2 flex flex-wrap items-center gap-2 rounded-[10px] bg-paper p-3 text-[13px] text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" style={{ animation: `aui096-in .3s ${EASE} both` }}>
                   <span className="min-w-0 flex-1">
                     <span className="font-medium text-ink">{clash.keys.join(" ")}</span> already opens “{label(clash.with)}”.
                   </span>
-                  <button type="button" autoFocus onClick={swap} className={cx("h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper", FOCUS)}>
+                  <Button size="sm" variant="solid" autoFocus onClick={swap}>
                     Use it here
-                  </button>
-                  <button type="button" onClick={() => setClash(null)} className={cx("h-8 rounded-[7px] px-3 text-[12.5px] font-medium text-ink hover:bg-paper", FOCUS)}>
-                    Keep both as they were
-                  </button>
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => setClash(null)}>
+                    Keep as they were
+                  </Button>
                 </div>
               )}
             </li>
           );
         })}
       </ul>
-      <p className="min-h-[44px] border-t border-line px-5 py-3 text-[12.5px] text-mute" aria-live="polite">
+      <p className="min-h-[48px] border-t border-line px-5 py-3.5 text-[12px] text-mute sm:px-6" aria-live="polite">
         {hint || (
           <>
             <Kbd size="sm">Esc</Kbd> cancels · <Kbd size="sm">⌫</Kbd> clears

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -67,7 +68,7 @@ const ms = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}s` : `${n}ms`);
 
 function Icon({ d, className }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("size-4 shrink-0", className)}>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("h-4 w-4 shrink-0", className)}>
       <path d={d} />
     </svg>
   );
@@ -77,15 +78,16 @@ function Icon({ d, className }: { d: string; className?: string }) {
 function Outcome({ e }: { e: WebhookLogEntry }) {
   const good = ok(e);
   return (
-    <span className={cx("inline-flex w-[104px] shrink-0 items-center gap-1.5 text-[12.5px] font-medium tabular-nums", good ? "text-ink-2" : "text-ink")}>
-      {good ? (
-        <Icon d="m4 8.5 2.5 2.5L12 5.5" className="size-3.5 text-brand" />
-      ) : (
-        <span className="flex size-3.5 items-center justify-center rounded-[4px] bg-ink text-[10px] font-semibold leading-none text-paper" aria-hidden>
-          !
-        </span>
-      )}
-      {e.status ?? "—"} {good ? "OK" : e.status === null ? "Timeout" : "Failed"}
+    <span className="w-[108px] shrink-0">
+      <span
+        className={cx(
+          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums",
+          good ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-ink text-paper",
+        )}
+      >
+        {good ? <Icon d="m4 8.5 2.5 2.5L12 5.5" className="h-3 w-3" /> : <Icon d="M8 4.5v4M8 11.2h.01" className="h-3 w-3" />}
+        {e.status ?? "—"} {good ? "OK" : e.status === null ? "Timeout" : "Failed"}
+      </span>
     </span>
   );
 }
@@ -150,7 +152,7 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
       type="button"
       aria-pressed={filter === v}
       onClick={() => setFilter(v)}
-      className="inline-flex h-8 items-center gap-1.5 rounded-[7px] px-3 text-[13px] font-medium text-mute outline-none transition-[background-color,color] duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+      className="inline-flex h-7 items-center gap-1.5 rounded-[7px] px-3 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
     >
       {label}
       <span className="tabular-nums text-mute">{count}</span>
@@ -158,23 +160,26 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
   );
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui077 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui077 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui077" precedence="asta">{CSS}</style>
-      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line p-4 sm:px-5">
+      <header className="flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
         <div className="min-w-0">
           <h2 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.015em] text-ink">
             Deliveries
           </h2>
-          <p className="mt-0.5 truncate font-mono text-[12px] text-mute">{endpoint}</p>
+          <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-mute">
+            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
+            <span className="truncate font-mono text-[11.5px]">{endpoint}</span>
+          </p>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <div role="group" aria-label="Filter by outcome" className="flex gap-0.5 rounded-[9px] bg-paper-2 p-0.5">
+          <div role="group" aria-label="Filter by outcome" className="flex gap-0.5 rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {tabBtn("all", "All", rows.length)}
             {tabBtn("failed", "Failed", failed)}
           </div>
           <label className="relative min-w-0 flex-1 sm:w-44 sm:flex-none">
             <span className="sr-only">Filter by event</span>
-            <Icon d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.5-1.5L14 14" className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-mute" />
+            <Icon d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.5-1.5L14 14" className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" />
             <input
               type="search"
               name="event"
@@ -182,39 +187,42 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
               onChange={(e) => setQuery(e.target.value)}
               placeholder="invoice.paid"
               autoComplete="off"
-              className="h-9 w-full rounded-[8px] bg-paper-2 pl-8 pr-2.5 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13px]"
+              className="h-[34px] w-full rounded-[8px] bg-paper-2 pl-8 pr-2.5 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13px]"
             />
           </label>
         </div>
       </header>
 
       {error ? (
-        <div role="alert" className="flex items-start gap-2.5 p-5 text-[13.5px] text-ink">
+        <div role="alert" className="mx-4 mb-4 flex items-start gap-2.5 rounded-[10px] bg-paper-2 p-4 text-[13.5px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:mx-5 sm:mb-5">
           <Icon d="M8 5v3.5M8 11h.01M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" className="mt-0.5" />
           <span>
             <b className="font-medium">Couldn’t load deliveries.</b> {error}
           </span>
         </div>
       ) : loading ? (
-        <ul aria-busy="true" aria-label="Loading deliveries">
+        <ul aria-busy="true" aria-label="Loading deliveries" className="border-t border-line px-2 py-1 sm:px-3">
           {[0, 1, 2, 3].map((i) => (
-            <li key={i} className="flex h-[52px] items-center gap-4 border-b border-line px-4 last:border-0 sm:px-5">
+            <li key={i} className="flex h-[52px] items-center gap-4 px-3">
               {[90, 150, 60].map((w, j) => (
-                <span key={j} className="h-3 rounded bg-paper-2 animate-[aui077-pulse_1.4s_ease-in-out_infinite]" style={{ width: w, animationDelay: `${i * 120}ms` }} />
+                <span key={j} className="h-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] animate-[aui077-pulse_1.4s_ease-in-out_infinite]" style={{ width: w, animationDelay: `${i * 120}ms` }} />
               ))}
             </li>
           ))}
         </ul>
       ) : shown.length === 0 ? (
-        <div className="flex flex-col items-center gap-1 px-5 py-12 text-center">
-          <p className="text-[14px] font-medium text-ink">{rows.length === 0 ? "No deliveries yet" : filter === "failed" && !query ? "Nothing failed" : "No matching deliveries"}</p>
+        <div className="flex flex-col items-center gap-1 border-t border-line px-5 py-12 text-center">
+          <span className="mb-2 grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <Icon d="M2.5 9.5h3l1 2h3l1-2h3M2.5 9.5 4.3 3.5h7.4l1.8 6v3h-11z" />
+          </span>
+          <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{rows.length === 0 ? "No deliveries yet" : filter === "failed" && !query ? "Nothing failed" : "No matching deliveries"}</p>
           <p className="text-[13px] text-mute">{rows.length === 0 ? "Send a test event to see it here." : filter === "failed" && !query ? "Every delivery in this list got a 2xx answer." : "Try another event name."}</p>
         </div>
       ) : (
-        <ul className="max-h-[440px] overflow-y-auto overscroll-contain">
+        <ul className="max-h-[440px] space-y-0.5 overflow-y-auto overscroll-contain border-t border-line px-2 py-2 sm:px-3">
           {pending && (
-            <li className="flex h-[52px] items-center gap-3 border-b border-line px-4 text-[13px] text-mute animate-[aui077-in_.4s_cubic-bezier(.16,1,.3,1)_both] sm:px-5" aria-live="polite">
-              <span className="size-3.5 rounded-full border-2 border-current border-r-transparent animate-[aui077-spin_.8s_linear_infinite]" aria-hidden />
+            <li className="flex h-[52px] items-center gap-3 rounded-[10px] bg-paper-2/70 px-3 text-[13px] text-mute animate-[aui077-in_.4s_cubic-bezier(.16,1,.3,1)_both]" aria-live="polite">
+              <span className="h-3.5 w-3.5 rounded-full border-2 border-current border-r-transparent animate-[aui077-spin_.8s_linear_infinite]" aria-hidden />
               Resending {rows.find((r) => r.id === pending)?.event}…
             </li>
           )}
@@ -222,7 +230,7 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
             const isOpen = open === e.id;
             const payload = view === "request" ? e.request : e.response || "(empty body)";
             return (
-              <li key={e.id} className="border-b border-line last:border-0 animate-[aui077-in_.4s_cubic-bezier(.16,1,.3,1)_both]">
+              <li key={e.id} className={cx("rounded-[10px] transition-[background-color] duration-150 animate-[aui077-in_.4s_cubic-bezier(.16,1,.3,1)_both]", isOpen && "bg-paper-2/60")}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
@@ -231,59 +239,59 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
                     setOpen(isOpen ? null : e.id);
                     setView("request");
                   }}
-                  className="flex min-h-[52px] w-full items-center gap-3 px-4 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--color-ink)_4%,transparent)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:px-5"
+                  className="flex min-h-[52px] w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   <Outcome e={e} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-mono text-[13px] text-ink">{e.event}</span>
-                    <span className="block text-[12px] text-mute sm:hidden">
+                    <span className="block truncate font-mono text-[12.5px] text-ink">{e.event}</span>
+                    <span className="block text-[12px] tabular-nums text-mute sm:hidden">
                       {ago(e.at, now)} · {ms(e.durationMs)}
                     </span>
                   </span>
-                  {(e.attempt ?? 1) > 1 && <span className="shrink-0 rounded-[5px] bg-paper-2 px-1.5 text-[11px] leading-[18px] text-ink-2">Retry {e.attempt! - 1}</span>}
+                  {(e.attempt ?? 1) > 1 && <span className="shrink-0 whitespace-nowrap rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Retry {e.attempt! - 1}</span>}
                   <span className="hidden w-16 shrink-0 text-right text-[12.5px] tabular-nums text-mute sm:block">{ms(e.durationMs)}</span>
-                  <span className="hidden w-20 shrink-0 text-right text-[12.5px] text-mute sm:block">{ago(e.at, now)}</span>
-                  <Icon d="m6 4 4 4-4 4" className={cx("size-3.5 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", isOpen && "rotate-90")} />
+                  <span className="hidden w-20 shrink-0 text-right text-[12.5px] tabular-nums text-mute sm:block">{ago(e.at, now)}</span>
+                  <Icon d="m6 4 4 4-4 4" className={cx("h-3.5 w-3.5 text-mute transition-[transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", isOpen && "rotate-90")} />
                 </button>
                 {isOpen && (
-                  <div id={`${uid}-${e.id}`} className="px-4 pb-4 animate-[aui077-open_.35s_cubic-bezier(.16,1,.3,1)_both] sm:px-5">
+                  <div id={`${uid}-${e.id}`} className="px-3 pb-3 animate-[aui077-open_.3s_cubic-bezier(.16,1,.3,1)_both]">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-                      <div role="group" aria-label="Payload" className="flex gap-0.5 rounded-[8px] bg-paper-2 p-0.5">
+                      <div role="group" aria-label="Payload" className="flex gap-0.5 rounded-[8px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                         {(["request", "response"] as const).map((v) => (
                           <button
                             key={v}
                             type="button"
                             aria-pressed={view === v}
                             onClick={() => setView(v)}
-                            className="h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium capitalize text-mute outline-none transition-[background-color,color] duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink"
+                            className="h-6 rounded-[6px] px-2.5 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
                           >
                             {v}
                           </button>
                         ))}
                       </div>
                       <div className="flex gap-1.5">
-                        <button
-                          type="button"
+                        <Button
+                          size="xs"
+                          variant="ghost"
                           onClick={() => copy(payload)}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                          iconLeft={<Icon d={copied ? "m4 8.5 2.5 2.5L12 5.5" : "M5.5 5.5v-2h7v7h-2M3.5 5.5h7v7h-7z"} />}
                         >
-                          <Icon d={copied ? "m4 8.5 2.5 2.5L12 5.5" : "M5.5 5.5v-2h7v7h-2M3.5 5.5h7v7h-7z"} className="size-3.5" />
                           {copied ? "Copied" : "Copy payload"}
-                        </button>
+                        </Button>
                         {onResend && (
-                          <button
-                            type="button"
+                          <Button
+                            size="xs"
                             disabled={!!pending}
+                            loading={pending === e.id}
                             onClick={() => resend(e)}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-ink px-2.5 text-[12.5px] font-medium text-paper outline-none transition-[opacity,transform] duration-150 active:scale-[0.97] disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                            iconLeft={<Icon d="M2.5 8a5.5 5.5 0 0 1 9.6-3.6M13.5 8a5.5 5.5 0 0 1-9.6 3.6M12.5 2v2.5H10M3.5 14v-2.5H6" />}
                           >
-                            <Icon d="M2.5 8a5.5 5.5 0 0 1 9.6-3.6M13.5 8a5.5 5.5 0 0 1-9.6 3.6M12.5 2v2.5H10M3.5 14v-2.5H6" className="size-3.5" />
                             Resend
-                          </button>
+                          </Button>
                         )}
                       </div>
                     </div>
-                    <pre className="max-h-56 overflow-auto overscroll-contain rounded-[10px] bg-paper-2 p-3 font-mono text-[12px] leading-relaxed text-ink-2">
+                    <pre className="max-h-56 overflow-auto overscroll-contain rounded-[10px] bg-paper p-3.5 font-mono text-[12px] leading-relaxed text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                       {view === "response" && e.status === null ? "No response. The endpoint didn’t answer within 10 seconds." : payload}
                     </pre>
                   </div>
@@ -293,7 +301,7 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
           })}
         </ul>
       )}
-      <p className={cx("px-4 text-[12.5px] text-mute sm:px-5", note && "border-t border-line py-3")} aria-live="polite">
+      <p className={cx("px-5 text-[12.5px] text-mute sm:px-6", note && "border-t border-line py-3")} aria-live="polite">
         {note}
       </p>
     </section>

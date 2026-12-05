@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { SearchContextMenu, type SearchMenuGroup } from "@/components/kit/variants/context-menu-aui-168";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -51,7 +52,7 @@ export default function Demo() {
       label: "Assignee",
       type: "radio",
       items: [
-        ...PEOPLE.map((p) => ({ id: p, label: p, checked: t.owner === p, icon: <span className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[7.5px] font-semibold text-paper">{initials(p)}</span>, onSelect: () => patch(t.id, () => ({ owner: p })) })),
+        ...PEOPLE.map((p) => ({ id: p, label: p, checked: t.owner === p, icon: <span className="grid h-4 w-4 place-items-center rounded-full bg-paper-2 text-[7.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{initials(p)}</span>, onSelect: () => patch(t.id, () => ({ owner: p })) })),
         { id: "none", label: "No one", keywords: "unassign clear", checked: t.owner === null, onSelect: () => patch(t.id, () => ({ owner: null })) },
       ],
     },
@@ -87,50 +88,53 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[480px] w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-[580px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]">
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-          <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Sprint 48</p>
-          <button
-            type="button"
+      <div className="w-full max-w-[580px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-6">
+          <div>
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Sprint 48</p>
+            <p className="mt-0.5 text-[13px] text-mute">2–13 Dec · {tasks.length} tasks</p>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => {
               setTasks(START);
               setSay("Reset.");
             }}
-            className="h-8 rounded-md px-2.5 text-[12.5px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Reset tasks
-          </button>
+          </Button>
         </div>
-        <ul className="divide-y divide-line">
+        <ul className="px-2 pb-2">
           {tasks.length === 0 && <li className="px-5 py-10 text-center text-[13px] text-mute">No tasks left in this sprint.</li>}
           {tasks.map((t) => {
             const s = STATUS.find((x) => x.id === t.status)!;
             return (
               <li key={t.id}>
                 <SearchContextMenu heading={`${t.key} · ${t.title}`} label="Task actions" groups={groups(t)} className="block">
-                  <div className="flex select-none items-center gap-3 px-5 py-3.5 transition-[background-color] duration-150 hover:bg-paper-2">
-                    <span className="text-ink-2 [&_svg]:h-[18px] [&_svg]:w-[18px]" title={s.label}>
+                  <div className="flex min-h-[56px] select-none items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70">
+                    <span className={`${t.status === "done" || t.status === "review" ? "text-brand" : "text-mute"} [&_svg]:h-4 [&_svg]:w-4`} title={s.label}>
                       {icon(s.d)}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[13.5px] text-ink">{t.title}</p>
+                      <p className="truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{t.title}</p>
                       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mute">
                         <span className="font-mono">{t.key}</span>
                         <span>{s.label}</span>
                         {t.labels.map((l) => (
-                          <span key={l} className="rounded-[5px] bg-paper-2 px-1.5 py-px text-[11px] text-ink-2">
+                          <span key={l} className="rounded-[6px] bg-paper-2 px-1.5 py-px text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                             {l}
                           </span>
                         ))}
                       </p>
                     </div>
                     {t.owner ? (
-                      <span title={t.owner} className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[10.5px] font-semibold text-paper">
+                      <span title={t.owner} className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                         {initials(t.owner)}
                         <span className="sr-only">{t.owner}</span>
                       </span>
                     ) : (
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[10px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-dashed border-[color-mix(in_srgb,var(--color-ink)_25%,transparent)] text-[11px] text-mute">
                         <span aria-hidden>?</span>
                         <span className="sr-only">Unassigned</span>
                       </span>
@@ -141,7 +145,7 @@ export default function Demo() {
             );
           })}
         </ul>
-        <p className="border-t border-line px-5 py-3 text-[12.5px] text-mute" aria-live="polite">
+        <p className="border-t border-line px-5 py-3 text-[12.5px] text-mute sm:px-6" aria-live="polite">
           {say}
         </p>
       </div>

@@ -96,8 +96,8 @@ export function ModelCompareCards({
       <style href="asta-aui192" precedence="asta">
         {CSS}
       </style>
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <h3 id={`${uid}-t`} className="text-[18px] font-medium tracking-[-0.02em] text-ink">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <h3 id={`${uid}-t`} className="text-balance text-[17px] font-medium tracking-[-0.02em] text-ink">
           {title}
         </h3>
         <div>
@@ -116,7 +116,7 @@ export function ModelCompareCards({
               aria-describedby={`${uid}-ue`}
               onChange={(e) => setUsage(e.target.value)}
               onBlur={() => setTouched(true)}
-              className="h-9 w-[92px] rounded-[8px] bg-paper px-2.5 text-right text-[16px] tabular-nums text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--color-ink)] focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13.5px]"
+              className="h-9 w-[92px] rounded-[8px] bg-paper-2 px-2.5 text-right text-[16px] tabular-nums text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[box-shadow,background-color] duration-150 focus-visible:bg-paper focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:text-[13.5px]"
             />
             <span className="text-[12.5px] text-mute">million tokens</span>
           </div>
@@ -126,7 +126,7 @@ export function ModelCompareCards({
         </div>
       </div>
 
-      <div role="radiogroup" aria-labelledby={`${uid}-t`} className="grid gap-3 sm:grid-cols-3">
+      <div role="radiogroup" aria-labelledby={`${uid}-t`} className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         {models.map((m, k) => {
           const on = picked === m.id;
           const est = monthly(m);
@@ -140,19 +140,21 @@ export function ModelCompareCards({
             <label
               key={m.id}
               className={cx(
-                "aui192-rise relative flex cursor-pointer flex-col rounded-[12px] bg-paper p-4 transition-[box-shadow,transform] duration-200 active:scale-[0.99]",
+                "aui192-rise relative flex min-w-0 cursor-pointer flex-col rounded-[12px] bg-paper p-4 transition-[box-shadow,transform] duration-200 active:scale-[0.99] sm:p-[18px]",
                 "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
                 on
-                  ? "shadow-[inset_0_0_0_1.5px_var(--color-brand),0_14px_30px_-20px_color-mix(in_srgb,var(--color-brand)_60%,transparent)]"
-                  : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+                  ? "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1.5px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_14px_32px_-16px_color-mix(in_srgb,var(--color-brand)_45%,transparent)]"
+                  : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-18px_color-mix(in_srgb,var(--color-ink)_18%,transparent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_12px_32px_-16px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
               )}
               style={{ animationDelay: `${k * 60}ms` }}
             >
               <input type="radio" name={`${uid}-model`} value={m.id} checked={on} onChange={() => pick(m.id)} className="sr-only" />
               <span className="flex items-start justify-between gap-2">
                 <span className="min-w-0">
-                  <span className="block text-[15px] font-medium tracking-[-0.01em] text-ink">{m.name}</span>
-                  {m.recommended && <span className="mt-1 inline-flex h-5 items-center rounded-[5px] bg-paper-2 px-1.5 text-[11px] font-medium text-ink-2">Recommended</span>}
+                  <span className="block text-[15px] font-medium tracking-[-0.015em] text-ink">{m.name}</span>
+                  {m.recommended && (
+                    <span className="mt-1.5 inline-flex items-center rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">Recommended</span>
+                  )}
                 </span>
                 <span
                   aria-hidden
@@ -168,25 +170,34 @@ export function ModelCompareCards({
                   )}
                 </span>
               </span>
-              <span className="mt-2 block text-[12.5px] leading-snug text-mute">{m.tagline}</span>
-              <span className="mt-3 block divide-y divide-line border-y border-line">
+              <span className="mt-1.5 block text-pretty text-[12.5px] leading-snug text-mute">{m.tagline}</span>
+              <span className="mt-4 block rounded-[10px] bg-paper-2 px-3 py-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                 {rows.map((r) => (
-                  <span key={r.t} className="flex items-center justify-between gap-2 py-1.5 text-[12.5px]">
+                  <span key={r.t} className="flex items-center justify-between gap-2 py-[5px] text-[12.5px]">
                     <span className="text-mute">{r.t}</span>
-                    <span className="flex items-center gap-1.5 tabular-nums text-ink">
-                      {r.b && <span className="text-[10.5px] font-medium uppercase tracking-[0.04em] text-brand">{r.w}</span>}
+                    <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap tabular-nums text-ink">
+                      {r.b && <span className="rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1 text-[10.5px] font-medium text-brand">{r.w}</span>}
                       {r.v}
                     </span>
                   </span>
                 ))}
               </span>
-              <span className="mt-3 flex items-baseline justify-between gap-2">
-                <span className="text-[12px] text-mute">Est. per month</span>
-                <span className="text-[18px] font-medium tabular-nums tracking-[-0.02em] text-ink" aria-live={on ? "polite" : undefined}>
-                  {valid ? money(est) : "—"}
+              <span className="mt-auto flex items-end justify-between gap-2 pt-4">
+                <span className="text-[12px] leading-tight text-mute">
+                  Est. per month
+                  {valid && est === cheapest && models.length > 1 && <span className="block text-[11px] font-medium text-ink-2">Cheapest here</span>}
+                </span>
+                <span className="whitespace-nowrap text-[24px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink" aria-live={on ? "polite" : undefined}>
+                  {valid ? (
+                    <>
+                      <span className="mr-px text-[0.6em] text-mute">{currency}</span>
+                      {money(est).slice(currency.length)}
+                    </>
+                  ) : (
+                    "—"
+                  )}
                 </span>
               </span>
-              {valid && est === cheapest && models.length > 1 && <span className="mt-0.5 text-right text-[11px] text-mute">Cheapest at this usage</span>}
             </label>
           );
         })}

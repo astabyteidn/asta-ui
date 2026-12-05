@@ -20,10 +20,19 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[980px]">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-[15px] font-medium text-ink">Astabyte agency pipeline · Q4</h3>
-          <p className="text-[12.5px] tabular-nums text-mute">Open: {rp(open)}</p>
+      <div className="w-full max-w-[800px] rounded-[14px] bg-paper p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-5">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 px-1">
+          <div>
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Agency pipeline · Q4</h3>
+            <p className="text-[13px] text-mute">Astabyte Studio · {deals.length} deals</p>
+          </div>
+          <div className="text-right">
+            <p className="text-[12px] text-mute">Open value</p>
+            <p className="whitespace-nowrap text-[20px] font-medium leading-none tracking-[-0.03em] tabular-nums text-ink">
+              <span className="mr-0.5 text-[0.6em] text-mute">Rp</span>
+              {rp(open).replace("Rp ", "")}
+            </p>
+          </div>
         </div>
         <PipelineBoard defaultDeals={DEALS} onChange={setDeals} />
       </div>

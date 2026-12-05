@@ -28,7 +28,7 @@ export interface ThumbGalleryProps {
 }
 
 const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={dir === "prev" ? "M10 3.5 5.5 8l4.5 4.5" : "m6 3.5 4.5 4.5L6 12.5"} />
   </svg>
 );
@@ -88,7 +88,7 @@ export function ThumbGallery({ images, label = "Photos", index, defaultIndex = 0
   if (!n) return <p className="text-[13px] text-mute">No photos yet.</p>;
   const img = images[cur];
   const navBtn =
-    "absolute top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12),0_4px_12px_-4px_rgb(0_0_0/0.25)] outline-none transition-[opacity,transform] duration-200 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.94] sm:opacity-0 sm:group-hover/stage:opacity-100 sm:focus-visible:opacity-100";
+    "absolute top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-paper/95 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_6px_16px_-6px_color-mix(in_srgb,var(--color-ink)_30%,transparent),inset_0_1px_0_#fff] outline-none transition-[opacity,transform,background-color] duration-200 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.94] sm:opacity-0 sm:group-hover/stage:opacity-100 sm:focus-visible:opacity-100";
 
   return (
     <section aria-roledescription="carousel" aria-label={label} className={cx("aui161 w-full", className)}>
@@ -100,7 +100,7 @@ export function ThumbGallery({ images, label = "Photos", index, defaultIndex = 0
         onPointerUp={up}
         onPointerCancel={() => (start.current = null)}
         aria-describedby={`${uid}-c`}
-        className="group/stage relative touch-pan-y select-none overflow-hidden rounded-[12px] bg-paper-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+        className="group/stage relative touch-pan-y select-none overflow-hidden rounded-[12px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         style={{ aspectRatio: aspect }}
       >
         {images.map((m, i) =>
@@ -119,7 +119,7 @@ export function ThumbGallery({ images, label = "Photos", index, defaultIndex = 0
             />
           ) : null,
         )}
-        <span className="absolute bottom-2.5 right-2.5 rounded-[6px] bg-ink/75 px-2 py-0.5 text-[11.5px] font-medium tabular-nums text-paper" aria-hidden>
+        <span className="absolute bottom-2.5 right-2.5 rounded-[6px] bg-paper/95 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]" aria-hidden>
           {cur + 1} / {n}
         </span>
         {n > 1 && (
@@ -133,7 +133,7 @@ export function ThumbGallery({ images, label = "Photos", index, defaultIndex = 0
           </>
         )}
       </div>
-      <p id={`${uid}-c`} className="mt-2.5 min-h-[18px] text-[12.5px] text-mute" aria-live="polite">
+      <p id={`${uid}-c`} className="mt-3 min-h-[18px] truncate text-[13px] text-mute" aria-live="polite">
         <span className="sr-only">
           Photo {cur + 1} of {n}.{" "}
         </span>
@@ -149,8 +149,8 @@ export function ThumbGallery({ images, label = "Photos", index, defaultIndex = 0
               aria-current={i === cur || undefined}
               onClick={() => go(i)}
               className={cx(
-                "relative h-14 w-[72px] shrink-0 overflow-hidden rounded-[8px] bg-paper-2 outline-none transition-[opacity,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50",
-                i === cur ? "opacity-100 shadow-[0_0_0_2px_var(--color-paper),0_0_0_3.5px_var(--color-ink)]" : "opacity-60 hover:opacity-100",
+                "relative h-14 w-[72px] shrink-0 overflow-hidden rounded-[8px] bg-paper-2 outline-none transition-[opacity,box-shadow,transform] duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50",
+                i === cur ? "opacity-100 shadow-[0_0_0_2px_var(--color-paper),0_0_0_3.5px_var(--color-ink)]" : "opacity-55 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:opacity-100",
               )}
             >
               <img src={m.src} alt="" width={m.width} height={m.height} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />

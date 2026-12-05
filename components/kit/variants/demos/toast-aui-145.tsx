@@ -1,19 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { UndoSnackbar } from "@/components/kit/variants/toast-aui-145";
 
 interface Draft {
   id: string;
   title: string;
   edited: string;
+  by: string;
+  words: number;
 }
 
 const DRAFTS: Draft[] = [
-  { id: "d1", title: "Yearly plans: launch email", edited: "Edited 4 min ago" },
-  { id: "d2", title: "Design system changelog, v0.10", edited: "Edited yesterday" },
-  { id: "d3", title: "Onboarding checklist copy", edited: "Edited 2 days ago" },
-  { id: "d4", title: "Invoice reminder template", edited: "Edited last week" },
+  { id: "d1", title: "Yearly plans: launch email", edited: "4 min ago", by: "Rani Putri", words: 412 },
+  { id: "d2", title: "Design system changelog, v0.10", edited: "Yesterday", by: "Dimas Arya", words: 1280 },
+  { id: "d3", title: "Onboarding checklist copy", edited: "2 days ago", by: "Sekar Ayu", words: 236 },
+  { id: "d4", title: "Invoice reminder template", edited: "Last week", by: "Bayu Pratama", words: 158 },
 ];
 
 export default function Demo() {
@@ -41,47 +44,49 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="relative w-full max-w-[520px] overflow-hidden rounded-[14px] bg-paper pb-20 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)]">
-        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+      <div className="relative w-full max-w-[520px] overflow-hidden rounded-[14px] bg-paper pb-20 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-6">
           <div>
-            <h3 className="text-[14.5px] font-medium tracking-[-0.01em] text-ink">Drafts</h3>
-            <p className="text-[12.5px] tabular-nums text-mute">{list.length} in Astabyte Marketing</p>
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Drafts</h3>
+            <p className="mt-0.5 text-[13px] tabular-nums text-mute">{list.length} in Astabyte Marketing</p>
           </div>
           <div className="flex gap-1.5">
-            <button
-              type="button"
-              disabled={!list.length}
-              onClick={() => remove(list.map((d) => d.id), "archived")}
-              className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45"
-            >
+            <Button variant="outline" size="sm" disabled={!list.length} onClick={() => remove(list.map((d) => d.id), "archived")}>
               Archive all
-            </button>
+            </Button>
             {!list.length && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => {
                   setList(DRAFTS);
                   setLast(null);
                 }}
-                className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 Reset drafts
-              </button>
+              </Button>
             )}
           </div>
         </div>
-        <ul>
+        <ul className="px-2 sm:px-3">
           {list.map((d) => (
-            <li key={d.id} className="group flex items-center gap-3 border-b border-line px-4 py-3">
+            <li key={d.id} className="group flex min-h-[56px] items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70">
+              <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 2h5.5L12 4.5V14H4zM9.5 2v2.5H12M6 8h4M6 10.5h4" />
+                </svg>
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13.5px] font-medium text-ink">{d.title}</p>
-                <p className="text-[12px] text-mute">{d.edited}</p>
+                <p className="truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{d.title}</p>
+                <p className="truncate text-[12px] tabular-nums text-mute">
+                  {d.by} · {d.edited} · {d.words.toLocaleString("id-ID")} words
+                </p>
               </div>
               <button
                 type="button"
                 aria-label={`Delete ${d.title}`}
                 onClick={() => remove([d.id], "deleted")}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
@@ -89,7 +94,7 @@ export default function Demo() {
               </button>
             </li>
           ))}
-          {!list.length && <li className="px-4 py-10 text-center text-[13px] text-mute">No drafts. Archived drafts stay in Archive for 30 days.</li>}
+          {!list.length && <li className="mx-1 my-2 rounded-[10px] bg-paper-2 px-4 py-10 text-center text-pretty text-[13px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">No drafts. Archived drafts stay in Archive for 30 days.</li>}
         </ul>
         <UndoSnackbar
           contained

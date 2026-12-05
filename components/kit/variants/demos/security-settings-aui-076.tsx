@@ -8,7 +8,7 @@ const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 export default function Demo() {
   const [note, setNote] = useState("Answer “Was this you?” on the flagged rows.");
   return (
-    <div className="flex min-h-[460px] w-full flex-col items-center justify-center gap-3 p-5 sm:p-8">
+    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3 p-5 sm:p-8">
       <SignInActivity
         onConfirm={(id) => setNote(`Thanks. We'll remember that device (${id}).`)}
         onSecure={async () => {

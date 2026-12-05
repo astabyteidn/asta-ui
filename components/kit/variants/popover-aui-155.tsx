@@ -1,11 +1,11 @@
 "use client";
 
+import { Button, buttonClass } from "@/components/kit/button";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
-const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
 const CSS = `
 @keyframes aui155-down { from { opacity: 0; transform: translateY(-4px) scale(.96) } to { opacity: 1; transform: none } }
 @keyframes aui155-up { from { opacity: 0; transform: translateY(4px) scale(.96) } to { opacity: 1; transform: none } }
@@ -39,7 +39,8 @@ export interface ConfirmPopoverProps {
   className?: string;
 }
 
-const Spinner = () => <span aria-hidden className="size-3.5 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />;
+const SURFACE =
+  "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]";
 
 /**
  * aui-155 · An inline confirm for destructive actions. Signature: a small panel that opens from the button itself
@@ -155,16 +156,9 @@ export function ConfirmPopover({
       {typeof trigger === "function" ? (
         trigger(tp)
       ) : (
-        <button
-          type="button"
-          {...tp}
-          className={cx(
-            "inline-flex h-9 items-center gap-2 rounded-[8px] bg-paper px-3 text-[13px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-[background-color,transform] duration-150 hover:bg-paper-2 active:scale-[.97] aria-expanded:bg-paper-2",
-            FOCUS,
-          )}
-        >
+        <Button variant="outline" size="sm" {...tp} className="aria-expanded:bg-paper-2">
           {trigger}
-        </button>
+        </Button>
       )}
       {open && (
         <div
@@ -184,7 +178,8 @@ export function ConfirmPopover({
             if (!busy && !root.current?.contains(e.relatedTarget as Node | null) && e.relatedTarget) close(false);
           }}
           className={cx(
-            "absolute z-50 w-[min(300px,calc(100vw-32px))] rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_2px_4px_rgb(0_0_0/0.04),0_16px_36px_-12px_rgb(0_0_0/0.3)]",
+            "absolute z-50 w-[min(320px,calc(100vw-32px))] rounded-[12px] bg-paper p-4 sm:p-5",
+            SURFACE,
             side === "bottom" ? "top-full mt-2" : "bottom-full mb-2",
             align === "end" ? "right-0" : "left-0",
             side === "bottom" ? (align === "end" ? "origin-top-right" : "origin-top-left") : align === "end" ? "origin-bottom-right" : "origin-bottom-left",
@@ -192,16 +187,25 @@ export function ConfirmPopover({
           style={{ animation: `${side === "bottom" ? "aui155-down" : "aui155-up"} .2s ${EASE} both` }}
         >
           <div ref={box}>
-            <p id={`${id}-t`} className="text-[14px] font-medium text-ink">
-              {title}
-            </p>
-            <div id={`${id}-d`} className="mt-1 text-[13px] leading-relaxed text-ink-2">
-              {description}
+            <div className="flex items-start gap-3">
+              <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2.5 4.5h11M6.5 4.5V3a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1.5M4 4.5l.6 8.1a1.5 1.5 0 0 0 1.5 1.4h3.8a1.5 1.5 0 0 0 1.5-1.4l.6-8.1" />
+                </svg>
+              </span>
+              <div className="min-w-0 pt-0.5">
+                <p id={`${id}-t`} className="text-balance text-[14px] font-medium tracking-[-0.01em] text-ink [overflow-wrap:anywhere]">
+                  {title}
+                </p>
+                <div id={`${id}-d`} className="mt-1 text-pretty text-[13px] leading-relaxed text-mute">
+                  {description}
+                </div>
+              </div>
             </div>
             {confirmText && (
-              <div className="mt-3">
-                <label htmlFor={`${id}-i`} className="text-[12.5px] text-ink-2">
-                  Type <span className="font-mono font-medium text-ink">{confirmText}</span> to confirm
+              <div className="mt-4">
+                <label htmlFor={`${id}-i`} className="text-[12px] text-mute">
+                  Type <span className="rounded-[4px] bg-paper-2 px-1 py-px font-mono text-[11.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{confirmText}</span> to confirm
                 </label>
                 <input
                   id={`${id}-i`}
@@ -218,12 +222,12 @@ export function ConfirmPopover({
                   onChange={(e) => setTyped(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && go()}
                   aria-invalid={(!!error && !matches) || undefined}
-                  className="mt-1.5 h-9 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:text-[13px]"
+                  className="mt-2 h-9 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] outline-none transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:text-[13px]"
                 />
               </div>
             )}
             {error && (
-              <p role="alert" className="mt-2.5 flex items-start gap-1.5 text-[12.5px] text-ink">
+              <p role="alert" className="mt-3 flex items-start gap-2 rounded-[8px] bg-paper-2 px-2.5 py-2 text-[12.5px] leading-snug text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                 <svg viewBox="0 0 16 16" className="mt-0.5 size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
                   <circle cx="8" cy="8" r="6" />
                   <path d="M8 5v3.5M8 11h.01" />
@@ -231,7 +235,7 @@ export function ConfirmPopover({
                 {error}
               </p>
             )}
-            <div className="mt-4 flex justify-end gap-2">
+            <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 ref={(el) => {
@@ -242,28 +246,13 @@ export function ConfirmPopover({
                   onCancel?.();
                 }}
                 disabled={busy}
-                className={cx("h-8 rounded-[7px] px-3 text-[13px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink disabled:opacity-45", FOCUS)}
+                className={buttonClass({ variant: "ghost", size: "sm" })}
               >
                 {cancelLabel}
               </button>
-              <button
-                type="button"
-                onClick={go}
-                aria-busy={busy || undefined}
-                aria-disabled={!matches || undefined}
-                className={cx(
-                  "relative h-8 rounded-[7px] bg-ink px-3 text-[13px] font-medium text-paper transition-[opacity,transform] duration-150 active:scale-[.97] aria-disabled:opacity-45",
-                  FOCUS,
-                )}
-              >
-                <span className={cx(busy && "opacity-0")}>{confirmLabel}</span>
-                {busy && (
-                  <span className="absolute inset-0 grid place-items-center">
-                    <Spinner />
-                    <span className="sr-only">Working</span>
-                  </span>
-                )}
-              </button>
+              <Button size="sm" onClick={go} loading={busy} aria-disabled={!matches || undefined} className="aria-disabled:!pointer-events-auto">
+                {confirmLabel}
+              </Button>
             </div>
           </div>
         </div>

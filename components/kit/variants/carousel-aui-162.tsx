@@ -18,7 +18,7 @@ export interface SnapRailProps {
 }
 
 const Arrow = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -70,36 +70,38 @@ export function SnapRail({ children, title, description, itemClassName = "w-[78%
   };
 
   const btn =
-    "grid h-8 w-8 place-items-center rounded-[8px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none transition-[background-color,opacity,transform] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.94] disabled:pointer-events-none disabled:opacity-35";
+    "grid h-8 w-8 place-items-center rounded-[8px] text-ink outline-none transition-[background-color,opacity,transform] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.94] disabled:pointer-events-none disabled:opacity-35";
 
   return (
     <section aria-labelledby={`${uid}-t`} aria-roledescription="carousel" className={cx("w-full", className)}>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <h3 id={`${uid}-t`} className="text-[16px] font-medium tracking-[-0.015em] text-ink">
+          <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
             {title}
           </h3>
-          <p className="mt-0.5 text-[12.5px] text-mute">
+          <p className="mt-0.5 text-[13px] text-mute">
             {description && <span>{description} · </span>}
             <span aria-live="polite" className="tabular-nums">
               {visible.length ? (first === last ? `${first + 1} of ${n}` : `${first + 1}–${last + 1} of ${n}`) : `${n} items`}
             </span>
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-2">
           {action}
+          <div className="flex items-center gap-0.5 rounded-[10px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           <button type="button" aria-label="Previous cards" aria-controls={`${uid}-r`} disabled={atStart} onClick={() => page(-1)} className={btn}>
             <Arrow d="M10 3.5 5.5 8l4.5 4.5" />
           </button>
           <button type="button" aria-label="Next cards" aria-controls={`${uid}-r`} disabled={atEnd} onClick={() => page(1)} className={btn}>
             <Arrow d="m6 3.5 4.5 4.5L6 12.5" />
           </button>
+          </div>
         </div>
       </div>
       <ul
         ref={rail}
         id={`${uid}-r`}
-        className="relative -mx-1 mt-3 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain px-1 pb-2 pt-1 [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
+        className="relative -mx-1 mt-4 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain px-1 pb-2 pt-1 [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
       >
         {items.map((child, i) => (
           <li key={i} data-i={i} aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} className={cx("shrink-0 snap-start", itemClassName)}>

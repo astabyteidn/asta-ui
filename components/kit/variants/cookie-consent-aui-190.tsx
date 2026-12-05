@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -111,29 +112,29 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
       aria-labelledby={`${uid}-t`}
       className={cx(
         "w-full max-w-[640px] rounded-[14px] bg-paper",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
-      <header className="px-5 pb-2 pt-5 sm:px-6">
-        <h3 id={`${uid}-t`} className="text-[17px] font-medium tracking-[-0.02em] text-ink">
+      <header className="px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
+        <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
           {title}
         </h3>
-        <p className="mt-1 text-[13px] text-ink-2">Choose what this browser may store. Changes apply from the next page you open.</p>
+        <p className="mt-1 text-pretty text-[13px] text-mute">Choose what this browser may store. Changes apply from the next page you open.</p>
       </header>
 
-      <ul className="divide-y divide-line">
+      <ul className="mx-5 divide-y divide-line sm:mx-6">
         {categories.map((c) => {
           const on = !!draft[c.id];
           const expanded = open === c.id;
           return (
-            <li key={c.id} className="px-5 py-4 sm:px-6">
+            <li key={c.id} className="py-4">
               <div className="flex items-start gap-4">
                 <div className="min-w-0 flex-1">
-                  <p id={`${uid}-${c.id}`} className="text-[14px] font-medium text-ink">
+                  <p id={`${uid}-${c.id}`} className="text-[14px] font-medium tracking-[-0.01em] text-ink">
                     {c.label}
                   </p>
-                  <p id={`${uid}-${c.id}-d`} className="mt-0.5 text-[13px] leading-relaxed text-ink-2">
+                  <p id={`${uid}-${c.id}-d`} className="mt-0.5 text-pretty text-[13px] leading-relaxed text-ink-2">
                     {c.description}
                   </p>
                   <button
@@ -141,17 +142,17 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
                     aria-expanded={expanded}
                     aria-controls={`${uid}-${c.id}-l`}
                     onClick={() => setOpen(expanded ? null : c.id)}
-                    className="-ml-1 mt-1.5 inline-flex h-7 items-center gap-1 rounded-[6px] px-1 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="-ml-1.5 mt-1.5 inline-flex h-7 items-center gap-1 rounded-[6px] px-1.5 text-[12px] font-medium tabular-nums text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     {expanded ? "Hide" : "Show"} {c.cookies.length} {c.cookies.length === 1 ? "cookie" : "cookies"}
-                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300" style={{ transform: expanded ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300" style={{ transform: expanded ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="m4 6 4 4 4-4" />
                     </svg>
                   </button>
                 </div>
                 {c.required ? (
-                  <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-paper-2 px-2 py-1 text-[12px] font-medium text-ink-2">
-                    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="M4.5 7.5V5.5a3.5 3.5 0 0 1 7 0v2M3.5 7.5h9v6h-9z" />
                     </svg>
                     Always on
@@ -170,34 +171,34 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
                       disabled={state === "busy"}
                       onClick={() => toggle(c.id)}
                       className={cx(
-                        "relative h-6 w-10 rounded-full outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45",
-                        on ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+                        "relative h-6 w-10 rounded-full outline-none transition-[background-color] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45",
+                        on ? "bg-brand shadow-[inset_0_1px_2px_rgb(0_0_0/0.15)]" : "bg-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]",
                       )}
                     >
-                      <span aria-hidden className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-300 motion-reduce:transition-none" style={{ transform: on ? "translateX(16px)" : "none", transitionTimingFunction: EASE }} />
+                      <span aria-hidden className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_0_0_0.5px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.2),0_2px_6px_-2px_rgb(0_0_0/0.15)] transition-transform duration-300 motion-reduce:transition-none" style={{ transform: on ? "translateX(16px)" : "none", transitionTimingFunction: EASE }} />
                     </button>
                   </span>
                 )}
               </div>
 
-              <div id={`${uid}-${c.id}-l`} hidden={!expanded} className="mt-3 overflow-x-auto overscroll-x-contain rounded-[10px] bg-paper-2">
+              <div id={`${uid}-${c.id}-l`} hidden={!expanded} className="mt-3 overflow-x-auto overscroll-x-contain rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                 <table className="w-full min-w-[440px] text-left text-[12.5px]">
                   <caption className="sr-only">Cookies used for {c.label}</caption>
                   <thead>
                     <tr className="text-mute">
-                      <th scope="col" className="px-3 py-2 font-medium">Name</th>
-                      <th scope="col" className="px-3 py-2 font-medium">Purpose</th>
-                      <th scope="col" className="px-3 py-2 font-medium">Set by</th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">Expires</th>
+                      <th scope="col" className="px-3 py-2.5 text-[12px] font-medium">Name</th>
+                      <th scope="col" className="px-3 py-2.5 text-[12px] font-medium">Purpose</th>
+                      <th scope="col" className="px-3 py-2.5 text-[12px] font-medium">Set by</th>
+                      <th scope="col" className="px-3 py-2.5 text-[12px] text-right font-medium">Expires</th>
                     </tr>
                   </thead>
                   <tbody>
                     {c.cookies.map((k) => (
-                      <tr key={k.name} className="border-t border-line">
-                        <td className="px-3 py-2 font-mono text-[12px] text-ink">{k.name}</td>
-                        <td className="px-3 py-2 text-ink-2">{k.purpose}</td>
-                        <td className="px-3 py-2 text-ink-2">{k.provider}</td>
-                        <td className="whitespace-nowrap px-3 py-2 text-right text-ink-2">{k.expires}</td>
+                      <tr key={k.name} className="border-t border-[color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                        <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12px] text-ink">{k.name}</td>
+                        <td className="px-3 py-2.5 text-ink-2">{k.purpose}</td>
+                        <td className="px-3 py-2.5 text-ink-2">{k.provider}</td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-right tabular-nums text-ink-2">{k.expires}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -208,22 +209,22 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
         })}
       </ul>
 
-      <footer className="flex flex-col gap-3 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:px-6">
-        <p aria-live="polite" className="min-w-0 flex-1 text-[12.5px]">
+      <footer className="flex flex-col gap-3 rounded-b-[14px] border-t border-line bg-[color-mix(in_srgb,var(--color-paper-2)_50%,var(--color-paper))] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+        <p aria-live="polite" className="min-w-0 flex-1 text-pretty text-[12.5px]">
           {state === "fail" ? (
             <span className="text-ink">
               <span className="font-medium">Not saved.</span> Your browser blocked storage. Allow cookies for this site and save again.
             </span>
           ) : state === "done" ? (
             <span className="inline-flex items-center gap-1.5 text-ink">
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 16 16" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="m3.5 8.5 3 3 6-7" />
               </svg>
               Saved. Your choices apply on the next page load.
             </span>
           ) : dirty ? (
             <span className="inline-flex items-center gap-1.5 text-ink">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
               Unsaved changes
             </span>
           ) : (
@@ -231,28 +232,12 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
           )}
         </p>
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            disabled={state === "busy"}
-            onClick={() => save(withRequired(categories, {}))}
-            className="h-9 rounded-[8px] px-3 text-[13px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45"
-          >
+          <Button variant="ghost" size="sm" disabled={state === "busy"} onClick={() => save(withRequired(categories, {}))}>
             Reject optional
-          </button>
-          <button
-            type="button"
-            disabled={!dirty || state === "busy"}
-            onClick={() => save()}
-            className="relative inline-flex h-9 items-center gap-2 rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-paper outline-none transition-[transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-40"
-          >
-            {state === "busy" && (
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" fill="none" aria-hidden>
-                <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
-                <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            )}
-            {state === "busy" ? "Saving…" : "Save preferences"}
-          </button>
+          </Button>
+          <Button variant="solid" size="sm" disabled={!dirty} loading={state === "busy"} onClick={() => save()}>
+            Save preferences
+          </Button>
         </div>
       </footer>
     </section>

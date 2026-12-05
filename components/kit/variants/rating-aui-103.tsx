@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -75,7 +76,8 @@ export function SatisfactionRating({
     }
   };
 
-  const card = "w-full max-w-[440px] rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]";
+  const card =
+    "w-full max-w-[440px] rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 
   if (state === "sent") {
     return (
@@ -84,26 +86,27 @@ export function SatisfactionRating({
           {CSS}
         </style>
         <div className="flex flex-col items-center py-4 text-center" style={{ animation: `aui103-in .5s ${EASE} both` }}>
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand">
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5 12.5l4.5 4.5L19 7.5" />
             </svg>
           </span>
-          <p className="mt-3 text-[15px] font-medium text-ink">Thanks for the feedback</p>
-          <p className="mt-1 text-[13px] text-mute">
+          <p className="mt-4 text-[15px] font-medium tracking-[-0.015em] text-ink">Thanks for the feedback</p>
+          <p className="mt-1 text-balance text-[13px] text-mute">
             You rated this “{labels[score - 1]}”. The support team reads every reply.
           </p>
-          <button
-            type="button"
+          <Button
+            size="sm"
+            variant="ghost"
+            className="mt-4"
             onClick={() => {
               setState("idle");
               setScore(0);
               setComment("");
             }}
-            className="mt-4 h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Change my answer
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -115,24 +118,30 @@ export function SatisfactionRating({
         {CSS}
       </style>
       <fieldset>
-        <legend className="text-[15px] font-medium tracking-[-0.01em] text-ink">{question}</legend>
-        <div className="mt-4 grid grid-cols-5 gap-1.5 sm:gap-2">
+        <legend className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">{question}</legend>
+        <div className="mt-4 grid grid-cols-5 gap-1 rounded-[12px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {labels.map((label, i) => {
             const s = i + 1;
             const on = score === s;
             return (
-              <label key={label} className="group relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] px-1 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50">
+              <label
+                key={label}
+                className={cx(
+                  "group relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[9px] px-1 py-2.5 transition-[background-color,box-shadow] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/60",
+                )}
+              >
                 <input type="radio" name={`${uid}-score`} value={s} checked={on} onChange={() => pick(s)} className="sr-only" />
                 <span
                   className={cx(
-                    "block h-9 w-9 transition-[color,opacity] duration-200 sm:h-10 sm:w-10",
+                    "block h-8 w-8 transition-[color,opacity] duration-200 sm:h-9 sm:w-9",
                     on ? "text-brand" : score ? "text-mute opacity-70 group-hover:text-ink group-hover:opacity-100" : "text-ink-2 group-hover:text-ink",
                   )}
                   style={on ? { animation: `aui103-pick .4s ${EASE} both` } : undefined}
                 >
                   <Face i={i} />
                 </span>
-                <span className={cx("text-center text-[11.5px] leading-tight sm:text-[12px]", on ? "font-medium text-ink" : "text-mute")}>{label}</span>
+                <span className={cx("text-center text-[11px] leading-tight sm:text-[11.5px]", on ? "font-medium text-ink" : "text-mute")}>{label}</span>
               </label>
             );
           })}
@@ -141,7 +150,7 @@ export function SatisfactionRating({
 
       {score > 0 && (
         <div className="mt-5" style={{ animation: `aui103-in .4s ${EASE} both` }}>
-          <label htmlFor={`${uid}-c`} className="text-[13px] font-medium text-ink">
+          <label htmlFor={`${uid}-c`} className="text-[13px] font-medium tracking-[-0.005em] text-ink">
             {score <= 3 ? followUp.low : followUp.high} <span className="font-normal text-mute">Optional</span>
           </label>
           <textarea
@@ -153,9 +162,9 @@ export function SatisfactionRating({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder={score <= 3 ? "e.g. I waited 20 minutes for a reply" : "e.g. Rani fixed my DNS in one go"}
-            className="mt-1.5 block w-full resize-none rounded-[9px] bg-paper px-3 py-2.5 text-[16px] leading-relaxed text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[14px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]"
+            className="mt-2 block w-full resize-none rounded-[10px] bg-paper px-3 py-2.5 text-[16px] leading-relaxed text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[13.5px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),inset_0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]"
           />
-          <div className="mt-1 flex justify-between gap-3 text-[12px] text-mute">
+          <div className="mt-1.5 flex justify-between gap-3 text-[12px] text-mute">
             <span role={state === "error" ? "alert" : undefined} className={state === "error" ? "text-ink" : ""}>
               {state === "error" ? "Couldn't send. Check your connection and send again." : "Your name is not shared."}
             </span>
@@ -164,20 +173,11 @@ export function SatisfactionRating({
         </div>
       )}
 
-      <div className="mt-5 flex items-center justify-end gap-2">
-        <button
-          type="submit"
-          disabled={!score || state === "sending"}
-          className="relative inline-flex h-9 items-center justify-center rounded-[8px] bg-ink px-3.5 text-[13.5px] font-medium text-paper outline-none transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[.98] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40"
-        >
-          <span className={state === "sending" ? "opacity-0" : ""}>Send feedback</span>
-          {state === "sending" && (
-            <svg viewBox="0 0 16 16" className="absolute h-4 w-4 animate-spin motion-reduce:animate-none" fill="none" aria-label="Sending">
-              <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" />
-              <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          )}
-        </button>
+      <div className="mt-5 flex items-center justify-between gap-3">
+        <span className="text-[12px] text-mute">{score ? `${score} of 5` : "Pick a face to continue"}</span>
+        <Button type="submit" size="sm" variant="solid" disabled={!score} loading={state === "sending"}>
+          Send feedback
+        </Button>
       </div>
     </form>
   );

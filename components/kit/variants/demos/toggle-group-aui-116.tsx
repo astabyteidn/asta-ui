@@ -30,20 +30,25 @@ export default function Demo() {
   const options = CATS.map((c) => ({ ...c, count: APPS.filter((a) => a.cat === c.value).length }));
   const list = cats.length ? APPS.filter((a) => cats.includes(a.cat)) : APPS;
   return (
-    <div className="flex min-h-[440px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[640px] rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.28)]">
-        <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Integrations</p>
-        <p className="mb-4 mt-0.5 text-[13px] text-mute">Connect Astabyte to the tools your team already uses.</p>
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
+      <div className="w-full max-w-[640px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6">
+        <h3 className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">Integrations</h3>
+        <p className="mb-5 mt-0.5 text-pretty text-[13px] text-mute">Connect Astabyte to the tools your team already uses.</p>
         <FilterChipGroup label="Category" options={options} value={cats} onChange={setCats} visible={6} />
-        <p className="mt-4 text-[12.5px] text-mute" aria-live="polite">
+        <p className="mt-6 text-[12px] tabular-nums text-mute" aria-live="polite">
           {list.length} {list.length === 1 ? "integration" : "integrations"}
         </p>
-        <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+        <ul className="mt-2.5 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
           {list.map((a) => (
-            <li key={a.name} className="rounded-[10px] bg-paper-2/70 p-3">
-              <p className="text-[13.5px] font-medium text-ink">{a.name}</p>
-              <p className="mt-0.5 text-[12.5px] leading-snug text-ink-2">{a.blurb}</p>
-              <p className="mt-1.5 text-[11.5px] text-mute">by {a.by}</p>
+            <li key={a.name} className="flex gap-3 rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+              <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper text-[11px] font-medium text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
+                {a.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+              </span>
+              <div className="min-w-0">
+                <p className="text-[13.5px] font-medium tracking-[-0.01em] text-ink">{a.name}</p>
+                <p className="mt-0.5 text-pretty text-[12.5px] leading-snug text-ink-2">{a.blurb}</p>
+                <p className="mt-1.5 text-[11.5px] text-mute">by {a.by}</p>
+              </div>
             </li>
           ))}
         </ul>

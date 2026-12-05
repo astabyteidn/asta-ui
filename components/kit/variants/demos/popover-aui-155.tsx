@@ -5,10 +5,15 @@ import { ConfirmPopover } from "@/components/kit/variants/popover-aui-155";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const FILES = [
-  { id: "f1", name: "brand-guide-v3.pdf", size: "4,2 MB", by: "Nadia" },
-  { id: "f2", name: "q4-invoices.csv", size: "88 KB", by: "Dimas Arya" },
-  { id: "f3", name: "homepage-hero.webp", size: "612 KB", by: "Rani Putri" },
+  { id: "f1", name: "brand-guide-v3.pdf", ext: "PDF", size: "4,2 MB", by: "Nadia", when: "2 Des" },
+  { id: "f2", name: "q4-invoices.csv", ext: "CSV", size: "88 KB", by: "Dimas Arya", when: "28 Nov" },
+  { id: "f3", name: "homepage-hero.webp", ext: "WEBP", size: "612 KB", by: "Rani Putri", when: "21 Nov" },
 ];
+
+const CARD =
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const TILE =
+  "grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-[9.5px] font-semibold tracking-[0.04em] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 
 export default function Demo() {
   const [files, setFiles] = useState(FILES);
@@ -17,18 +22,35 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[440px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[560px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.28)]">
-        <div className="border-b border-line px-5 py-4">
-          <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Project files</p>
-          <p className="mt-0.5 text-[13px] text-mute">Astabyte rebrand · {files.length} files</p>
+      <div className={`w-full max-w-[560px] ${CARD}`}>
+        <div className="flex items-end justify-between gap-3 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
+          <div className="min-w-0">
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Project files</p>
+            <p className="mt-0.5 text-[13px] text-mute">
+              Astabyte rebrand · <span className="tabular-nums">{files.length}</span> {files.length === 1 ? "file" : "files"}
+            </p>
+          </div>
+          <div className="flex shrink-0 -space-x-1.5" aria-label="4 people on this project">
+            {["NP", "DA", "RP"].map((n) => (
+              <span key={n} aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink shadow-[0_0_0_2px_var(--color-paper)]">
+                {n}
+              </span>
+            ))}
+            <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-ink text-[11px] font-medium text-paper shadow-[0_0_0_2px_var(--color-paper)]">
+              +11
+            </span>
+          </div>
         </div>
-        <ul className="divide-y divide-line">
+        <ul className="px-2 sm:px-3">
           {files.map((f) => (
-            <li key={f.id} className="flex items-center gap-3 px-5 py-3">
+            <li key={f.id} className="flex min-h-[56px] items-center gap-3 rounded-[10px] px-3 py-2 transition-[background-color] duration-150 hover:bg-paper-2/70">
+              <span aria-hidden className={TILE}>
+                {f.ext}
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13.5px] font-medium text-ink">{f.name}</p>
-                <p className="text-[12px] text-mute">
-                  {f.size} · added by {f.by}
+                <p className="truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{f.name}</p>
+                <p className="truncate text-[12px] text-mute">
+                  <span className="tabular-nums">{f.size}</span> · {f.by} · <span className="tabular-nums">{f.when}</span>
                 </p>
               </div>
               <ConfirmPopover
@@ -48,12 +70,12 @@ export default function Demo() {
               />
             </li>
           ))}
-          {!files.length && <li className="px-5 py-8 text-center text-[13px] text-mute">No files left in this project.</li>}
+          {!files.length && <li className="px-3 py-8 text-center text-[13px] text-mute">No files left in this project.</li>}
         </ul>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-paper-2/60 px-5 py-4">
-          <div>
-            <p className="text-[13.5px] font-medium text-ink">Delete project</p>
-            <p className="text-[12.5px] text-mute">Removes every file, comment and share link.</p>
+        <div className="mx-5 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:mx-6">
+          <div className="min-w-0">
+            <p className="text-[13.5px] font-medium tracking-[-0.005em] text-ink">Delete project</p>
+            <p className="text-pretty text-[12.5px] text-mute">Removes every file, comment and share link.</p>
           </div>
           <ConfirmPopover
             side="top"
@@ -68,7 +90,7 @@ export default function Demo() {
             }}
           />
         </div>
-        <p className="min-h-[40px] px-5 py-2.5 text-[12.5px] text-mute" aria-live="polite">
+        <p className="min-h-[44px] px-5 py-3 text-[12px] text-mute sm:px-6" aria-live="polite">
           {note}
         </p>
       </div>

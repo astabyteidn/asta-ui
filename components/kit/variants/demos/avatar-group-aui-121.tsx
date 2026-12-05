@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { PresenceAvatars, type PresencePerson } from "@/components/kit/variants/avatar-group-aui-121";
+
+const COPY: Record<string, string> = {
+  Intro: "One plan for small teams, one for growing studios. Every plan starts with a 14-day trial.",
+  "Pricing table": "Starter Rp 149.000 per seat. Studio Rp 349.000 per seat, billed yearly.",
+  FAQ: "Can I switch plans later? Yes. We prorate the difference on your next invoice.",
+};
 
 const EVERYONE: PresencePerson[] = [
   { id: "rani", name: "Rani Putri", state: "editing", where: "Pricing table" },
@@ -39,37 +46,34 @@ export default function Demo() {
 
   return (
     <div ref={box} className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[560px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)]">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+      <div className="w-full max-w-[560px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <header className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
           <div className="min-w-0">
-            <p className="truncate text-[14px] font-medium text-ink">Pricing page, December</p>
-            <p className="text-[12px] text-mute">Astabyte Studio · Docs</p>
+            <h3 className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">Pricing page, December</h3>
+            <p className="mt-0.5 text-[12px] text-mute">Astabyte Studio · Docs · edited 2m ago</p>
           </div>
           <PresenceAvatars people={people} following={following} onFollow={setFollowing} max={3} />
         </header>
-        <div className="space-y-3 px-4 py-5 sm:px-5">
+        <div className="space-y-2 px-5 py-5 sm:px-6">
           {["Intro", "Pricing table", "FAQ"].map((s) => {
             const here = people.filter((p) => p.where === s && p.state !== "idle");
             const watched = followed?.where === s;
             return (
-              <section key={s} className={`rounded-[10px] p-3 transition-[background-color,box-shadow] duration-300 ${watched ? "bg-brand/5 shadow-[inset_0_0_0_1px_var(--color-brand)]" : "bg-paper-2/60"}`}>
+              <section key={s} className={`rounded-[10px] px-3.5 py-3 transition-[background-color,box-shadow] duration-300 ${watched ? "bg-[color-mix(in_srgb,var(--color-brand)_5%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"}`}>
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-[13px] font-medium text-ink">{s}</h4>
-                  <span className="text-[11.5px] text-mute">{here.length ? here.map((p) => p.name.split(" ")[0]).join(", ") : "Nobody here"}</span>
+                  <h4 className="text-[13px] font-medium tracking-[-0.01em] text-ink">{s}</h4>
+                  <span className="truncate text-[11.5px] text-mute">{here.length ? here.map((p) => p.name.split(" ")[0]).join(", ") : "Nobody here"}</span>
                 </div>
-                <div className="mt-2.5 space-y-1.5" aria-hidden>
-                  <span className="block h-2 w-[86%] rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" />
-                  <span className="block h-2 w-[64%] rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" />
-                </div>
+                <p className="mt-1 text-pretty text-[12.5px] leading-relaxed text-ink-2">{COPY[s]}</p>
               </section>
             );
           })}
         </div>
-        <footer className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-[12.5px] text-mute sm:px-5">
+        <footer className="flex items-center justify-between gap-3 border-t border-line px-5 py-3 text-[12px] text-mute sm:px-6">
           <span>Click a face to follow that person.</span>
-          <button type="button" aria-pressed={!live} onClick={() => setLive((l) => !l)} className="h-7 rounded-[6px] px-2 font-medium text-ink-2 outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+          <Button variant="ghost" size="xs" aria-pressed={!live} onClick={() => setLive((l) => !l)} className="-mr-2">
             {live ? "Pause arrivals" : "Resume arrivals"}
-          </button>
+          </Button>
         </footer>
       </div>
     </div>

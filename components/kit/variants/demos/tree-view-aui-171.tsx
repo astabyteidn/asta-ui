@@ -41,10 +41,10 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="grid w-full max-w-[720px] gap-3 sm:grid-cols-[200px_1fr]">
+      <div className="grid w-full max-w-[740px] grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[200px_minmax(0,1fr)]">
         <div>
           <p className="mb-2 px-1 text-[12px] text-mute">Recent deliveries</p>
-          <div role="radiogroup" aria-label="Webhook events" className="flex gap-1.5 sm:flex-col">
+          <div role="radiogroup" aria-label="Webhook events" className="flex gap-0.5 rounded-[12px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:flex-col">
             {EVENTS.map((ev, k) => (
               <button
                 key={ev.id}
@@ -52,10 +52,13 @@ export default function Demo() {
                 role="radio"
                 aria-checked={k === i}
                 onClick={() => setI(k)}
-                className={`flex-1 rounded-[10px] px-3 py-2 text-left outline-none transition-[background-color,box-shadow] focus-visible:ring-2 focus-visible:ring-brand/50 ${k === i ? "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]" : "hover:bg-paper-2"}`}
+                className={`min-w-0 flex-1 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${k === i ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/60"}`}
               >
-                <span className="block truncate text-[13px] font-medium text-ink">{ev.type}</span>
-                <span className="block text-[11.5px] text-mute">{ev.status}</span>
+                <span className="block truncate font-mono text-[12px] text-ink">{ev.type}</span>
+                <span className="mt-1 flex items-center gap-1.5 text-[11.5px] text-mute">
+                  <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+                  {ev.status}
+                </span>
               </button>
             ))}
           </div>

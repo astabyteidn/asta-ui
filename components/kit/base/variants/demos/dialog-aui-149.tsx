@@ -3,7 +3,18 @@
 
 import { useState } from "react";
 import { Button } from "@/components/kit/base/button";
-import { TypeConfirmDialog } from "@/components/kit/variants/dialog-aui-149";
+import { TypeConfirmDialog } from "@/components/kit/base/variants/dialog-aui-149";
+
+const CARD =
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const WELL = "rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
+
+const ROWS = [
+  { k: "Framework", v: "Next.js 16" },
+  { k: "Region", v: "Jakarta (cgk1)" },
+  { k: "Deployments", v: "41" },
+  { k: "Last deploy", v: "2 Dec, 14:08" },
+];
 
 export default function Demo() {
   const [open, setOpen] = useState(false);
@@ -12,24 +23,61 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <section className="w-full max-w-[520px] rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)] sm:p-6">
-        <p className="text-[12.5px] text-mute">Project settings · Danger zone</p>
-        <h3 className="mt-1 text-[16px] font-medium tracking-[-0.015em] text-ink">Delete astabyte-staging</h3>
-        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-2">
-          {deleted ? "The project is gone. Its domain frees up tomorrow." : "Removes the project, its 41 deployments and every environment variable."}
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Button variant="danger" onClick={() => setOpen(true)} disabled={deleted}>
-            {deleted ? "Project deleted" : "Delete project"}
-          </Button>
-          {deleted ? (
-            <Button variant="ghost" size="sm" onClick={() => setDeleted(false)}>
-              Reset demo
-            </Button>
-          ) : (
-            <label className="flex items-center gap-2 text-[12.5px] text-mute">
-              <input type="checkbox" checked={fail} onChange={(e) => setFail(e.target.checked)} className="h-4 w-4 accent-[var(--color-brand)]" />
-              Make the delete fail
+      <section className={`w-full max-w-[520px] ${CARD} p-5 sm:p-6`}>
+        <header className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span aria-hidden className={`grid h-9 w-9 shrink-0 place-items-center ${WELL} text-[12px] font-medium text-ink`}>
+              as
+            </span>
+            <div className="min-w-0">
+              <h3 className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">astabyte-staging</h3>
+              <p className="truncate text-[13px] text-mute">staging.astabyte.com</p>
+            </div>
+          </div>
+          <span
+            className={
+              deleted
+                ? "shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
+                : "inline-flex shrink-0 items-center gap-1.5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand"
+            }
+          >
+            {!deleted && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />}
+            {deleted ? "Deleted" : "Live"}
+          </span>
+        </header>
+
+        <dl className={`mt-5 grid grid-cols-2 gap-y-1 overflow-hidden ${WELL}`}>
+          {ROWS.map((r) => (
+            <div key={r.k} className="px-3.5 py-3">
+              <dt className="text-[12px] text-mute">{r.k}</dt>
+              <dd className={`mt-0.5 truncate text-[13.5px] font-medium tabular-nums tracking-[-0.01em] ${deleted ? "text-mute" : "text-ink"}`}>{deleted && r.k === "Deployments" ? "0" : r.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-5 border-t border-line pt-5">
+          <p className="text-[12px] font-medium text-mute">Danger zone</p>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-[13.5px] font-medium tracking-[-0.01em] text-ink">{deleted ? "Project deleted" : "Delete this project"}</p>
+              <p className="text-pretty text-[13px] leading-relaxed text-mute">
+                {deleted ? "The domain frees up tomorrow." : "Removes all 41 deployments and every environment variable."}
+              </p>
+            </div>
+            {deleted ? (
+              <Button variant="outline" size="sm" onClick={() => setDeleted(false)} className="self-start sm:self-auto">
+                Reset demo
+              </Button>
+            ) : (
+              <Button variant="danger" size="sm" onClick={() => setOpen(true)} className="self-start sm:self-auto">
+                Delete project
+              </Button>
+            )}
+          </div>
+          {!deleted && (
+            <label className="mt-4 flex w-fit cursor-pointer items-center gap-2 text-[12px] text-mute">
+              <input type="checkbox" checked={fail} onChange={(e) => setFail(e.target.checked)} className="h-3.5 w-3.5 accent-[var(--color-brand)]" />
+              Simulate a failed delete
             </label>
           )}
         </div>

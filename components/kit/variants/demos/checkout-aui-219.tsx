@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PaySheet } from "@/components/kit/variants/checkout-aui-219";
+import { Button } from "@/components/kit/button";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -21,11 +22,11 @@ export default function Demo() {
         onChangeAddress={() => setNote("The address book would open here.")}
         onClose={() => setNote("The sheet would close here.")}
       />
-      <div className="flex min-h-[20px] items-center gap-3 text-[12.5px] text-mute">
-        <span aria-live="polite">{note || "Pick E-wallet to see a declined payment."}</span>
-        <button type="button" onClick={() => setRun((r) => r + 1)} className="rounded-[4px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+      <div className="flex min-h-[28px] flex-wrap items-center justify-center gap-2 text-[12.5px] text-mute">
+        <span aria-live="polite" className="text-pretty">{note || "Pick E-wallet to see a declined payment."}</span>
+        <Button variant="ghost" size="xs" onClick={() => setRun((r) => r + 1)}>
           Start over
-        </button>
+        </Button>
       </div>
     </div>
   );

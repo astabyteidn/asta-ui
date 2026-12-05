@@ -193,7 +193,7 @@ export function BulkActionMenubar({
     <div
       ref={root}
       className={cx(
-        "aui184 relative flex w-fit max-w-full items-center gap-1 rounded-[12px] bg-ink p-1.5 pl-3 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_18px_36px_-14px_rgb(0_0_0/0.45)]",
+        "aui184 relative flex w-fit max-w-full items-center gap-1 rounded-[12px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.08),transparent)] p-1.5 pl-3 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(255_255_255/0.06),0_2px_4px_rgb(0_0_0/0.12),0_20px_40px_-14px_rgb(0_0_0/0.5)]",
         className,
       )}
       style={{ animation: `aui184-bar .35s ${EASE} both` }}
@@ -202,11 +202,14 @@ export function BulkActionMenubar({
         {CSS}
       </style>
       <p className="mr-1.5 whitespace-nowrap text-[13px] tabular-nums" aria-live="polite">
-        <span className="font-medium">{count}</span> <span className="opacity-75">
+        <span key={count} className="inline-block font-medium" style={{ animation: `aui184-menu .3s ${EASE} both` }}>
+          {count}
+        </span>{" "}
+        <span className="text-paper/70">
           <span className="max-sm:sr-only">{count === 1 ? noun[0] : noun[1]} selected</span>
         </span>
       </p>
-      <span className="mx-0.5 h-5 w-px bg-paper/20" aria-hidden />
+      <span className="mx-0.5 h-5 w-px bg-paper/15" aria-hidden />
       <div role="menubar" aria-label="Bulk actions" className="flex items-center gap-0.5">
         {menus.map((menu, m) => (
           <div key={menu.label}>
@@ -226,8 +229,8 @@ export function BulkActionMenubar({
               onKeyDown={(e) => topKey(e, m)}
               onFocus={() => setFocus(m)}
               className={cx(
-                "inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-[8px] px-2 text-[13px] sm:px-2.5 font-medium outline-none transition-[background-color] duration-150 focus-visible:ring-2 focus-visible:ring-brand",
-                open === m ? "bg-paper/15" : "hover:bg-paper/10",
+                "inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-[8px] px-2 text-[13px] sm:px-2.5 font-medium outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand",
+                open === m ? "bg-paper/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)]" : "hover:bg-paper/10",
               )}
             >
               {menu.label}
@@ -243,12 +246,14 @@ export function BulkActionMenubar({
                 role="menu"
                 aria-labelledby={`${uid}-t${m}`}
                 className={cx(
-                  "min-w-[200px] rounded-[12px] bg-paper p-1 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-16px_rgb(0_0_0/0.35)]",
+                  "min-w-[212px] rounded-[12px] bg-paper p-1.5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_40px_-14px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]",
                   m === 0 ? "origin-bottom-left" : m === menus.length - 1 ? "origin-bottom-right" : "origin-bottom",
                 )}
                 style={{ animation: `aui184-menu .2s ${EASE} both` }}
               >
-                {menu.label === "Label" && <p className="px-2.5 pb-1 pt-1.5 text-[11.5px] text-mute">Applies to all {count} selected</p>}
+                {menu.label === "Label" && <p className="px-2.5 pb-1.5 pt-1 text-[12px] text-mute">
+                    Applies to all <span className="tabular-nums">{count}</span> selected
+                  </p>}
                 {menu.items.map((it, k) => (
                   <button
                     key={it.id}
@@ -264,16 +269,20 @@ export function BulkActionMenubar({
                     onMouseEnter={() => !it.disabled && setHi(k)}
                     onKeyDown={(e) => itemKey(e, m)}
                     className={cx(
-                      "flex h-9 w-full items-center gap-2 rounded-[8px] px-2.5 text-left text-[13.5px] outline-none transition-[background-color] duration-100",
-                      it.disabled ? "cursor-default text-mute" : "focus:bg-paper-2",
+                      "flex h-9 w-full items-center gap-2.5 rounded-[7px] px-2.5 text-left text-[13.5px] outline-none transition-[background-color] duration-100",
+                      it.disabled ? "cursor-default text-mute" : "text-ink focus:bg-paper-2",
                       it.id === "delete" && !it.disabled && "font-medium",
                     )}
                   >
-                    {it.kind !== "item" && <Tick v={it.checked} />}
+                    {it.kind !== "item" && (
+                      <span className={cx(it.checked && !it.disabled ? "text-brand" : "text-mute")}>
+                        <Tick v={it.checked} />
+                      </span>
+                    )}
                     <span className="flex-1">{it.label}</span>
-                    {it.kind === "radio" && it.disabled && <span className="text-[11.5px] text-mute">Current</span>}
+                    {it.kind === "radio" && it.disabled && <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11px] font-medium text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Current</span>}
                     {it.kind === "check" && it.checked === "mixed" && <span className="text-[11.5px] text-mute">Some</span>}
-                    {it.shortcut && <kbd className="font-sans text-[11.5px] text-mute">{it.shortcut}</kbd>}
+                    {it.shortcut && <kbd className="grid h-5 min-w-5 place-items-center rounded-[5px] bg-paper-2 px-1 font-sans text-[11px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{it.shortcut}</kbd>}
                   </button>
                 ))}
               </div>
@@ -287,9 +296,9 @@ export function BulkActionMenubar({
           type="button"
           onClick={onClear}
           aria-label="Clear selection"
-          className="ml-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[8px] outline-none transition-[background-color] duration-150 hover:bg-paper/10 focus-visible:ring-2 focus-visible:ring-brand"
+          className="ml-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-paper/70 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-brand active:scale-[0.94]"
         >
-          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
             <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
           </svg>
         </button>

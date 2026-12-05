@@ -26,7 +26,7 @@ export default function Demo() {
         <button
           type="button"
           onClick={() => (setRound(round + 1), setTries(0))}
-          className="self-center rounded-[6px] px-2 py-1 text-[12.5px] text-mute outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="self-center rounded-[6px] px-2 py-1 text-[12.5px] text-mute outline-none transition-[color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           Reset demo
         </button>

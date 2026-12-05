@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -54,7 +55,7 @@ const newId = () => `l${Date.now().toString(36)}${(seq++).toString(36)}`;
 const digits = (s: string) => s.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12);
 
 const FIELD =
-  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-2.5 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_20%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:h-9 sm:text-[13.5px]";
+  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-2.5 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_20%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:h-9 sm:text-[13.5px]";
 const LABEL = "text-[12px] font-medium text-ink-2";
 
 /**
@@ -157,40 +158,43 @@ export function InvoiceEditor({
 
   if (state === "sent")
     return (
-      <div className={cx("aui228 flex w-full max-w-[720px] animate-[aui228-in_.4s_cubic-bezier(.16,1,.3,1)_both] flex-col items-center gap-3 rounded-[14px] bg-paper px-6 py-12 text-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]", className)}>
+      <div className={cx("aui228 flex w-full max-w-[720px] animate-[aui228-in_.4s_cubic-bezier(.16,1,.3,1)_both] flex-col items-center gap-3 rounded-[14px] bg-paper px-6 py-14 text-center shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
         <style href="asta-aui228" precedence="asta">{KEYFRAMES}</style>
-        <span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand">
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-brand)_12%,transparent),inset_0_1px_0_rgb(255_255_255/0.25)]">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M4 12 20 4l-5 16-3.5-6.5Z" />
           </svg>
         </span>
-        <p role="status" className="text-[16px] font-medium tracking-[-0.015em] text-ink">
+        <p role="status" className="mt-1 text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
           {number} sent to {email}
         </p>
-        <p className="text-[13px] text-mute">
+        <p className="text-pretty text-[13px] text-mute tabular-nums">
           {money(total)}, due in {due} days. We email a reminder the day before.
         </p>
-        <button type="button" onClick={() => setState("edit")} className="mt-2 h-9 rounded-lg px-3 text-[13px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+        <Button variant="outline" size="sm" className="mt-3" onClick={() => setState("edit")}>
           Edit and send again
-        </button>
+        </Button>
       </div>
     );
 
   const busy = state === "sending";
 
   return (
-    <form noValidate onSubmit={submit} aria-busy={busy || undefined} className={cx("aui228 w-full max-w-[720px] rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)]", className)}>
+    <form noValidate onSubmit={submit} aria-busy={busy || undefined} className={cx("aui228 w-full max-w-[720px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui228" precedence="asta">{KEYFRAMES}</style>
       <fieldset disabled={busy} className="contents">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap items-start justify-between gap-2 px-5 pt-5 sm:px-6 sm:pt-6">
           <div>
-            <p className="text-[16px] font-medium tracking-[-0.015em]">New invoice</p>
+            <p className="text-[15px] font-medium tracking-[-0.015em]">New invoice</p>
             <p className="mt-0.5 font-mono text-[12px] text-mute">{number}</p>
           </div>
-          <span className="rounded-full bg-paper-2 px-2.5 py-1 text-[11.5px] font-medium text-ink-2">Draft</span>
+          <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-mute" />
+            Draft
+          </span>
         </div>
 
-        <div className="grid gap-4 px-5 py-5 sm:grid-cols-[1fr_1fr_140px] sm:px-6">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 px-5 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_140px] sm:px-6">
           <div>
             <label htmlFor={`${uid}-client`} className={LABEL}>
               Bill to
@@ -219,8 +223,8 @@ export function InvoiceEditor({
           </div>
         </div>
 
-        <div className="px-5 sm:px-6">
-          <div aria-hidden className="hidden grid-cols-[1fr_72px_132px_112px_36px] gap-2 border-b border-line pb-2 text-[12px] font-medium text-mute sm:grid">
+        <div className="mx-5 rounded-[10px] bg-paper-2 px-3 pb-2 pt-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:mx-6 sm:px-4">
+          <div aria-hidden className="hidden grid-cols-[minmax(0,1fr)_72px_132px_112px_36px] gap-2 border-b border-line pb-2 text-[12px] text-mute sm:grid">
             <span>Item</span>
             <span>Qty</span>
             <span>Price</span>
@@ -233,7 +237,7 @@ export function InvoiceEditor({
               const q = `${uid}-${r.id}-q`;
               const p = `${uid}-${r.id}-p`;
               return (
-                <li key={r.id} className="grid animate-[aui228-row_.3s_cubic-bezier(.16,1,.3,1)_both] grid-cols-[1fr_1fr] gap-x-2 gap-y-2 border-b border-line py-3 sm:grid-cols-[1fr_72px_132px_112px_36px] sm:items-start">
+                <li key={r.id} className="grid animate-[aui228-row_.3s_cubic-bezier(.16,1,.3,1)_both] grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-2 gap-y-2 border-b border-line py-3 sm:grid-cols-[minmax(0,1fr)_72px_132px_112px_36px] sm:items-start">
                   <div className="col-span-2 sm:col-span-1">
                     <label htmlFor={d} className={cx(LABEL, "sm:sr-only")}>
                       Item {i + 1}
@@ -255,7 +259,7 @@ export function InvoiceEditor({
                     <input {...field(p)} name={`line-${i}-price`} inputMode="numeric" autoComplete="off" placeholder="2.500.000" value={group(r.price)} onChange={(e) => patch(r.id, { price: digits(e.target.value) })} className={cx(FIELD, "mt-1.5 tabular-nums sm:mt-0")} />
                     {msg(p)}
                   </div>
-                  <p className="flex h-10 items-center text-[13.5px] tabular-nums text-ink-2 sm:h-9 sm:justify-end">
+                  <p className="flex h-10 items-center whitespace-nowrap text-[13.5px] tabular-nums text-ink-2 sm:h-9 sm:justify-end">
                     <span className="mr-1 text-mute sm:hidden">Amount</span>
                     {money(lineTotal(r))}
                   </p>
@@ -268,9 +272,9 @@ export function InvoiceEditor({
                         setRows((rs) => rs.filter((x) => x.id !== r.id));
                         setDraft("idle");
                       }}
-                      className="grid h-10 w-10 place-items-center rounded-md text-mute outline-none transition-[background-color,color,opacity] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-30 sm:h-9 sm:w-9"
+                      className="grid h-10 w-10 place-items-center rounded-md text-mute outline-none transition-[background-color,color,opacity,transform] duration-150 hover:bg-paper hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-30 sm:h-9 sm:w-9"
                     >
-                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2l.9-12.5" />
                       </svg>
                     </button>
@@ -287,16 +291,16 @@ export function InvoiceEditor({
               focusNew.current = id;
               setRows((rs) => [...rs, { id, description: "", quantity: "1", price: "" }]);
             }}
-            className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+            className="mt-1 inline-flex h-9 items-center gap-1.5 rounded-[7px] px-2 text-[13px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden>
               <path d="M12 5v14M5 12h14" />
             </svg>
             Add item
           </button>
         </div>
 
-        <div className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-5 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-6">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -306,7 +310,7 @@ export function InvoiceEditor({
               onClick={() => setTax((t) => !t)}
               className={cx("relative h-6 w-10 shrink-0 rounded-full outline-none transition-[background-color] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper", tax ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,var(--color-paper))]")}
             >
-              <span className={cx("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", tax && "translate-x-4")} />
+              <span className={cx("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_1px_2px_color-mix(in_srgb,var(--color-ink)_25%,transparent)] transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", tax && "translate-x-4")} />
             </button>
             <span id={`${uid}-tax`} className="text-[13px] text-ink-2">
               Add {taxLabel}
@@ -315,22 +319,22 @@ export function InvoiceEditor({
           <dl className="flex min-w-[220px] flex-col gap-1.5 text-[13px]">
             <div className="flex justify-between gap-6">
               <dt className="text-mute">Subtotal</dt>
-              <dd className="tabular-nums text-ink-2">{money(subtotal)}</dd>
+              <dd className="whitespace-nowrap tabular-nums text-ink-2">{money(subtotal)}</dd>
             </div>
             <div className="flex justify-between gap-6">
               <dt className="text-mute">{taxLabel}</dt>
-              <dd className="tabular-nums text-ink-2">{tax ? money(taxAmt) : "Not added"}</dd>
+              <dd className="whitespace-nowrap tabular-nums text-ink-2">{tax ? money(taxAmt) : "Not added"}</dd>
             </div>
-            <div className="flex justify-between gap-6 border-t border-line pt-2 text-[15px] font-medium">
-              <dt>Total</dt>
-              <dd className="tabular-nums" aria-live="polite">
+            <div className="flex justify-between gap-6 mt-1 items-baseline border-t border-line pt-3 font-medium">
+              <dt className="text-[13px]">Total</dt>
+              <dd className="whitespace-nowrap text-[22px] tracking-[-0.03em] tabular-nums leading-none" aria-live="polite">
                 {money(total)}
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col-reverse gap-2 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
           <p className="text-[12.5px] text-ink-2" aria-live="polite">
             {state === "error"
               ? "It didn't send. Check your connection and press Send again."
@@ -342,9 +346,10 @@ export function InvoiceEditor({
           </p>
           <div className="flex gap-2">
             {onSaveDraft && (
-              <button
-                type="button"
-                disabled={draft === "saving"}
+              <Button
+                variant="outline"
+                className="flex-1 sm:flex-none"
+                loading={draft === "saving"}
                 onClick={async () => {
                   setDraft("saving");
                   try {
@@ -354,18 +359,13 @@ export function InvoiceEditor({
                     setDraft("idle");
                   }
                 }}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-paper-2 px-4 text-[14px] font-medium text-ink outline-none transition-[background-color,transform,opacity] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60 sm:flex-none"
               >
-                {draft === "saving" ? "Saving…" : "Save draft"}
-              </button>
+                Save draft
+              </Button>
             )}
-            <button
-              type="submit"
-              aria-busy={busy}
-              className="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-ink px-4 text-[14px] font-medium text-paper outline-none transition-[background-color,transform,opacity] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60 sm:flex-none"
-            >
-              {busy ? "Sending…" : `Send ${money(total)}`}
-            </button>
+            <Button type="submit" variant="solid" className="flex-1 tabular-nums sm:flex-none" loading={busy}>
+              Send {money(total)}
+            </Button>
           </div>
         </div>
       </fieldset>

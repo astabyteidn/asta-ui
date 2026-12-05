@@ -24,18 +24,25 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-start justify-center p-5 pt-10 sm:p-8 sm:pt-14">
-      <div className="w-full max-w-[600px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)]">
-        <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
-          <h3 className="text-[14px] font-medium text-ink">Sprint 48</h3>
-          <span className="text-[12px] text-mute">3 tasks</span>
+      <div className="w-full max-w-[600px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <div className="flex items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+          <div className="min-w-0">
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Sprint 48</h3>
+            <p className="mt-0.5 text-[13px] text-mute">2–13 Dec · Checkout team</p>
+          </div>
+          <span className="shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">3 tasks</span>
         </div>
-        <ul>
+        <ul className="mt-3 px-2 pb-2 sm:px-3">
           {TASKS.map((t) => (
-            <li key={t.id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0 sm:px-5">
+            <li key={t.id} className="flex min-h-[60px] items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70">
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13.5px] text-ink">{t.title}</p>
-                <p className="mt-0.5 text-[12px] text-mute">
-                  {t.id} · {t.status}
+                <p className="text-pretty text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-ink">{t.title}</p>
+                <p className="mt-1 flex items-center gap-2 text-[12px] text-mute">
+                  <span className="font-mono text-[11.5px]">{t.id}</span>
+                  <span className={t.status === "In progress" ? "inline-flex items-center gap-1.5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand" : "inline-flex items-center gap-1.5 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"}>
+                    <span aria-hidden className={t.status === "In progress" ? "h-1.5 w-1.5 rounded-full bg-brand" : "h-1.5 w-1.5 rounded-full shadow-[inset_0_0_0_1.5px_var(--color-mute)]"} />
+                    {t.status}
+                  </span>
                 </p>
               </div>
               <AssigneeStack
@@ -47,11 +54,12 @@ export default function Demo() {
                   setNote(`${t.id}: ${ids.length ? `${ids.length} assigned` : "nobody assigned"}.`);
                 }}
                 label={`Assignees for ${t.id}`}
+                align="end"
               />
             </li>
           ))}
         </ul>
-        <p className="min-h-[40px] border-t border-line px-4 py-2.5 text-[12.5px] text-mute sm:px-5" aria-live="polite">
+        <p className="min-h-[44px] border-t border-line px-5 py-3 text-[12px] text-mute sm:px-6" aria-live="polite">
           {note || "Open a stack to add or remove people. You are Nadia."}
         </p>
       </div>

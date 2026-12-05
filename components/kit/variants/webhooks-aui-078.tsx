@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const CSS = `
 @keyframes aui078-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
-@keyframes aui078-spin { to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) { .aui078 * { animation-duration: 1ms !important } }
 `;
 
@@ -61,7 +61,7 @@ const urlError = (v: string) => {
 
 function Icon({ d, className }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("size-4 shrink-0", className)}>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("h-4 w-4 shrink-0", className)}>
       <path d={d} />
     </svg>
   );
@@ -72,17 +72,19 @@ function Check({ checked, mixed }: { checked: boolean; mixed?: boolean }) {
     <span
       aria-hidden
       className={cx(
-        "flex size-4 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,box-shadow] duration-150",
-        checked || mixed ? "bg-ink text-paper" : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
+        "flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,box-shadow] duration-150",
+        checked || mixed
+          ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]"
+          : "bg-paper shadow-[inset_0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
       )}
     >
-      {mixed ? <span className="h-[1.5px] w-2 rounded bg-current" /> : checked && <Icon d="m4 8.5 2.5 2.5L12 5.5" className="size-3" />}
+      {mixed ? <span className="h-[1.5px] w-2 rounded bg-current" /> : checked && <Icon d="m4 8.5 2.5 2.5L12 5.5" className="h-3 w-3" />}
     </span>
   );
 }
 
-const SPIN = <span className="size-3.5 rounded-full border-2 border-current border-r-transparent animate-[aui078-spin_.8s_linear_infinite]" aria-hidden />;
-const BTN = "inline-flex h-10 items-center justify-center gap-2 rounded-[8px] px-4 text-[14px] font-medium outline-none transition-[background-color,opacity,transform] duration-150 active:scale-[0.98] disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
+const FIELD =
+  "h-10 w-full rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_1px_1px_color-mix(in_srgb,var(--color-ink)_4%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute hover:shadow-[inset_0_1px_1px_color-mix(in_srgb,var(--color-ink)_4%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] focus-visible:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[13.5px]";
 
 /**
  * aui-078 · Add one webhook endpoint in two steps. Enter an https URL (checked on blur and on submit), pick
@@ -160,7 +162,7 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
     }
   };
 
-  const shell = cx("aui078 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className);
+  const shell = cx("aui078 w-full max-w-[500px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
 
   if (secret) {
     const ok = typeof test === "object" && test.status !== null && test.status < 300;
@@ -168,42 +170,44 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
       <section className={shell} aria-labelledby={`${uid}-done`}>
         <style href="asta-aui078" precedence="asta">{CSS}</style>
         <div className="p-5 animate-[aui078-in_.45s_cubic-bezier(.16,1,.3,1)_both] sm:p-6">
-          <span className="flex size-9 items-center justify-center rounded-full bg-brand text-on-brand">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-on-brand shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
             <Icon d="m4 8.5 2.5 2.5L12 5.5" />
           </span>
-          <h2 id={`${uid}-done`} ref={doneRef} tabIndex={-1} className="mt-4 text-[17px] font-medium tracking-[-0.02em] text-ink outline-none">
+          <h2 id={`${uid}-done`} ref={doneRef} tabIndex={-1} className="mt-5 text-balance text-[17px] font-medium tracking-[-0.02em] text-ink outline-none">
             Endpoint added
           </h2>
-          <p className="mt-1 break-all text-[13.5px] text-mute">
-            {url.trim()} · {picked.length} {picked.length === 1 ? "event" : "events"}
+          <p className="mt-1 flex min-w-0 flex-wrap items-center gap-x-1.5 text-[13px] text-mute">
+            <span className="min-w-0 break-all font-mono text-[12px] text-ink-2">{url.trim()}</span>
+            <span aria-hidden>·</span>
+            <span className="whitespace-nowrap tabular-nums">
+              {picked.length} {picked.length === 1 ? "event" : "events"}
+            </span>
           </p>
-          <p className="mt-5 text-[13px] font-medium text-ink">Signing secret</p>
+          <p className="mt-6 text-[13px] font-medium text-ink">Signing secret</p>
           <p className="mt-0.5 text-[12.5px] text-mute">Copy it now. You won’t see it again after you leave this screen.</p>
-          <div className="mt-2 flex items-center gap-1 rounded-[9px] bg-paper-2 p-1 pl-3">
-            <code className="min-w-0 flex-1 truncate font-mono text-[13px] text-ink">{revealed ? secret : `whsec_${"•".repeat(16)}`}</code>
-            <button type="button" onClick={() => setRevealed((r) => !r)} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50">
+          <div className="mt-2.5 flex items-center gap-1 rounded-[10px] bg-paper-2 p-1 pl-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <code className="min-w-0 flex-1 truncate font-mono text-[12.5px] text-ink">{revealed ? secret : `whsec_${"•".repeat(16)}`}</code>
+            <Button size="sm" variant="ghost" onClick={() => setRevealed((r) => !r)}>
               {revealed ? "Hide" : "Reveal"}
-            </button>
-            <button type="button" onClick={copy} className="inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-paper px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50">
-              <Icon d={copied ? "m4 8.5 2.5 2.5L12 5.5" : "M5.5 5.5v-2h7v7h-2M3.5 5.5h7v7h-7z"} className="size-3.5" />
+            </Button>
+            <Button size="sm" variant="outline" onClick={copy} iconLeft={<Icon d={copied ? "m4 8.5 2.5 2.5L12 5.5" : "M5.5 5.5v-2h7v7h-2M3.5 5.5h7v7h-7z"} />}>
               {copied ? "Copied" : "Copy"}
-            </button>
+            </Button>
           </div>
           {onTest && (
-            <div className="mt-5 rounded-[10px] p-3 shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <div className="mt-5 rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[13px] text-ink-2">
-                  Send <code className="font-mono text-[12.5px] text-ink">{picked[0]}</code> with sample data.
+                  Send <code className="font-mono text-[12px] text-ink">{picked[0]}</code> with sample data.
                 </p>
-                <button type="button" onClick={sendTest} disabled={test === "sending"} className={cx(BTN, "h-8 bg-paper-2 px-3 text-[13px] text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))]")}>
-                  {test === "sending" ? SPIN : <Icon d="M2.5 8h9M8.5 4.5 12 8l-3.5 3.5" className="size-3.5" />}
-                  {test === "sending" ? "Sending…" : test === "idle" ? "Send test event" : "Send again"}
-                </button>
+                <Button size="sm" variant="outline" onClick={sendTest} loading={test === "sending"} iconLeft={<Icon d="M2.5 8h9M8.5 4.5 12 8l-3.5 3.5" />}>
+                  {test === "idle" || test === "sending" ? "Send test event" : "Send again"}
+                </Button>
               </div>
               <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-mute empty:hidden" aria-live="polite">
                 {typeof test === "object" && (
                   <>
-                    <Icon d={ok ? "m4 8.5 2.5 2.5L12 5.5" : "M8 5v3.5M8 11h.01"} className={cx("size-3.5", ok ? "text-brand" : "text-ink")} />
+                    <Icon d={ok ? "m4 8.5 2.5 2.5L12 5.5" : "M8 5v3.5M8 11h.01"} className={cx("h-3.5 w-3.5", ok ? "text-brand" : "text-ink")} />
                     <span className={ok ? "" : "text-ink"}>
                       {ok ? `Delivered. Your server answered ${test.status} in ${test.durationMs}ms.` : test.status === null ? "No answer within 10 seconds. Check that the URL is reachable." : `Your server answered ${test.status}. Return a 2xx to mark it delivered.`}
                     </span>
@@ -214,9 +218,7 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
             </div>
           )}
           <div className="mt-6 flex justify-end">
-            <button type="button" onClick={onClose} className={cx(BTN, "bg-ink text-paper")}>
-              Done
-            </button>
+            <Button onClick={onClose}>Done</Button>
           </div>
         </div>
       </section>
@@ -226,13 +228,18 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
   return (
     <form noValidate onSubmit={submit} aria-labelledby={`${uid}-t`} className={shell}>
       <style href="asta-aui078" precedence="asta">{CSS}</style>
-      <div className="border-b border-line p-5 sm:px-6">
-        <h2 id={`${uid}-t`} className="text-[16px] font-medium tracking-[-0.02em] text-ink">
+      <div className="flex items-start gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+          <Icon d="M6 5.5a2.5 2.5 0 1 1 3.6 2.2L11 10.5M4.5 13a2.5 2.5 0 1 1 1.2-4.7L7 6M11.5 13a2.5 2.5 0 1 1 0-5c-.3 0-.6 0-.9.1H6" />
+        </span>
+        <div className="min-w-0">
+        <h2 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
           Add endpoint
         </h2>
-        <p className="mt-1 text-[13px] text-mute">We send a signed POST to this URL each time a picked event happens.</p>
+        <p className="mt-0.5 text-pretty text-[13px] text-mute">We send a signed POST to this URL each time a picked event happens.</p>
+        </div>
       </div>
-      <div className="space-y-5 p-5 sm:px-6">
+      <div className="space-y-5 px-5 pb-5 pt-6 sm:px-6">
         <div>
           <label htmlFor={`${uid}-url`} className="text-[13px] font-medium text-ink">
             Endpoint URL
@@ -251,11 +258,11 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
             aria-invalid={!!err}
             aria-describedby={err ? `${uid}-ue` : undefined}
             placeholder="https://api.example.com/webhooks"
-            className="mt-1.5 h-10 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:text-[13.5px]"
+            className={cx("mt-1.5 font-mono sm:!text-[13px]", FIELD, "aria-invalid:shadow-[0_0_0_1.5px_var(--color-ink)]")}
           />
           {err && (
             <p id={`${uid}-ue`} className="mt-1.5 flex items-start gap-1.5 text-[12.5px] text-ink">
-              <Icon d="M8 5v3.5M8 11h.01M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" className="mt-px size-3.5" />
+              <Icon d="M8 5v3.5M8 11h.01M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" className="mt-px h-3.5 w-3.5" />
               {err}
             </p>
           )}
@@ -271,25 +278,25 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
             placeholder="Billing sync for the finance dashboard"
-            className="mt-1.5 h-10 w-full rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand)] sm:text-[13.5px]"
+            className={cx("mt-1.5", FIELD)}
           />
         </div>
         <fieldset ref={eventsRef} aria-describedby={eventsErr ? `${uid}-ee` : undefined}>
           <div className="flex items-center justify-between">
             <legend className="text-[13px] font-medium text-ink">Events</legend>
-            <button type="button" onClick={() => toggle(all, picked.length !== all.length)} className="rounded-[6px] px-1.5 py-0.5 text-[12.5px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+            <button type="button" onClick={() => toggle(all, picked.length !== all.length)} className="rounded-[6px] px-1.5 py-0.5 text-[12.5px] font-medium text-brand outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50">
               {picked.length === all.length ? "Clear all" : "Select all"}
             </button>
           </div>
-          <div className="mt-2 max-h-[232px] overflow-y-auto overscroll-contain rounded-[10px] shadow-[inset_0_0_0_1px_var(--color-line)]">
+          <div className="mt-2 max-h-[240px] overflow-y-auto overscroll-contain rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {groups.map((g) => {
               const ids = g.events.map((e) => e.id);
               const n = ids.filter((id) => picked.includes(id)).length;
               return (
-                <div key={g.name} className="border-b border-line p-1.5 last:border-0">
-                  <button type="button" role="checkbox" aria-checked={n === ids.length ? true : n ? "mixed" : false} onClick={() => toggle(ids, n !== ids.length)} className="flex w-full items-center gap-2.5 rounded-[7px] px-2 py-1.5 text-left outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+                <div key={g.name} className="py-0.5">
+                  <button type="button" role="checkbox" aria-checked={n === ids.length ? true : n ? "mixed" : false} onClick={() => toggle(ids, n !== ids.length)} className="flex h-9 w-full items-center gap-2.5 rounded-[8px] px-2.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50">
                     <Check checked={n === ids.length} mixed={n > 0 && n < ids.length} />
-                    <span className="flex-1 font-mono text-[13px] font-medium text-ink">{g.name}.*</span>
+                    <span className="flex-1 font-mono text-[12.5px] font-medium text-ink">{g.name}.*</span>
                     <span className="text-[12px] tabular-nums text-mute">
                       {n}/{ids.length}
                     </span>
@@ -297,10 +304,10 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
                   {g.events.map((ev) => {
                     const on = picked.includes(ev.id);
                     return (
-                      <button key={ev.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle([ev.id], !on)} className="flex w-full items-center gap-2.5 rounded-[7px] py-1.5 pl-8 pr-2 text-left outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+                      <button key={ev.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle([ev.id], !on)} className="flex w-full items-center gap-2.5 rounded-[8px] py-2 pl-8 pr-2.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50">
                         <Check checked={on} />
                         <span className="min-w-0 flex-1">
-                          <span className="block font-mono text-[12.5px] text-ink">{ev.id}</span>
+                          <span className="block font-mono text-[12px] text-ink">{ev.id}</span>
                           <span className="block text-[12px] text-mute">{ev.description}</span>
                         </span>
                       </button>
@@ -312,26 +319,30 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
           </div>
           {eventsErr && (
             <p id={`${uid}-ee`} className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-ink">
-              <Icon d="M8 5v3.5M8 11h.01M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" className="size-3.5" />
+              <Icon d="M8 5v3.5M8 11h.01M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" className="h-3.5 w-3.5" />
               Pick at least one event to send.
             </p>
           )}
         </fieldset>
         {formErr && (
-          <p role="alert" className="flex items-start gap-2 rounded-[9px] bg-paper-2 px-3 py-2.5 text-[13px] text-ink">
+          <p role="alert" className="flex items-start gap-2 rounded-[10px] bg-paper-2 px-3.5 py-3 text-[13px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <Icon d="M8 5v3.5M8 11h.01M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" className="mt-px" />
             {formErr}
           </p>
         )}
       </div>
-      <div className="flex flex-col-reverse gap-2 border-t border-line p-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
-        <button type="button" onClick={onClose} className={cx(BTN, "text-ink-2 hover:bg-paper-2")}>
-          Cancel
-        </button>
-        <button type="submit" disabled={busy} aria-busy={busy || undefined} className={cx(BTN, "bg-ink text-paper")}>
-          {busy && SPIN}
-          {busy ? "Adding endpoint…" : `Add endpoint · ${picked.length} ${picked.length === 1 ? "event" : "events"}`}
-        </button>
+      <div className="flex flex-col-reverse gap-2 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p className="hidden text-[12px] text-mute sm:block">
+          <span className="tabular-nums text-ink-2">{picked.length}</span> of <span className="tabular-nums">{all.length}</span> events
+        </p>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          <Button variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button type="submit" loading={busy}>
+            Add endpoint
+          </Button>
+        </div>
       </div>
     </form>
   );

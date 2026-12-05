@@ -57,6 +57,30 @@ const CARDS: LaneCard[] = [
   { id: "c4", ref: "AST-7", title: "Signed upload URLs", col: "done", lane: "dimas" },
 ];
 
+/** Tracks whether a horizontal scroller has more content to the left or right, for the edge fades. */
+function useEdgeFade<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [edge, setEdge] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const l = el.scrollLeft > 2;
+      const r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      setEdge((p) => (p.l === l && p.r === r ? p : { l, r }));
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, []);
+  return [ref, edge] as const;
+}
+
 /**
  * aui-209 · A board split into swimlanes, one row per person, so you see who holds what at each stage. Drag a
  * card to any cell, or focus it and use Shift + arrows: left and right change the stage, up and down hand it
@@ -72,6 +96,7 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
   const [say, setSay] = useState("");
   const root = useRef<HTMLDivElement>(null);
   const refocus = useRef<string | null>(null);
+  const [scroller, edge] = useEdgeFade<HTMLDivElement>();
 
   // A moved card remounts in its new cell. Put focus back on it.
   useEffect(() => {
@@ -135,7 +160,9 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
   const grid = { gridTemplateColumns: `repeat(${columns.length}, minmax(180px, 1fr))` };
 
   return (
-    <div ref={root} className={cx("asta-lanes w-full rounded-[14px] bg-paper", "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]", className)}>
+    <div ref={root} className={cx("asta-lanes relative w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+      <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 left-0 z-[2] w-8 bg-gradient-to-r from-paper to-transparent transition-opacity duration-200", edge.l ? "opacity-100" : "opacity-0")} />
+      <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[2] w-12 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
       <style href="asta-swimlanes" precedence="asta">
         {CSS}
       </style>
@@ -143,13 +170,14 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
         Focus a card and press Shift with the arrow keys to move it. Left and right change the stage, up and down change the lane.
       </p>
       {/* Wide boards scroll inside the card, never the page. */}
-      <div className="overflow-x-auto overscroll-x-contain">
-        <div className="min-w-max p-3 sm:p-4">
-          <div className="grid gap-2 px-1 pb-2" style={grid}>
-            {columns.map((c) => (
-              <p key={c.id} className="flex items-center gap-2 text-[12.5px] font-medium text-ink">
+      <div ref={scroller} className="overflow-x-auto overscroll-x-contain">
+        <div className="min-w-max p-4 sm:p-5">
+          <div className="grid gap-2 px-1 pb-3" style={grid}>
+            {columns.map((c, i) => (
+              <p key={c.id} className="flex items-center gap-2 text-[12.5px] font-medium tracking-[-0.005em] text-ink">
+                <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", i === columns.length - 1 ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_24%,transparent)]")} />
                 {c.title}
-                <span className="rounded-[5px] bg-paper-2 px-1.5 text-[11.5px] tabular-nums text-ink-2">{cards.filter((k) => k.col === c.id).length}</span>
+                <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{cards.filter((k) => k.col === c.id).length}</span>
               </p>
             ))}
           </div>
@@ -158,21 +186,21 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
             const mine = cards.filter((k) => k.lane === l.id);
             const isFolded = folded.includes(l.id);
             return (
-              <section key={l.id} aria-label={`${l.name}'s lane`} className="border-t border-line py-2">
+              <section key={l.id} aria-label={`${l.name}'s lane`} className="border-t border-line py-3">
                 <button
                   type="button"
                   aria-expanded={!isFolded}
                   onClick={() => setFolded((f) => (isFolded ? f.filter((x) => x !== l.id) : [...f, l.id]))}
-                  className="mb-2 flex h-8 items-center gap-2 rounded-[7px] px-1 text-[13px] font-medium text-ink outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="sticky left-4 z-[3] mb-2 flex h-8 items-center gap-2 rounded-[7px] bg-paper px-1.5 text-[13px] font-medium tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 sm:left-5"
                 >
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute transition-transform duration-200" style={{ transform: isFolded ? "rotate(-90deg)" : "none" }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute transition-transform duration-200 motion-reduce:transition-none" style={{ transform: isFolded ? "rotate(-90deg)" : "none" }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="m4 6 4 4 4-4" />
                   </svg>
-                  <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[9px] font-semibold text-paper">
+                  <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-paper-2 text-[10px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
                     {l.initials ?? l.name.charAt(0)}
                   </span>
                   {l.name}
-                  <span className="text-[12px] font-normal text-mute">
+                  <span className="text-[12px] font-normal tabular-nums text-mute">
                     {mine.length} {mine.length === 1 ? "card" : "cards"}
                   </span>
                 </button>
@@ -189,8 +217,8 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
                           aria-label={`${c.title}, ${l.name}`}
                           role="group"
                           className={cx(
-                            "flex min-h-[64px] flex-col gap-1.5 rounded-[10px] p-1.5 transition-[background-color,box-shadow] duration-150",
-                            over === key ? "bg-[color-mix(in_srgb,var(--color-brand)_8%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "bg-paper-2",
+                            "flex min-h-[72px] flex-col gap-1.5 rounded-[10px] p-1.5 transition-[background-color,box-shadow] duration-150",
+                            over === key ? "bg-[color-mix(in_srgb,var(--color-brand)_8%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                           )}
                         >
                           {here.map((k) => (
@@ -212,20 +240,20 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
                               }}
                               onKeyDown={(e) => onCardKey(e, k)}
                               className={cx(
-                                "cursor-grab select-none rounded-[8px] bg-paper p-2.5 outline-none transition-[opacity,transform,box-shadow] duration-150 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-brand/50",
-                                "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.05)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_10px_-6px_rgb(0_0_0/0.2)]",
+                                "cursor-grab select-none rounded-[8px] bg-paper p-3 outline-none transition-[opacity,transform,box-shadow] duration-150 hover:-translate-y-px active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-brand/50 motion-reduce:hover:translate-y-0",
+                                "shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_8px_16px_-8px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
                                 dragging === k.id && "opacity-40",
                                 moved === k.id && "animate-[asta-lane-drop_.3s_cubic-bezier(.16,1,.3,1)]",
                               )}
                             >
                               <span className="flex items-center justify-between gap-2">
                                 {k.ref && <span className="font-mono text-[11px] text-mute">{k.ref}</span>}
-                                {k.tag && <span className="rounded-[4px] px-1.5 text-[11px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]">{k.tag}</span>}
+                                {k.tag && <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11px] font-medium leading-none text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{k.tag}</span>}
                               </span>
-                              <span className="mt-1 block text-[13px] leading-snug text-ink">{k.title}</span>
+                              <span className="mt-1.5 block text-pretty text-[13px] font-medium leading-snug tracking-[-0.005em] text-ink">{k.title}</span>
                             </div>
                           ))}
-                          {here.length === 0 && <span className="m-auto text-[11.5px] text-mute">{dragging ? "Drop here" : "Empty"}</span>}
+                          {here.length === 0 && <span className={cx("m-auto text-[11.5px]", dragging ? "font-medium text-brand" : "text-mute")}>{dragging ? "Drop here" : "Nothing here"}</span>}
                         </div>
                       );
                     })}

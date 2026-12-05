@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SeatUpgrade } from "@/components/kit/variants/checkout-aui-220";
+import { Button } from "@/components/kit/button";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -22,19 +23,19 @@ export default function Demo() {
         }}
         onCancel={() => setNote("You'd go back to Billing here.")}
       />
-      <div className="flex min-h-[20px] items-center gap-3 text-[12.5px] text-mute">
-        <span aria-live="polite">{note || "The first try is declined on purpose."}</span>
-        <button
-          type="button"
+      <div className="flex min-h-[28px] flex-wrap items-center justify-center gap-2 text-[12.5px] text-mute">
+        <span aria-live="polite" className="text-pretty">{note || "The first try is declined on purpose."}</span>
+        <Button
+          variant="ghost"
+          size="xs"
           onClick={() => {
             setRun((r) => r + 1);
             setTries(0);
             setNote("");
           }}
-          className="rounded-[4px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           Start over
-        </button>
+        </Button>
       </div>
     </div>
   );

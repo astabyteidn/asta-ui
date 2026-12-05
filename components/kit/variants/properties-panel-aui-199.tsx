@@ -136,13 +136,13 @@ function Menu({ label, options, value, multiple, onPick, render, children, disab
           setActive(Math.max(0, options.indexOf(value[0])));
           setOpen((o) => !o);
         }}
-        className="flex h-8 w-full min-w-0 items-center gap-2 rounded-[7px] px-2 text-left text-[13px] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none aria-expanded:bg-paper-2"
+        className="flex min-h-9 w-full min-w-0 items-center gap-2 rounded-[8px] px-2 py-1 text-left text-[13.5px] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none aria-expanded:bg-paper-2"
       >
         {children}
       </button>
       {open && (
         <div
-          className="aui199-pop absolute right-0 top-[calc(100%+4px)] z-30 w-[220px] origin-top-right rounded-[11px] bg-paper p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_14px_36px_-14px_rgb(0_0_0/0.35)]"
+          className="aui199-pop absolute right-0 top-[calc(100%+4px)] z-30 w-[224px] origin-top-right rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
           style={{ animation: "aui199-in .16s cubic-bezier(.16,1,.3,1) both" }}
         >
           <style href="asta-properties-panel-aui-199" precedence="asta">
@@ -168,11 +168,11 @@ function Menu({ label, options, value, multiple, onPick, render, children, disab
                   aria-selected={sel}
                   onPointerMove={() => setActive(i)}
                   onClick={() => choose(o)}
-                  className={cx("flex h-8 cursor-pointer items-center gap-2 rounded-[7px] px-2 text-[13px]", i === active ? "bg-paper-2 text-ink" : "text-ink-2")}
+                  className={cx("flex h-9 cursor-pointer items-center gap-2.5 rounded-[8px] px-2.5 text-[13.5px] transition-[background-color] duration-100", i === active ? "bg-paper-2 text-ink" : "text-ink-2")}
                 >
                   {render(o)}
                   <span className="flex-1" />
-                  {sel && icon(<path d="m3.5 8.5 3 3 6-7" strokeWidth="2" />, "text-ink")}
+                  {sel && icon(<path d="m3.5 8.5 3 3 6-7" strokeWidth="1.75" strokeLinejoin="round" />, "text-brand")}
                 </li>
               );
             })}
@@ -185,8 +185,8 @@ function Menu({ label, options, value, multiple, onPick, render, children, disab
 
 function Row({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 py-0.5">
-      <span className="text-[12.5px] text-mute">{name}</span>
+    <div className="grid min-h-11 grid-cols-[92px_minmax(0,1fr)] items-center gap-2">
+      <span className="text-[12px] text-mute">{name}</span>
       {children}
     </div>
   );
@@ -225,11 +225,14 @@ export function IssueProperties({
     <aside
       aria-label="Issue properties"
       className={cx(
-        "w-full max-w-[340px] rounded-[14px] bg-paper p-4 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "w-full max-w-[340px] rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
-      <p className="mb-2 px-0.5 text-[12px] font-medium text-mute">Properties</p>
+      <div className="mb-2 flex items-center justify-between">
+        <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Properties</h3>
+        {readOnly && <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">View only</span>}
+      </div>
       <Row name="Status">
         <Menu label="Status" options={statuses} value={[v.status]} onPick={(s) => set({ status: s })} disabled={readOnly} render={(s) => <>{icon(STATUS_ICON[s] ?? STATUS_ICON.Todo)}{s}</>}>
           {icon(STATUS_ICON[v.status] ?? STATUS_ICON.Todo)}
@@ -268,7 +271,8 @@ export function IssueProperties({
           {v.labels.length ? (
             <span className="flex min-w-0 flex-wrap gap-1">
               {v.labels.map((l) => (
-                <span key={l} className="rounded-[5px] bg-paper-2 px-1.5 py-px text-[12px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                <span key={l} className="inline-flex items-center gap-1.5 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                  <span aria-hidden className="size-1.5 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_40%,transparent)]" />
                   {l}
                 </span>
               ))}
@@ -279,9 +283,10 @@ export function IssueProperties({
         </Menu>
       </Row>
       <Row name="Due date">
-        <label htmlFor={`${id}-due`} className="relative flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-[7px] px-2 text-[13px] transition-[background-color] duration-150 focus-within:ring-2 focus-within:ring-brand/50 hover:bg-paper-2">
+        <label htmlFor={`${id}-due`} className="relative flex h-9 min-w-0 cursor-pointer items-center gap-2 rounded-[8px] px-2 text-[13.5px] tabular-nums transition-[background-color] duration-150 focus-within:ring-2 focus-within:ring-brand/50 hover:bg-paper-2/70">
           {icon(<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" />, overdue ? "text-ink" : undefined)}
-          <span className={cx("truncate", !v.due && "text-mute", overdue && "font-medium")}>{v.due ? `${fmtDate(v.due)}${overdue ? " · Overdue" : ""}` : "Set due date"}</span>
+          <span className={cx("truncate", !v.due && "text-mute", overdue && "font-medium")}>{v.due ? fmtDate(v.due) : "Set due date"}</span>
+          {overdue && <span className="shrink-0 rounded-[6px] bg-ink px-1.5 py-0.5 text-[11px] font-medium text-paper">Overdue</span>}
           <input
             id={`${id}-due`}
             type="date"
@@ -300,7 +305,7 @@ export function IssueProperties({
           <span className={cx("truncate", !v.estimate && "text-mute")}>{v.estimate ?? "No estimate"}</span>
         </Menu>
       </Row>
-      {readOnly && <p className="mt-3 border-t border-line pt-3 text-[12px] text-mute">You can view this issue. Ask a member to change it.</p>}
+      {readOnly && <p className="mt-3 rounded-[10px] bg-paper-2 px-3 py-2.5 text-[12px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">You can view this issue. Ask a member to change it.</p>}
     </aside>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -78,12 +79,12 @@ function Placeholder({ kind, seed, align }: { kind: SkeletonCell; seed: number; 
  */
 export function TableSkeleton<T>({ columns, rows, rowKey, loading, skeletonRows = 5, error, onRetry, empty, label, className }: TableSkeletonProps<T>) {
   const hide = (c: SkeletonColumn<T>) => c.hideOnMobile && "max-sm:hidden";
-  const th = "h-10 px-4 text-[12px] font-medium text-mute first:pl-5 last:pr-5";
-  const td = "h-[58px] px-4 text-[13.5px] text-ink first:pl-5 last:pr-5";
+  const th = "h-10 px-3 text-[12px] font-normal text-mute first:pl-4 last:pr-4 sm:px-4 sm:first:pl-5 sm:last:pr-5";
+  const td = "h-[60px] px-3 text-[13.5px] text-ink first:pl-4 last:pr-4 sm:px-4 sm:first:pl-5 sm:last:pr-5";
   const span = columns.length;
 
   return (
-    <div className={cx("aui101 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)]", className)}>
+    <div className={cx("aui101 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-skeleton-aui-101" precedence="asta">{CSS}</style>
       <table className="w-full table-fixed border-collapse" aria-label={label} aria-busy={loading || undefined}>
         <colgroup>
@@ -91,7 +92,7 @@ export function TableSkeleton<T>({ columns, rows, rowKey, loading, skeletonRows 
             <col key={c.key} className={cx(hide(c))} style={{ width: c.width }} />
           ))}
         </colgroup>
-        <thead className="border-b border-line bg-paper-2/50">
+        <thead className="border-b border-line bg-paper-2/60">
           <tr>
             {columns.map((c) => (
               <th key={c.key} scope="col" className={cx(th, c.align === "right" ? "text-right" : "text-left", hide(c))}>
@@ -114,23 +115,19 @@ export function TableSkeleton<T>({ columns, rows, rowKey, loading, skeletonRows 
           ) : error ? (
             <tr>
               <td colSpan={span} className="px-5 py-12 text-center">
-                <p role="alert" className="text-[14px] font-medium text-ink">
+                <p role="alert" className="mx-auto max-w-[360px] text-balance text-[14px] font-medium tracking-[-0.01em] text-ink">
                   {error}
                 </p>
                 {onRetry && (
-                  <button
-                    type="button"
-                    onClick={onRetry}
-                    className="mt-3 inline-flex h-8 items-center rounded-md bg-paper px-3 text-[13px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none transition-[background-color,transform] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
-                  >
+                  <Button size="sm" variant="outline" className="mt-4" onClick={onRetry}>
                     Load again
-                  </button>
+                  </Button>
                 )}
               </td>
             </tr>
           ) : rows.length === 0 ? (
             <tr>
-              <td colSpan={span} className="px-5 py-12 text-center text-[13.5px] text-mute">
+              <td colSpan={span} className="px-5 py-12 text-center text-pretty text-[13.5px] text-mute">
                 {empty ?? "Nothing here yet."}
               </td>
             </tr>
@@ -139,11 +136,11 @@ export function TableSkeleton<T>({ columns, rows, rowKey, loading, skeletonRows 
               <tr
                 key={rowKey(row)}
                 data-row
-                className="border-b border-line transition-[background-color] duration-150 last:border-0 hover:bg-paper-2/50"
+                className="border-b border-line transition-[background-color] duration-150 last:border-0 hover:bg-paper-2/70"
                 style={{ animation: `aui101-row .45s cubic-bezier(.16,1,.3,1) ${Math.min(i, 8) * 40}ms both` }}
               >
                 {columns.map((c) => (
-                  <td key={c.key} className={cx(td, c.align === "right" && "text-right tabular-nums", hide(c))}>
+                  <td key={c.key} className={cx(td, c.align === "right" && "whitespace-nowrap text-right tabular-nums", hide(c))}>
                     {c.cell(row)}
                   </td>
                 ))}

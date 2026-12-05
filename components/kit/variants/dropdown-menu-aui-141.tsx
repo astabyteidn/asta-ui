@@ -50,7 +50,7 @@ const COLUMNS: ViewOption[] = [
 const START: ViewState = { sort: "updated", dir: "desc", columns: ["name", "owner", "status", "amount"] };
 
 const Icon = ({ d, className = "h-4 w-4" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -63,10 +63,10 @@ const LOCK = "M4.5 7.5h7v5.5h-7zM6 7.5V5.5a2 2 0 0 1 4 0v2";
 const same = (a: ViewState, b: ViewState) => a.sort === b.sort && a.dir === b.dir && a.columns.length === b.columns.length && a.columns.every((c) => b.columns.includes(c));
 
 const ITEM =
-  "flex h-8 w-full cursor-pointer select-none items-center gap-2.5 rounded-[8px] px-2 text-left text-[13px] text-ink outline-none transition-[background-color] duration-100 hover:bg-paper-2 focus-visible:bg-paper-2 aria-disabled:cursor-default aria-disabled:text-mute aria-disabled:hover:bg-transparent";
+  "flex h-9 w-full cursor-pointer select-none items-center gap-2.5 rounded-[8px] px-2 text-left text-[13px] tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2 aria-disabled:cursor-default aria-disabled:text-mute aria-disabled:hover:bg-transparent";
 
 function Label({ children }: { children: ReactNode }) {
-  return <p className="px-2 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wider text-mute">{children}</p>;
+  return <p className="px-2 pb-1 pt-2 text-[12px] font-medium text-mute">{children}</p>;
 }
 
 /**
@@ -141,12 +141,12 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
         aria-controls={open ? `${uid}-m` : undefined}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onTriggerKey}
-        className="inline-flex h-8 items-center gap-2 rounded-[7px] bg-paper px-2.5 text-[13px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,transform] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97] aria-expanded:bg-paper-2"
+        className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-paper px-2.5 text-[13px] font-medium tracking-[-0.01em] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,transform,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97] aria-expanded:bg-paper-2 aria-expanded:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]"
       >
-        <Icon d={SLIDERS} className="h-4 w-4 text-ink-2" />
+        <Icon d={SLIDERS} className="h-4 w-4 text-mute" />
         {label}
         {edited && (
-          <span className="inline-flex items-center gap-1 text-[12px] font-normal text-mute">
+          <span className="-mr-1 inline-flex items-center gap-1.5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
             Edited
           </span>
@@ -161,7 +161,7 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
           aria-label={`${label} options`}
           onKeyDown={onMenuKey}
           className={cx(
-            "absolute top-full z-30 mt-1.5 w-[248px] max-w-[calc(100vw-40px)] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.28),0_4px_10px_-6px_rgb(0_0_0/0.12)]",
+            "absolute top-full z-30 mt-2 w-[256px] max-w-[calc(100vw-40px)] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
             align === "end" ? "right-0" : "left-0",
           )}
           style={{ animation: "aui141-in .18s cubic-bezier(.16,1,.3,1) both", transformOrigin: align === "end" ? "top right" : "top left" }}
@@ -178,7 +178,7 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
                 tabIndex={-1}
                 onClick={() => set({ ...v, dir: v.dir === "asc" ? "desc" : "asc" })}
                 aria-label={`Direction: ${v.dir === "asc" ? "ascending" : "descending"}. Switch`}
-                className="mt-1 inline-flex h-6 items-center gap-1 rounded-[6px] px-1.5 text-[11.5px] font-medium text-ink-2 outline-none hover:bg-paper-2 focus-visible:bg-paper-2"
+                className="mt-1 inline-flex h-6 items-center gap-1 rounded-[6px] bg-paper-2 px-1.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[background-color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <Icon d={v.dir === "asc" ? UP : DOWN} className="h-3.5 w-3.5" />
                 {v.dir === "asc" ? "Ascending" : "Descending"}
@@ -188,13 +188,14 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
               const on = v.sort === s.value;
               return (
                 <button key={s.value} type="button" data-mi role="menuitemradio" aria-checked={on} tabIndex={-1} onClick={() => set({ ...v, sort: s.value })} className={ITEM}>
-                  <span aria-hidden className={cx("grid h-4 w-4 place-items-center rounded-full", on ? "shadow-[inset_0_0_0_4.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]")} />
+                  <span aria-hidden className={cx("grid h-4 w-4 place-items-center rounded-full transition-[box-shadow] duration-200", on ? "shadow-[inset_0_0_0_4.5px_var(--color-brand)]" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]")} />
                   <span className="flex-1">{s.label}</span>
+                  {on && <Icon d={v.dir === "asc" ? UP : DOWN} className="h-3.5 w-3.5 text-mute" />}
                 </button>
               );
             })}
           </div>
-          <div role="separator" className="mx-1 my-1.5 h-px bg-line" />
+          <div role="separator" className="mx-2 my-1.5 h-px bg-line" />
           <div role="group" aria-labelledby={`${uid}-c`}>
             <span id={`${uid}-c`}>
               <Label>Columns</Label>
@@ -213,7 +214,7 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
                   onClick={() => toggleCol(c)}
                   className={ITEM}
                 >
-                  <span aria-hidden className={cx("grid h-4 w-4 place-items-center rounded-[4px] transition-[background-color] duration-150", on ? "bg-ink text-paper" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]", c.locked && "opacity-50")}>
+                  <span aria-hidden className={cx("grid h-4 w-4 place-items-center rounded-[4px] transition-[background-color] duration-150", on ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]", c.locked && "opacity-50")}>
                     {on && <Icon d={CHECK} className="h-3 w-3" />}
                   </span>
                   <span className="flex-1">{c.label}</span>
@@ -222,9 +223,9 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
               );
             })}
           </div>
-          <div role="separator" className="mx-1 my-1.5 h-px bg-line" />
-          <div className="flex items-center justify-between gap-2 px-2 pb-0.5 pt-0.5">
-            <span className="truncate text-[11.5px] text-mute">
+          <div role="separator" className="mx-2 my-1.5 h-px bg-line" />
+          <div className="-mx-1.5 -mb-1.5 mt-1 flex items-center justify-between gap-2 rounded-b-[12px] bg-paper-2 px-3.5 py-1.5 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <span className="truncate text-[12px] tabular-nums text-mute">
               {sortLabel}, {v.columns.length} columns
             </span>
             <button
@@ -234,7 +235,7 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
               tabIndex={-1}
               aria-disabled={!edited || undefined}
               onClick={() => edited && set(base)}
-              className="h-7 rounded-[6px] px-2 text-[12.5px] font-medium text-ink outline-none hover:bg-paper-2 focus-visible:bg-paper-2 aria-disabled:text-mute aria-disabled:hover:bg-transparent"
+              className="h-7 rounded-[6px] px-2 text-[12.5px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 aria-disabled:text-mute aria-disabled:hover:bg-transparent"
             >
               Reset view
             </button>

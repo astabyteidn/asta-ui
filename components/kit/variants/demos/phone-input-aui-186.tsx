@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 import { PhoneListInput, type PhoneEntry } from "@/components/kit/variants/phone-input-aui-186";
 
 const START: PhoneEntry[] = [
@@ -30,25 +31,25 @@ export default function Demo() {
       <form
         noValidate
         onSubmit={save}
-        className="w-full max-w-[520px] rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)] sm:p-6"
+        className="w-full max-w-[540px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6"
       >
         <div className="mb-5 flex items-center gap-3">
-          <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-paper-2 text-[13px] font-medium text-ink-2">
+          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             RP
           </span>
           <div>
-            <h3 className="text-[15px] font-medium tracking-[-0.01em] text-ink">Rani Putri</h3>
-            <p className="text-[12.5px] text-mute">Rani Putri Design · Client since 2024</p>
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Rani Putri</h3>
+            <p className="text-[13px] text-mute">Rani Putri Design · Client since 2024</p>
           </div>
         </div>
         <PhoneListInput defaultValue={START} onChange={(v) => setPhones(v)} />
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <p className="min-h-[18px] flex-1 text-[12.5px] text-mute" aria-live="polite">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="min-h-[18px] flex-[1_1_220px] text-pretty text-[12px] text-mute" aria-live="polite">
             {note}
           </p>
-          <button type="submit" className="h-9 rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50">
+          <Button type="submit" variant="solid" size="sm">
             Save contact
-          </button>
+          </Button>
         </div>
       </form>
     </div>

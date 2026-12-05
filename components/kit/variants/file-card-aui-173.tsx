@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -78,8 +79,10 @@ export function AttachmentFile({ name, size, kind, detail, onDownload, onOpen, c
   return (
     <div
       className={cx(
-        "aui173 flex w-full items-center gap-3 rounded-[11px] bg-paper p-2 pr-2.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] transition-[box-shadow] duration-150",
-        state === "error" && "shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
+        "aui173 flex min-h-[60px] w-full min-w-0 items-center gap-3 rounded-[12px] bg-paper py-2.5 pl-2.5 pr-2 transition-[box-shadow,background-color] duration-150",
+        state === "error"
+          ? "shadow-[inset_0_0_0_1.5px_var(--color-ink),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
+          : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper-2)_40%,var(--color-paper))]",
         className,
       )}
     >
@@ -87,19 +90,19 @@ export function AttachmentFile({ name, size, kind, detail, onDownload, onOpen, c
       {/* A page with a folded corner, the kind printed on it. */}
       <span aria-hidden className="relative h-11 w-9 shrink-0">
         <svg viewBox="0 0 36 44" className="absolute inset-0 h-full w-full">
-          <path d="M3 1.5h21L34.5 12v28.5a2 2 0 0 1-2 2h-29.5a2 2 0 0 1-2-2v-37a2 2 0 0 1 2-2Z" className={cx(k === "pdf" ? "fill-ink" : k === "sheet" || k === "image" ? "fill-brand" : "fill-paper-2 stroke-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]")} strokeWidth="1" />
-          <path d="M24 1.5V10a2 2 0 0 0 2 2h8.5" className="fill-[color-mix(in_srgb,var(--color-paper)_35%,transparent)]" />
+          <path d="M3 1.5h21L34.5 12v28.5a2 2 0 0 1-2 2h-29.5a2 2 0 0 1-2-2v-37a2 2 0 0 1 2-2Z" className="fill-paper stroke-[color-mix(in_srgb,var(--color-ink)_16%,transparent)]" strokeWidth="1" />
+          <path d="M24 1.5V10a2 2 0 0 0 2 2h8.5" className="fill-paper-2 stroke-[color-mix(in_srgb,var(--color-ink)_16%,transparent)]" strokeWidth="1" strokeLinejoin="round" />
         </svg>
-        <span className={cx("absolute inset-x-0 bottom-1.5 text-center text-[8.5px] font-bold tracking-[0.04em]", k === "pdf" ? "text-paper" : k === "sheet" || k === "image" ? "text-on-brand" : "text-ink-2")}>{LABEL[k]}</span>
+        <span className={cx("absolute bottom-1.5 left-[3px] right-[5px] rounded-[3px] text-center text-[8px] font-semibold leading-[13px] tracking-[0.04em]", k === "pdf" ? "bg-ink text-paper" : k === "sheet" || k === "image" ? "bg-brand text-on-brand" : "bg-paper-2 text-ink-2")}>{LABEL[k]}</span>
       </span>
 
       <span className="min-w-0 flex-1">
         {onOpen ? (
-          <button type="button" onClick={onOpen} className="block max-w-full truncate rounded-[4px] text-left text-[13.5px] font-medium text-ink outline-none hover:underline hover:underline-offset-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+          <button type="button" onClick={onOpen} className="block max-w-full truncate rounded-[4px] text-left text-[13.5px] font-medium tracking-[-0.005em] text-ink outline-none hover:underline hover:underline-offset-2 focus-visible:ring-2 focus-visible:ring-brand/50">
             {name}
           </button>
         ) : (
-          <span className="block truncate text-[13.5px] font-medium text-ink">{name}</span>
+          <span className="block truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{name}</span>
         )}
         <span className={cx("mt-0.5 block truncate text-[12px] tabular-nums", state === "error" ? "font-medium text-ink" : "text-mute")} aria-live="polite">
           {state === "error" && "! "}
@@ -110,9 +113,9 @@ export function AttachmentFile({ name, size, kind, detail, onDownload, onOpen, c
       {onDownload && (
         <span className="flex shrink-0 items-center gap-1">
           {state === "error" && (
-            <button type="button" onClick={start} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-brand outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+            <Button variant="outline" size="xs" onClick={start}>
               Try again
-            </button>
+            </Button>
           )}
           <button
             type="button"
@@ -120,8 +123,8 @@ export function AttachmentFile({ name, size, kind, detail, onDownload, onOpen, c
             aria-disabled={state === "done" || undefined}
             aria-label={state === "loading" ? `Cancel download of ${name}` : state === "done" ? `${name} downloaded` : `Download ${name}`}
             className={cx(
-              "relative grid h-9 w-9 place-items-center rounded-full outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-              state === "done" ? "cursor-default text-brand" : "text-ink-2 hover:bg-paper-2 hover:text-ink",
+              "relative grid h-9 w-9 place-items-center rounded-full outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+              state === "done" ? "cursor-default bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "text-mute hover:bg-paper-2 hover:text-ink active:scale-[0.94]",
               state === "error" && "hidden",
             )}
           >
@@ -140,7 +143,7 @@ export function AttachmentFile({ name, size, kind, detail, onDownload, onOpen, c
                 <path d="m3.5 8.5 3 3 6-7" />
               </svg>
             ) : (
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
               </svg>
             )}

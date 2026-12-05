@@ -2,6 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+const CSS = `@keyframes aui139-pop { from { opacity: 0; transform: scale(.9) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .aui139 * { animation: none !important } }`;
+
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 export type AvailabilityResult = { available: true } | { available: false; suggestions?: string[] };
@@ -125,9 +128,10 @@ export function AvailabilityField({
   const describedBy = `${id}-msg`;
 
   return (
-    <div className={cx("w-full", className)}>
+    <div className={cx("aui139 w-full", className)}>
+      <style href="asta-aui139" precedence="asta">{CSS}</style>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[13px] font-medium text-ink">
+        <label htmlFor={id} className="text-[13px] font-medium tracking-[-0.005em] text-ink">
           {label}
         </label>
         <span className="text-[12px] tabular-nums text-mute" aria-hidden>
@@ -136,14 +140,16 @@ export function AvailabilityField({
       </div>
       <div
         className={cx(
-          "mt-1.5 flex h-10 items-center rounded-lg bg-paper transition-shadow duration-200",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
+          "mt-2 flex h-11 items-center overflow-hidden rounded-[9px] bg-paper transition-[box-shadow] duration-200",
+          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
           "focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
           invalid && "!shadow-[inset_0_0_0_1.5px_var(--color-ink),0_0_0_3px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
           disabled && "pointer-events-none opacity-50",
         )}
       >
-        {prefix && <span className="select-none pl-3 text-[16px] text-mute max-[380px]:hidden sm:text-[14px]">{prefix}</span>}
+        {prefix && (
+          <span className="flex h-full select-none items-center bg-paper-2 px-3 text-[16px] text-mute shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] max-[380px]:hidden sm:text-[14px]">{prefix}</span>
+        )}
         <input
           ref={input}
           id={id}
@@ -161,32 +167,32 @@ export function AvailabilityField({
           aria-describedby={describedBy}
           onChange={(e) => set(e.target.value)}
           onBlur={() => setTouched(true)}
-          className={cx("h-full min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[14px]", prefix ? "pl-0.5" : "pl-3")}
+          className={cx("h-full min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[14px]", "pl-3")}
         />
         <span className="select-none pr-2 text-[16px] text-mute sm:text-[14px]">{suffix}</span>
         <span className="grid w-8 shrink-0 place-items-center pr-1" aria-hidden>
-          {state.kind === "checking" && <span className="size-4 animate-spin rounded-full border-2 border-line border-t-ink motion-reduce:animate-none" />}
+          {state.kind === "checking" && <span className="size-4 animate-spin rounded-full border-[1.5px] border-line border-t-ink-2 motion-reduce:animate-none" />}
           {state.kind === "free" && (
-            <svg viewBox="0 0 16 16" className="size-4 text-brand" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg viewBox="0 0 16 16" className="size-4 text-brand animate-[aui139-pop_.3s_cubic-bezier(.16,1,.3,1)_both]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="m3.5 8.5 3 3 6-7" />
             </svg>
           )}
           {state.kind === "taken" && (
-            <svg viewBox="0 0 16 16" className="size-4 text-ink" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg viewBox="0 0 16 16" className="size-4 text-ink animate-[aui139-pop_.3s_cubic-bezier(.16,1,.3,1)_both]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
               <path d="m4.5 4.5 7 7m0-7-7 7" />
             </svg>
           )}
         </span>
       </div>
 
-      <div id={describedBy} className="mt-1.5 min-h-[36px] text-[12.5px] leading-relaxed" aria-live="polite">
+      <div id={describedBy} className="mt-2 min-h-[36px] text-[12.5px] leading-relaxed" aria-live="polite">
         {showFormat ? (
           <p className="font-medium text-ink">{formatError}</p>
         ) : state.kind === "checking" ? (
           <p className="text-mute">Checking {v + suffix}…</p>
         ) : state.kind === "free" ? (
           <p className="text-ink-2">
-            <span className="font-medium text-brand">Available.</span> Your workspace will live at {v + suffix}.
+            <span className="font-medium text-brand">Available.</span> Your workspace will live at <span className="font-medium text-ink">{v + suffix}</span>.
           </p>
         ) : state.kind === "taken" ? (
           <div>
@@ -198,7 +204,7 @@ export function AvailabilityField({
                     key={s}
                     type="button"
                     onClick={() => set(s)}
-                    className="h-7 rounded-[6px] bg-paper-2 px-2 text-[12.5px] font-medium text-ink outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
+                    className="h-7 rounded-[6px] bg-paper px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[background-color,transform] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
                   >
                     Use {s}
                   </button>

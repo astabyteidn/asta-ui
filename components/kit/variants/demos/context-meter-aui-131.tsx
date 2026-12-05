@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { ContextStrip } from "@/components/kit/variants/context-meter-aui-131";
 
 export default function Demo() {
@@ -21,9 +22,9 @@ export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="w-full max-w-[560px]">
-        <div className="mb-3 space-y-2">
-          <p className="ml-auto w-fit max-w-[80%] rounded-[12px] bg-paper-2 px-3.5 py-2 text-[13.5px] text-ink">Summarise the Q4 churn interviews and group them by reason.</p>
-          <p className="max-w-[88%] px-1 text-[13.5px] leading-relaxed text-ink-2">
+        <div className="mb-4 space-y-3">
+          <p className="ml-auto w-fit max-w-[80%] text-pretty rounded-[14px] rounded-br-[5px] bg-paper-2 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Summarise the Q4 churn interviews and group them by reason.</p>
+          <p className="max-w-[88%] text-pretty px-1 text-[13.5px] leading-relaxed text-ink-2">
             Done. 38 interviews, five reasons. Price came up most, then missing exports. Want a table you can paste into the board deck?
           </p>
         </div>
@@ -32,7 +33,7 @@ export default function Demo() {
             e.preventDefault();
             if (used < 200_000) send();
           }}
-          className="rounded-[14px] bg-paper p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]"
+          className="rounded-[14px] bg-paper p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] transition-[box-shadow] duration-150 has-[textarea:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]"
         >
           <label htmlFor="aui131-msg" className="sr-only">
             Message
@@ -44,9 +45,9 @@ export default function Demo() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Yes, as a table with counts"
-            className="w-full resize-none bg-transparent px-1 text-[16px] text-ink outline-none placeholder:text-mute sm:text-[14px]"
+            className="w-full resize-none bg-transparent px-1 text-[16px] leading-relaxed text-ink outline-none placeholder:text-mute sm:text-[14px]"
           />
-          <div className="mt-2 flex items-end gap-3">
+          <div className="mt-3 flex items-end gap-3">
             <ContextStrip
               className="flex-1"
               used={used}
@@ -60,16 +61,12 @@ export default function Demo() {
                 }, 1100);
               }}
             />
-            <button
-              type="submit"
-              disabled={used >= 200_000}
-              className="h-8 shrink-0 rounded-[8px] bg-brand px-3 text-[13px] font-medium text-on-brand outline-none transition-transform duration-150 active:scale-[0.96] disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
+            <Button type="submit" variant="accent" size="sm" disabled={used >= 200_000}>
               Send
-            </button>
+            </Button>
           </div>
         </form>
-        <p className="mt-3 text-center text-[12px] text-mute">Each send adds a reply. Compact once the strip warns.</p>
+        <p className="mt-3 text-balance text-center text-[12px] text-mute">Each send adds a reply. Compact once the strip warns.</p>
       </div>
     </div>
   );

@@ -137,18 +137,27 @@ export function GlossaryTerm({ children, term, definition, href, hrefLabel = "Re
           id={id}
           role="note"
           aria-label={label ? `Definition of ${label}` : "Definition"}
-          className="aui099-pop absolute left-1/2 top-[calc(100%+8px)] z-30 block w-[min(300px,calc(100vw-24px))] rounded-[11px] bg-paper p-3.5 text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_14px_36px_-14px_rgb(0_0_0/0.35)]"
+          className="aui099-pop absolute left-1/2 top-[calc(100%+8px)] z-30 block w-[min(300px,calc(100vw-24px))] rounded-[12px] bg-paper p-4 text-left shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
           style={{ ["--aui099-x" as string]: `calc(-50% + ${shift}px)`, transform: `translate(calc(-50% + ${shift}px), 0)`, animation: "aui099-in .22s cubic-bezier(.16,1,.3,1) both" }}
         >
           <style href="asta-tooltip-aui-099" precedence="asta">
             {CSS}
           </style>
-          {label && <span className="block text-[13px] font-medium text-ink">{label}</span>}
-          <span className="mt-1 block text-[13px] font-normal leading-relaxed text-ink-2">{definition}</span>
+          {label && (
+            <span className="flex items-center gap-2 text-[13px] font-medium tracking-[-0.01em] text-ink">
+              <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 3.5h4a1.5 1.5 0 0 1 1 .4 1.5 1.5 0 0 1 1-.4h4v9H9a1 1 0 0 0-1 1 1 1 0 0 0-1-1H3zM8 4v9.5" />
+                </svg>
+              </span>
+              {label}
+            </span>
+          )}
+          <span className="mt-1.5 block text-pretty text-[13px] font-normal leading-relaxed text-ink-2">{definition}</span>
           {href && (
             <a
               href={href}
-              className="mt-2 inline-block rounded-[4px] text-[12.5px] font-medium text-brand underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="mt-2.5 inline-block rounded-[4px] text-[12.5px] font-medium text-brand underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               {hrefLabel} →
             </a>

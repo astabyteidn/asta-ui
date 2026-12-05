@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -141,29 +142,33 @@ export function InlineFieldList({ fields = FIELDS, onSave, title = "Customer det
 
   const fieldCls = (bad: boolean) =>
     cx(
-      "h-9 w-full min-w-0 rounded-[8px] bg-paper text-[16px] text-ink outline-none transition-[box-shadow] duration-150 sm:text-[14px]",
+      "h-10 w-full min-w-0 rounded-[9px] bg-paper text-[16px] tracking-[-0.005em] text-ink outline-none transition-[box-shadow] duration-150 sm:text-[14px]",
       bad
-        ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
-        : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
+        ? "shadow-[inset_0_0_0_1.5px_var(--color-ink),0_0_0_3px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+        : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
     );
-  const iconBtn = "grid h-9 w-9 shrink-0 place-items-center rounded-[8px] outline-none transition-[background-color,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50";
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui123 w-full rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui123 w-full rounded-[14px] bg-paper pb-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-inline-edit-aui-123" precedence="asta">
         {CSS}
       </style>
-      <h2 id={`${uid}-h`} className="border-b border-line px-5 py-4 text-[15px] font-medium tracking-[-0.01em] text-ink">
-        {title}
-      </h2>
-      <dl className="divide-y divide-line">
+      <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
+        <div className="min-w-0">
+          <h2 id={`${uid}-h`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
+            {title}
+          </h2>
+          <p className="mt-0.5 text-[13px] text-mute">Click a value to change it.</p>
+        </div>
+      </div>
+      <dl className="mx-5 divide-y divide-line sm:mx-6">
         {rows.map((f) => {
           const on = editing === f.id;
           const err = on && error;
           const ctl = `${uid}-${f.id}`;
           return (
-            <div key={f.id} className="grid gap-1 px-5 py-3 sm:grid-cols-[150px_1fr] sm:items-center sm:gap-4">
-              <dt className="text-[13px] text-mute">{on ? <label htmlFor={ctl}>{f.label}</label> : f.label}</dt>
+            <div key={f.id} className="grid min-h-[52px] grid-cols-[minmax(0,1fr)] gap-1 py-2.5 sm:grid-cols-[148px_minmax(0,1fr)] sm:items-center sm:gap-4">
+              <dt className="text-[12.5px] text-mute">{on ? <label htmlFor={ctl}>{f.label}</label> : f.label}</dt>
               <dd className="min-w-0">
                 {on ? (
                   <form onSubmit={(e) => submit(e, f)} onKeyDown={keys} noValidate style={{ animation: `aui123-in .25s ${EASE} both` }}>
@@ -193,41 +198,37 @@ export function InlineFieldList({ fields = FIELDS, onSave, title = "Customer det
                           />
                         </div>
                       )}
-                      <button type="submit" disabled={saving} aria-label={`Save ${f.label}`} className={cx(iconBtn, "relative bg-ink text-paper hover:opacity-90")}>
-                        {saving ? (
-                          <svg viewBox="0 0 16 16" className="h-4 w-4 animate-spin motion-reduce:animate-none" fill="none" aria-hidden>
-                            <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" />
-                            <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                          </svg>
-                        ) : (
-                          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                            <path d="m3.5 8.5 3 3 6-7" />
-                          </svg>
-                        )}
-                      </button>
-                      <button type="button" onClick={cancel} disabled={saving} aria-label={`Cancel editing ${f.label}`} className={cx(iconBtn, "text-ink-2 hover:bg-paper-2 hover:text-ink")}>
-                        <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                      <Button type="submit" iconOnly loading={saving} aria-label={`Save ${f.label}`}>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="m3.5 8.5 3 3 6-7" />
+                        </svg>
+                      </Button>
+                      <Button variant="ghost" iconOnly onClick={cancel} disabled={saving} aria-label={`Cancel editing ${f.label}`}>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                           <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
                         </svg>
-                      </button>
+                      </Button>
                     </div>
                     {err ? (
-                      <p id={`${ctl}-e`} role="alert" className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-ink">
-                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                      <p id={`${ctl}-e`} role="alert" className="mt-2 flex items-start gap-1.5 text-pretty text-[12.5px] font-medium text-ink">
+                        <svg viewBox="0 0 16 16" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
                           <circle cx="8" cy="8" r="6" />
                           <path d="M8 5v3.5M8 11h.01" />
                         </svg>
                         {error}
                       </p>
                     ) : (
-                      <p className="mt-1.5 text-[12px] text-mute">Enter to save, Esc to cancel.</p>
+                      <p className="mt-2 flex items-center gap-1 text-[12px] text-mute">
+                        <kbd className="rounded-[4px] bg-paper-2 px-1 font-sans text-[11px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">Enter</kbd> to save,
+                        <kbd className="rounded-[4px] bg-paper-2 px-1 font-sans text-[11px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">Esc</kbd> to cancel.
+                      </p>
                     )}
                   </form>
                 ) : (
                   <div className="flex items-center gap-2">
                     {f.readOnly ? (
-                      <span className="flex min-h-9 min-w-0 items-center gap-2 px-2.5 text-[14px] text-ink-2 sm:-ml-2.5">
-                        <span className="truncate font-mono text-[13px]">{f.value}</span>
+                      <span className="flex min-h-10 min-w-0 items-center gap-2 text-[14px] text-ink-2">
+                        <span className="truncate rounded-[6px] bg-paper-2 px-1.5 py-0.5 font-mono text-[12px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{f.value}</span>
                         <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" aria-label="Read-only">
                           <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
                           <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
@@ -242,12 +243,15 @@ export function InlineFieldList({ fields = FIELDS, onSave, title = "Customer det
                         onClick={() => open(f)}
                         disabled={saving}
                         aria-label={`${f.label}: ${show(f) || "empty"}. Edit`}
-                        className="group -ml-2.5 flex min-h-9 min-w-0 flex-1 items-center justify-between gap-3 rounded-[8px] px-2.5 text-left text-[14px] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="group -mx-2.5 flex min-h-10 min-w-0 flex-1 items-center justify-between gap-3 rounded-[8px] px-2.5 text-left text-[14px] tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
-                        <span className={cx("truncate", f.type === "number" && "tabular-nums", !f.value && "text-mute")}>{show(f) || "Add a value"}</span>
+                        <span className={cx("truncate", f.type === "number" && "whitespace-nowrap tabular-nums", !f.value && "text-mute")}>{show(f) || "Add a value"}</span>
                         <span className="flex shrink-0 items-center gap-2">
                           {saved?.id === f.id && (
-                            <span key={saved.n} className="text-[12px] font-medium text-brand" style={{ animation: `aui123-flash 2.4s ${EASE} both` }}>
+                            <span key={saved.n} className="inline-flex items-center gap-1 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand" style={{ animation: `aui123-flash 2.4s ${EASE} both` }}>
+                              <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                <path d="m3.5 8.5 3 3 6-7" />
+                              </svg>
                               Saved
                             </span>
                           )}

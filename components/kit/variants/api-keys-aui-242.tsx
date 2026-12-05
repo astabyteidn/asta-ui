@@ -60,7 +60,7 @@ function Spark({ data, label }: { data: number[]; label: string }) {
       {data.map((v, i) => (
         <span
           key={i}
-          className={cx("w-[4.5px] origin-bottom rounded-[1.5px]", i === data.length - 1 ? "bg-ink" : "bg-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]")}
+          className={cx("w-[4.5px] origin-bottom rounded-full", i === data.length - 1 ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]")}
           style={{ height: `${Math.max(6, (v / max) * 100)}%`, animation: `aui242-bar .5s cubic-bezier(.16,1,.3,1) ${i * 18}ms both` }}
         />
       ))}
@@ -79,7 +79,7 @@ function RateMeter({ used, limit, warnAt }: { used: number; limit: number; warnA
           {fmt(used)}/{fmt(limit)}
           <span className="text-mute"> a min</span>
         </span>
-        {near && <span className="font-medium text-ink">▲ Near limit</span>}
+        {near && <span className="whitespace-nowrap font-medium text-ink">▲ Near limit</span>}
       </span>
       <span className="relative h-1.5 w-full overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" role="meter" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={used} aria-label="Rate limit used this minute">
         <span className={cx("absolute inset-0 origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)]", near ? "bg-ink" : "bg-brand")} style={{ transform: `scaleX(${share})` }} />
@@ -105,24 +105,24 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
   const count = (e: "live" | "test") => keys.filter((k) => k.env === e).length;
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui242 w-full rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui242 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-api-keys-aui-242" precedence="asta">{CSS}</style>
-      <div className="flex flex-wrap items-end justify-between gap-3 px-4 pb-3 pt-4 sm:px-5">
+      <div className="flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
         <div>
           <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
             Key usage
           </h3>
-          <p className="mt-0.5 text-[12.5px] text-mute">{loading ? "Loading traffic…" : `${fmt(today)} requests today across ${list.length} ${list.length === 1 ? "key" : "keys"}`}</p>
+          <p className="mt-1 text-[13px] tabular-nums text-mute">{loading ? "Loading traffic…" : `${fmt(today)} requests today across ${list.length} ${list.length === 1 ? "key" : "keys"}`}</p>
         </div>
         <div className="flex items-center gap-2">
           <label htmlFor={`${uid}-sort`} className="sr-only">
             Sort keys
           </label>
-          <select id={`${uid}-sort`} value={sort} onChange={(e) => setSort(e.target.value as "traffic" | "name")} className="h-8 rounded-[7px] bg-paper-2 px-2 text-[16px] text-ink-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[12.5px]">
+          <select id={`${uid}-sort`} value={sort} onChange={(e) => setSort(e.target.value as "traffic" | "name")} className="h-8 rounded-[8px] bg-paper-2 px-2 text-[16px] text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[12.5px]">
             <option value="traffic">Most traffic</option>
             <option value="name">Name</option>
           </select>
-          <div role="tablist" aria-label="Environment" className="flex rounded-[8px] bg-paper-2 p-0.5">
+          <div role="tablist" aria-label="Environment" className="flex rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {(["live", "test"] as const).map((e) => (
               <button
                 key={e}
@@ -133,16 +133,16 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
                   setEnv(e);
                   setOpen(null);
                 }}
-                className="h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-selected:bg-paper aria-selected:text-ink aria-selected:shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
+                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-selected:bg-paper aria-selected:text-ink aria-selected:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
               >
-                {e === "live" ? "Live" : "Test"} <span className="tabular-nums opacity-70">{count(e)}</span>
+                {e === "live" ? "Live" : "Test"} <span className="ml-0.5 tabular-nums text-mute">{count(e)}</span>
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="hidden grid-cols-[minmax(0,1.4fr)_92px_minmax(0,1fr)_64px_24px] gap-4 border-y border-line bg-paper-2/50 px-5 py-2 text-[12px] font-medium text-mute sm:grid">
+      <div className="hidden grid-cols-[minmax(0,1.4fr)_92px_minmax(0,1fr)_64px_24px] gap-4 border-y border-line px-6 py-2 text-[12px] text-mute sm:grid">
         <span>Key</span>
         <span>14 days</span>
         <span>Rate limit</span>
@@ -153,17 +153,17 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
       {loading ? (
         <ul aria-busy="true" aria-label="Loading keys" className="max-sm:border-t max-sm:border-line">
           {[0, 1, 2].map((i) => (
-            <li key={i} className="flex items-center gap-4 border-b border-line px-4 py-4 last:border-0 sm:px-5">
+            <li key={i} className="flex items-center gap-4 border-b border-line px-5 py-4 last:border-0 sm:px-6">
               <span className="flex flex-1 flex-col gap-2">
-                <span className="h-3 w-32 rounded-full bg-paper-2" />
-                <span className="h-2.5 w-20 rounded-full bg-paper-2" />
+                <span className="h-3 w-32 animate-pulse rounded-full bg-paper-2 motion-reduce:animate-none" />
+                <span className="h-2.5 w-20 animate-pulse rounded-full bg-paper-2 motion-reduce:animate-none" />
               </span>
-              <span className="h-7 w-[92px] rounded-[4px] bg-paper-2" />
+              <span className="h-7 w-[92px] animate-pulse rounded-[6px] bg-paper-2 motion-reduce:animate-none" />
             </li>
           ))}
         </ul>
       ) : list.length === 0 ? (
-        <p className="border-t border-line px-5 py-10 text-center text-[13px] text-mute sm:border-0">No {env} keys yet. Create one in API keys and its traffic shows up here.</p>
+        <p className="border-t border-line px-5 py-12 text-center text-[13px] text-mute text-pretty sm:border-0">No {env} keys yet. Create one in API keys and its traffic shows up here.</p>
       ) : (
         <ul className="max-sm:border-t max-sm:border-line">
           {list.map((k) => {
@@ -180,11 +180,11 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
                   aria-expanded={isOpen}
                   aria-controls={`${uid}-${k.id}`}
                   onClick={() => setOpen(isOpen ? null : k.id)}
-                  className="grid w-full grid-cols-[minmax(0,1fr)_92px] items-center gap-x-4 gap-y-3 px-4 py-3.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/50 focus-visible:bg-paper-2/60 sm:grid-cols-[minmax(0,1.4fr)_92px_minmax(0,1fr)_64px_24px] sm:px-5"
+                  className="grid w-full grid-cols-[minmax(0,1fr)_92px] items-center gap-x-4 gap-y-3 px-5 py-3.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:grid-cols-[minmax(0,1.4fr)_92px_minmax(0,1fr)_64px_24px] sm:px-6"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-[13.5px] font-medium text-ink">{k.name}</span>
-                    <span className="mt-0.5 block truncate text-[12px] text-mute">
+                    <span className="block truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{k.name}</span>
+                    <span className="mt-0.5 block truncate text-[12px] tabular-nums text-mute">
                       <span className="font-mono">{k.prefix}••••</span> · {fmt(todayN)} today{" "}
                       <span className="text-ink-2">
                         ({change >= 0 ? "↑ +" : "↓ −"}
@@ -199,26 +199,26 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
                   <span className="text-[12.5px] tabular-nums text-ink-2 max-sm:hidden sm:text-right">
                     {k.errorRate >= 0.05 ? <span className="font-medium text-ink">! {pct(k.errorRate)}</span> : pct(k.errorRate)}
                   </span>
-                  <svg viewBox="0 0 16 16" className={cx("h-4 w-4 justify-self-end text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] max-sm:hidden", isOpen && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <svg viewBox="0 0 16 16" className={cx("h-4 w-4 justify-self-end text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] max-sm:hidden", isOpen && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="m4 6 4 4 4-4" />
                   </svg>
                 </button>
                 {isOpen && (
-                  <div id={`${uid}-${k.id}`} className="px-4 pb-4 sm:px-5" style={{ animation: "aui242-in .25s cubic-bezier(.16,1,.3,1) both" }}>
-                    <div className="rounded-[10px] bg-paper-2/70 p-3">
+                  <div id={`${uid}-${k.id}`} className="px-5 pb-4 sm:px-6" style={{ animation: "aui242-in .25s cubic-bezier(.16,1,.3,1) both" }}>
+                    <div className="rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                       <p className="flex flex-wrap justify-between gap-2 text-[12px] text-mute">
                         <span>Busiest endpoints, last 14 days</span>
                         <span>
                           Errors {pct(k.errorRate)} · last used {k.lastUsed ?? "never"}
                         </span>
                       </p>
-                      <ul className="mt-2 space-y-1.5">
+                      <ul className="mt-3 space-y-2.5">
                         {(k.endpoints ?? []).map((e) => (
                           <li key={e.path} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 text-[12.5px]">
                             <span className="truncate font-mono text-ink">{e.path}</span>
                             <span className="tabular-nums text-ink-2">{fmt(e.requests)}</span>
                             <span className="col-span-2 h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
-                              <span className="block h-full origin-left rounded-full bg-ink/70" style={{ transform: `scaleX(${total ? e.requests / total : 0})` }} />
+                              <span className="block h-full origin-left rounded-full bg-brand transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)]" style={{ transform: `scaleX(${total ? e.requests / total : 0})` }} />
                             </span>
                           </li>
                         ))}

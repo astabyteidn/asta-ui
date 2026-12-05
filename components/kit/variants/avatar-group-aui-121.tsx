@@ -40,7 +40,7 @@ function Face({ p, size = 32 }: { p: PresencePerson; size?: number }) {
   const [broken, setBroken] = useState(false);
   return (
     <span
-      className={cx("flex select-none items-center justify-center overflow-hidden rounded-full text-[12px] font-medium", !(p.src && !broken) && avatarFill(p.name), p.state === "idle" && "opacity-55")}
+      className={cx("flex select-none items-center justify-center overflow-hidden rounded-full text-[11px] font-medium", !(p.src && !broken) && avatarFill(p.name), p.state === "idle" && "opacity-55")}
       style={{ width: size, height: size }}
     >
       {p.src && !broken ? <img src={p.src} alt="" width={size} height={size} loading="lazy" onError={() => setBroken(true)} className="h-full w-full object-cover" /> : initials(p.name)}
@@ -151,7 +151,7 @@ export function PresenceAvatars({ people, max = 4, following = null, onFollow, h
               aria-controls={`${uid}-list`}
               aria-label={`Show everyone, ${rest} more`}
               onClick={() => setOpen((o) => !o)}
-              className="grid h-8 min-w-8 place-items-center rounded-full bg-paper-2 px-1.5 text-[12px] font-medium tabular-nums text-ink-2 shadow-[0_0_0_2px_var(--color-paper)] outline-none transition-[color,transform] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.96]"
+              className="grid h-8 min-w-8 place-items-center rounded-full bg-paper-2 px-1.5 text-[11px] font-medium tabular-nums text-ink-2 shadow-[0_0_0_2px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] outline-none transition-[color,background-color,transform] duration-150 hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.96] aria-expanded:bg-paper aria-expanded:text-ink"
             >
               +{rest}
             </button>
@@ -160,16 +160,16 @@ export function PresenceAvatars({ people, max = 4, following = null, onFollow, h
       </ul>
 
       {!hideSummary && (
-        <p className="text-[12.5px] text-mute" aria-live="polite">
+        <p className="text-[12px] text-mute" aria-live="polite">
           {summary}
         </p>
       )}
 
       {followed && (
-        <span className="inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-brand/10 pl-2.5 pr-1 text-[12.5px] font-medium text-ink">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+        <span className="inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] pl-2.5 pr-1 text-[12px] font-medium text-brand">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
           Following {followed.name.split(" ")[0]}
-          <button type="button" onClick={() => onFollow?.(null)} className="h-5 rounded-[5px] px-1.5 text-[12px] text-ink-2 outline-none hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50">
+          <button type="button" onClick={() => onFollow?.(null)} className="h-5 rounded-[5px] bg-paper px-1.5 text-[11.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] outline-none transition-[transform] duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50">
             Stop
           </button>
         </span>
@@ -178,10 +178,10 @@ export function PresenceAvatars({ people, max = 4, following = null, onFollow, h
       {open && (
         <div
           id={`${uid}-list`}
-          className="absolute left-0 top-full z-20 mt-2 w-[min(280px,calc(100vw-40px))] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.28)]"
+          className="absolute left-0 top-full z-20 mt-2 w-[min(288px,calc(100vw-40px))] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
           style={{ animation: "aui121-pop .2s cubic-bezier(.16,1,.3,1) both", transformOrigin: "top left" }}
         >
-          <p className="px-2 pb-1 pt-1.5 text-[11.5px] font-medium text-mute">{people.length} in this document</p>
+          <p className="px-2 pb-1.5 pt-1.5 text-[12px] font-medium tabular-nums text-mute">{people.length} in this document</p>
           <ul className="max-h-[240px] overflow-y-auto overscroll-contain">
             {sorted.map((p) => (
               <li key={p.id}>
@@ -192,20 +192,20 @@ export function PresenceAvatars({ people, max = 4, following = null, onFollow, h
                     onFollow?.(following === p.id ? null : p.id);
                     setOpen(false);
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:bg-paper-2"
+                  className="flex min-h-11 w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2"
                 >
                   <span className="relative">
                     <Face p={p} size={28} />
                     <Mark state={p.state} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-medium text-ink">{p.name}</span>
+                    <span className="block truncate text-[13px] font-medium tracking-[-0.01em] text-ink">{p.name}</span>
                     <span className="block truncate text-[12px] text-mute">
                       {WORD[p.state]}
                       {p.where && ` · ${p.where}`}
                     </span>
                   </span>
-                  {following === p.id && <span className="text-[11.5px] font-medium text-brand">Following</span>}
+                  {following === p.id && <span className="rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">Following</span>}
                 </button>
               </li>
             ))}

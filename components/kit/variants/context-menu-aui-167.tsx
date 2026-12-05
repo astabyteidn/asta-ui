@@ -225,15 +225,15 @@ export function IconRowContextMenu({ quick, items, children, heading, label = "A
             }}
             className={cx(
               "aui167 fixed z-[80] w-[248px] rounded-[12px] bg-paper p-1.5 text-ink",
-              "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.06),0_16px_36px_-12px_rgb(0_0_0/0.28)]",
+              "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
               !place && "invisible",
               place && (closing ? "animate-[aui167-out_.12s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[aui167-in_.2s_cubic-bezier(.16,1,.3,1)_both]"),
             )}
             style={place ? { left: place.left, top: place.top, transformOrigin: place.origin } : { left: 0, top: 0 }}
           >
             <style href="asta-aui167" precedence="asta">{KEYFRAMES}</style>
-            {heading && <p className="truncate px-2 pb-1.5 pt-1 text-[12px] font-medium text-mute">{heading}</p>}
-            <div role="group" aria-label="Quick actions" className="grid gap-1 rounded-[9px] bg-paper-2 p-1" style={{ gridTemplateColumns: `repeat(${Math.max(1, q)}, minmax(0, 1fr))` }}>
+            {heading && <p className="truncate px-2 pb-2 pt-1 text-[12px] text-mute">{heading}</p>}
+            <div role="group" aria-label="Quick actions" className="grid gap-0.5 rounded-[10px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" style={{ gridTemplateColumns: `repeat(${Math.max(1, q)}, minmax(0, 1fr))` }}>
               {quick.map((a, i) => (
                 <button
                   key={a.id}
@@ -252,8 +252,8 @@ export function IconRowContextMenu({ quick, items, children, heading, label = "A
                   onFocus={() => setHint(a.label)}
                   onBlur={() => setHint(null)}
                   className={cx(
-                    "grid h-10 place-items-center rounded-[7px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 active:scale-95 [&_svg]:h-[18px] [&_svg]:w-[18px]",
-                    "hover:bg-paper hover:text-ink focus-visible:bg-paper focus-visible:text-ink focus-visible:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.08)] disabled:opacity-35",
+                    "grid h-10 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 active:scale-95 [&_svg]:h-[17px] [&_svg]:w-[17px]",
+                    "hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:bg-paper focus-visible:text-ink focus-visible:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] disabled:opacity-35",
                     a.pressed && "text-brand hover:text-brand focus-visible:text-brand",
                   )}
                 >
@@ -281,11 +281,11 @@ export function IconRowContextMenu({ quick, items, children, heading, label = "A
                     aria-keyshortcuts={it.shortcut}
                     onClick={() => pick(it.onSelect)}
                     onPointerMove={(e) => e.currentTarget.focus({ preventScroll: true })}
-                    className="flex h-9 w-full items-center gap-2.5 rounded-[7px] px-2 text-left text-[13.5px] text-ink outline-none transition-[background-color] duration-100 focus:bg-paper-2 disabled:text-mute [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0 [&_svg]:text-ink-2"
+                    className="flex h-9 w-full items-center gap-2.5 rounded-[8px] px-2 text-left text-[13.5px] text-ink outline-none transition-[background-color] duration-100 focus:bg-paper-2 disabled:text-mute disabled:[&_svg]:text-mute [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0 [&_svg]:text-mute focus:[&_svg]:text-ink"
                   >
                     {it.icon}
                     <span className="flex-1 truncate">{it.label}</span>
-                    {it.shortcut && <span className="text-[12px] tracking-[0.04em] text-mute">{it.shortcut}</span>}
+                    {it.shortcut && <kbd className="rounded-[5px] bg-paper-2 px-1.5 font-sans text-[11px] leading-[18px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{it.shortcut}</kbd>}
                   </button>
                 );
               })}

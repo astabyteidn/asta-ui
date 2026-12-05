@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -51,7 +52,7 @@ const Arrow = ({ flip }: { flip?: boolean }) => (
 /** The frame shown when a slide has no visual. */
 const Placeholder = ({ n }: { n: number }) => (
   <div className="flex h-full w-full items-center justify-center">
-    <div className="w-[62%] rounded-[10px] bg-paper p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_12px_28px_-18px_rgb(0_0_0/0.35)]">
+    <div className="w-[62%] rounded-[10px] bg-paper p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
       <div className="h-2 w-1/3 rounded-full bg-brand" />
       {[0.9, 0.7, 0.8].slice(0, 2 + (n % 2)).map((w, i) => (
         <div key={i} className="mt-2 h-2 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" style={{ width: `${w * 100}%` }} />
@@ -117,7 +118,7 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
   return (
     <div className={cx("aui085 inset-0 z-50 flex items-end justify-center p-4 sm:items-center", contained ? "absolute" : "fixed", className)}>
       <style href="asta-aui085" precedence="asta">{CSS}</style>
-      <div aria-hidden onClick={onClose} className="absolute inset-0 bg-[rgb(0_0_0/0.32)]" style={{ animation: `aui085-fade .25s ${EASE} both` }} />
+      <div aria-hidden onClick={onClose} className="absolute inset-0 bg-[rgb(0_0_0/0.28)]" style={{ animation: `aui085-fade .25s ${EASE} both` }} />
       <div
         ref={dialog}
         role="dialog"
@@ -125,10 +126,10 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
         aria-labelledby={`${uid}-t`}
         aria-describedby={`${uid}-b`}
         onKeyDown={onKey}
-        className="relative max-h-full w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_30px_70px_-30px_rgb(0_0_0/0.5)]"
+        className="relative max-h-full w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[16px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_32px_64px_-24px_color-mix(in_srgb,var(--color-ink)_40%,transparent)]"
         style={{ animation: `aui085-in .45s ${EASE} both` }}
       >
-        <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[11px] bg-paper-2 bg-[image:radial-gradient(120%_80%_at_50%_0%,color-mix(in_srgb,var(--color-brand)_9%,transparent),transparent_70%)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {/* Every slide's picture sits in the same spot; only the current one shows. */}
           {slides.map((x, k) => (
             <div
@@ -140,12 +141,12 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
               {x.visual ?? <Placeholder n={k} />}
             </div>
           ))}
-          <span className="absolute left-3 top-3 rounded-[6px] bg-paper px-2 text-[11.5px] font-medium leading-6 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">{release}</span>
+          <span className="absolute left-3 top-3 rounded-[6px] bg-paper px-2 text-[11.5px] font-medium leading-6 text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{release}</span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-[8px] bg-paper/90 text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-[8px] bg-paper text-ink-2 outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
           >
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
               <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
@@ -153,19 +154,19 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
           </button>
         </div>
 
-        <div className="p-5" aria-live="polite">
+        <div className="px-4 pb-1 pt-5 sm:px-5" aria-live="polite">
           <div key={s.id} style={{ animation: `aui085-fade .35s ${EASE} both` }}>
             {s.tag && (
-              <span className={cx("inline-flex rounded-[5px] px-1.5 text-[11.5px] font-medium leading-5", s.tag === "New" ? "bg-brand/10 text-brand" : "bg-paper-2 text-ink-2")}>{s.tag}</span>
+              <span className={cx("inline-flex rounded-[6px] px-1.5 text-[11.5px] font-medium leading-5", s.tag === "New" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>{s.tag}</span>
             )}
-            <h2 id={`${uid}-t`} className="mt-2 text-[18px] font-medium tracking-[-0.02em] text-ink">
+            <h2 id={`${uid}-t`} className="mt-2.5 text-balance text-[19px] font-medium tracking-[-0.025em] text-ink">
               {s.title}
             </h2>
-            <p id={`${uid}-b`} className="mt-1.5 text-[13.5px] leading-relaxed text-mute">
+            <p id={`${uid}-b`} className="mt-1.5 text-pretty text-[13.5px] leading-relaxed text-ink-2">
               {s.body}
             </p>
             {s.action && (
-              <button type="button" onClick={s.action.onClick} className="-mx-1.5 mt-2 inline-flex h-8 items-center gap-1.5 rounded-[7px] px-1.5 text-[13px] font-medium text-brand outline-none transition-colors hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-brand/50">
+              <button type="button" onClick={s.action.onClick} className="group/act -mx-1.5 mt-2 inline-flex h-8 items-center gap-1.5 rounded-[7px] px-1.5 text-[13px] font-medium text-brand outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5">
                 {s.action.label}
                 <Arrow />
               </button>
@@ -173,7 +174,7 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3 px-4 pb-3.5 pt-4 sm:px-5">
           <div className="flex items-center gap-0.5" role="group" aria-label="Slides">
             {slides.map((x, k) => (
               <button
@@ -185,7 +186,7 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
                 className="group grid h-7 w-5 place-items-center rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <span
-                  className={cx("h-1.5 rounded-full transition-[transform,background-color] duration-300", k === i ? "w-3.5 bg-ink" : "w-1.5 bg-[color-mix(in_srgb,var(--color-ink)_20%,transparent)] group-hover:bg-[color-mix(in_srgb,var(--color-ink)_40%,transparent)]")}
+                  className={cx("h-1.5 rounded-full transition-[transform,background-color] duration-300", k === i ? "w-3.5 bg-ink" : "w-1.5 bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)] group-hover:bg-[color-mix(in_srgb,var(--color-ink)_36%,transparent)]")}
                   style={{ transitionTimingFunction: EASE }}
                 />
               </button>
@@ -193,23 +194,17 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
           </div>
           <div className="flex items-center gap-1.5">
             {i > 0 ? (
-              <button type="button" onClick={() => go(i - 1)} className="h-9 rounded-[8px] px-3 text-[13px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+              <Button variant="ghost" size="sm" onClick={() => go(i - 1)}>
                 Back
-              </button>
+              </Button>
             ) : (
-              <button type="button" onClick={onClose} className="h-9 rounded-[8px] px-3 text-[13px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+              <Button variant="ghost" size="sm" onClick={onClose}>
                 Skip
-              </button>
+              </Button>
             )}
-            <button
-              type="button"
-              data-primary
-              onClick={() => (last ? finish() : go(i + 1))}
-              className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
+            <Button variant="solid" size="sm" data-primary nudge iconRight={last ? undefined : <Arrow />} onClick={() => (last ? finish() : go(i + 1))}>
               {last ? "Start using it" : "Next"}
-              {!last && <Arrow />}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

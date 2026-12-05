@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -48,6 +49,9 @@ export interface WelcomeSurveyProps {
   onDone?: () => void;
   className?: string;
 }
+
+const SURFACE =
+  "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 
 function Tick() {
   return (
@@ -106,20 +110,21 @@ export function WelcomeSurvey({ questions, title = "Welcome to Astabyte", onFini
   if (done) {
     const lines = summary?.(answers) ?? [];
     return (
-      <section aria-labelledby={`${uid}-d`} className={cx("aui212 w-full max-w-[480px] rounded-[16px] bg-paper p-6 text-center", "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_24px_50px_-26px_rgb(0_0_0/0.3)]", className)}>
+      <section aria-labelledby={`${uid}-d`} className={cx("aui212 w-full max-w-[480px] rounded-[14px] bg-paper p-6 text-center sm:p-8", SURFACE, className)}>
         <style href="asta-aui212" precedence="asta">
           {CSS}
         </style>
-        <span className="aui212-pop mx-auto grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand">
+        <span className="aui212-pop mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_0_0_6px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_6px_16px_-6px_color-mix(in_srgb,var(--color-brand)_50%,transparent)]">
           <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m3.5 8.5 3 3 6-7" />
           </svg>
         </span>
-        <h3 id={`${uid}-d`} className="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink outline-none" tabIndex={-1} ref={doneHeading}>
+        <h3 id={`${uid}-d`} className="mt-5 text-balance text-[20px] font-medium tracking-[-0.025em] text-ink outline-none" tabIndex={-1} ref={doneHeading}>
           Your workspace is ready
         </h3>
+        <p className="mt-1 text-[13px] text-mute">Here is what we set up from your answers.</p>
         {lines.length > 0 && (
-          <ul className="mx-auto mt-4 max-w-[340px] space-y-2 text-left">
+          <ul className="mx-auto mt-5 max-w-[360px] space-y-2.5 rounded-[10px] bg-paper-2 p-4 text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {lines.map((l, i) => (
               <li key={l} className="aui212-next flex items-start gap-2.5 text-[13.5px] text-ink-2" style={{ animationDelay: `${120 + i * 70}ms` }}>
                 <span aria-hidden className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand">
@@ -130,13 +135,9 @@ export function WelcomeSurvey({ questions, title = "Welcome to Astabyte", onFini
             ))}
           </ul>
         )}
-        <button
-          type="button"
-          onClick={onDone}
-          className="mt-6 h-10 rounded-[9px] bg-ink px-5 text-[14px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
+        <Button onClick={onDone} className="mt-6">
           {doneLabel}
-        </button>
+        </Button>
       </section>
     );
   }
@@ -154,8 +155,8 @@ export function WelcomeSurvey({ questions, title = "Welcome to Astabyte", onFini
         }
       }}
       className={cx(
-        "aui212 w-full max-w-[480px] overflow-hidden rounded-[16px] bg-paper p-5 sm:p-6",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_24px_50px_-26px_rgb(0_0_0/0.3)]",
+        "aui212 w-full max-w-[480px] overflow-hidden rounded-[14px] bg-paper p-5 sm:p-6",
+        SURFACE,
         className,
       )}
     >
@@ -163,25 +164,25 @@ export function WelcomeSurvey({ questions, title = "Welcome to Astabyte", onFini
         {CSS}
       </style>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] font-medium text-ink">{title}</p>
-        <p className="text-[12px] tabular-nums text-mute">
+        <p className="text-[13px] font-medium tracking-[-0.005em] text-ink">{title}</p>
+        <p className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {index + 1} of {questions.length}
         </p>
       </div>
       <div className="mt-3 flex gap-1" aria-hidden>
         {questions.map((x, i) => (
-          <span key={x.id} className="h-1 flex-1 overflow-hidden rounded-full bg-paper-2">
+          <span key={x.id} className="h-1 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
             <span className="block h-full w-full origin-left rounded-full bg-brand transition-transform duration-500" style={{ transform: `scaleX(${i <= index ? 1 : 0.0001})`, transitionTimingFunction: EASE }} />
           </span>
         ))}
       </div>
 
       <div key={q.id} className={dir === "next" ? "aui212-next" : "aui212-back"}>
-        <h3 id={`${uid}-q`} className="mt-5 text-[19px] font-medium leading-tight tracking-[-0.02em] text-ink">
+        <h3 id={`${uid}-q`} className="mt-6 text-balance text-[20px] font-medium leading-tight tracking-[-0.025em] text-ink">
           {q.title}
         </h3>
         <p className="mt-1 text-[13px] text-mute">{q.hint ?? (q.multiple ? "Pick all that apply." : "Pick one. Number keys work too.")}</p>
-        <div role={q.multiple ? "group" : "radiogroup"} aria-labelledby={`${uid}-q`} className="mt-4 grid gap-2 sm:grid-cols-2">
+        <div role={q.multiple ? "group" : "radiogroup"} aria-labelledby={`${uid}-q`} className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {q.options.map((o, i) => {
             const on = picked.includes(o.value);
             return (
@@ -194,14 +195,14 @@ export function WelcomeSurvey({ questions, title = "Welcome to Astabyte", onFini
                 className={cx(
                   "group/opt relative flex min-h-[52px] items-center gap-3 rounded-[11px] p-3 text-left outline-none transition-[box-shadow,background-color,transform] duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50",
                   on
-                    ? "bg-[color-mix(in_srgb,var(--color-brand)_7%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand)]"
-                    : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2",
+                    ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_12%,transparent)]"
+                    : "bg-paper shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-ink)_2%,var(--color-paper))] hover:shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_2px_6px_-2px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
                 )}
               >
-                {o.icon && <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px] [&_svg]:h-4 [&_svg]:w-4", on ? "bg-brand text-on-brand" : "bg-paper-2 text-ink-2")}>{o.icon}</span>}
+                {o.icon && <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px] transition-[background-color,color] duration-200 [&_svg]:h-4 [&_svg]:w-4", on ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>{o.icon}</span>}
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-medium text-ink">{o.label}</span>
-                  {o.description && <span className="block text-[12px] text-mute">{o.description}</span>}
+                  <span className="block text-[14px] font-medium tracking-[-0.01em] text-ink">{o.label}</span>
+                  {o.description && <span className="mt-0.5 block text-[12px] text-mute">{o.description}</span>}
                 </span>
                 <span
                   aria-hidden
@@ -220,33 +221,19 @@ export function WelcomeSurvey({ questions, title = "Welcome to Astabyte", onFini
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          disabled={index === 0}
-          className="h-9 rounded-[8px] px-3 text-[13.5px] font-medium text-ink-2 outline-none transition-[background-color,color,opacity] hover:bg-paper-2 hover:text-ink disabled:invisible focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
+        <Button variant="ghost" size="sm" onClick={() => go(index - 1)} disabled={index === 0} className="disabled:invisible">
           Back
-        </button>
+        </Button>
         <div className="flex items-center gap-2">
           {q.optional && (
-            <button
-              type="button"
-              onClick={() => go(index + 1)}
-              className="h-9 rounded-[8px] px-3 text-[13.5px] font-medium text-mute outline-none transition-[background-color,color] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
+            <Button variant="ghost" size="sm" onClick={() => go(index + 1)} className="text-mute">
               Skip
-            </button>
+            </Button>
           )}
           {(q.multiple || picked.length > 0) && (
-            <button
-              type="button"
-              onClick={() => go(index + 1)}
-              disabled={picked.length === 0}
-              className="h-9 rounded-[8px] bg-ink px-4 text-[13.5px] font-medium text-paper outline-none transition-[transform,opacity] duration-150 active:scale-[0.97] disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
+            <Button size="sm" onClick={() => go(index + 1)} disabled={picked.length === 0}>
               {index === questions.length - 1 ? "Finish" : "Continue"}
-            </button>
+            </Button>
           )}
         </div>
       </div>

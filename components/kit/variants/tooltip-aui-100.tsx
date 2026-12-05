@@ -88,14 +88,17 @@ export function BarReadout({
   return (
     <figure
       className={cx(
-        "w-full max-w-[560px] rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "w-full max-w-[560px] rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6",
         className,
       )}
     >
-      <figcaption className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-medium text-ink-2">{title}</span>
-        <span className="text-[12.5px] text-mute">
-          <span className="font-medium tabular-nums text-ink">{loading ? "—" : format(total)}</span> {unit} in {n} days
+      <figcaption>
+        <span className="block text-[12px] text-mute">{title}</span>
+        <span className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="whitespace-nowrap text-[28px] font-medium leading-none tracking-[-0.035em] text-ink tabular-nums">{loading ? "—" : format(total)}</span>
+          <span className="text-[13px] text-mute">
+            {unit} in {n} days
+          </span>
         </span>
       </figcaption>
 
@@ -116,17 +119,17 @@ export function BarReadout({
               style={{ transform: `translateX(${x}%)`, transitionTimingFunction: EASE }}
             >
               <div
-                className="inline-block whitespace-nowrap rounded-[9px] bg-ink px-2.5 py-1.5 text-paper shadow-[0_8px_20px_-8px_rgb(0_0_0/0.4)] transition-transform duration-300 motion-reduce:transition-none"
+                className="inline-block whitespace-nowrap rounded-[9px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.1),transparent)] px-2.5 py-1.5 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.2),0_10px_24px_-8px_rgb(0_0_0/0.4)] transition-transform duration-300 motion-reduce:transition-none"
                 style={{ transform: `translateX(${align})`, transitionTimingFunction: EASE }}
               >
-                <span className="block text-[11px] opacity-80">{p.detail ?? p.label}</span>
+                <span className="block text-[11px] text-paper/70">{p.detail ?? p.label}</span>
                 <span className="flex items-baseline gap-2 text-[13px]">
                   <span className="font-medium tabular-nums">
                     {format(p.value)} {unit}
                   </span>
                   {delta !== null && (
-                    <span className="text-[11.5px] tabular-nums opacity-90">
-                      {delta >= 0 ? "▲ +" : "▼ −"}
+                    <span className="text-[11.5px] tabular-nums text-paper/80">
+                      {delta >= 0 ? "↑ +" : "↓ −"}
                       {Math.abs(delta).toFixed(1)}%
                     </span>
                   )}
@@ -148,15 +151,15 @@ export function BarReadout({
             style={{ height }}
           >
             {/* Grid lines at half and full scale. */}
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-line" />
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-line" />
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-[color-mix(in_srgb,var(--color-ink)_7%,transparent)]" />
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-[color-mix(in_srgb,var(--color-ink)_7%,transparent)]" />
             {(loading ? Array.from({ length: n || 10 }, () => null) : data).map((d, i) => (
               <div key={i} className="relative flex h-full flex-1 items-end" onPointerEnter={() => !loading && setHover(i)}>
                 {i === active && <span aria-hidden className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-ink/20" />}
                 <span
                   className={cx(
-                    "relative block h-full w-full origin-bottom rounded-t-[4px] transition-[transform,background-color] duration-500 motion-reduce:transition-none",
-                    loading ? "animate-pulse bg-paper-2" : i === shown ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,var(--color-paper))]",
+                    "relative block h-full w-full origin-bottom rounded-t-[5px] rounded-b-[2px] transition-[transform,background-color] duration-500 motion-reduce:transition-none",
+                    loading ? "animate-pulse bg-paper-2" : i === shown ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_12%,var(--color-paper))] hover:bg-[color-mix(in_srgb,var(--color-ink)_20%,var(--color-paper))]",
                   )}
                   style={{ transform: `scaleY(${loading ? 0.3 + ((i * 37) % 50) / 100 : Math.max(0.02, (d?.value ?? 0) / max)})`, transitionTimingFunction: EASE }}
                 />
@@ -165,7 +168,7 @@ export function BarReadout({
           </div>
           <div aria-hidden className="mt-2 flex gap-1.5 sm:gap-2">
             {data.map((d, i) => (
-              <span key={i} className={cx("flex-1 text-center text-[11px]", i === shown ? "font-medium text-ink" : "text-mute")}>
+              <span key={i} className={cx("flex-1 text-center text-[11px] tabular-nums", i === shown ? "font-medium text-ink" : "text-mute")}>
                 {d.label}
               </span>
             ))}

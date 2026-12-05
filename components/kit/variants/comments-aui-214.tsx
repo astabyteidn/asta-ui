@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -65,13 +66,13 @@ const initials = (n: string) =>
 function Event({ ev, me }: { ev: ActivityEvent; me: string }) {
   return (
     <li className="relative flex items-center gap-3 py-1.5 pl-[3px]" style={{ animation: "aui214-in .35s cubic-bezier(.16,1,.3,1) both" }}>
-      <span aria-hidden className={cx("relative z-[1] grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full", ev.kind === "close" ? "bg-brand text-on-brand" : "bg-paper-2 text-ink-2 shadow-[0_0_0_3px_var(--color-paper)]")}>
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <span aria-hidden className={cx("relative z-[1] grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full", ev.kind === "close" ? "bg-brand text-on-brand shadow-[0_0_0_3px_var(--color-paper),inset_0_1px_0_rgb(255_255_255/0.2)]" : "bg-paper-2 text-ink-2 shadow-[0_0_0_3px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}>
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d={ICON[ev.kind]} />
         </svg>
       </span>
       <p className="min-w-0 text-[12.5px] leading-[1.5] text-ink-2">
-        <span className="font-medium text-ink">{ev.actor === me ? "You" : ev.actor}</span> {ev.text} <span className="text-mute">¬∑ {ev.time}</span>
+        <span className="font-medium text-ink">{ev.actor === me ? "You" : ev.actor}</span> {ev.text} <span className="tabular-nums text-mute">¬∑ {ev.time}</span>
       </p>
     </li>
   );
@@ -145,7 +146,7 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["üëç", "ü
                 <button
                   type="button"
                   onClick={() => setUnfolded((u) => [...u, b.fold])}
-                  className="inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2 text-[12px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] outline-none transition-[color,background-color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-paper-2 px-2.5 text-[12px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[color,background-color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   Show {b.events.length - 1} more changes
                   <span className="font-normal text-mute">by {people.join(", ")}</span>
@@ -157,17 +158,17 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["üëç", "ü
           const c = b;
           return (
             <li key={c.id} className="relative flex gap-3 py-2" style={{ animation: "aui214-in .4s cubic-bezier(.16,1,.3,1) both" }}>
-              <span aria-hidden className={cx("relative z-[1] grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-medium shadow-[0_0_0_3px_var(--color-paper)]", c.author === currentUser ? "bg-brand text-on-brand" : "bg-ink text-paper")}>
+              <span aria-hidden className={cx("relative z-[1] grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-medium", c.author === currentUser ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-brand shadow-[0_0_0_3px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_20%,transparent)]" : "bg-paper-2 text-ink-2 shadow-[0_0_0_3px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}>
                 {initials(c.author)}
               </span>
-              <article className="min-w-0 flex-1 rounded-[11px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
-                <header className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2 text-[12.5px]">
+              <article className="min-w-0 flex-1 rounded-[12px] bg-paper shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_7%,transparent),0_8px_20px_-14px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]">
+                <header className="flex items-center justify-between gap-2 px-4 pt-3 text-[12.5px]">
                   <p className="min-w-0 truncate">
-                    <span className="font-medium text-ink">{c.author === currentUser ? "You" : c.author}</span> <span className="text-mute">commented ¬∑ {c.time}</span>
+                    <span className="font-medium text-ink">{c.author === currentUser ? "You" : c.author}</span> <span className="tabular-nums text-mute">commented ¬∑ {c.time}</span>
                   </p>
                 </header>
-                <p className="whitespace-pre-line px-3.5 py-2.5 text-[13.5px] leading-[1.6] text-ink">{c.body}</p>
-                <div className="flex flex-wrap items-center gap-1 px-3 pb-2.5" role="group" aria-label="Reactions">
+                <p className="whitespace-pre-line text-pretty px-4 pb-3 pt-1.5 text-[13.5px] leading-[1.6] text-ink-2">{c.body}</p>
+                <div className="flex flex-wrap items-center gap-1 px-3.5 pb-3" role="group" aria-label="Reactions">
                   {emojis.map((em) => {
                     const who = c.reactions?.[em] ?? [];
                     const mine = who.includes(currentUser);
@@ -181,8 +182,8 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["üëç", "ü
                         title={who.join(", ")}
                         onClick={() => react(c.id, em)}
                         className={cx(
-                          "inline-flex h-7 items-center gap-1 rounded-full px-2 text-[12px] tabular-nums outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-                          mine ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_var(--color-brand)]" : "bg-paper-2 text-ink-2 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]",
+                          "inline-flex h-7 items-center gap-1 rounded-[7px] px-2 text-[12px] font-medium tabular-nums outline-none transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50",
+                          mine ? "bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_40%,transparent)]" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
                         )}
                       >
                         <span key={who.length} aria-hidden style={{ animation: mine ? "aui214-pop .35s cubic-bezier(.16,1,.3,1)" : undefined }}>
@@ -196,7 +197,7 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["üëç", "ü
                     {emojis
                       .filter((em) => !(c.reactions?.[em] ?? []).length)
                       .map((em) => (
-                        <button key={em} type="button" onClick={() => react(c.id, em)} aria-label={`React with ${em}`} className="grid h-7 w-7 place-items-center rounded-full text-[13px] opacity-60 outline-none transition-[opacity,background-color] duration-150 hover:bg-paper-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50">
+                        <button key={em} type="button" onClick={() => react(c.id, em)} aria-label={`React with ${em}`} className="grid h-7 w-7 place-items-center rounded-[7px] text-[13px] opacity-55 grayscale outline-none transition-[opacity,background-color,filter] duration-150 hover:bg-paper-2 hover:opacity-100 hover:grayscale-[0] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50">
                           <span aria-hidden>{em}</span>
                         </button>
                       ))}
@@ -208,11 +209,11 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["üëç", "ü
         })}
       </ol>
 
-      <form onSubmit={(e: FormEvent) => submit(e)} className="mt-3 flex gap-3">
-        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-[11px] font-medium text-on-brand">
+      <form onSubmit={(e: FormEvent) => submit(e)} className="mt-4 flex gap-3">
+        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-[11px] font-medium text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_20%,transparent)]">
           {initials(currentUser)}
         </span>
-        <div className="min-w-0 flex-1 rounded-[11px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] has-[textarea:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--color-brand)]">
+        <div className="min-w-0 flex-1 rounded-[12px] bg-paper shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 has-[textarea:focus-visible]:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
           <label htmlFor={`${uid}-c`} className="sr-only">
             Add a comment
           </label>
@@ -231,26 +232,36 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["üëç", "ü
             aria-invalid={error || undefined}
             aria-describedby={error ? `${uid}-err` : undefined}
             placeholder="Leave a comment. ‚åò Enter to send."
-            className="block w-full resize-none rounded-t-[11px] bg-transparent px-3.5 pt-3 text-[16px] leading-[1.5] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
+            className="block w-full resize-none rounded-t-[12px] bg-transparent px-4 pt-3 text-[16px] leading-[1.5] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
           />
           <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 pb-2.5">
-            <p id={`${uid}-err`} className="min-h-[18px] pl-1 text-[12px] font-medium text-ink">
-              {error && "! Write something first, or close without a comment."}
+            <p id={`${uid}-err`} className="flex min-h-[18px] items-center gap-1.5 pl-1 text-[12px] font-medium text-ink">
+              {error && (
+                <>
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+                    <circle cx="8" cy="8" r="6" />
+                    <path d="M8 5v3.5M8 11h.01" />
+                  </svg>
+                  Write something first, or close without a comment.
+                </>
+              )}
             </p>
             <div className="ml-auto flex items-center gap-1.5">
-              <button
-                type="button"
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={(e) => submit(e, true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none transition-[color,transform] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.97]"
+                iconLeft={
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d={closed ? ICON.reopen : ICON.close} />
+                  </svg>
+                }
               >
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d={closed ? ICON.reopen : ICON.close} />
-                </svg>
                 {closed ? (text.trim() ? "Reopen with comment" : "Reopen issue") : text.trim() ? "Close with comment" : "Close issue"}
-              </button>
-              <button type="submit" className="h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-[transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.97]">
+              </Button>
+              <Button type="submit" size="sm">
                 Comment
-              </button>
+              </Button>
             </div>
           </div>
         </div>

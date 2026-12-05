@@ -32,10 +32,13 @@ export interface InspectorPanelProps {
 }
 
 const iconBtn =
-  "flex size-8 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40";
+  "flex size-8 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40";
+
+const kbd =
+  "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_#fff]";
 
 const Svg = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -92,40 +95,42 @@ export function InspectorPanel({ open, onOpenChange, title, subtitle, itemKey, o
       onKeyDown={onKey}
       className={cx(
         "aui157 absolute inset-y-2 right-2 z-20 flex w-[min(360px,calc(100%-16px))] flex-col overflow-hidden rounded-[12px] bg-paper",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_20px_48px_-20px_rgb(0_0_0/0.35)]",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_24px_48px_-18px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]",
         open ? "animate-[aui157-in_.42s_cubic-bezier(.16,1,.3,1)_both]" : "pointer-events-none animate-[aui157-out_.22s_cubic-bezier(.16,1,.3,1)_both]",
         className,
       )}
     >
       <style href="asta-aui157" precedence="asta">{CSS}</style>
-      <div className="flex items-center gap-1 border-b border-line px-2 py-1.5">
+      <div className="flex h-12 shrink-0 items-center gap-0.5 border-b border-line px-2">
         <button type="button" onClick={onPrev} disabled={!onPrev} aria-label="Previous record" aria-keyshortcuts="K" className={iconBtn}>
           <Svg d="M4 10l4-4 4 4" />
         </button>
         <button type="button" onClick={onNext} disabled={!onNext} aria-label="Next record" aria-keyshortcuts="J" className={iconBtn}>
           <Svg d="M4 6l4 4 4-4" />
         </button>
-        {position && <span className="ml-1 text-[12px] tabular-nums text-mute">{position}</span>}
+        {position && <span className="ml-1.5 text-[12px] tabular-nums text-mute">{position}</span>}
         <span className="flex-1" />
-        <span className="mr-1 hidden text-[11.5px] text-mute sm:inline">
-          <kbd className="rounded-[4px] bg-paper-2 px-1 font-sans">J</kbd> <kbd className="rounded-[4px] bg-paper-2 px-1 font-sans">K</kbd> to step
+        <span className="mr-1.5 hidden items-center gap-1 text-[11.5px] text-mute sm:inline-flex">
+          <kbd className={kbd}>J</kbd>
+          <kbd className={kbd}>K</kbd>
+          <span className="ml-0.5">to step</span>
         </span>
         <button type="button" onClick={() => onOpenChange(false)} aria-label="Close details" className={iconBtn}>
           <Svg d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
         </button>
       </div>
-      <div className="px-4 pb-3 pt-4">
-        <h2 id={`${uid}-t`} ref={heading} tabIndex={-1} className="text-[16px] font-medium tracking-[-0.02em] text-ink outline-none">
+      <div className="px-5 pb-4 pt-5">
+        <h2 id={`${uid}-t`} ref={heading} tabIndex={-1} className="text-balance text-[16px] font-medium tracking-[-0.02em] text-ink outline-none">
           <span key={itemKey} className="block animate-[aui157-swap_.35s_cubic-bezier(.16,1,.3,1)_both]">
             {title}
           </span>
         </h2>
-        {subtitle && <div className="mt-0.5 text-[12.5px] text-mute">{subtitle}</div>}
+        {subtitle && <div className="mt-1 text-[13px] text-mute">{subtitle}</div>}
       </div>
-      <div key={itemKey} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 animate-[aui157-swap_.35s_cubic-bezier(.16,1,.3,1)_60ms_both]">
+      <div key={itemKey} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 animate-[aui157-swap_.35s_cubic-bezier(.16,1,.3,1)_60ms_both]">
         {children}
       </div>
-      {footer && <div className="flex shrink-0 gap-2 border-t border-line p-3">{footer}</div>}
+      {footer && <div className="flex shrink-0 gap-2 border-t border-line bg-[color-mix(in_srgb,var(--color-paper-2)_50%,var(--color-paper))] px-4 py-3">{footer}</div>}
     </aside>
   );
 }

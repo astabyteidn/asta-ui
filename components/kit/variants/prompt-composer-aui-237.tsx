@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -53,7 +54,7 @@ export function InlinePromptBar({
   const uid = useId();
   const [text, setText] = useState("");
   const field = useRef<HTMLInputElement>(null);
-  const acceptRef = useRef<HTMLButtonElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const running = status === "running";
   const review = status === "review";
 
@@ -63,7 +64,7 @@ export function InlinePromptBar({
     const prev = prevStatus.current;
     prevStatus.current = status;
     if (prev === status) return;
-    if (status === "review") acceptRef.current?.focus();
+    if (status === "review") resultRef.current?.querySelector("button")?.focus();
     else if (status === "idle") field.current?.focus({ preventScroll: true });
   }, [status]);
 
@@ -96,8 +97,9 @@ export function InlinePromptBar({
         }}
         aria-busy={running || undefined}
         className={cx(
-          "flex items-center gap-2 rounded-[11px] bg-paper py-1.5 pl-3 pr-1.5 transition-[box-shadow] duration-200",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_10px_28px_-14px_rgb(0_0_0/0.3)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_10px_28px_-14px_rgb(0_0_0/0.3)]",
+          "flex items-center gap-2.5 rounded-[12px] bg-paper py-1.5 pl-3.5 pr-1.5 transition-[box-shadow] duration-200",
+          "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
+          "focus-within:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
         )}
       >
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className={cx("size-4 shrink-0 text-brand", running && "animate-[aui237-twinkle_1.2s_cubic-bezier(.16,1,.3,1)_infinite]")}>
@@ -116,50 +118,45 @@ export function InlinePromptBar({
             readOnly={running}
             onChange={(e) => setText(e.target.value)}
             placeholder={review ? "Refine it, e.g. keep the numbers" : "Edit with AI, e.g. make it shorter"}
-            className={cx("h-8 w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px]", running && "opacity-0")}
+            className={cx("h-9 w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[14px]", running && "opacity-0")}
           />
           {running && (
-            <span className="pointer-events-none absolute inset-0 flex items-center truncate text-[13.5px] text-ink-2 animate-[aui237-breathe_1.6s_ease-in-out_infinite]" aria-live="polite">
+            <span className="pointer-events-none absolute inset-0 flex items-center truncate text-[14px] text-ink-2 animate-[aui237-breathe_1.6s_ease-in-out_infinite]" aria-live="polite">
               Editing {target}…
             </span>
           )}
         </div>
         {running ? (
-          <button type="button" onClick={onStop} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+          <Button variant="outline" size="sm" onClick={onStop} kbd="Esc">
             <span aria-hidden className="size-2 rounded-[2px] bg-current" />
-            Stop <span className="hidden text-mute sm:inline">Esc</span>
-          </button>
+            Stop
+          </Button>
         ) : (
-          <button
-            type="submit"
-            disabled={!text.trim()}
-            aria-label={review ? "Refine the result" : "Send instruction"}
-            className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-ink text-paper outline-none transition-[opacity,transform] duration-150 active:scale-[0.94] disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-1 focus-visible:ring-offset-paper"
-          >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4">
+          <Button type="submit" variant="solid" size="sm" iconOnly disabled={!text.trim()} aria-label={review ? "Refine the result" : "Send instruction"}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M8 13V3.5M4 7.5l4-4 4 4" />
             </svg>
-          </button>
+          </Button>
         )}
       </form>
 
       {review && (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5 animate-[aui237-in_.3s_cubic-bezier(.16,1,.3,1)_both]" role="group" aria-label="Result">
-          <button ref={acceptRef} type="button" onClick={onAccept} className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-[transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
-            Accept <span className="hidden opacity-70 sm:inline">⌘↵</span>
-          </button>
-          <button type="button" onClick={onDiscard} className="h-8 rounded-[8px] px-3 text-[12.5px] font-medium text-ink-2 outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+        <div ref={resultRef} className="mt-2.5 flex flex-wrap items-center gap-1.5 animate-[aui237-in_.3s_cubic-bezier(.16,1,.3,1)_both]" role="group" aria-label="Result">
+          <Button variant="solid" size="sm" onClick={onAccept} kbd="⌘↵">
+            Accept change
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onDiscard}>
             Discard
-          </button>
-          <span className="ml-auto text-[12px] text-mute">Review the change above, then accept or refine it.</span>
+          </Button>
+          <span className="ml-auto text-[12px] text-mute max-sm:basis-full max-sm:pt-1">Check the change above, then accept or refine it.</span>
         </div>
       )}
 
       {status === "idle" && !text && suggestions.length > 0 && (
-        <ul className="mt-2 flex flex-wrap gap-1.5 animate-[aui237-in_.3s_cubic-bezier(.16,1,.3,1)_both]" aria-label="Quick instructions">
+        <ul className="mt-2.5 flex flex-wrap gap-1.5 animate-[aui237-in_.3s_cubic-bezier(.16,1,.3,1)_both]" aria-label="Quick instructions">
           {suggestions.map((s) => (
             <li key={s}>
-              <button type="button" onClick={() => send(s)} className="h-7 rounded-[7px] bg-paper-2 px-2.5 text-[12.5px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+              <button type="button" onClick={() => send(s)} className="h-7 rounded-[7px] bg-paper-2 px-2.5 text-[12.5px] text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-paper-2))] hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50">
                 {s}
               </button>
             </li>

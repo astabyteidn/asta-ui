@@ -26,7 +26,7 @@ export default function Demo() {
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="flex w-full max-w-[880px] flex-col gap-3">
         <StatStrip period={period} onPeriodChange={change} loading={loading} title="astabyte.com · Growth" />
-        <p className="text-center text-[12.5px] text-mute">Churn counts down as better, so a drop reads as good.</p>
+        <p className="text-center text-[12.5px] text-pretty text-mute">Churn counts down as better, so a drop reads as good.</p>
       </div>
     </div>
   );

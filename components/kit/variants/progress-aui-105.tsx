@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -109,22 +110,22 @@ export function UploadQueueProgress({
     <section
       aria-label={title}
       className={cx(
-        "aui105 w-full overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.35)]",
+        "aui105 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui105" precedence="asta">{CSS}</style>
-      <div className="flex items-center gap-3 px-4 pb-3 pt-3.5">
+      <div className="flex items-center gap-2 px-5 pb-3 pt-4">
         <div className="min-w-0 flex-1">
-          <h3 className="text-[14px] font-medium tracking-[-0.01em] text-ink">{title}</h3>
+          <h3 className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">{title}</h3>
           <p className="mt-0.5 text-[12.5px] tabular-nums text-mute" aria-live="polite">
             {summary}
           </p>
         </div>
         {onClearDone && done > 0 && (
-          <button type="button" onClick={onClearDone} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+          <Button size="sm" variant="ghost" onClick={onClearDone}>
             Clear done
-          </button>
+          </Button>
         )}
         <button type="button" aria-expanded={!collapsed} aria-controls={listId} aria-label={collapsed ? "Show files" : "Hide files"} onClick={() => setCollapsed((c) => !c)} className={iconBtn}>
           <Icon d={P.chevron} className={cx("h-4 w-4 transition-transform duration-300", collapsed && "-rotate-90")} />
@@ -136,23 +137,25 @@ export function UploadQueueProgress({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(pct)}
-        className="relative mx-4 mb-3 h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]"
+        className="relative mx-5 mb-4 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
       >
         <span className="absolute inset-0 rounded-full bg-brand transition-transform duration-700" style={{ transform: `translateX(${pct - 100}%)`, transitionTimingFunction: EASE }} />
       </div>
 
       {!collapsed && (
-        <ul id={listId} className="border-t border-line">
+        <ul id={listId} className="border-t border-line p-2">
           {files.length === 0 && <li className="px-4 py-8 text-center text-[13px] text-mute">Drop files anywhere to start an upload.</li>}
           {files.map((f, i) => {
             const ext = f.name.split(".").pop()?.slice(0, 4).toUpperCase() ?? "FILE";
             const fill = f.status === "done" ? 100 : f.progress;
             return (
-              <li key={f.id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-b-0" style={{ animation: `aui105-in .45s ${EASE} ${i * 40}ms both` }}>
+              <li key={f.id} className="flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70" style={{ animation: `aui105-in .45s ${EASE} ${i * 40}ms both` }}>
                 <span
                   className={cx(
-                    "grid h-9 w-9 shrink-0 place-items-center rounded-[8px] font-mono text-[9.5px] font-medium tracking-wide",
-                    f.status === "done" ? "bg-brand/10 text-brand" : "bg-paper-2 text-ink-2",
+                    "grid h-9 w-9 shrink-0 place-items-center rounded-[9px] font-mono text-[9.5px] font-medium tracking-wide",
+                    f.status === "done"
+                      ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]"
+                      : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                   )}
                   aria-hidden
                 >
@@ -160,7 +163,7 @@ export function UploadQueueProgress({
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
-                    <p className="truncate text-[13.5px] font-medium text-ink" title={f.name}>
+                    <p className="truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink" title={f.name}>
                       {f.name}
                     </p>
                   </div>
@@ -175,7 +178,7 @@ export function UploadQueueProgress({
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={Math.round(fill)}
-                      className="relative mt-2 h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+                      className="relative mt-2 h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)]"
                     >
                       <span
                         className={cx(

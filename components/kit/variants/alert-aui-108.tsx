@@ -103,8 +103,11 @@ export function DetailsAlert({
       role={tone === "warning" ? "alert" : "status"}
       className={cx(
         "aui108 overflow-hidden rounded-[12px] animate-[aui108-in_.36s_cubic-bezier(.16,1,.3,1)_both]",
-        tone === "info" ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))]" : "bg-paper-2",
-        tone === "warning" && "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
+        tone === "info"
+          ? "bg-[color-mix(in_srgb,var(--color-brand)_5%,var(--color-paper))] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]"
+          : tone === "warning"
+            ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]"
+            : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
         className,
       )}
     >
@@ -128,10 +131,10 @@ export function DetailsAlert({
             aria-expanded={isOpen}
             aria-controls={panel}
             onClick={toggle}
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[7px] px-2 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <span className="max-[420px]:sr-only">{isOpen ? hideLabel : showLabel}</span>
-            <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 transition-transform duration-300", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className={cx("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m4 6 4 4 4-4" />
             </svg>
           </button>
@@ -144,10 +147,10 @@ export function DetailsAlert({
               setGone(true);
               onDismiss?.();
             }}
-            className="-mr-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="-mr-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
-              <path d="m6 6 12 12M18 6 6 18" />
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+              <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
             </svg>
           </button>
         )}
@@ -157,15 +160,15 @@ export function DetailsAlert({
       <div id={panel} className="grid transition-[grid-template-rows] duration-300" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr", transitionTimingFunction: EASE }} inert={!isOpen}>
         <div className="min-h-0 overflow-hidden">
           <div className={cx("transition-[opacity,transform] duration-300", isOpen ? "opacity-100" : "-translate-y-1 opacity-0")} style={{ transitionTimingFunction: EASE }}>
-            <ul className="mx-2 flex flex-col divide-y divide-line rounded-[9px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+            <ul className="mx-2 flex flex-col divide-y divide-line rounded-[10px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
               {items.map((it, i) => (
-                <li key={i} className="flex items-start gap-3 px-3 py-2.5">
-                  <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-ink-2" />
+                <li key={i} className="flex items-start gap-3 px-3.5 py-3">
+                  <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_45%,transparent)]" />
                   <div className="min-w-0 flex-1">
-                    <p className="break-words text-[13px] leading-snug text-ink">{it.title}</p>
+                    <p className="break-words text-[13px] font-medium leading-snug tracking-[-0.005em] text-ink">{it.title}</p>
                     {it.detail && <p className="mt-0.5 break-words text-[12.5px] leading-snug text-mute">{it.detail}</p>}
                   </div>
-                  {it.meta && <span className="shrink-0 pt-px font-mono text-[11.5px] text-mute max-sm:hidden">{it.meta}</span>}
+                  {it.meta && <span className="shrink-0 rounded-[5px] bg-paper-2 px-1.5 py-0.5 font-mono text-[11px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-sm:hidden">{it.meta}</span>}
                 </li>
               ))}
             </ul>

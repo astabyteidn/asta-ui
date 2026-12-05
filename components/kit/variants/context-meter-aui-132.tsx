@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -91,8 +92,8 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
     <section
       aria-labelledby={`${id}-t`}
       className={cx(
-        "aui132 w-full max-w-[560px] rounded-[14px] bg-paper p-4 sm:p-5",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]",
+        "aui132 w-full max-w-[560px] rounded-[14px] bg-paper p-5 sm:p-6",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -101,14 +102,14 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
       </style>
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h3 id={`${id}-t`} className="text-[16px] font-medium tracking-[-0.015em] text-ink">
+          <h3 id={`${id}-t`} className="text-[15px] font-medium tracking-[-0.015em] text-ink">
             {title}
           </h3>
-          <p className="mt-0.5 text-[12.5px] tabular-nums text-mute" aria-live="polite">
+          <p className="mt-0.5 text-[13px] tabular-nums text-mute" aria-live="polite">
             <span className="font-medium text-ink">{short(used)}</span> of {short(max)} tokens · {pct.toFixed(0)}% used
           </p>
         </div>
-        <div role="radiogroup" aria-label="Sort turns" className="inline-flex rounded-[8px] bg-paper-2 p-0.5">
+        <div role="radiogroup" aria-label="Sort turns" className="inline-flex gap-0.5 rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           {(["size", "order"] as const).map((s) => (
             <button
               key={s}
@@ -117,8 +118,8 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
               aria-checked={sort === s}
               onClick={() => setSort(s)}
               className={cx(
-                "h-7 rounded-[7px] px-2.5 text-[12px] font-medium outline-none transition-[background-color,color] focus-visible:ring-2 focus-visible:ring-brand/50",
-                sort === s ? "bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-mute hover:text-ink",
+                "h-7 rounded-[6px] px-2.5 text-[12px] font-medium tracking-[-0.01em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+                sort === s ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink",
               )}
             >
               {s === "size" ? "Largest first" : "In order"}
@@ -128,7 +129,7 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
       </div>
 
       {/* One slice per turn, in order, scaled to the whole window. */}
-      <div aria-hidden className="mt-4 flex h-3 w-full gap-px overflow-hidden rounded-[4px] bg-paper-2">
+      <div aria-hidden className="mt-5 flex h-3 w-full gap-px overflow-hidden rounded-full bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {turns.map((t) => (
           <span
             key={t.id}
@@ -137,7 +138,7 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
           />
         ))}
       </div>
-      <ul aria-label="Legend" className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] text-mute">
+      <ul aria-label="Legend" className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-mute">
         {(Object.keys(ROLE) as TurnRole[]).map((r) => (
           <li key={r} className="flex items-center gap-1.5">
             <span aria-hidden className={cx("h-2 w-2 rounded-[2px]", ROLE[r].fill)} />
@@ -147,9 +148,9 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
       </ul>
 
       {turns.length === 0 ? (
-        <p className="mt-4 rounded-[10px] bg-paper-2 p-4 text-center text-[13px] text-mute">Nothing in context yet. Start the conversation.</p>
+        <p className="mt-4 rounded-[10px] bg-paper-2 p-4 text-center text-[13px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Nothing in context yet. Start the conversation.</p>
       ) : (
-        <ul className="mt-3 -mx-2 max-h-[264px] overflow-y-auto overscroll-contain">
+        <ul className="mt-4 -mx-2 max-h-[280px] overflow-y-auto overscroll-contain">
           {rows.map((t, i) => {
             const share = (t.tokens / Math.max(1, used)) * 100;
             const gone = leaving.includes(t.id);
@@ -160,34 +161,35 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
                 onPointerLeave={() => setHover(null)}
                 onFocus={() => setHover(t.id)}
                 onBlur={() => setHover(null)}
-                className={cx("aui132-rise group/row relative flex items-center gap-3 rounded-[9px] px-2 py-2 transition-[opacity,transform] duration-300", gone && "translate-x-2 opacity-0")}
+                className={cx("aui132-rise group/row relative flex min-h-12 items-center gap-3 rounded-[10px] px-2 py-1.5 transition-[opacity,transform] duration-300", gone && "translate-x-2 opacity-0")}
                 style={{ animationDelay: `${i * 30}ms`, transitionTimingFunction: EASE }}
               >
-                <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[9px] bg-paper-2 opacity-0 transition-opacity duration-200 group-hover/row:opacity-80" />
+                <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[10px] bg-paper-2 opacity-0 transition-opacity duration-200 group-hover/row:opacity-70" />
                 <span aria-hidden className={cx("relative h-6 w-1 shrink-0 rounded-full", ROLE[t.role].fill)} />
                 <span className="relative min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] text-ink">{t.label}</span>
-                  <span className="block text-[11.5px] text-mute">
+                  <span className="block truncate text-[13.5px] tracking-[-0.005em] text-ink">{t.label}</span>
+                  <span className="flex items-center gap-1.5 text-[11.5px] text-mute">
                     {ROLE[t.role].word}
-                    {t.pinned && " · Pinned"}
+                    {t.pinned && (
+                      <span className="inline-flex items-center gap-1 rounded-[5px] bg-paper-2 px-1 text-[10.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                        <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="M8 10.5V14M5 2.5h6l-1 4 2 2.5H4L6 6.5Z" />
+                        </svg>
+                        Pinned
+                      </span>
+                    )}
                   </span>
                 </span>
                 <span className="relative text-right tabular-nums">
-                  <span className="block text-[13px] font-medium text-ink">{short(t.tokens)}</span>
+                  <span className="block whitespace-nowrap text-[13px] font-medium text-ink">{short(t.tokens)}</span>
                   <span className="block text-[11.5px] text-mute">{share.toFixed(share < 1 ? 1 : 0)}%</span>
                 </span>
                 {t.pinned ? (
-                  <span className="relative w-[64px] text-center text-[11.5px] text-mute">Kept</span>
+                  <span className="relative w-[60px] text-center text-[11.5px] text-mute">Kept</span>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => drop(t.id)}
-                    disabled={gone}
-                    aria-label={`Drop ${t.label} from context, ${short(t.tokens)} tokens`}
-                    className="relative h-7 w-[64px] rounded-[7px] text-[12px] font-medium text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-[background-color,color,transform] duration-150 hover:bg-paper hover:text-ink active:scale-[0.95] focus-visible:ring-2 focus-visible:ring-brand/50"
-                  >
+                  <Button variant="outline" size="xs" onClick={() => drop(t.id)} disabled={gone} aria-label={`Drop ${t.label} from context, ${short(t.tokens)} tokens`} className="w-[60px]">
                     Drop
-                  </button>
+                  </Button>
                 )}
               </li>
             );

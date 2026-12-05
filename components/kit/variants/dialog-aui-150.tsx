@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -125,7 +126,8 @@ export function StepDialog({ open, onOpenChange, steps, onFinish, finishLabel = 
       }}
       className={cx(
         "asta-sd fixed inset-0 m-auto h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[480px] overflow-y-auto overflow-x-hidden overscroll-contain rounded-[14px] bg-paper p-0 text-ink",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_24px_60px_-20px_rgb(0_0_0/0.45)] backdrop:bg-[color-mix(in_srgb,var(--color-ink)_38%,transparent)]",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_32px_64px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
+        "backdrop:bg-[color-mix(in_srgb,var(--color-ink)_32%,transparent)]",
         className,
       )}
     >
@@ -136,27 +138,27 @@ export function StepDialog({ open, onOpenChange, steps, onFinish, finishLabel = 
         type="button"
         aria-label="Close"
         onClick={close}
-        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
       >
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
-          <path d="m6 6 12 12M18 6 6 18" />
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
+          <path d="m7 7 10 10M17 7 7 17" />
         </svg>
       </button>
 
       {finished && done ? (
         <div ref={panel} className="flex flex-col items-center px-6 pb-6 pt-9 text-center">
-          <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-on-brand animate-[asta-sd-pop_.4s_cubic-bezier(.16,1,.3,1)]">
+          <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-on-brand shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] animate-[asta-sd-pop_.4s_cubic-bezier(.16,1,.3,1)]">
             <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <path d="m3.5 8.5 3 3 6-7" />
             </svg>
           </span>
-          <h2 id={`${uid}-t`} tabIndex={-1} className="mt-4 text-[18px] font-medium tracking-[-0.02em] text-ink outline-none">
+          <h2 id={`${uid}-t`} tabIndex={-1} className="mt-5 text-balance text-[17px] font-medium tracking-[-0.02em] text-ink outline-none">
             {done.title}
           </h2>
-          {done.description && <p className="mt-1.5 max-w-[340px] text-[13.5px] leading-relaxed text-ink-2">{done.description}</p>}
-          <button type="button" onClick={close} className="mt-5 h-10 rounded-[8px] bg-ink px-4 text-[14px] font-medium text-paper outline-none transition-transform active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+          {done.description && <p className="mt-1.5 max-w-[340px] text-pretty text-[13.5px] leading-relaxed text-ink-2">{done.description}</p>}
+          <Button onClick={close} className="mt-6">
             {done.action ?? "Done"}
-          </button>
+          </Button>
         </div>
       ) : (
         <form
@@ -175,7 +177,7 @@ export function StepDialog({ open, onOpenChange, steps, onFinish, finishLabel = 
             <ol className="mt-2 flex gap-1.5 pr-9" aria-hidden>
               {steps.map((s, i) => (
                 <li key={s.label} className="min-w-0 flex-1">
-                  <span className="block h-1 overflow-hidden rounded-full bg-paper-2">
+                  <span className="block h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
                     <span
                       className={cx("block h-full origin-left transition-transform duration-500", i < at ? "bg-brand" : "bg-ink")}
                       style={{ transform: `scaleX(${i <= at ? 1 : 0})`, transitionTimingFunction: "cubic-bezier(.16,1,.3,1)" }}
@@ -192,43 +194,27 @@ export function StepDialog({ open, onOpenChange, steps, onFinish, finishLabel = 
             key={at}
             className={cx("px-5 pb-1 pt-4 sm:px-6", dir === 1 ? "animate-[asta-sd-next_.32s_cubic-bezier(.16,1,.3,1)]" : "animate-[asta-sd-back_.32s_cubic-bezier(.16,1,.3,1)]")}
           >
-            <h2 id={`${uid}-t`} tabIndex={-1} className="text-[18px] font-medium tracking-[-0.02em] text-ink outline-none">
+            <h2 id={`${uid}-t`} tabIndex={-1} className="text-balance text-[17px] font-medium tracking-[-0.02em] text-ink outline-none">
               {step?.title}
             </h2>
-            {step?.description && <p className="mt-1 text-[13.5px] leading-relaxed text-ink-2">{step.description}</p>}
+            {step?.description && <p className="mt-1 text-pretty text-[13.5px] leading-relaxed text-ink-2">{step.description}</p>}
             <div className="mt-4">{step?.content}</div>
           </div>
 
           {error && (
-            <p role="alert" className="mx-5 mt-3 rounded-[8px] bg-paper-2 px-3 py-2 text-[13px] text-ink sm:mx-6">
+            <p role="alert" className="mx-5 mt-3 rounded-[10px] bg-paper-2 px-3.5 py-2.5 text-[13px] leading-relaxed text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] sm:mx-6">
               <span className="font-medium">Not sent. </span>
               {error}
             </p>
           )}
 
-          <div className="mt-4 flex items-center justify-between gap-2 border-t border-line px-5 py-4 sm:px-6">
-            <button
-              type="button"
-              onClick={at === 0 ? close : back}
-              disabled={busy}
-              className="h-10 rounded-[8px] px-3.5 text-[14px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45"
-            >
+          <div className="mt-5 flex items-center justify-between gap-2 border-t border-line px-5 py-4 sm:px-6">
+            <Button variant="ghost" onClick={at === 0 ? close : back} disabled={busy}>
               {at === 0 ? "Cancel" : "Back"}
-            </button>
-            <button
-              type="submit"
-              disabled={busy}
-              aria-busy={busy || undefined}
-              className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-ink px-4 text-[14px] font-medium text-paper outline-none transition-[transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60"
-            >
-              {busy && (
-                <svg viewBox="0 0 16 16" className="h-4 w-4 animate-spin motion-reduce:animate-none" fill="none" aria-hidden>
-                  <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
-                  <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              )}
+            </Button>
+            <Button type="submit" loading={busy}>
               {last ? finishLabel : "Continue"}
-            </button>
+            </Button>
           </div>
         </form>
       )}

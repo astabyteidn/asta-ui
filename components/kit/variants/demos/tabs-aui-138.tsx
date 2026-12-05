@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 import { FileTabs, type FileTab } from "@/components/kit/variants/tabs-aui-138";
 
 type File = FileTab & { code: string; saved: string };
@@ -35,7 +36,16 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="flex h-[340px] w-full max-w-[640px] flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]">
+      <div className="flex h-[360px] w-full max-w-[640px] flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <div className="flex h-9 shrink-0 items-center gap-3 bg-paper-2 px-3.5 text-[12px] text-mute">
+          <span className="flex gap-1.5" aria-hidden>
+            <span className="h-2.5 w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]" />
+          </span>
+          <span className="truncate">astabyte / billing-service</span>
+          <span className="ml-auto hidden font-mono sm:inline">main</span>
+        </div>
         <FileTabs
           className="min-h-0 flex-1"
           tabs={tabs}
@@ -62,18 +72,16 @@ export default function Demo() {
                   onKeyDown={onEditorKey(t.id)}
                   spellCheck={false}
                   placeholder="Start typing…"
-                  className="min-h-0 flex-1 resize-none bg-paper px-4 py-3 font-mono text-[16px] leading-relaxed text-ink-2 outline-none sm:text-[12.5px]"
+                  className="min-h-0 flex-1 resize-none bg-paper px-5 py-4 font-mono text-[16px] leading-relaxed text-ink-2 outline-none sm:text-[12.5px]"
                 />
-                <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-[12px] text-mute">
-                  <span>{t.dirty ? "Unsaved changes" : "Saved"}</span>
-                  <button
-                    type="button"
-                    disabled={!t.dirty}
-                    onClick={() => save(t.id)}
-                    className="h-7 rounded-[6px] px-2.5 font-medium text-ink outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:text-mute"
-                  >
-                    Save file <span className="text-mute">⌘S</span>
-                  </button>
+                <div className="flex items-center justify-between border-t border-line px-3.5 py-1.5 text-[12px] text-mute">
+                  <span className="flex items-center gap-2">
+                    <span aria-hidden className={t.dirty ? "h-1.5 w-1.5 rounded-full bg-ink-2" : "h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]"} />
+                    {t.dirty ? "Unsaved changes" : "Saved"}
+                  </span>
+                  <Button variant="ghost" size="xs" disabled={!t.dirty} onClick={() => save(t.id)} kbd="⌘S">
+                    Save file
+                  </Button>
                 </div>
               </div>
             );

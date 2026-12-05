@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -29,7 +30,7 @@ export interface CartQuantityProps {
 }
 
 const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -79,8 +80,7 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
   };
 
   const h = size === "md" ? "h-10" : "h-8";
-  const sq = size === "md" ? "w-10" : "w-8";
-  const out = stock <= 0;
+    const out = stock <= 0;
 
   return (
     <div data-aui148 className={cx("aui148 relative inline-flex flex-col items-stretch", className)}>
@@ -92,10 +92,9 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
           disabled={disabled || out}
           onClick={() => set(1)}
           className={cx(
-            h,
-            "inline-flex items-center justify-center gap-2 rounded-lg px-4 font-medium outline-none transition-[background-color,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none",
-            size === "md" ? "text-[14px]" : "text-[13px]",
-            out ? "bg-paper-2 text-mute" : "bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] disabled:opacity-50",
+            buttonClass({ variant: out ? "soft" : "solid", size: size === "md" ? "md" : "sm" }),
+            "w-full",
+            out && "!text-mute !opacity-100 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
           )}
         >
           {out ? (
@@ -114,7 +113,8 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
           aria-busy={busy || undefined}
           className={cx(
             h,
-            "inline-flex origin-center animate-[aui148-open_.32s_cubic-bezier(.16,1,.3,1)_both] items-center justify-between rounded-lg bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
+            "inline-flex origin-center animate-[aui148-open_.32s_cubic-bezier(.16,1,.3,1)_both] items-center justify-between rounded-lg bg-paper p-0.5",
+            "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]",
             disabled && "pointer-events-none opacity-50",
           )}
         >
@@ -123,7 +123,7 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
             aria-label={qty === 1 ? `Remove ${product} from cart` : `One less ${product}`}
             disabled={disabled}
             onClick={() => set(qty - 1)}
-            className={cx(sq, "grid h-full shrink-0 place-items-center rounded-l-lg text-ink-2 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-90 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50")}
+            className={cx(size === "md" ? "w-9" : "w-7", "grid h-full shrink-0 place-items-center rounded-[6px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50")}
           >
             <Icon d={qty === 1 ? TRASH : MINUS} />
           </button>
@@ -131,7 +131,7 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
             <span aria-live="polite" className="sr-only">
               {qty} in cart
             </span>
-            <span key={qty} aria-hidden className={cx(busy ? "opacity-40" : "", dir === "up" ? "animate-[aui148-num-up_.28s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[aui148-num-down_.28s_cubic-bezier(.16,1,.3,1)_both]")}>
+            <span key={qty} aria-hidden className={cx("transition-opacity duration-150", busy ? "opacity-40" : "", dir === "up" ? "animate-[aui148-num-up_.28s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[aui148-num-down_.28s_cubic-bezier(.16,1,.3,1)_both]")}>
               {qty}
             </span>
           </span>
@@ -143,16 +143,16 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
             disabled={disabled}
             onClick={() => set(qty + 1)}
             className={cx(
-              sq,
-              "grid h-full shrink-0 place-items-center rounded-r-lg text-ink-2 outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-paper-2 hover:text-ink active:scale-90 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50",
-              qty >= stock && "opacity-35 hover:bg-transparent active:scale-100",
+              size === "md" ? "w-9" : "w-7",
+              "grid h-full shrink-0 place-items-center rounded-[6px] text-ink-2 outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50",
+              qty >= stock && "cursor-not-allowed opacity-35 hover:bg-transparent active:scale-100",
             )}
           >
             <Icon d={PLUS} />
           </button>
         </div>
       )}
-      <p aria-live="polite" className="pointer-events-none absolute left-0 right-0 top-full mt-1.5 text-center text-[11.5px] font-medium text-ink">
+      <p aria-live="polite" className="pointer-events-none absolute left-0 right-0 top-full mt-1.5 whitespace-nowrap text-center text-[11.5px] font-medium tabular-nums text-ink">
         {note && (
           <span key="n" className="inline-block animate-[aui148-note_.3s_cubic-bezier(.16,1,.3,1)_both]">
             Only {stock} in stock

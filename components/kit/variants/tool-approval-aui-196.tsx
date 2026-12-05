@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -61,7 +62,6 @@ const DURATIONS: { id: ScopeDuration; label: string; hint: string }[] = [
   { id: "always", label: "Until I turn it off", hint: "Change it in Settings → Assistant" },
 ];
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const Spinner = () => <span aria-hidden className="size-3.5 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />;
 
 /**
  * aui-196 · An access request before an agent starts a task. Signature: scopes grouped by app with a switch each,
@@ -106,7 +106,7 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
     }
   };
 
-  const shell = cx("aui196 w-full max-w-[460px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.28)]", className);
+  const shell = cx("aui196 w-full max-w-[460px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
   const style = (
     <style href="asta-aui196" precedence="asta">
       {CSS}
@@ -118,15 +118,15 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
     return (
       <section aria-label="Access" className={shell} style={{ animation: `aui196-in .35s ${EASE} both` }}>
         {style}
-        <div className="flex items-start gap-3 p-4">
-          <span className={cx("mt-0.5 grid size-7 shrink-0 place-items-center rounded-full", phase === "granted" ? "bg-brand text-on-brand" : "bg-paper-2 text-ink")}>
+        <div className="flex items-start gap-3 p-4 sm:px-5">
+          <span className={cx("mt-0.5 grid size-7 shrink-0 place-items-center rounded-full", phase === "granted" ? "bg-brand text-on-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]" : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}>
             <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={phase === "granted" ? "m3.5 8.4 2.8 2.8 6.2-6.4" : "m4.5 4.5 7 7M11.5 4.5l-7 7"} />
             </svg>
           </span>
           <div className="min-w-0 flex-1" role="status">
-            <p className="text-[13.5px] font-medium text-ink">{phase === "granted" ? `Allowed ${count} ${count === 1 ? "tool" : "tools"} · ${d.label}` : "Access not given"}</p>
-            <p className="mt-0.5 text-[12.5px] text-mute">
+            <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{phase === "granted" ? `Allowed ${count} ${count === 1 ? "tool" : "tools"} · ${d.label}` : "Access not given"}</p>
+            <p className="mt-0.5 text-pretty text-[12.5px] leading-relaxed text-mute">
               {phase === "granted"
                 ? scopes
                     .filter((s) => on.has(s.id))
@@ -135,16 +135,16 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
                 : `${agent} won't use these apps for this task.`}
             </p>
           </div>
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="xs"
             onClick={() => {
               if (phase === "granted") onRevoke?.();
               setPhase("ask");
             }}
-            className={cx("h-8 shrink-0 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink", FOCUS)}
           >
-            {phase === "granted" ? "Revoke" : "Change"}
-          </button>
+            {phase === "granted" ? "Revoke access" : "Change"}
+          </Button>
         </div>
       </section>
     );
@@ -154,16 +154,16 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
   return (
     <section aria-labelledby={`${id}-t`} className={shell}>
       {style}
-      <header className="px-5 pb-3 pt-5">
-        <p id={`${id}-t`} className="text-[15px] font-medium tracking-[-0.01em] text-ink">
+      <header className="px-5 pb-4 pt-5 sm:px-6">
+        <p id={`${id}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
           Let {agent} use these tools?
         </p>
-        <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{reason}</p>
+        <p className="mt-1 text-pretty text-[13px] leading-relaxed text-mute">{reason}</p>
       </header>
 
-      <div className="px-3">
+      <div className="grid gap-2 px-3 sm:px-4">
         {apps.map((app) => (
-          <fieldset key={app} className="mb-1 rounded-[10px] bg-paper-2/60 p-1">
+          <fieldset key={app} className="rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <legend className="sr-only">{app}</legend>
             <p aria-hidden className="flex items-center gap-2 px-2.5 pb-1 pt-1.5 text-[12px] font-medium text-mute">
               {appIcons?.[app]}
@@ -174,12 +174,12 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
               .map((s) => {
                 const checked = on.has(s.id);
                 return (
-                  <div key={s.id} className="flex items-center gap-3 rounded-[8px] px-2.5 py-2">
+                  <div key={s.id} className="flex min-h-[52px] items-center gap-3 rounded-[8px] bg-paper px-3 py-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] mt-1 first-of-type:mt-0">
                     <div className="min-w-0 flex-1">
                       <label htmlFor={`${id}-${s.id}`} className={cx("block text-[13.5px] text-ink", !s.required && "cursor-pointer")}>
                         {s.label}
                       </label>
-                      <p className="mt-0.5 text-[11.5px] text-mute">
+                      <p className="mt-0.5 text-[12px] text-mute">
                         <span className={cx(s.level === "send" && "font-medium text-ink")}>{LEVEL[s.level]}</span>
                         {s.required && " · Needed for this task"}
                       </p>
@@ -193,14 +193,14 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
                       onClick={() => toggle(s)}
                       className={cx(
                         "relative h-6 w-10 shrink-0 rounded-full transition-[background-color,opacity] duration-200",
-                        checked ? "bg-ink" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,var(--color-paper))]",
+                        checked ? "bg-brand shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,var(--color-paper))] shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]",
                         s.required && "cursor-not-allowed opacity-60",
                         FOCUS,
                       )}
                     >
                       <span
                         aria-hidden
-                        className={cx("absolute left-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-[transform] duration-300", checked && "translate-x-4")}
+                        className={cx("absolute left-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.2),0_0_0_0.5px_rgb(0_0_0/0.06)] transition-[transform] duration-300", checked && "translate-x-4")}
                         style={{ transitionTimingFunction: EASE }}
                       >
                         {s.required && (
@@ -217,54 +217,49 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
         ))}
       </div>
 
-      <fieldset className="px-5 pt-3">
-        <legend className="text-[12.5px] font-medium text-ink">For how long</legend>
-        <div className="mt-2 grid grid-cols-3 gap-1.5 max-[400px]:grid-cols-1">
+      <fieldset className="px-5 pt-5 sm:px-6">
+        <legend className="text-[12px] font-medium text-mute">For how long</legend>
+        <div className="mt-2 grid grid-cols-3 gap-[3px] rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-[400px]:grid-cols-1">
           {DURATIONS.map((d) => (
             <label
               key={d.id}
               className={cx(
-                "relative flex cursor-pointer flex-col rounded-[9px] px-2.5 py-2 text-[12.5px] transition-[box-shadow,background-color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                duration === d.id ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2",
+                "relative flex min-h-8 cursor-pointer items-center justify-center whitespace-nowrap rounded-[7px] px-2 py-1.5 text-center text-[12.5px] transition-[box-shadow,background-color,color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
+                duration === d.id
+                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                  : "text-mute hover:text-ink",
               )}
             >
               <input type="radio" name={`${id}-dur`} value={d.id} checked={duration === d.id} onChange={() => setDuration(d.id)} disabled={saving} className="sr-only" />
-              <span className="font-medium text-ink">{d.label}</span>
+              <span className="font-medium">{d.label}</span>
             </label>
           ))}
         </div>
-        <p className="mt-1.5 text-[12px] text-mute">{DURATIONS.find((d) => d.id === duration)!.hint}</p>
+        <p className="mt-2 text-[12px] text-mute">{DURATIONS.find((d) => d.id === duration)!.hint}</p>
       </fieldset>
 
       {error && (
-        <p role="alert" className="mx-5 mt-3 text-[12.5px] text-ink">
+        <p role="alert" className="mx-5 mt-3 text-[12.5px] font-medium text-ink sm:mx-6">
           {error}
         </p>
       )}
 
-      <footer className="mt-4 flex items-center justify-end gap-2 border-t border-line px-5 py-3.5">
-        <button
-          type="button"
+      <footer className="mt-5 flex items-center justify-end gap-2 border-t border-line bg-paper-2/50 px-5 py-4 sm:px-6">
+        <Button
+          variant="ghost"
+          size="sm"
           disabled={saving}
           onClick={() => {
             setPhase("denied");
             onDeny?.();
           }}
-          className={cx("h-9 rounded-[8px] px-3.5 text-[13px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink disabled:opacity-45", FOCUS)}
         >
           Not now
-        </button>
-        <button type="button" onClick={allow} disabled={saving || !count} aria-busy={saving || undefined} className={cx("relative h-9 rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-paper transition-[opacity,transform] duration-150 active:scale-[.97] disabled:opacity-70", FOCUS)}>
-          <span className={cx(saving && "opacity-0")}>
-            Allow {count} {count === 1 ? "tool" : "tools"}
-          </span>
-          {saving && (
-            <span className="absolute inset-0 grid place-items-center">
-              <Spinner />
-              <span className="sr-only">Saving</span>
-            </span>
-          )}
-        </button>
+        </Button>
+        <Button variant="solid" size="sm" onClick={allow} disabled={!count} loading={saving}>
+          Allow <span className="tabular-nums">{count}</span> {count === 1 ? "tool" : "tools"}
+          {saving && <span className="sr-only">Saving</span>}
+        </Button>
       </footer>
     </section>
   );

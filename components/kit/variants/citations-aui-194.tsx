@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -62,27 +63,28 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui194 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "aui194 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui194" precedence="asta">{CSS}</style>
-      <header className="border-b border-line p-4 sm:px-5">
+      <header className="border-b border-line px-5 pb-4 pt-5 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em]">
+          <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em]">
             {title}
           </h3>
-          <p className="text-[12.5px] tabular-nums text-mute" aria-live="polite">
-            {count("supported")} of {live.length} claims backed by a source
+          <p className="text-[13px] tabular-nums text-mute" aria-live="polite">
+            <span className="text-[20px] font-medium leading-none tracking-[-0.03em] text-ink">{count("supported")}</span>
+            <span className="text-ink-2">/{live.length}</span> backed by a source
           </p>
         </div>
         {/* One bar, three parts. Each part also has a word in the legend. */}
-        <div className="mt-3 flex h-2 gap-[3px] overflow-hidden rounded-full" aria-hidden>
+        <div className="mt-4 flex h-1.5 gap-[3px] overflow-hidden rounded-full" aria-hidden>
           {count("supported") > 0 && <span className="rounded-full bg-brand" style={{ flexGrow: count("supported") / total }} />}
           {count("partial") > 0 && <span className="rounded-full bg-[repeating-linear-gradient(135deg,var(--color-ink)_0_2px,transparent_2px_5px)] opacity-70" style={{ flexGrow: count("partial") / total }} />}
           {count("unsupported") > 0 && <span className="rounded-full bg-ink" style={{ flexGrow: count("unsupported") / total }} />}
         </div>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
           <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-ink-2">
             {(Object.keys(V) as ClaimVerdict[]).map((v) => (
               <li key={v} className="inline-flex items-center gap-1.5">
@@ -91,7 +93,7 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
               </li>
             ))}
           </ul>
-          <div role="group" aria-label="Show" className="flex rounded-[8px] bg-paper-2 p-0.5">
+          <div role="group" aria-label="Show" className="flex rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {(["all", "review"] as const).map((f) => (
               <button
                 key={f}
@@ -99,8 +101,10 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
                 className={cx(
-                  "h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-                  filter === f ? "bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.1)]" : "text-mute hover:text-ink",
+                  "h-7 whitespace-nowrap rounded-[7px] px-2.5 text-[12.5px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+                  filter === f
+                    ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                    : "text-mute hover:text-ink",
                 )}
               >
                 {f === "all" ? "All" : `Needs review ${review.length}`}
@@ -132,7 +136,7 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                 aria-expanded={isOpen}
                 aria-controls={`${uid}-${c.id}`}
                 onClick={() => setOpen(isOpen ? null : c.id)}
-                className="flex w-full items-start gap-3 px-4 py-3 text-left outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,transparent)] focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand)] sm:px-5"
+                className="flex w-full items-start gap-3 px-5 py-3.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-brand)_50%,transparent)] sm:px-6"
               >
                 <span aria-hidden className={cx("mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full", V[v].dot)}>
                   <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -140,7 +144,7 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                   </svg>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13.5px] leading-[1.5] text-ink">{c.claim}</span>
+                  <span className="block text-pretty text-[13.5px] leading-[1.5] text-ink">{c.claim}</span>
                   <span className="mt-0.5 block text-[12px] text-mute">
                     <span className={cx("font-medium", v === "supported" ? "text-brand" : "text-ink-2")}>{manual ? "Checked by you" : V[v].word}</span>
                     {c.source && v !== "unsupported" && ` · ${c.source}`}
@@ -151,9 +155,9 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                 </svg>
               </button>
               {isOpen && (
-                <div id={`${uid}-${c.id}`} className="px-4 pb-4 pl-[46px] sm:px-5 sm:pl-[50px]" style={{ animation: "aui194-open .3s cubic-bezier(.16,1,.3,1) both" }}>
+                <div id={`${uid}-${c.id}`} className="px-5 pb-4 pl-[50px] sm:px-6 sm:pl-[54px]" style={{ animation: "aui194-open .3s cubic-bezier(.16,1,.3,1) both" }}>
                   {c.quote ? (
-                    <blockquote className="rounded-[10px] bg-paper-2 px-3.5 py-2.5 text-[13px] leading-[1.55] text-ink-2">
+                    <blockquote className="relative rounded-[10px] bg-paper-2 py-2.5 pl-4 pr-3.5 text-pretty text-[13px] leading-[1.55] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] before:absolute before:bottom-2.5 before:left-2 before:top-2.5 before:w-[2px] before:rounded-full before:bg-[color-mix(in_srgb,var(--color-ink)_18%,transparent)]">
                       “{c.quote}”
                       {c.source && (
                         <footer className="mt-1.5 text-[12px] text-mute">
@@ -168,32 +172,32 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                       )}
                     </blockquote>
                   ) : (
-                    <p className="rounded-[10px] bg-paper-2 px-3.5 py-2.5 text-[13px] text-ink-2">None of the sources say this.</p>
+                    <p className="rounded-[10px] bg-paper-2 px-3.5 py-2.5 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">None of the sources say this.</p>
                   )}
-                  {c.note && <p className="mt-2 text-[12.5px] text-ink-2">{c.note}</p>}
+                  {c.note && <p className="mt-2.5 text-pretty text-[12.5px] leading-relaxed text-ink-2">{c.note}</p>}
                   {v !== "supported" && (
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <button
-                        type="button"
+                      <Button
+                        variant="solid"
+                        size="sm"
                         onClick={() => {
                           setResolved((r) => [...r, c.id]);
                           onResolve?.(c.id);
                         }}
-                        className="h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-[transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.97]"
                       >
                         Mark as checked
-                      </button>
-                      <button
-                        type="button"
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
                         onClick={() => {
                           setRemoved((r) => [...r, c.id]);
                           setOpen(null);
                           onRemove?.(c.id);
                         }}
-                        className="h-8 rounded-[7px] px-3 text-[12.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none transition-[color,transform] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.97]"
                       >
                         Remove claim
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>

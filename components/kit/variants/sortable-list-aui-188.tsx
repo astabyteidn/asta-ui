@@ -208,7 +208,7 @@ export function SortableTileGrid<T extends { id: string }>({
       <p id={`${uid}-help`} className="sr-only">
         Press Space to pick a photo up, the arrows to move it and Space to drop it.{onRemove ? " Press Delete to remove it." : ""}
       </p>
-      <ul aria-label={label} className={cx("grid gap-2", columnsClassName)}>
+      <ul aria-label={label} className={cx("grid gap-2.5", columnsClassName)}>
         {items.map((it, i) => {
           const dragging = drag?.live && drag.id === it.id;
           const lifted = grab?.id === it.id;
@@ -250,20 +250,23 @@ export function SortableTileGrid<T extends { id: string }>({
                   }, 0);
                 }}
                 className={cx(
-                  "group/tile relative h-full w-full cursor-grab select-none overflow-hidden rounded-[10px] bg-paper-2 outline-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+                  "group/tile relative h-full w-full cursor-grab select-none overflow-hidden rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
                   "transition-[box-shadow,transform] duration-200",
-                  dragging && "cursor-grabbing shadow-[0_18px_36px_-14px_rgb(0_0_0/0.45)]",
-                  lifted && "-translate-y-1 shadow-[0_0_0_2px_var(--color-brand),0_14px_28px_-14px_rgb(0_0_0/0.4)]",
+                  dragging && "cursor-grabbing shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_20px_40px_-16px_color-mix(in_srgb,var(--color-ink)_40%,transparent)]",
+                  lifted && "-translate-y-1 shadow-[0_0_0_2px_var(--color-brand),0_16px_32px_-14px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
                 )}
               >
                 {renderTile(it, { index: shown, cover, dragging: !!dragging || lifted })}
                 {cover && (
-                  <span className="pointer-events-none absolute bottom-1.5 left-1.5 rounded-[5px] bg-ink px-1.5 py-0.5 text-[10.5px] font-medium text-paper">{coverLabel}</span>
+                  <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+                    {coverLabel}
+                  </span>
                 )}
                 <span
                   data-grip
                   aria-hidden
-                  className="absolute right-1.5 bottom-1.5 grid h-7 w-7 touch-none place-items-center rounded-md bg-paper/90 text-ink-2 shadow-[0_1px_2px_rgb(0_0_0/0.12)] transition-opacity duration-150 sm:opacity-0 sm:group-hover/tile:opacity-100 sm:group-focus-visible/tile:opacity-100"
+                  className="absolute right-2 bottom-2 grid h-7 w-7 touch-none place-items-center rounded-[7px] bg-paper text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_#fff] transition-opacity duration-150 sm:opacity-0 sm:group-hover/tile:opacity-100 sm:group-focus-visible/tile:opacity-100"
                 >
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
                     {[4, 8, 12].flatMap((y) => [6, 10].map((x) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.15" />))}
@@ -275,10 +278,10 @@ export function SortableTileGrid<T extends { id: string }>({
                   type="button"
                   aria-label={`Remove ${nm}`}
                   onClick={() => onRemove(it)}
-                  className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-md bg-paper/90 text-ink-2 shadow-[0_1px_2px_rgb(0_0_0/0.12)] outline-none transition-[opacity,background-color,color] duration-150 hover:bg-paper hover:text-ink focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 sm:opacity-0 sm:group-hover/cell:opacity-100"
+                  className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_#fff] outline-none transition-[opacity,color,transform] duration-150 hover:text-ink active:scale-[0.94] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 sm:opacity-0 sm:group-hover/cell:opacity-100"
                 >
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
-                    <path d="m6 6 12 12M18 6 6 18" />
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+                    <path d="m4 4 8 8M12 4l-8 8" />
                   </svg>
                 </button>
               )}

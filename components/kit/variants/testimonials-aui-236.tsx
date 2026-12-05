@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -105,20 +106,20 @@ export function TestimonialWall({ reviews = REVIEWS, average, total, initial = 6
       </style>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id={`${id}-t`} className="text-[24px] tracking-[-0.025em] text-ink sm:text-[28px]">
+          <h2 id={`${id}-t`} className="text-balance text-[24px] tracking-[-0.025em] text-ink sm:text-[28px]">
             {label}
           </h2>
           {avg > 0 && (
             <p className="mt-1.5 flex items-center gap-2 text-[13px] text-ink-2">
               <Stars value={Math.round(avg)} />
               <span>
-                <span className="font-medium tabular-nums text-ink">{avg.toFixed(1).replace(".", ",")}</span> average from <span className="tabular-nums">{total ?? reviews.length}</span> reviews
+                <span className="text-[15px] font-medium tracking-[-0.01em] tabular-nums text-ink">{avg.toFixed(1).replace(".", ",")}</span> average from <span className="tabular-nums">{total ?? reviews.length}</span> reviews
               </span>
             </p>
           )}
         </div>
         {segments.length > 2 && (
-          <div role="group" aria-label="Show reviews from" className="flex flex-wrap gap-1.5">
+          <div role="group" aria-label="Show reviews from" className="flex max-w-full gap-0.5 overflow-x-auto rounded-[10px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {segments.map((s) => (
               <button
                 key={s}
@@ -129,8 +130,8 @@ export function TestimonialWall({ reviews = REVIEWS, average, total, initial = 6
                   setAll(false);
                 }}
                 className={cx(
-                  "h-8 rounded-[8px] px-3 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-150",
-                  seg === s ? "bg-ink text-paper" : "bg-paper text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)] hover:bg-paper-2 hover:text-ink",
+                  "h-8 shrink-0 whitespace-nowrap rounded-[8px] px-3 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-150",
+                  seg === s ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink",
                   FOCUS,
                 )}
               >
@@ -142,19 +143,19 @@ export function TestimonialWall({ reviews = REVIEWS, average, total, initial = 6
       </div>
 
       <div className="relative mt-6">
-        <ul key={seg} className="columns-1 gap-3 sm:columns-2 lg:columns-3">
+        <ul key={seg} className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           {shown.map((r, i) => (
-            <li key={r.id} className="mb-3 break-inside-avoid" style={{ animation: `aui236-in .5s ${EASE} ${Math.min(i, 8) * 45}ms both` }}>
-              <figure className="flex flex-col gap-4 rounded-[12px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)]">
+            <li key={r.id} className="mb-4 break-inside-avoid" style={{ animation: `aui236-in .5s ${EASE} ${Math.min(i, 8) * 45}ms both` }}>
+              <figure className="flex flex-col gap-4 rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
                 <div className="flex items-center justify-between gap-2">
                   {r.rating ? <Stars value={r.rating} /> : <span />}
-                  {r.source && <span className="rounded-[5px] bg-paper-2 px-1.5 py-0.5 text-[11px] font-medium text-ink-2">{r.source}</span>}
+                  {r.source && <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{r.source}</span>}
                 </div>
-                <blockquote className="text-[14.5px] leading-relaxed text-ink-2">
+                <blockquote className="text-pretty text-[13.5px] leading-relaxed text-ink-2 sm:text-[14px]">
                   <Quote text={r.quote} highlight={r.highlight} />
                 </blockquote>
                 <figcaption className="flex items-center gap-2.5">
-                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11.5px] font-medium text-ink">
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                     {initials(r.name)}
                   </span>
                   <span className="min-w-0">
@@ -173,14 +174,9 @@ export function TestimonialWall({ reviews = REVIEWS, average, total, initial = 6
       </div>
       {list.length > initial && (
         <div className="mt-2 flex justify-center">
-          <button
-            type="button"
-            aria-expanded={all}
-            onClick={() => setAll((a) => !a)}
-            className={cx("h-9 rounded-[8px] bg-paper px-4 text-[13px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-[background-color,transform] duration-150 hover:bg-paper-2 active:scale-[.97]", FOCUS)}
-          >
-            {all ? "Show fewer" : `Show ${list.length - shown.length} more`}
-          </button>
+          <Button variant="outline" size="sm" aria-expanded={all} onClick={() => setAll((a) => !a)}>
+            {all ? "Show fewer reviews" : `Show ${list.length - shown.length} more reviews`}
+          </Button>
         </div>
       )}
     </section>

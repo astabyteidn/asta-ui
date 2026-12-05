@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 import { ErrorSummaryAlert, type SummaryError } from "@/components/kit/variants/alert-aui-107";
 
 type Values = { name: string; email: string; role: string; seats: string };
@@ -18,7 +19,7 @@ function check(v: Values): SummaryError[] {
 }
 
 const FIELD =
-  "h-11 w-full rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_22%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:h-10 sm:text-[14px]";
+  "h-11 w-full rounded-[9px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),inset_0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_22%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:h-10 sm:text-[14px]";
 
 export default function Demo() {
   const [v, setV] = useState<Values>(EMPTY);
@@ -53,13 +54,17 @@ export default function Demo() {
     const msg = errFor(id);
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={id} className="text-[13px] font-medium text-ink">
+        <label htmlFor={id} className="text-[12.5px] font-medium text-ink">
           {label}
         </label>
         {hint && <p className="-mt-1 text-[12px] text-mute">{hint}</p>}
         {msg && (
-          <p id={`${id}-err`} className="flex items-center gap-1.5 text-[12.5px] font-medium text-ink">
-            <span aria-hidden>!</span> {msg}
+          <p id={`${id}-err`} className="flex items-center gap-1.5 text-[12px] font-medium text-ink">
+            <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M8 5v3.3M8 10.8v.1" />
+            </svg>
+            {msg}
           </p>
         )}
       </div>
@@ -67,17 +72,21 @@ export default function Demo() {
   };
 
   return (
-    <div className="flex min-h-[560px] w-full items-center justify-center p-4 sm:p-8">
-      <form noValidate onSubmit={submit} className="flex w-full max-w-[460px] flex-col gap-5 rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)] sm:p-6">
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
+      <form
+        noValidate
+        onSubmit={submit}
+        className="flex w-full max-w-[460px] flex-col gap-5 rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6"
+      >
         <div>
-          <p className="text-[16px] font-medium tracking-[-0.015em] text-ink">Invite a teammate</p>
+          <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Invite a teammate</p>
           <p className="mt-0.5 text-[13px] text-mute">They get an email to join Astabyte Studio.</p>
         </div>
 
         <ErrorSummaryAlert errors={shown} focusKey={tries} />
 
         {sent && (
-          <p role="status" className="flex items-center gap-2 rounded-[10px] bg-paper-2 px-3.5 py-3 text-[13px] text-ink">
+          <p role="status" className="flex items-center gap-2 rounded-[10px] bg-paper-2 px-3.5 py-3 text-[13px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <svg viewBox="0 0 16 16" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m3.5 8.5 3 3 6-7" />
             </svg>
@@ -93,7 +102,7 @@ export default function Demo() {
           {field("inv-email", "Work email")}
           <input id="inv-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="rani@astabyte.com" value={v.email} onChange={set("email")} onBlur={() => setTouched((t) => ({ ...t, "inv-email": true }))} aria-invalid={!!errFor("inv-email")} aria-describedby={errFor("inv-email") ? "inv-email-err" : undefined} className={FIELD} />
         </div>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-1.5">
             {field("inv-role", "Role")}
             <select id="inv-role" name="role" value={v.role} onChange={set("role")} onBlur={() => setTouched((t) => ({ ...t, "inv-role": true }))} aria-invalid={!!errFor("inv-role")} aria-describedby={errFor("inv-role") ? "inv-role-err" : undefined} className={FIELD}>
@@ -109,11 +118,11 @@ export default function Demo() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <p className="text-[12.5px] text-mute">Submit empty to see the summary.</p>
-          <button type="submit" className="inline-flex h-10 items-center rounded-lg bg-ink px-4 text-[14px] font-medium text-paper outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+          <p className="text-[12px] text-mute">Submit empty to see the summary.</p>
+          <Button type="submit" variant="solid">
             Send invite
-          </button>
+          </Button>
         </div>
       </form>
     </div>

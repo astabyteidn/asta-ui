@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -52,6 +53,30 @@ const DEALS: Deal[] = [
   { id: "d4", company: "Klinik Sehat Kita", value: 96000000, stage: "won", owner: "NL", days: 1 },
 ];
 
+/** Tracks whether a horizontal scroller has more content to the left or right, for the edge fades. */
+function useEdgeFade<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [edge, setEdge] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const l = el.scrollLeft > 2;
+      const r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      setEdge((p) => (p.l === l && p.r === r ? p : { l, r }));
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, []);
+  return [ref, edge] as const;
+}
+
 /**
  * aui-210 · A sales pipeline instead of a task board: each stage totals its rupiah value, a stage over its
  * limit says "Over limit" in words, deals move forward with one button (or back, or out as lost), and a quick
@@ -69,6 +94,7 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
   const valueRef = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const refocus = useRef<string | null>(null);
+  const [scroller, edge] = useEdgeFade<HTMLDivElement>();
 
   useEffect(() => {
     if (!refocus.current) return;
@@ -110,8 +136,8 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
     setSay(`${deal.company} added to ${stages[0].title}.`);
   };
 
-  const field = "h-9 w-full rounded-[7px] bg-paper px-2.5 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13px]";
-  const iconBtn = "flex h-7 w-7 items-center justify-center rounded-[6px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50";
+  const field = "h-9 w-full rounded-[7px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-mute focus-visible:bg-paper focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[13px]";
+  const iconBtn = "flex h-7 w-7 items-center justify-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50";
 
   return (
     <div ref={root} className={cx("asta-pipe w-full", className)}>
@@ -119,45 +145,57 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
         {CSS}
       </style>
       {/* Columns scroll sideways inside the board on narrow screens, snapping to each stage. */}
-      <div className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-1 pb-2">
+      <div className="relative">
+      <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[2] w-10 bg-gradient-to-l from-[var(--color-paper)] to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
+      <div ref={scroller} className="-mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain px-1 pb-2 pt-1">
         {stages.map((s, si) => {
           const here = deals.filter((d) => d.stage === s.id);
           const total = here.reduce((a, d) => a + d.value, 0);
           const over = s.limit !== undefined && here.length > s.limit;
           const lastStage = si === stages.length - 1;
           return (
-            <section key={s.id} aria-labelledby={`${uid}-${s.id}`} className="flex w-[78%] max-w-[260px] shrink-0 snap-start flex-col rounded-[12px] bg-paper-2 p-2 sm:w-auto sm:min-w-[200px] sm:max-w-none sm:flex-1">
-              <header className="px-1.5 pb-2 pt-1">
+            <section key={s.id} aria-labelledby={`${uid}-${s.id}`} className="flex w-[78%] max-w-[260px] shrink-0 snap-start flex-col rounded-[12px] bg-paper-2 p-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:w-auto sm:min-w-[172px] sm:max-w-none sm:flex-1">
+              <header className="px-1.5 pb-2.5 pt-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 id={`${uid}-${s.id}`} className="text-[13px] font-medium text-ink">
+                  <h4 id={`${uid}-${s.id}`} className="flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.005em] text-ink">
+                    <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", lastStage ? "bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_24%,transparent)]")} />
                     {s.title}
                   </h4>
-                  <span className={cx("rounded-[5px] px-1.5 text-[11.5px] tabular-nums", over ? "bg-ink text-paper" : "text-ink-2")}>
+                  <span className={cx("inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums", over ? "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]" : "text-mute")}>
+                    {over && (
+                      <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                        <circle cx="8" cy="8" r="6" />
+                        <path d="M8 5v3.5M8 11h.01" />
+                      </svg>
+                    )}
                     {here.length}
                     {s.limit !== undefined && ` / ${s.limit}`}
-                    {over && <span className="ml-1 font-medium">Over limit</span>}
+                    {over && <span className="sr-only"> Over limit</span>}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[12px] tabular-nums text-mute">{short(total)}</p>
+                <p className="mt-1.5 whitespace-nowrap text-[18px] font-medium leading-none tracking-[-0.03em] tabular-nums text-ink">{short(total)}</p>
+                {over && <p className="mt-1 text-[11.5px] font-medium text-ink-2">Over limit</p>}
               </header>
 
               <ul className="flex flex-1 flex-col gap-1.5">
                 {here.map((d) => (
                   <li
                     key={d.id}
-                    className={cx("rounded-[9px] bg-paper p-2.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.05)]", fresh === d.id && "animate-[asta-deal-in_.32s_cubic-bezier(.16,1,.3,1)]")}
+                    className={cx("rounded-[9px] bg-paper p-3 shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]", fresh === d.id && "animate-[asta-deal-in_.32s_cubic-bezier(.16,1,.3,1)]")}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="min-w-0 truncate text-[13.5px] font-medium text-ink">{d.company}</p>
+                      <p className="min-w-0 truncate text-[13.5px] font-medium tracking-[-0.01em] text-ink">{d.company}</p>
                       {d.owner && (
-                        <span aria-label={`Owner ${d.owner}`} className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-[9px] font-semibold text-paper">
+                        <span aria-label={`Owner ${d.owner}`} className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper-2 text-[10px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
                           {d.owner}
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-[12.5px] tabular-nums text-ink-2">{rp(d.value)}</p>
-                    <div className="mt-2 flex items-center justify-between gap-1">
-                      <span className="text-[11.5px] text-mute">{d.days === undefined ? "" : d.days === 0 ? "Moved today" : `${d.days}d in stage`}</span>
+                    <p className="mt-0.5 flex items-baseline justify-between gap-2 text-[12.5px]">
+                      <span className="whitespace-nowrap tabular-nums text-ink-2">{rp(d.value)}</span>
+                      {d.days !== undefined && <span className="whitespace-nowrap text-[11.5px] tabular-nums text-mute">{d.days === 0 ? "Today" : `${d.days}d`}</span>}
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-end gap-1 border-t border-line pt-2.5">
                       <span className="flex items-center gap-0.5">
                         {si > 0 && (
                           <button type="button" aria-label={`Move ${d.company} back to ${stages[si - 1].title}`} onClick={() => shift(d, -1)} className={iconBtn}>
@@ -174,18 +212,22 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                           </button>
                         )}
                         {!lastStage && (
-                          <button
-                            type="button"
+                          <Button
+                            size="xs"
+                            variant="outline"
                             data-advance={d.id}
                             onClick={() => shift(d, 1)}
-                            className="ml-0.5 inline-flex h-7 items-center gap-1 rounded-[6px] bg-ink px-2 text-[12px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
+                            nudge
+                            className="ml-0.5"
+                            iconRight={
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                <path d="m6 3.5 4.5 4.5L6 12.5" />
+                              </svg>
+                            }
                           >
                             {stages[si + 1].title}
-                            <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                              <path d="m6 3.5 4.5 4.5L6 12.5" />
-                            </svg>
                             <span className="sr-only">, move {d.company}</span>
-                          </button>
+                          </Button>
                         )}
                         {lastStage && (
                           <span className="inline-flex items-center gap-1 text-[12px] font-medium text-brand" data-advance={d.id} tabIndex={-1}>
@@ -199,11 +241,11 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                     </div>
                   </li>
                 ))}
-                {here.length === 0 && <li className="px-1.5 py-4 text-center text-[12px] text-mute">No deals here yet.</li>}
+                {here.length === 0 && <li className="rounded-[9px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_14%,transparent)] px-1.5 py-6 text-center text-[12px] text-mute">No deals here yet.</li>}
               </ul>
 
               {si === 0 && (
-                <form onSubmit={add} noValidate className="mt-2 space-y-1.5 rounded-[9px] bg-paper p-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]">
+                <form onSubmit={add} noValidate className="mt-2 space-y-1.5 rounded-[9px] bg-paper p-2.5 shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
                   <label htmlFor={`${uid}-co`} className="block text-[12px] font-medium text-ink">
                     Company
                   </label>
@@ -217,7 +259,7 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                     aria-invalid={!!errors.company || undefined}
                     aria-describedby={errors.company ? `${uid}-coe` : undefined}
                     onChange={(e) => setCompany(e.target.value)}
-                    className={cx(field, errors.company ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]")}
+                    className={cx(field, errors.company ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}
                   />
                   {errors.company && (
                     <p id={`${uid}-coe`} className="text-[11.5px] text-ink">
@@ -238,21 +280,22 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                     aria-invalid={!!errors.value || undefined}
                     aria-describedby={errors.value ? `${uid}-ve` : undefined}
                     onChange={(e) => setValue(e.target.value)}
-                    className={cx(field, "tabular-nums", errors.value ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]")}
+                    className={cx(field, "tabular-nums", errors.value ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}
                   />
                   {errors.value && (
                     <p id={`${uid}-ve`} className="text-[11.5px] text-ink">
                       {errors.value}
                     </p>
                   )}
-                  <button type="submit" className="mt-1 h-8 w-full rounded-[7px] bg-ink text-[12.5px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50">
+                  <Button type="submit" size="sm" className="!mt-2.5 w-full">
                     Add lead
-                  </button>
+                  </Button>
                 </form>
               )}
             </section>
           );
         })}
+      </div>
       </div>
       <p className="sr-only" aria-live="polite">
         {say}

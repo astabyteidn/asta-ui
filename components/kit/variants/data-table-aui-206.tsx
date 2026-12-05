@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -51,6 +52,30 @@ const SAMPLE_ROWS: GroupedRow[] = [
   { id: "3", invoice: "INV-1040", client: "Astabyte Studio", status: "Open", amount: 860000 },
 ];
 
+/** Tracks whether a horizontal scroller has more content to the left or right, for the edge fades. */
+function useEdgeFade<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [edge, setEdge] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const l = el.scrollLeft > 2;
+      const r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      setEdge((p) => (p.l === l && p.r === r ? p : { l, r }));
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, []);
+  return [ref, edge] as const;
+}
+
 const aggregate = (kind: GroupedColumn["total"], vals: number[]) =>
   kind === "count" ? vals.length : kind === "avg" ? (vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0) : vals.reduce((a, b) => a + b, 0);
 
@@ -69,6 +94,8 @@ export function GroupedDataTable({
   className,
 }: GroupedDataTableProps) {
   const keys = Object.keys(groupOptions);
+  const [scroller, edge] = useEdgeFade<HTMLDivElement>();
+  const STICK = cx("sticky left-0 z-[1]", edge.l && "shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]");
   const [innerBy, setInnerBy] = useState(keys[0]);
   const by = groupBy ?? innerBy;
   // Folded groups per grouping. `defaultOpen` only shapes the first grouping; others start open.
@@ -105,7 +132,7 @@ export function GroupedDataTable({
       <style href="asta-aui206" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-center justify-between gap-2">
         {keys.length > 1 && (
-          <div role="radiogroup" aria-label="Group by" className="inline-flex items-center gap-1 rounded-[9px] bg-paper-2 p-0.5">
+          <div role="radiogroup" aria-label="Group by" className="inline-flex items-center gap-0.5 rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <span className="px-2 text-[12px] text-mute" aria-hidden>
               Group by
             </span>
@@ -116,32 +143,29 @@ export function GroupedDataTable({
                 role="radio"
                 aria-checked={by === k}
                 onClick={() => change(k)}
-                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
               >
                 {groupOptions[k]}
               </button>
             ))}
           </div>
         )}
-        <button
-          type="button"
-          onClick={() => setClosed((c) => ({ ...c, [by]: allOpen ? names : [] }))}
-          className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
+        <Button variant="ghost" size="sm" onClick={() => setClosed((c) => ({ ...c, [by]: allOpen ? names : [] }))}>
           {allOpen ? "Collapse all" : "Expand all"}
-        </button>
+        </Button>
       </div>
 
-      <div className="overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
-        <div className="overflow-x-auto">
+      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[3] w-10 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
+        <div ref={scroller} className="overflow-x-auto overscroll-x-contain">
           <table className="w-full min-w-[440px] border-collapse text-[13.5px]">
             <caption className="sr-only">
               {label}, grouped by {groupOptions[by] ?? by}
             </caption>
             <thead>
               <tr>
-                {visible.map((c) => (
-                  <th key={c.key} scope="col" style={{ width: c.width }} className={cx("whitespace-nowrap bg-paper-2 px-4 py-2.5 text-[12px] font-medium text-mute", c.align === "right" ? "text-right" : "text-left")}>
+                {visible.map((c, k) => (
+                  <th key={c.key} scope="col" style={{ width: c.width }} className={cx("whitespace-nowrap bg-paper-2 px-4 py-2.5 text-[12px] font-normal text-mute", k === 0 && STICK, c.align === "right" ? "text-right" : "text-left")}>
                     {c.header}
                   </th>
                 ))}
@@ -168,15 +192,19 @@ export function GroupedDataTable({
                         type="button"
                         aria-expanded={open}
                         onClick={() => toggle(g)}
-                        className="flex w-full items-center gap-2 px-4 py-2.5 text-left outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--color-ink)_4%,transparent)] focus-visible:shadow-[inset_2px_0_0_var(--color-brand)]"
+                        className="flex h-12 w-full items-center px-4 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2 focus-visible:shadow-[inset_2px_0_0_var(--color-brand)]"
                       >
-                        <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300", open && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                          <path d="m6 4 4 4-4 4" />
-                        </svg>
-                        <span className="font-medium text-ink">{g}</span>
-                        <span className="rounded-[5px] bg-paper-2 px-1.5 text-[11.5px] font-medium tabular-nums leading-5 text-ink-2">
-                          {list.length}
-                          <span className="sr-only"> {list.length === 1 ? "row" : "rows"}</span>
+                        <span className="sticky left-4 flex items-center gap-2.5">
+                          <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                            <svg viewBox="0 0 16 16" className={cx("h-3 w-3 text-ink-2 transition-transform duration-300 motion-reduce:transition-none", open && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="m6 4 4 4-4 4" />
+                            </svg>
+                          </span>
+                          <span className="whitespace-nowrap font-medium tracking-[-0.01em] text-ink">{g}</span>
+                          <span className="rounded-[6px] bg-paper-2 px-1.5 text-[11.5px] font-medium tabular-nums leading-5 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+                            {list.length}
+                            <span className="sr-only"> {list.length === 1 ? "row" : "rows"}</span>
+                          </span>
                         </span>
                       </button>
                     </th>
@@ -194,9 +222,9 @@ export function GroupedDataTable({
                   </tr>
                   {open &&
                     list.map((r, i) => (
-                      <tr key={r.id} className="border-t border-line transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_2.5%,transparent)]" style={{ animation: `aui206-row .35s ${EASE} ${Math.min(i, 8) * 25}ms both` }}>
+                      <tr key={r.id} className="group/row border-t border-line" style={{ animation: `aui206-row .35s ${EASE} ${Math.min(i, 8) * 25}ms both` }}>
                         {visible.map((c, k) => (
-                          <td key={c.key} className={cx("whitespace-nowrap py-2.5 pr-4 text-ink-2", k === 0 ? "pl-[42px]" : "pl-4", c.align === "right" && "text-right tabular-nums")}>
+                          <td key={c.key} className={cx("h-11 whitespace-nowrap bg-paper pr-4 text-ink-2 transition-[background-color] duration-150 group-hover/row:bg-[color-mix(in_srgb,var(--color-paper-2)_60%,var(--color-paper))]", k === 0 ? cx("pl-[46px] font-mono text-[12.5px] text-ink", STICK) : "pl-4", c.align === "right" && "text-right tabular-nums text-ink")}>
                             {cell(c, r[c.key])}
                           </td>
                         ))}
@@ -204,8 +232,8 @@ export function GroupedDataTable({
                     ))}
                   {open && firstTotal !== -1 && (
                     <tr className="border-t border-dashed border-line">
-                      <td colSpan={span} className="py-2 pl-[42px] pr-4 text-[12.5px] text-mute">
-                        Subtotal · {g}
+                      <td colSpan={span} className="h-10 whitespace-nowrap pl-[46px] pr-4 text-[12px] text-mute">
+                        <span className="sticky left-[46px]">Subtotal · {g}</span>
                       </td>
                       {visible.slice(span).map((c, i) => (
                         <td key={c.key} className={cx("whitespace-nowrap px-4 py-2 text-[13px] font-medium tabular-nums text-ink", c.align === "right" ? "text-right" : "text-left")}>
@@ -219,14 +247,16 @@ export function GroupedDataTable({
             })}
             {firstTotal !== -1 && rows.length > 0 && (
               <tfoot>
-                <tr className="border-t-2 border-[color-mix(in_srgb,var(--color-ink)_14%,transparent)] bg-paper-2">
-                  <th scope="row" colSpan={span} className="px-4 py-3 text-left text-[13px] font-medium text-ink">
-                    Total · {rows.length} {rows.length === 1 ? "row" : "rows"} in {names.length} {names.length === 1 ? "group" : "groups"}
+                <tr className="border-t border-[color-mix(in_srgb,var(--color-ink)_12%,transparent)] bg-paper-2/70">
+                  <th scope="row" colSpan={span} className="whitespace-nowrap px-4 py-3.5 text-left text-[13px] font-medium text-ink">
+                    <span className="sticky left-4">
+                      Total <span className="font-normal text-mute">· {rows.length} {rows.length === 1 ? "row" : "rows"} in {names.length} {names.length === 1 ? "group" : "groups"}</span>
+                    </span>
                   </th>
                   {visible.slice(span).map((c, i) => {
                     const v = totals(rows)[span + i];
                     return (
-                      <td key={c.key} className={cx("whitespace-nowrap px-4 py-3 text-[14px] font-medium tabular-nums text-ink", c.align === "right" ? "text-right" : "text-left")}>
+                      <td key={c.key} className={cx("whitespace-nowrap px-4 py-3.5 text-[15px] font-medium tracking-[-0.02em] tabular-nums text-ink", c.align === "right" ? "text-right" : "text-left")}>
                         {v !== null ? cell(c, v) : ""}
                       </td>
                     );

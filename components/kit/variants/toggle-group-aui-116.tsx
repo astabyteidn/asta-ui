@@ -60,22 +60,25 @@ export function FilterChipGroup({ options, value, defaultValue = [], onChange, l
 
   const chip = (on: boolean, empty = false) =>
     cx(
-      "inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[.97] [&_svg]:shrink-0",
+      "inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[.97] [&_svg]:shrink-0",
       on
-        ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.12)]"
-        : cx("bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)] hover:bg-paper-2 hover:text-ink", empty ? "text-mute" : "text-ink-2"),
+        ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
+        : cx(
+            "bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:text-ink",
+            empty ? "text-mute" : "text-ink-2",
+          ),
       FOCUS,
     );
 
   return (
     <div className={cx("flex w-full flex-col gap-2", className)}>
-      <span id={`${id}-l`} className="text-[12.5px] font-medium text-mute">
+      <span id={`${id}-l`} className="text-[12px] font-medium text-mute">
         {label}
       </span>
-      <div role="group" aria-labelledby={`${id}-l`} className="flex flex-wrap items-center gap-1.5">
+      <div role="group" aria-labelledby={`${id}-l`} className="flex flex-wrap items-center gap-2">
         <button type="button" aria-pressed={!picked.length} onClick={() => set([])} className={chip(!picked.length)}>
           {allLabel}
-          {total > 0 && <span className={cx("tabular-nums", picked.length ? "text-mute" : "text-paper/70")}>{total}</span>}
+          {total > 0 && <span className={cx("text-[12px] tabular-nums", picked.length ? "text-mute" : "text-paper/70")}>{total}</span>}
         </button>
         <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />
         {shown.map((o) => {
@@ -86,7 +89,7 @@ export function FilterChipGroup({ options, value, defaultValue = [], onChange, l
               <Check on={on} />
               {o.icon}
               {o.label}
-              {o.count !== undefined && <span className={cx("tabular-nums", on ? "text-paper/70" : "text-mute")}>{o.count}</span>}
+              {o.count !== undefined && <span className={cx("text-[12px] tabular-nums", on ? "text-paper/70" : "text-mute")}>{o.count}</span>}
             </button>
           );
         })}
@@ -95,13 +98,13 @@ export function FilterChipGroup({ options, value, defaultValue = [], onChange, l
             type="button"
             aria-expanded={more}
             onClick={() => setMore((m) => !m)}
-            className={cx("inline-flex h-8 items-center rounded-[8px] px-2.5 text-[13px] font-medium text-ink-2 underline-offset-4 hover:text-ink hover:underline", FOCUS)}
+            className={cx("inline-flex h-8 items-center gap-1 rounded-[8px] px-2.5 text-[13px] font-medium text-ink-2 transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", FOCUS)}
           >
             {more ? "Show less" : `+${hidden} more`}
           </button>
         )}
         {picked.length > 1 && (
-          <button type="button" onClick={() => set([])} className={cx("ml-auto inline-flex h-8 items-center rounded-[8px] px-2 text-[12.5px] font-medium text-ink-2 hover:text-ink", FOCUS)}>
+          <button type="button" onClick={() => set([])} className={cx("ml-auto inline-flex h-8 items-center rounded-[8px] px-2 text-[12.5px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", FOCUS)}>
             Clear {picked.length}
           </button>
         )}

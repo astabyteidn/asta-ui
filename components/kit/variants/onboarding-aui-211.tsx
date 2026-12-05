@@ -158,8 +158,8 @@ export function ProductTour({
         <div
           ref={ring}
           className={cx(
-            "aui211-move absolute left-0 top-0 rounded-[10px] opacity-0 shadow-[0_0_0_2px_var(--color-brand)]",
-            spotlight && "shadow-[0_0_0_2px_var(--color-brand),0_0_0_9999px_rgb(0_0_0/0.32)]",
+            "aui211-move absolute left-0 top-0 rounded-[10px] opacity-0 shadow-[0_0_0_2px_var(--color-brand),0_0_0_6px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
+            spotlight && "shadow-[0_0_0_2px_var(--color-brand),0_0_0_6px_color-mix(in_srgb,var(--color-brand)_18%,transparent),0_0_0_9999px_rgb(0_0_0/0.28)]",
           )}
         />
       </div>
@@ -178,48 +178,53 @@ export function ProductTour({
           e.preventDefault();
         }}
         className={cx(
-          "aui211-move absolute left-0 top-0 z-30 rounded-[12px] bg-ink p-4 text-paper opacity-0 outline-none shadow-[0_18px_40px_-12px_rgb(0_0_0/0.45)] focus-visible:ring-2 focus-visible:ring-brand/60",
+          "aui211-move absolute left-0 top-0 z-30 rounded-[12px] bg-ink p-4 text-paper opacity-0 outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_0_0_1px_rgb(0_0_0/0.2),0_2px_4px_rgb(0_0_0/0.12),0_24px_48px_-16px_rgb(0_0_0/0.5)] focus-visible:ring-2 focus-visible:ring-brand/60",
           className,
         )}
       >
         <span ref={nub} aria-hidden className="absolute h-3 w-3 rotate-45 rounded-[2px] bg-ink opacity-0" />
         <div key={s.id} className="aui211-in relative">
-          <p className="text-[11.5px] tabular-nums text-paper/70">
-            Step {current + 1} of {steps.length}
+          <p className="inline-flex items-center gap-1.5 rounded-[6px] bg-paper/10 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-paper/80 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
+            {current + 1} of {steps.length}
           </p>
-          <h3 id={`${uid}-t`} className="mt-1 text-[15px] font-medium tracking-[-0.01em]">
+          <h3 id={`${uid}-t`} className="mt-2.5 text-balance text-[15px] font-medium tracking-[-0.015em]">
             {s.title}
           </h3>
-          <p id={`${uid}-b`} className="mt-1 text-[13px] leading-relaxed text-paper/80">
+          <p id={`${uid}-b`} className="mt-1 text-pretty text-[13px] leading-relaxed text-paper/75">
             {s.body}
           </p>
         </div>
         <div className="relative mt-4 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1" aria-hidden>
+          <div className="flex items-center gap-1.5" aria-hidden>
             {steps.map((x, i) => (
               <span
                 key={x.id}
-                className={cx("h-1.5 w-1.5 rounded-full transition-[opacity,transform] duration-300", i === current ? "scale-125 bg-paper" : "bg-paper/35")}
+                className={cx("h-1.5 w-1.5 rounded-full bg-paper transition-[opacity,transform] duration-300 motion-reduce:transition-none", i === current ? "scale-125 opacity-100" : i < current ? "opacity-55" : "opacity-25")}
                 style={{ transitionTimingFunction: EASE }}
               />
             ))}
           </div>
           <div className="flex items-center gap-1">
             {current === 0 ? (
-              <button type="button" onClick={onSkip} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-paper/80 outline-none transition-[background-color,color] hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60">
+              <button type="button" onClick={onSkip} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-paper/75 outline-none transition-[background-color,color] duration-150 hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60">
                 Skip tour
               </button>
             ) : (
-              <button type="button" onClick={() => go(current - 1)} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-paper/80 outline-none transition-[background-color,color] hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60">
+              <button type="button" onClick={() => go(current - 1)} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-paper/75 outline-none transition-[background-color,color] duration-150 hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60">
                 Back
               </button>
             )}
             <button
               type="button"
               onClick={() => (last ? onFinish?.() : go(current + 1))}
-              className="h-8 rounded-[7px] bg-paper px-3 text-[12.5px] font-medium text-ink outline-none transition-transform duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/60"
+              className="inline-flex h-8 items-center gap-1 rounded-[7px] bg-paper px-3 text-[12.5px] font-medium tracking-[-0.01em] text-ink outline-none shadow-[inset_0_1px_0_#fff,inset_0_-1px_0_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.3)] transition-[transform,opacity] duration-150 hover:opacity-95 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/60"
             >
               {last ? finishLabel : "Next"}
+              {!last && (
+                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 3.5 4.5 4.5L6 12.5" />
+                </svg>
+              )}
             </button>
           </div>
         </div>

@@ -1,19 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const CARD =
-  "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-22px_rgb(0_0_0/0.28)]";
-const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const HAIR = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
+const WELL = `rounded-[10px] bg-paper-2 ${HAIR}`;
+const BADGE = "inline-flex items-center gap-1 whitespace-nowrap rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium";
+const BRAND_SOFT = "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand";
+const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-brand/50";
 const CSS = `
 @keyframes aui075-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
-@keyframes aui075-pop { from { opacity: 0; transform: scale(.9) } to { opacity: 1; transform: none } }
+@keyframes aui075-pop { from { opacity: 0; transform: scale(.92) } to { opacity: 1; transform: none } }
+@keyframes aui075-draw { from { stroke-dashoffset: 14 } to { stroke-dashoffset: 0 } }
 @media (prefers-reduced-motion: reduce) { .aui075 * { animation: none !important; transition: none !important } }
 `;
-const rise = (i: number): CSSProperties => ({ animation: `aui075-in .5s ${EASE} ${60 + i * 45}ms both` });
+const rise = (i: number): CSSProperties => ({ animation: `aui075-in .4s ${EASE} ${40 + i * 40}ms both` });
 
 export type CheckupImpact = "high" | "medium" | "low";
 
@@ -49,17 +55,23 @@ const ITEMS: CheckupItem[] = [
 ];
 
 const WEIGHT: Record<CheckupImpact, number> = { high: 3, medium: 2, low: 1 };
-const IMPACT: Record<CheckupImpact, string> = { high: "High impact", medium: "Medium impact", low: "Low impact" };
+const IMPACT: Record<CheckupImpact, string> = { high: "High impact", medium: "Medium", low: "Low" };
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 const Icon = ({ d, className }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("size-4 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
 const CHECK = "m4 8.3 2.6 2.6L12 5.5";
-const ALERT = "M8 4.8v3.6M8 11h.01";
-const Spinner = () => <span aria-hidden className="size-3.5 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />;
+const ICONS: Record<string, string> = {
+  "2fa": "M5 1.8h6v12.4H5zM7.4 12h1.2M6.8 5.5h2.4",
+  passkey: "M6 9.5a3 3 0 1 1 2.6-1.5L13 12.4V14h-1.6v-1.2h-1.2v-1.2L8.6 10A3 3 0 0 1 6 9.5ZM5.4 6.4h.01",
+  sessions: "M3 4h10v6.5H3zM1.5 12.5h13",
+  recovery: "M2.5 4.5h11v7h-11zM2.8 4.8 8 8.6l5.2-3.8",
+  password: "M4 7.2h8v6.3H4zM5.6 7.2V5.2a2.4 2.4 0 0 1 4.8 0v2",
+};
+const SHIELD = "M8 1.8 2.8 4v4c0 3.2 2.3 5.4 5.2 6.2 2.9-.8 5.2-3 5.2-6.2V4L8 1.8Z";
 
 function verdict(score: number) {
   if (score >= 100) return "Fully protected";
@@ -92,6 +104,7 @@ export function SecurityCheckup({ items = ITEMS, title = "Security checkup", onF
   const order = { high: 0, medium: 1, low: 2 };
   const open = items.filter((i) => !done.has(i.id)).sort((a, b) => order[a.impact] - order[b.impact]);
   const finished = items.filter((i) => done.has(i.id));
+  const full = score >= 100;
 
   const fix = async (item: CheckupItem) => {
     if (busy) return;
@@ -113,29 +126,40 @@ export function SecurityCheckup({ items = ITEMS, title = "Security checkup", onF
   };
 
   return (
-    <section aria-label={title} className={cx("aui075 w-full max-w-[520px] overflow-hidden rounded-[14px] bg-paper", CARD, className)}>
+    <section aria-label={title} className={cx("aui075 w-full max-w-[500px] overflow-hidden", CARD, className)}>
       <style href="asta-aui075" precedence="asta">
         {CSS}
       </style>
 
-      <header className="border-b border-line p-5">
+      <header className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 className="text-[15px] font-medium tracking-[-0.01em] text-ink">{title}</h2>
-            <p className="mt-0.5 text-[13px] text-mute">{open.length ? `${open.length} ${open.length === 1 ? "step" : "steps"} to go` : "Nothing left to do"}</p>
+          <div className="flex min-w-0 items-start gap-3">
+            <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px]", full ? "bg-brand text-on-brand" : cx("bg-paper-2 text-ink", HAIR))}>
+              <Icon d={SHIELD} />
+            </span>
+            <div className="min-w-0">
+              <h2 className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">{title}</h2>
+              <p className="mt-0.5 text-[13px] text-mute">{open.length ? `${open.length} ${open.length === 1 ? "step" : "steps"} to go` : "Nothing left to do"}</p>
+            </div>
           </div>
-          <p className="text-right" aria-live="polite">
-            <span className="text-[30px] font-normal leading-none tracking-[-0.03em] tabular-nums text-ink">{score}</span>
-            <span className="text-[13px] text-mute"> / 100</span>
-            <span className="mt-1 block text-[12.5px] font-medium text-ink-2">{verdict(score)}</span>
+          <p className="shrink-0 text-right" aria-live="polite">
+            <span className="whitespace-nowrap">
+              <span className="text-[34px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink">{score}</span>
+              <span className="text-[13px] tabular-nums text-mute"> /100</span>
+            </span>
+            <span className={cx("mt-1.5 block text-[12px] font-medium", full ? "text-brand" : "text-ink-2")}>{verdict(score)}</span>
           </p>
         </div>
         {/* One segment per step, wider for the steps that matter more. */}
-        <div className="mt-4 flex gap-1" role="img" aria-label={`${finished.length} of ${items.length} steps done`}>
+        <div className="mt-5 flex gap-1" role="img" aria-label={`${finished.length} of ${items.length} steps done`}>
           {items.map((i) => (
-            <span key={i.id} className="relative h-1.5 overflow-hidden rounded-full bg-paper-2" style={{ flexGrow: WEIGHT[i.impact], flexBasis: 0 }}>
+            <span
+              key={i.id}
+              className="relative h-[6px] overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+              style={{ flexGrow: WEIGHT[i.impact], flexBasis: 0 }}
+            >
               <span
-                className={cx("absolute inset-0 origin-left rounded-full transition-[transform] duration-500", score >= 100 ? "bg-brand" : "bg-ink")}
+                className={cx("absolute inset-0 origin-left rounded-full transition-[transform] duration-500", full ? "bg-brand" : "bg-ink")}
                 style={{ transform: done.has(i.id) ? "scaleX(1)" : "scaleX(.001)", transitionTimingFunction: EASE }}
               />
             </span>
@@ -144,90 +168,86 @@ export function SecurityCheckup({ items = ITEMS, title = "Security checkup", onF
       </header>
 
       {open.length ? (
-        <ul className="divide-y divide-line">
+        <ul className="space-y-1 px-2 pb-2 sm:px-3 sm:pb-3">
           {open.map((item, i) => {
             const err = errors[item.id];
             const working = busy === item.id;
+            const high = item.impact === "high";
             return (
-              <li key={item.id} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start" style={rise(i)}>
-                <span
-                  className={cx(
-                    "mt-0.5 grid size-7 shrink-0 place-items-center rounded-full",
-                    item.impact === "high" ? "bg-ink text-paper" : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
-                  )}
-                >
-                  <Icon d={ALERT} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-medium text-ink">{item.title}</p>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{item.detail}</p>
-                  <p className="mt-1.5 text-[12px] font-medium text-mute">{IMPACT[item.impact]}</p>
-                  {err && (
-                    <p role="alert" className="mt-2 flex items-center gap-1.5 text-[12.5px] text-ink" style={{ animation: `aui075-in .3s ${EASE} both` }}>
-                      <Icon d="M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM8 5.5v3M8 10.6h.01" className="size-3.5" />
-                      {err}
-                    </p>
-                  )}
+              <li key={item.id} className="flex flex-col gap-3 rounded-[10px] px-3 py-3.5 transition-[background-color] duration-150 hover:bg-paper-2/70 sm:flex-row sm:items-center" style={rise(i)}>
+                <div className="flex min-w-0 flex-1 items-start gap-3">
+                  <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2", HAIR, high ? "text-ink" : "text-mute")}>
+                    <Icon d={ICONS[item.id] ?? SHIELD} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{item.title}</p>
+                      <span className={cx(BADGE, high ? BRAND_SOFT : cx("bg-paper-2 text-ink-2", HAIR))}>{IMPACT[item.impact]}</span>
+                    </div>
+                    <p className="mt-0.5 text-pretty text-[13px] leading-relaxed text-ink-2">{item.detail}</p>
+                    {err && (
+                      <p role="alert" className="mt-2 flex items-start gap-1.5 text-[12.5px] text-ink" style={{ animation: `aui075-in .3s ${EASE} both` }}>
+                        <Icon d="M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM8 5.5v3M8 10.6h.01" className="mt-px h-3.5 w-3.5" />
+                        {err}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <button
-                  type="button"
+                <Button
+                  size="sm"
+                  variant={high ? "solid" : "outline"}
                   onClick={() => fix(item)}
+                  loading={working}
                   disabled={!!busy && !working}
-                  aria-busy={working || undefined}
-                  className={cx(
-                    "relative inline-flex h-9 shrink-0 items-center justify-center gap-2 self-start rounded-[8px] px-3.5 text-[13px] font-medium transition-[background-color,transform,opacity] duration-150 active:scale-[.97] disabled:opacity-45",
-                    item.impact === "high"
-                      ? "bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_86%,var(--color-paper))]"
-                      : "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2",
-                    FOCUS,
-                  )}
+                  className="ml-11 self-start sm:ml-0 sm:self-center"
                 >
-                  <span className={cx(working && "opacity-0")}>{err ? "Try again" : item.action}</span>
-                  {working && (
-                    <span className="absolute inset-0 grid place-items-center">
-                      <Spinner />
-                      <span className="sr-only">Working</span>
-                    </span>
-                  )}
-                </button>
+                  {err ? "Try again" : item.action}
+                </Button>
               </li>
             );
           })}
         </ul>
       ) : (
-        <div className="flex flex-col items-center gap-2 px-5 py-10 text-center" style={{ animation: `aui075-pop .5s ${EASE} both` }}>
-          <span className="grid size-11 place-items-center rounded-full bg-brand text-on-brand">
-            <Icon d={CHECK} className="size-5" />
+        <div className="flex flex-col items-center gap-2 px-6 pb-10 pt-4 text-center" style={{ animation: `aui075-pop .45s ${EASE} both` }}>
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
+            <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d={CHECK} strokeDasharray="14" style={{ animation: `aui075-draw .4s ${EASE} .15s both` }} />
+            </svg>
           </span>
-          <p className="text-[14px] font-medium text-ink">Your account is fully protected</p>
-          <p className="max-w-[300px] text-[13px] text-mute">We’ll run this checkup again when something changes.</p>
+          <p className="mt-2 text-[14px] font-medium tracking-[-0.01em] text-ink">Your account is fully protected</p>
+          <p className="max-w-[300px] text-pretty text-[13px] text-mute">We’ll run this checkup again when something changes.</p>
         </div>
       )}
 
       {finished.length > 0 && (
-        <div className="border-t border-line bg-paper-2/60">
-          <button
-            type="button"
-            aria-expanded={showDone}
-            onClick={() => setShowDone((s) => !s)}
-            className={cx("flex w-full items-center justify-between gap-3 px-5 py-3 text-left text-[13px] font-medium text-ink-2 hover:text-ink focus-visible:ring-inset", FOCUS)}
-          >
-            <span>Done ({finished.length})</span>
-            <Icon d="m4.5 6.5 3.5 3.5 3.5-3.5" className={cx("transition-[transform] duration-200", showDone && "rotate-180")} />
-          </button>
-          {showDone && (
-            <ul className="px-5 pb-4">
-              {finished.map((item, i) => (
-                <li key={item.id} className="flex items-center gap-2.5 py-1.5 text-[13px] text-ink-2" style={rise(i)}>
-                  <span className="grid size-5 place-items-center rounded-full bg-brand/12 text-brand">
-                    <Icon d={CHECK} className="size-3.5" />
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                  <span className="text-[12px] text-mute">Done</span>
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="px-4 pb-4 sm:px-5 sm:pb-5">
+          <div className={WELL}>
+            <button
+              type="button"
+              aria-expanded={showDone}
+              onClick={() => setShowDone((s) => !s)}
+              className={cx("flex h-11 w-full items-center justify-between gap-3 rounded-[10px] px-4 text-left text-[13px] font-medium text-ink-2 transition-[color] duration-150 hover:text-ink", FOCUS)}
+            >
+              <span className="flex items-center gap-2">
+                <span className="grid h-4 w-4 place-items-center rounded-full bg-brand text-on-brand">
+                  <Icon d={CHECK} className="h-3 w-3" />
+                </span>
+                Done <span className="tabular-nums text-mute">{finished.length}</span>
+              </span>
+              <Icon d="m4.5 6.5 3.5 3.5 3.5-3.5" className={cx("text-mute transition-[transform] duration-200", showDone && "rotate-180")} />
+            </button>
+            {showDone && (
+              <ul className="px-4 pb-3">
+                {finished.map((item, i) => (
+                  <li key={item.id} className="flex h-9 items-center gap-2.5 text-[13px] text-ink-2" style={rise(i)}>
+                    <Icon d={CHECK} className="text-brand" />
+                    <span className="min-w-0 flex-1 truncate">{item.title}</span>
+                    <span className="text-[12px] text-mute">Done</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       )}
     </section>

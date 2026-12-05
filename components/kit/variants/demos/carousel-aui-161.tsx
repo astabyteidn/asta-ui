@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { ThumbGallery, type GalleryImage } from "@/components/kit/variants/carousel-aui-161";
 
 // Public-domain paintings, self-hosted as webp.
@@ -23,34 +24,33 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="grid w-full max-w-[860px] grid-cols-[minmax(0,1fr)] gap-6 rounded-[14px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.28)] sm:p-5 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid w-full max-w-[860px] grid-cols-[minmax(0,1fr)] gap-6 rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-4 sm:p-5 md:gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <ThumbGallery images={PHOTOS} label="Print photos" index={i} onIndexChange={setI} />
-        <div className="flex flex-col">
+        <div className="flex flex-col md:py-1">
           <p className="text-[12px] text-mute">Astabyte Prints · Gallery series</p>
-          <h3 className="mt-1 text-[20px] leading-tight tracking-[-0.02em] text-ink">Impressionist set, six prints</h3>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-ink-2">Giclée on 300 g cotton paper. Pick one print or take the whole set. Ships rolled in a tube within two days.</p>
+          <h3 className="mt-1.5 text-balance text-[20px] leading-tight tracking-[-0.02em] text-ink">Impressionist set, six prints</h3>
+          <p className="mt-2 text-pretty text-[13.5px] leading-relaxed text-ink-2">Giclée on 300 g cotton paper. Pick one print or take the whole set. Ships rolled in a tube within two days.</p>
           <fieldset className="mt-5">
-            <legend className="text-[12.5px] font-medium text-ink">Size</legend>
-            <div className="mt-2 flex gap-2">
+            <legend className="text-[12px] text-mute">Size</legend>
+            <div className="mt-2 inline-flex gap-0.5 rounded-[10px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               {SIZES.map((s) => (
                 <label key={s} className="relative">
                   <input type="radio" name="print-size" value={s} checked={size === s} onChange={() => setSize(s)} className="peer sr-only" />
-                  <span className="grid h-9 min-w-14 cursor-pointer place-items-center rounded-[8px] px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[box-shadow,color] duration-150 peer-checked:text-ink peer-checked:shadow-[inset_0_0_0_1.5px_var(--color-ink)] peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50">
+                  <span className="grid h-8 min-w-14 cursor-pointer place-items-center rounded-[8px] px-3 text-[13px] font-medium text-mute transition-[background-color,box-shadow,color] duration-150 hover:text-ink peer-checked:bg-paper peer-checked:text-ink peer-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50">
                     {s}
                   </span>
                 </label>
               ))}
             </div>
           </fieldset>
-          <p className="mt-5 text-[18px] tabular-nums tracking-[-0.01em] text-ink">Rp {PRICE[size].toLocaleString("id-ID")}</p>
-          <p className="text-[12px] text-mute">Viewing print {i + 1} of 6</p>
-          <button
-            type="button"
-            onClick={() => setAdded(true)}
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-lg bg-ink px-4 text-[14px] font-medium text-paper outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 active:scale-[0.97] md:mt-auto"
-          >
+          <p className="mt-6 whitespace-nowrap text-[28px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink">
+            <span className="mr-1 text-[0.55em] text-mute">Rp</span>
+            {PRICE[size].toLocaleString("id-ID")}
+          </p>
+          <p className="mt-1.5 text-[12px] text-mute">Viewing print {i + 1} of 6 · free shipping in Java</p>
+          <Button variant="solid" onClick={() => setAdded(true)} className="mt-5 md:mt-auto">
             {added ? "Added to cart ✓" : "Add print to cart"}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { InvoiceEditor } from "@/components/kit/variants/invoice-aui-228";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -10,7 +11,7 @@ export default function Demo() {
   const [fail, setFail] = useState(false);
 
   return (
-    <div className="flex min-h-[720px] w-full flex-col items-center justify-center gap-4 p-3 sm:p-8">
+    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-4 p-5 sm:p-8">
       <InvoiceEditor
         key={run}
         number="INV-2026-0143"
@@ -18,6 +19,7 @@ export default function Demo() {
         defaultLines={[
           { id: "a", description: "Brand refresh, logo and colours", quantity: 1, price: 18_500_000 },
           { id: "b", description: "Product photos, half day", quantity: 2, price: 3_250_000 },
+          { id: "d", description: "Social media kit, 12 templates", quantity: 1, price: 4_800_000 },
           { id: "c", description: "", quantity: 1, price: 0 },
         ]}
         onSaveDraft={() => wait(700)}
@@ -32,9 +34,9 @@ export default function Demo() {
           <input type="checkbox" checked={fail} onChange={(e) => setFail(e.target.checked)} className="h-4 w-4 accent-[var(--color-brand)]" />
           Make sending fail
         </label>
-        <button type="button" onClick={() => setRun((r) => r + 1)} className="h-9 rounded-md px-2.5 font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
-          Reset
-        </button>
+        <Button variant="ghost" size="sm" onClick={() => setRun((r) => r + 1)}>
+          Reset form
+        </Button>
       </div>
     </div>
   );

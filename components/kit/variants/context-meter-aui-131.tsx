@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -69,9 +70,8 @@ export function ContextStrip({
       </style>
       <div className="flex min-h-7 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px]">
         <p className="flex min-w-0 items-center gap-1.5 tabular-nums text-mute">
-          {model && <span className="truncate text-ink-2">{model}</span>}
-          {model && <span aria-hidden>·</span>}
-          <span>
+          {model && <span className="truncate rounded-[5px] bg-paper-2 px-1.5 py-px text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{model}</span>}
+                    <span>
             <span className={cx("font-medium", state === "ok" ? "text-ink-2" : "text-ink")}>{short(used)}</span> of {short(max)}
           </span>
           <span className="sr-only">tokens, {pct}% used</span>
@@ -86,13 +86,14 @@ export function ContextStrip({
             {message}
           </p>
           {state !== "ok" && onCompact && (
-            <button
+            <Button
               key="compact"
-              type="button"
+              size="xs"
               onClick={onCompact}
               disabled={compacting}
+              aria-busy={compacting || undefined}
               aria-describedby={`${id}-msg`}
-              className="aui131-in relative inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-ink px-2.5 text-[12px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.96] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="aui131-in disabled:opacity-80"
             >
               {compacting ? (
                 <>
@@ -102,7 +103,7 @@ export function ContextStrip({
               ) : (
                 "Compact"
               )}
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -113,7 +114,7 @@ export function ContextStrip({
         aria-valuemax={max}
         aria-valuenow={Math.min(used, max)}
         aria-valuetext={`${pct}% · ${short(used)} of ${short(max)} tokens`}
-        className="relative mt-1.5 h-[3px] w-full rounded-full bg-paper-2"
+        className="relative mt-2 h-1 w-full rounded-full bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]"
       >
         <div className="absolute inset-0 overflow-hidden rounded-full">
           <div
@@ -122,7 +123,7 @@ export function ContextStrip({
           />
         </div>
         {/* Where the warning starts. */}
-        <span aria-hidden className="absolute -top-[3px] h-[9px] w-px bg-mute" style={{ left: `${warnAt * 100}%` }} />
+        <span aria-hidden className="absolute -top-[3px] h-[10px] w-px rounded-full bg-mute" style={{ left: `${warnAt * 100}%` }} />
       </div>
     </div>
   );

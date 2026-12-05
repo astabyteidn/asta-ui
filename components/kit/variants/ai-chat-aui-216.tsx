@@ -159,22 +159,22 @@ export function SupportChatWidget({
           }}
           className={cx(
             pos,
-            "bottom-[84px] right-4 z-50 flex h-[min(520px,calc(100%-100px))] w-[min(360px,calc(100%-32px))] origin-bottom-right flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_24px_60px_-20px_rgb(0_0_0/0.4)]",
+            "bottom-[84px] right-4 z-50 flex h-[min(520px,calc(100%-100px))] w-[min(360px,calc(100%-32px))] origin-bottom-right flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_28px_60px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
             position === "fixed" && "h-[min(520px,calc(100dvh-110px))] w-[min(360px,calc(100vw-32px))]",
           )}
           style={{ animation: `aui216-open .28s ${EASE} both` }}
         >
-          <header className="flex items-center gap-3 bg-ink px-4 py-3.5 text-paper">
-            <span className="relative grid size-9 place-items-center rounded-full bg-paper/12 text-[13px] font-medium">
+          <header className="flex items-center gap-3 border-b border-line px-4 py-3.5">
+            <span className={cx("relative grid size-9 place-items-center rounded-full text-[13px] font-medium", human ? "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" : "bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_6px_-2px_color-mix(in_srgb,var(--color-brand)_50%,transparent)]")}>
               {human ? human[0] : "A"}
-              <span aria-hidden className="absolute bottom-0 right-0 size-2.5 rounded-full bg-brand ring-2 ring-ink" />
+              <span aria-hidden className="absolute -bottom-px -right-px size-2.5 rounded-full bg-brand ring-2 ring-paper" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[14px] font-medium">{human ? `${human} · ${team}` : team}</p>
-              <p className="truncate text-[12px] text-paper/70">{human ? "Online now" : status}</p>
+              <p className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{human ? `${human} · ${team}` : team}</p>
+              <p className="truncate text-[12px] text-mute">{human ? "Online now" : status}</p>
             </div>
-            <button type="button" onClick={close} aria-label="Close chat" className="grid size-9 place-items-center rounded-[8px] text-paper/80 outline-none hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-paper/60">
-              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+            <button type="button" onClick={close} aria-label="Close chat" className="grid size-9 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                 <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
               </svg>
             </button>
@@ -183,7 +183,7 @@ export function SupportChatWidget({
           <div ref={list} role="log" aria-live="polite" className="flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-3.5 py-4">
             {msgs.map((m) =>
               m.from === "system" ? (
-                <p key={m.id} className="py-1 text-center text-[11.5px] text-mute" style={{ animation: `aui216-msg .3s ${EASE} both` }}>
+                <p key={m.id} className="flex items-center gap-2 py-1 text-[11.5px] text-mute before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line" style={{ animation: `aui216-msg .3s ${EASE} both` }}>
                   {m.text}
                 </p>
               ) : (
@@ -192,7 +192,7 @@ export function SupportChatWidget({
                   <p
                     className={cx(
                       "max-w-[85%] whitespace-pre-wrap rounded-[12px] px-3 py-2 text-[13.5px] leading-relaxed",
-                      m.from === "me" ? "rounded-br-[4px] bg-ink text-paper" : "rounded-bl-[4px] bg-paper-2 text-ink",
+                      m.from === "me" ? "rounded-br-[4px] bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]" : "rounded-bl-[4px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                     )}
                   >
                     <span className="sr-only">{m.from === "me" ? "You: " : `${m.name ?? "Assistant"}: `}</span>
@@ -208,7 +208,7 @@ export function SupportChatWidget({
                     key={q}
                     type="button"
                     onClick={() => send(q)}
-                    className={cx("h-8 rounded-[8px] bg-paper px-3 text-[12.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)] transition-[background-color] duration-150 hover:bg-paper-2", FOCUS)}
+                    className={cx("h-8 rounded-[8px] bg-paper px-3 text-[12.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[box-shadow,color] duration-150 hover:text-brand hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-brand)_45%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]", FOCUS)}
                     style={{ animation: `aui216-msg .35s ${EASE} ${120 + i * 50}ms both` }}
                   >
                     {q}
@@ -217,7 +217,7 @@ export function SupportChatWidget({
               </div>
             )}
             {typing && (
-              <div className="flex items-center gap-1 self-start rounded-[12px] rounded-bl-[4px] bg-paper-2 px-3 py-2.5" aria-label={human ? `${human} is typing` : "Assistant is typing"}>
+              <div role="status" className="flex w-fit items-center gap-1 rounded-[12px] rounded-bl-[4px] bg-paper-2 px-3 py-2.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" aria-label={human ? `${human} is typing` : "Assistant is typing"}>
                 {[0, 1, 2].map((i) => (
                   <span key={i} aria-hidden className="size-1.5 rounded-full bg-ink-2" style={{ animation: `aui216-dot 1s ${EASE} ${i * 150}ms infinite` }} />
                 ))}
@@ -226,8 +226,14 @@ export function SupportChatWidget({
           </div>
 
           {error && (
-            <p role="alert" className="flex items-center justify-between gap-2 border-t border-line px-3.5 py-2 text-[12.5px] text-ink">
-              {error}
+            <p role="alert" className="flex items-center justify-between gap-2 border-t border-line bg-paper-2/70 px-3.5 py-2 text-[12.5px] text-ink">
+              <span className="flex min-w-0 items-center gap-1.5">
+                <svg viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="M8 5v3.5M8 11h.01" />
+                </svg>
+                {error}
+              </span>
               <button type="button" onClick={() => setError("")} className={cx("shrink-0 rounded-[6px] px-1.5 text-[12px] font-medium text-ink-2 hover:text-ink", FOCUS)}>
                 Dismiss
               </button>
@@ -235,7 +241,7 @@ export function SupportChatWidget({
           )}
 
           <form
-            className="flex items-end gap-2 border-t border-line p-2.5"
+            className="flex items-end gap-2 border-t border-line p-3"
             onSubmit={(e) => {
               e.preventDefault();
               send(draft);
@@ -258,10 +264,10 @@ export function SupportChatWidget({
                 }
               }}
               placeholder={human ? `Reply to ${human}…` : "Ask a question…"}
-              className="max-h-24 min-h-9 flex-1 resize-none rounded-[8px] bg-paper-2 px-3 py-2 text-[16px] leading-snug text-ink outline-none placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand)] sm:text-[13.5px]"
+              className="max-h-24 min-h-9 flex-1 resize-none rounded-[10px] bg-paper-2 px-3 py-2 text-[16px] leading-snug text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-mute focus-visible:bg-paper focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[13.5px]"
             />
-            <button type="submit" disabled={!draft.trim() || typing} aria-label="Send message" className={cx("grid size-9 shrink-0 place-items-center rounded-[8px] bg-ink text-paper transition-[opacity,transform] duration-150 active:scale-[.95] disabled:opacity-30", FOCUS)}>
-              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <button type="submit" disabled={!draft.trim() || typing} aria-label="Send message" className={cx("grid size-9 shrink-0 place-items-center rounded-[9px] bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.2)] transition-[opacity,transform] duration-150 active:scale-[.95] disabled:opacity-30", FOCUS)}>
+              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M8 12.5v-9M4 7l4-3.5L12 7" />
               </svg>
             </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -55,7 +56,7 @@ const CANNED: Record<string, string> = {
 };
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const Icon = ({ d, className }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 16 16" className={cx("size-4 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 16 16" className={cx("size-4 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -157,7 +158,7 @@ export function InlineAssistant({ selection = SELECTION, actions = ACTIONS, onGe
         }
       }}
       className={cx(
-        "aui215 w-full max-w-[520px] overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_2px_4px_rgb(0_0_0/0.04),0_18px_40px_-14px_rgb(0_0_0/0.3)]",
+        "aui215 w-full max-w-[520px] overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
         className,
       )}
       style={{ animation: `aui215-in .25s ${EASE} both` }}
@@ -167,24 +168,26 @@ export function InlineAssistant({ selection = SELECTION, actions = ACTIONS, onGe
       </style>
 
       {(hasResult || phase === "thinking" || phase === "error") && (
-        <div className="border-b border-line p-3.5" aria-live="polite" aria-busy={busy}>
-          <p className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-medium text-mute">
-            <Icon d={SPARK} className="size-3.5 text-brand" />
-            {phase === "thinking" ? "Writing…" : phase === "error" ? "No suggestion" : `Suggestion · ${last?.prompt}`}
+        <div className="border-b border-line bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--color-brand)_4%,transparent),transparent_60%)] p-4" aria-live="polite" aria-busy={busy}>
+          <p className="mb-2 flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-mute">
+            <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand">
+              <Icon d={SPARK} className="size-3" />
+            </span>
+            <span className="truncate">{phase === "thinking" ? "Writing…" : phase === "error" ? "No suggestion" : `Suggestion · ${last?.prompt}`}</span>
           </p>
           {phase === "thinking" && (
             <div className="space-y-1.5" aria-hidden>
-              <span className="block h-3 w-[92%] animate-pulse rounded bg-paper-2 motion-reduce:animate-none" />
-              <span className="block h-3 w-[70%] animate-pulse rounded bg-paper-2 motion-reduce:animate-none" />
+              <span className="block h-3 w-[92%] animate-pulse rounded-full bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] motion-reduce:animate-none" />
+              <span className="block h-3 w-[70%] animate-pulse rounded-full bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] motion-reduce:animate-none" />
             </div>
           )}
           {phase === "error" && (
-            <p role="alert" className="text-[13px] text-ink">
+            <p role="alert" className="text-pretty text-[13.5px] text-ink-2">
               {error}
             </p>
           )}
           {hasResult && (
-            <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-ink">
+            <p className="whitespace-pre-wrap text-pretty text-[14px] leading-relaxed text-ink">
               {words.slice(0, shown).map((w, i) => (
                 <span key={i} style={phase === "streaming" && i >= shown - 3 ? { animation: `aui215-word .25s ${EASE} both` } : undefined}>
                   {w}
@@ -197,38 +200,36 @@ export function InlineAssistant({ selection = SELECTION, actions = ACTIONS, onGe
       )}
 
       {hasResult || phase === "error" ? (
-        <div className="flex flex-wrap items-center gap-1.5 p-2">
+        <div className="flex flex-wrap items-center gap-1.5 bg-paper-2/60 p-2.5">
           {phase === "streaming" ? (
-            <button type="button" onClick={stop} className={cx("inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2", FOCUS)}>
-              <span aria-hidden className="size-2 rounded-[2px] bg-current" />
+            <Button variant="outline" size="sm" onClick={stop} iconLeft={<span aria-hidden className="!size-2 rounded-[2px] bg-current" />}>
               Stop
-            </button>
+            </Button>
           ) : (
             <>
               {phase === "ready" && (
                 <>
-                  <button type="button" autoFocus onClick={() => onAccept?.(result, "replace")} className={cx("h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper transition-[transform] duration-150 active:scale-[.97]", FOCUS)}>
+                  <Button size="sm" autoFocus onClick={() => onAccept?.(result, "replace")}>
                     Replace selection
-                  </button>
-                  <button type="button" onClick={() => onAccept?.(result, "insert")} className={cx("h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2", FOCUS)}>
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={() => onAccept?.(result, "insert")}>
                     Insert below
-                  </button>
+                  </Button>
                 </>
               )}
-              <button type="button" onClick={() => last && go(last)} className={cx("inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink", FOCUS)}>
-                <Icon d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" className="size-3.5" />
+              <Button variant="ghost" size="sm" onClick={() => last && go(last)} iconLeft={<Icon d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" />}>
                 Try again
-              </button>
-              <button type="button" onClick={discard} className={cx("ml-auto h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink", FOCUS)}>
+              </Button>
+              <Button variant="ghost" size="sm" onClick={discard} className="ml-auto">
                 Discard
-              </button>
+              </Button>
             </>
           )}
         </div>
       ) : (
         <>
           <form
-            className="flex items-center gap-2 px-3 pt-2.5"
+            className="flex items-center gap-2.5 px-3.5 pt-3"
             onSubmit={(e) => {
               e.preventDefault();
               if (prompt.trim() && !busy) go({ text: selection, prompt: prompt.trim() });
@@ -254,19 +255,19 @@ export function InlineAssistant({ selection = SELECTION, actions = ACTIONS, onGe
               type="submit"
               disabled={!prompt.trim() || busy}
               aria-label="Run"
-              className={cx("grid size-8 shrink-0 place-items-center rounded-[7px] bg-ink text-paper transition-[opacity,transform] duration-150 active:scale-[.95] disabled:opacity-30", FOCUS)}
+              className={cx("grid size-8 shrink-0 place-items-center rounded-[8px] bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.2)] transition-[opacity,transform] duration-150 active:scale-[.95] disabled:opacity-30", FOCUS)}
             >
               <Icon d="M8 12.5v-9M4 7l4-3.5L12 7" />
             </button>
           </form>
-          <div className="flex flex-wrap gap-1.5 px-3 pb-3 pt-2" role="group" aria-label="Quick edits">
+          <div className="flex flex-wrap gap-1.5 px-3.5 pb-3.5 pt-2.5" role="group" aria-label="Quick edits">
             {actions.map((a, i) => (
               <button
                 key={a.id}
                 type="button"
                 disabled={busy}
                 onClick={() => go({ text: selection, prompt: a.prompt, action: a.id })}
-                className={cx("h-7 rounded-[7px] bg-paper-2 px-2.5 text-[12.5px] font-medium text-ink-2 transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] hover:text-ink disabled:opacity-45", FOCUS)}
+                className={cx("h-7 rounded-[7px] bg-paper-2 px-2.5 text-[12.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] disabled:opacity-45", FOCUS)}
                 style={{ animation: `aui215-in .35s ${EASE} ${60 + i * 35}ms both` } as CSSProperties}
               >
                 {a.label}

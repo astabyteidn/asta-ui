@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { LoadingOverlay } from "@/components/kit/variants/spinner-aui-098";
 
 type Row = { plan: string; seats: number; mrr: number; change: number };
+
+const CARD =
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const SEG =
+  "h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
 
 const DATA: Record<string, Row[]> = {
   "30d": [
@@ -18,16 +24,19 @@ const DATA: Record<string, Row[]> = {
   ],
 };
 
-const idr = (n: number) => `Rp ${(n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
+const jt = (n: number) => (n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 });
 
 export default function Demo() {
   const [range, setRange] = useState<"30d" | "90d">("30d");
   const [rows, setRows] = useState(DATA["30d"]);
   const [loading, setLoading] = useState(false);
   const [slowNet, setSlowNet] = useState(false);
-  const [note, setNote] = useState("Updated at 09:30");
+  const [note, setNote] = useState("Updated today at 09:30");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  const total = rows.reduce((a, r) => a + r.mrr, 0);
+  const max = Math.max(...rows.map((r) => r.mrr));
 
   const load = (r: "30d" | "90d") => {
     setRange(r);
@@ -46,76 +55,69 @@ export default function Demo() {
   const cancel = () => {
     clearTimeout(timer.current);
     setLoading(false);
-    setNote("Refresh cancelled. Showing the previous numbers.");
+    setNote("Refresh cancelled · showing the previous numbers");
   };
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[560px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-          <div>
-            <p className="text-[14.5px] font-medium tracking-[-0.01em] text-ink">Revenue by plan</p>
-            <p className="text-[12px] text-mute" aria-live="polite">
+      <div className={`w-full max-w-[540px] ${CARD}`}>
+        <div className="flex flex-wrap items-start justify-between gap-3 p-5 pb-4 sm:p-6 sm:pb-4">
+          <div className="min-w-0">
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Revenue by plan</p>
+            <p className="mt-0.5 text-[13px] text-mute" aria-live="polite">
               {note}
             </p>
           </div>
-          <div className="flex items-center gap-1.5">
-            <div role="group" aria-label="Range" className="flex gap-0.5 rounded-[8px] bg-paper-2 p-0.5">
+          <div className="flex items-center gap-2">
+            <div role="group" aria-label="Range" className="flex rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               {(["30d", "90d"] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  aria-pressed={range === r}
-                  onClick={() => load(r)}
-                  className="h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink"
-                >
-                  {r}
+                <button key={r} type="button" aria-pressed={range === r} onClick={() => load(r)} className={SEG}>
+                  {r === "30d" ? "30 days" : "90 days"}
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => load(range)}
-              disabled={loading}
-              className="h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-[opacity,transform] duration-150 active:scale-[0.97] disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-            >
-              Refresh
-            </button>
+            <Button size="sm" variant="outline" onClick={() => load(range)} disabled={loading} aria-label="Refresh revenue" iconOnly>
+              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5" />
+              </svg>
+            </Button>
           </div>
         </div>
-        <LoadingOverlay loading={loading} label="Refreshing revenue" onCancel={cancel} className="rounded-b-[14px]">
-          <table className="w-full text-left text-[13.5px]">
-            <thead>
-              <tr className="text-[12px] text-mute">
-                <th className="px-5 py-2.5 font-normal">Plan</th>
-                <th className="px-3 py-2.5 text-right font-normal">Seats</th>
-                <th className="px-3 py-2.5 text-right font-normal">MRR</th>
-                <th className="px-5 py-2.5 text-right font-normal">Change</th>
-              </tr>
-            </thead>
-            <tbody>
+
+        <LoadingOverlay loading={loading} label="Refreshing revenue" onCancel={cancel} className="mx-5 mb-5 rounded-[10px] sm:mx-6 sm:mb-6">
+          <div className="rounded-[10px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <p className="text-[12px] text-mute">Monthly recurring revenue</p>
+            <p className="mt-1.5 whitespace-nowrap text-[30px] font-medium leading-none tracking-[-0.035em] text-ink tabular-nums">
+              <span className="mr-1 text-[0.55em] font-normal tracking-normal text-mute">Rp</span>
+              {jt(total)}
+              <span className="ml-1 text-[0.55em] font-normal tracking-normal text-mute">jt</span>
+            </p>
+            <ul className="mt-4 grid gap-3">
               {rows.map((r) => (
-                <tr key={r.plan} className="border-t border-line">
-                  <td className="px-5 py-3 font-medium text-ink">{r.plan}</td>
-                  <td className="px-3 py-3 text-right tabular-nums text-ink-2">{r.seats.toLocaleString("id-ID")}</td>
-                  <td className="px-3 py-3 text-right tabular-nums text-ink-2">{idr(r.mrr)}</td>
-                  <td className={`px-5 py-3 text-right tabular-nums ${r.change >= 0 ? "text-brand" : "text-ink-2"}`}>
-                    {r.change >= 0 ? "▲ +" : "▼ −"}
-                    {Math.abs(r.change)}%
-                  </td>
-                </tr>
+                <li key={r.plan} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3">
+                  <span className="text-[13px] font-medium text-ink">{r.plan}</span>
+                  <span className="h-2 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                    <span
+                      className={`block h-full origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${r.plan === "Growth" ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]"}`}
+                      style={{ transform: `scaleX(${r.mrr / max})` }}
+                    />
+                  </span>
+                  <span className="flex items-center gap-2 whitespace-nowrap text-[12.5px] tabular-nums">
+                    <span className="text-ink-2">Rp {jt(r.mrr)} jt</span>
+                    <span className={`w-[52px] text-right ${r.change >= 0 ? "text-brand" : "text-mute"}`}>
+                      {r.change >= 0 ? "↑ +" : "↓ −"}
+                      {Math.abs(r.change)}%
+                    </span>
+                  </span>
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          </div>
         </LoadingOverlay>
-        <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-2.5">
-          <span className="text-[12px] text-mute">Simulate a slow network to see the long-wait note.</span>
-          <button
-            type="button"
-            aria-pressed={slowNet}
-            onClick={() => setSlowNet((s) => !s)}
-            className="h-7 shrink-0 rounded-[6px] px-2.5 text-[12px] font-medium text-ink-2 outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper-2 aria-pressed:text-ink"
-          >
+
+        <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3.5 sm:px-6">
+          <span className="text-[12px] text-mute">Slow network shows the long-wait note.</span>
+          <button type="button" aria-pressed={slowNet} onClick={() => setSlowNet((s) => !s)} className={`shrink-0 bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] ${SEG}`}>
             Slow network {slowNet ? "on" : "off"}
           </button>
         </div>

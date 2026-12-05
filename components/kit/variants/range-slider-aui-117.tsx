@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -45,13 +46,13 @@ const SAMPLE = Array.from({ length: 360 }, (_, i) => {
 
 const THUMB =
   "pointer-events-none absolute left-[-10px] top-1/2 h-0 w-[calc(100%+20px)] -translate-y-1/2 appearance-none bg-transparent outline-none " +
-  "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-paper [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent),0_2px_6px_rgb(0_0_0/0.18)] [&::-webkit-slider-thumb]:transition-[transform,box-shadow] [&::-webkit-slider-thumb]:duration-150 active:[&::-webkit-slider-thumb]:scale-110 active:[&::-webkit-slider-thumb]:cursor-grabbing " +
-  "focus-visible:[&::-webkit-slider-thumb]:shadow-[0_0_0_1px_var(--color-ink),0_0_0_5px_color-mix(in_srgb,var(--color-brand)_35%,transparent)] " +
-  "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-paper [&::-moz-range-thumb]:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent),0_2px_6px_rgb(0_0_0/0.18)] " +
-  "focus-visible:[&::-moz-range-thumb]:shadow-[0_0_0_1px_var(--color-ink),0_0_0_5px_color-mix(in_srgb,var(--color-brand)_35%,transparent)] motion-reduce:[&::-webkit-slider-thumb]:transition-none";
+  "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-paper [&::-webkit-slider-thumb]:shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_4px_10px_-2px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] [&::-webkit-slider-thumb]:transition-[transform,box-shadow] [&::-webkit-slider-thumb]:duration-150 active:[&::-webkit-slider-thumb]:scale-110 active:[&::-webkit-slider-thumb]:cursor-grabbing " +
+  "focus-visible:[&::-webkit-slider-thumb]:shadow-[0_0_0_1px_var(--color-brand),0_0_0_5px_color-mix(in_srgb,var(--color-brand)_25%,transparent)] " +
+  "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-paper [&::-moz-range-thumb]:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_4px_10px_-2px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] " +
+  "focus-visible:[&::-moz-range-thumb]:shadow-[0_0_0_1px_var(--color-brand),0_0_0_5px_color-mix(in_srgb,var(--color-brand)_25%,transparent)] motion-reduce:[&::-webkit-slider-thumb]:transition-none";
 
 const FIELD =
-  "h-10 w-full rounded-[8px] bg-paper pl-3 pr-2 text-[16px] tabular-nums text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand)] sm:text-[14px]";
+  "h-10 w-full rounded-[9px] bg-paper-2 pl-3 pr-7 text-[16px] font-medium tabular-nums tracking-[-0.01em] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow,background-color] duration-150 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] focus:bg-paper focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] sm:text-[14px]";
 
 /**
  * aui-117 · A price filter with the shape of the data above it. Bars show how many items sit at each price and
@@ -130,25 +131,26 @@ export function HistogramRangeSlider({
   return (
     <fieldset className={cx("w-full", className)} aria-describedby={`${uid}-count`}>
       <div className="flex items-baseline justify-between gap-3">
-        <legend className="text-[14px] font-medium text-ink">{label}</legend>
-        <button
-          type="button"
+        <legend className="text-[15px] font-medium tracking-[-0.015em] text-ink">{label}</legend>
+        <Button
+          variant="ghost"
+          size="xs"
           disabled={atFull}
           onClick={() => {
             set([min, max]);
             onCommit?.([min, max]);
           }}
-          className="rounded-[6px] px-1.5 py-0.5 text-[12.5px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50 disabled:text-mute disabled:no-underline"
+          className="-mr-1.5"
         >
           Reset
-        </button>
+        </Button>
       </div>
-      <p id={`${uid}-count`} className="mt-0.5 text-[12.5px] text-mute" aria-live="polite">
+      <p id={`${uid}-count`} className="mt-0.5 text-[13px] tabular-nums text-mute" aria-live="polite">
         <span className="font-medium tabular-nums text-ink">{count}</span> of {values.length} {count === 1 ? unit[0] : unit[1]}
       </p>
 
       {/* The bars sit on the same scale as the track, so a thumb lines up with the bar under it. */}
-      <div className="mt-5 flex h-16 items-end gap-[2px] px-2.5" aria-hidden>
+      <div className="mt-6 flex h-[72px] items-end gap-[2px] px-2.5" aria-hidden>
         {bars.map((h, i) => {
           const from = min + ((max - min) * i) / bins;
           const to = min + ((max - min) * (i + 1)) / bins;
@@ -156,15 +158,15 @@ export function HistogramRangeSlider({
           return (
             <span
               key={i}
-              className={cx("flex-1 origin-bottom rounded-t-[2px] transition-[background-color,opacity] duration-200", inside ? "bg-ink" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]")}
+              className={cx("flex-1 origin-bottom rounded-t-[3px] rounded-b-[1px] transition-[background-color,opacity] duration-200", inside ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]")}
               style={{ height: `${Math.max(4, h * 100)}%` }}
             />
           );
         })}
       </div>
       <div className="relative mx-2.5 h-6">
-        <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" />
-        <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-ink" style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }} />
+        <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]" />
+        <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-brand" style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }} />
         <input
           type="range"
           min={min}
@@ -195,13 +197,13 @@ export function HistogramRangeSlider({
         />
       </div>
 
-      <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2.5">
         {([0, 1] as const).map((i) => (
           <div key={i} className={i === 1 ? "col-start-3" : ""}>
-            <label htmlFor={`${uid}-f${i}`} className="text-[12px] text-mute">
+            <label htmlFor={`${uid}-f${i}`} className="text-[12px] font-medium text-mute">
               {i === 0 ? "Minimum" : "Maximum"}
             </label>
-            <div className="relative mt-1">
+            <div className="relative mt-1.5">
               <input
                 id={`${uid}-f${i}`}
                 type="text"
@@ -218,7 +220,7 @@ export function HistogramRangeSlider({
             </div>
           </div>
         ))}
-        <span className="col-start-2 row-start-1 pb-3 text-mute" aria-hidden>
+        <span className="col-start-2 row-start-1 pb-2.5 text-mute" aria-hidden>
           –
         </span>
       </div>

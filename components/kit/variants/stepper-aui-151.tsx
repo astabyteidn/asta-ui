@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -111,15 +112,15 @@ export function VerticalStepper({
                 aria-hidden
                 className={cx(
                   "relative z-[1] grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12.5px] font-medium tabular-nums transition-[background-color,color,box-shadow] duration-300",
-                  done && "bg-brand text-on-brand",
-                  open && "bg-ink text-paper shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
-                  !done && !open && "bg-paper text-mute shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]",
+                  done && "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]",
+                  open && "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_6px_-2px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]",
+                  !done && !open && "bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
                 )}
               >
                 {done ? <Check /> : i + 1}
               </span>
               {!last && (
-                <span aria-hidden className="relative my-1 w-[2px] flex-1 overflow-hidden rounded-full bg-paper-2">
+                <span aria-hidden className="relative my-1.5 w-[1.5px] flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]">
                   <span
                     className="absolute inset-0 origin-top bg-brand transition-transform duration-500"
                     style={{ transform: `scaleY(${i < current || done ? 1 : 0.0001})`, transitionTimingFunction: EASE }}
@@ -134,7 +135,7 @@ export function VerticalStepper({
                   <h3
                     id={`${uid}-h-${i}`}
                     tabIndex={-1}
-                    className={cx("text-[14.5px] font-medium tracking-[-0.01em] outline-none", open || done ? "text-ink" : "text-mute")}
+                    className={cx("text-[14px] font-medium tracking-[-0.01em] outline-none", open || done ? "text-ink" : "text-mute")}
                   >
                     <span className="sr-only">
                       Step {i + 1} of {steps.length}, {done ? "done" : open ? "current" : "not started"}:{" "}
@@ -142,9 +143,9 @@ export function VerticalStepper({
                     {s.title}
                   </h3>
                   {done && s.summary ? (
-                    <p className="mt-0.5 truncate text-[13px] text-ink-2">{s.summary}</p>
+                    <p className="mt-0.5 truncate text-[13px] tabular-nums text-ink-2">{s.summary}</p>
                   ) : (
-                    s.description && <p className="mt-0.5 text-[12.5px] text-mute">{s.description}</p>
+                    s.description && <p className="mt-0.5 text-pretty text-[13px] text-mute">{s.description}</p>
                   )}
                 </div>
                 {done && !open && (
@@ -152,7 +153,7 @@ export function VerticalStepper({
                     type="button"
                     onClick={() => go(i)}
                     aria-label={`Edit ${s.title}`}
-                    className="h-7 shrink-0 rounded-[7px] px-2.5 text-[12.5px] font-medium text-brand outline-none transition-[background-color] hover:bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="h-7 shrink-0 rounded-[7px] px-2.5 text-[12.5px] font-medium text-brand outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     Edit
                   </button>
@@ -160,7 +161,7 @@ export function VerticalStepper({
               </div>
 
               {open && (
-                <div ref={panel} key={s.id} className="aui151-open mt-3">
+                <div ref={panel} key={s.id} className="aui151-open mt-3 rounded-[12px] bg-paper-2 p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                   {s.content}
                   {error && (
                     <p role="alert" className="mt-2 flex items-center gap-1.5 text-[12.5px] font-medium text-ink">
@@ -171,23 +172,13 @@ export function VerticalStepper({
                     </p>
                   )}
                   <div className="mt-4 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={next}
-                      disabled={submitting}
-                      className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-ink px-4 text-[13.5px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.97] disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-brand/50"
-                    >
-                      {last && submitting && <span aria-hidden className="h-3.5 w-3.5 animate-spin rounded-full motion-reduce:[animation-duration:2.4s] border-[1.5px] border-current border-t-transparent" />}
+                    <Button size="sm" onClick={next} loading={last && submitting} disabled={submitting}>
                       {last ? completeLabel : "Continue"}
-                    </button>
+                    </Button>
                     {i > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => go(i - 1)}
-                        className="h-9 rounded-[8px] px-3 text-[13.5px] font-medium text-ink-2 outline-none transition-[background-color,color] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-                      >
+                      <Button variant="ghost" size="sm" onClick={() => go(i - 1)}>
                         Back
-                      </button>
+                      </Button>
                     )}
                   </div>
                 </div>

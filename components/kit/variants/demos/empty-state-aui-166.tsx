@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { FilteredEmptyState, type ActiveFilter } from "@/components/kit/variants/empty-state-aui-166";
 
 interface Invoice {
@@ -47,19 +48,22 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[640px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <h3 className="text-[14.5px] font-medium tracking-[-0.01em] text-ink">Invoices</h3>
-          <button
-            type="button"
+      <div className="w-full max-w-[640px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
+          <div>
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Invoices</h3>
+            <p className="mt-0.5 text-[13px] text-mute">Astabyte · December</p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => {
               setFilters(START);
               setQuery("1039");
             }}
-            className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Reset filters
-          </button>
+          </Button>
         </div>
         {rows.length === 0 ? (
           <FilteredEmptyState
@@ -80,25 +84,27 @@ export default function Demo() {
             <table className="w-full text-left text-[13px]">
               <caption className="sr-only">Invoices</caption>
               <thead>
-                <tr className="bg-paper-2 text-[12px] text-mute">
-                  <th scope="col" className="px-4 py-2.5 font-medium">Invoice</th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">Client</th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">Status</th>
-                  <th scope="col" className="px-4 py-2.5 text-right font-medium">Amount</th>
+                <tr className="text-[12px] text-mute">
+                  <th scope="col" className="px-5 py-2.5 font-normal">Invoice</th>
+                  <th scope="col" className="px-4 py-2.5 font-normal">Client</th>
+                  <th scope="col" className="px-4 py-2.5 font-normal">Status</th>
+                  <th scope="col" className="px-5 py-2.5 text-right font-normal">Amount</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.no} className="border-t border-line">
-                    <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">{r.no}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-ink-2">{r.client}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-ink-2">{r.status}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-ink-2">{r.amount}</td>
+                  <tr key={r.no} className="h-12 border-t border-line transition-[background-color] duration-150 hover:bg-paper-2/70">
+                    <td className="whitespace-nowrap px-5 font-mono text-[12.5px] text-ink">{r.no}</td>
+                    <td className="whitespace-nowrap px-4 text-ink-2">{r.client}</td>
+                    <td className="whitespace-nowrap px-4">
+                      <span className={`inline-flex rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium ${r.status === "Paid" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"}`}>{r.status}</span>
+                    </td>
+                    <td className="whitespace-nowrap px-5 text-right tabular-nums text-ink">{r.amount}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="border-t border-line px-4 py-2.5 text-[12.5px] tabular-nums text-mute">
+            <p className="border-t border-line px-5 py-3 text-[12.5px] tabular-nums text-mute">
               {rows.length} of {INVOICES.length} invoices
             </p>
           </div>

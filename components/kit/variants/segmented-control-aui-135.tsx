@@ -79,17 +79,17 @@ export function RangeSegmented({ options = OPTIONS, value, defaultValue, onChang
     <div
       role="radiogroup"
       aria-label={label}
-      className={cx("relative grid rounded-[8px] bg-paper p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent)]", full ? "w-full" : "w-fit", className)}
+      className={cx("relative grid rounded-[9px] bg-paper-2 p-[3px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", full ? "w-full" : "w-fit", className)}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` } as CSSProperties}
     >
       {/* The rule: one column wide, moved by whole columns. */}
-      <span aria-hidden className="pointer-events-none absolute inset-0.5">
+      <span aria-hidden className="pointer-events-none absolute inset-[3px]">
         <span
           className="absolute bottom-0 left-0 flex h-full justify-center transition-[transform] duration-300 motion-reduce:transition-none"
           style={{ width: `${100 / options.length}%`, transform: `translateX(${index * 100}%)`, transitionTimingFunction: EASE }}
         >
-          <span className="absolute inset-0 rounded-[6px] bg-paper-2" />
-          <span className="absolute bottom-0 h-[2px] w-[56%] rounded-full bg-brand" />
+          <span className="absolute inset-0 rounded-[6px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" />
+          <span className="absolute bottom-[3px] h-[2px] w-[36%] rounded-full bg-brand" />
         </span>
       </span>
       {options.map((o, i) => {
@@ -111,7 +111,7 @@ export function RangeSegmented({ options = OPTIONS, value, defaultValue, onChang
             onClick={() => pick(o.value)}
             onKeyDown={(e) => onKey(e, i)}
             className={cx(
-              "relative z-[1] h-8 min-w-10 rounded-[6px] px-2.5 text-[12.5px] font-medium tabular-nums outline-none transition-[color] duration-150",
+              "relative z-[1] h-8 min-w-10 rounded-[6px] px-2.5 text-[12.5px] font-medium tracking-[-0.005em] tabular-nums outline-none transition-[color] duration-150",
               on ? "text-ink" : "text-mute hover:text-ink",
               "disabled:cursor-not-allowed disabled:text-mute disabled:line-through disabled:decoration-[1px]",
               "focus-visible:ring-2 focus-visible:ring-brand/50",

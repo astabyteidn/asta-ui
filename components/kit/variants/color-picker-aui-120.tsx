@@ -132,7 +132,7 @@ export function LabelColorPicker({ label = "Design", value, defaultValue, onValu
             show();
           }
         }}
-        className="group inline-flex items-center gap-1 rounded-[8px] p-0.5 outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-45 aria-expanded:bg-paper-2"
+        className="group inline-flex items-center gap-1 rounded-[8px] p-0.5 pr-1 outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-45 aria-expanded:bg-paper-2"
       >
         <LabelChip label={label} color={picked} />
         <svg viewBox="0 0 16 16" className="size-3.5 text-mute transition-transform duration-200 group-aria-expanded:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
@@ -143,7 +143,7 @@ export function LabelColorPicker({ label = "Design", value, defaultValue, onValu
       {open && (
         <div
           className={cx(
-            "aui120-pop absolute top-[calc(100%+6px)] z-30 w-[236px] rounded-[11px] bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_14px_36px_-14px_rgb(0_0_0/0.35)]",
+            "aui120-pop absolute top-[calc(100%+6px)] z-30 w-[244px] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
             align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
           )}
           style={{ animation: "aui120-in .18s cubic-bezier(.16,1,.3,1) both" }}
@@ -151,7 +151,7 @@ export function LabelColorPicker({ label = "Design", value, defaultValue, onValu
           <style href="asta-color-picker-aui-120" precedence="asta">
             {CSS}
           </style>
-          <p className="px-2 pb-1.5 pt-1 text-[11.5px] font-medium text-mute" id={`${id}-cap`}>
+          <p className="px-2 pb-2 pt-1.5 text-[12px] font-medium text-mute" id={`${id}-cap`}>
             Colour for “{label}”
           </p>
           <ul
@@ -175,14 +175,15 @@ export function LabelColorPicker({ label = "Design", value, defaultValue, onValu
                   onPointerMove={() => setActive(i)}
                   onClick={() => choose(c)}
                   className={cx(
-                    "flex h-8 cursor-pointer items-center gap-2 rounded-[7px] px-2 text-[13px] transition-[background-color] duration-100",
+                    "flex h-9 cursor-pointer items-center gap-2.5 rounded-[8px] px-2 text-[13px] tracking-[-0.005em] transition-[background-color,color] duration-100",
                     i === active ? "bg-paper-2 text-ink" : "text-ink-2",
+                    sel && "font-medium text-ink",
                   )}
                 >
-                  <span aria-hidden className="size-3.5 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]" style={{ backgroundColor: c.value }} />
+                  <span aria-hidden className={cx("size-3.5 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]", sel && "shadow-[0_0_0_2px_var(--color-paper),0_0_0_3.5px_currentColor]")} style={{ backgroundColor: c.value, color: c.value }} />
                   <span className="flex-1 truncate">{c.name}</span>
                   {sel && (
-                    <svg viewBox="0 0 16 16" className="size-3.5 text-ink" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <svg viewBox="0 0 16 16" className="size-3.5 text-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="m3.5 8.5 3 3 6-7" />
                     </svg>
                   )}

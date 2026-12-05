@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -72,7 +73,7 @@ const bytes = (n: number) => {
 
 function Icon({ d, className = "h-4 w-4" }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={d} />
     </svg>
   );
@@ -155,7 +156,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
         className={cx("-mx-1.5 inline-flex h-8 items-center gap-1 rounded-[6px] px-1.5 outline-none transition-[color,background-color] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50", sort.key === key ? "text-ink" : "text-mute")}
       >
         {label}
-        <svg viewBox="0 0 12 12" className={cx("h-3 w-3 transition-[transform,opacity] duration-200", sort.key === key ? "opacity-100" : "opacity-0")} style={{ transform: `rotate(${sort.dir === 1 ? 180 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 12 12" className={cx("h-3 w-3 transition-[transform,opacity] duration-200", sort.key === key ? "opacity-100" : "opacity-0")} style={{ transform: `rotate(${sort.dir === 1 ? 180 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M6 2.5v7M3 6.5l3 3 3-3" />
         </svg>
       </button>
@@ -165,42 +166,42 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
   return (
     <section
       aria-labelledby={`${uid}-t`}
-      className={cx("aui231 relative w-full rounded-[14px] bg-paper", "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]", className)}
+      className={cx("aui231 relative w-full rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}
     >
       <style href="asta-aui231" precedence="asta">
         {CSS}
       </style>
-      <div className="flex min-h-[56px] items-center justify-between gap-3 border-b border-line px-4 py-2.5">
-        <h3 id={`${uid}-t`} className={cx("text-[15px] font-medium tracking-[-0.01em] text-ink", sel.length > 0 && "sr-only")}>
+      <div className="flex min-h-[64px] items-center justify-between gap-3 px-5 py-3 sm:px-6">
+        <h3 id={`${uid}-t`} className={cx("text-[15px] font-medium tracking-[-0.015em] text-ink", sel.length > 0 && "sr-only")}>
           {title}
         </h3>
         {sel.length > 0 ? (
           <div className="aui231-in flex w-full items-center justify-between gap-2">
             <p className="text-[13.5px] font-medium tabular-nums text-ink">{sel.length} selected</p>
             <div className="flex gap-1">
-              <button type="button" onClick={() => setSel([])} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+              <Button variant="ghost" size="sm" onClick={() => setSel([])}>
                 Clear
-              </button>
-              <button type="button" onClick={() => remove(sel)} className="h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50">
+              </Button>
+              <Button variant="solid" size="sm" onClick={() => remove(sel)}>
                 Delete {sel.length === 1 ? "file" : `${sel.length} files`}
-              </button>
+              </Button>
             </div>
           </div>
         ) : (
-          <p className="text-[12px] tabular-nums text-mute">{files.length} items</p>
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{files.length} items</span>
         )}
       </div>
 
       {rows.length === 0 ? (
-        <div className="px-4 py-12 text-center">
-          <p className="text-[14px] font-medium text-ink">No files here</p>
+        <div className="mx-5 mb-5 rounded-[10px] bg-paper-2 px-4 py-12 text-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:mx-6 sm:mb-6">
+          <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">No files here</p>
           <p className="mt-1 text-[12.5px] text-mute">Upload a file or drop one on this page.</p>
         </div>
       ) : (
         <table className="w-full table-fixed text-left text-[13px]">
           <thead className="text-[12px]">
-            <tr className="h-10 border-b border-line">
-              <th scope="col" className="w-10 pl-4">
+            <tr className="h-10 border-y border-line bg-paper-2/50">
+              <th scope="col" className="w-11 pl-5 sm:pl-6">
                 <input
                   type="checkbox"
                   aria-label="Select all files"
@@ -214,9 +215,9 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
               </th>
               {head("name", "Name")}
               {head("owner", "Owner", "hidden w-[140px] md:table-cell")}
-              {head("modified", "Edited", "w-[96px] sm:w-[120px]")}
+              {head("modified", "Edited", "hidden w-[120px] sm:table-cell")}
               {head("size", "Size", "hidden w-[84px] sm:table-cell")}
-              <th scope="col" className="w-[76px] pr-3">
+              <th scope="col" className="w-[80px] pr-4 sm:pr-5">
                 <span className="sr-only">Actions</span>
               </th>
             </tr>
@@ -226,13 +227,13 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
               const on = sel.includes(f.id);
               const editing = edit?.id === f.id;
               return (
-                <tr key={f.id} className={cx("group/row transition-[background-color] duration-150", on ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,transparent)]" : "hover:bg-paper-2")}>
-                  <td className="pl-4">
+                <tr key={f.id} className={cx("group/row transition-[background-color] duration-150", on ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,transparent)]" : "hover:bg-paper-2/70")}>
+                  <td className="pl-5 sm:pl-6">
                     <input type="checkbox" aria-label={`Select ${f.name}`} checked={on} onChange={() => setSel((s) => (on ? s.filter((x) => x !== f.id) : [...s, f.id]))} className="h-4 w-4 cursor-pointer accent-[var(--color-brand)]" />
                   </td>
-                  <td className="px-2 py-2">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px]", f.kind === "folder" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper-2 text-ink-2")}>
+                  <td className="px-2 py-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px]", f.kind === "folder" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]" : "bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
                         <Icon d={PATHS[f.kind]} />
                       </span>
                       {editing ? (
@@ -268,29 +269,29 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
                         </div>
                       ) : (
                         <div className="min-w-0">
-                          <button type="button" onClick={() => onOpen?.(f)} className="block max-w-full truncate rounded-[4px] text-left font-medium text-ink outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+                          <button type="button" onClick={() => onOpen?.(f)} className="block max-w-full truncate rounded-[4px] text-left text-[13.5px] font-medium tracking-[-0.005em] text-ink outline-none decoration-line underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
                             {f.name}
                           </button>
                           <p className="truncate text-[11.5px] text-mute md:hidden">
                             {f.owner}
-                            <span className="sm:hidden"> · {bytes(f.size)}</span>
+                            <span className="sm:hidden"> · {date.format(new Date(f.modified))} · {bytes(f.size)}</span>
                           </p>
                         </div>
                       )}
                     </div>
                   </td>
                   <td className="hidden truncate px-2 text-ink-2 md:table-cell">{f.owner}</td>
-                  <td className="px-2 tabular-nums text-ink-2">
+                  <td className="hidden px-2 tabular-nums text-ink-2 sm:table-cell">
                     <time dateTime={f.modified}>{date.format(new Date(f.modified))}</time>
                   </td>
                   <td className="hidden px-2 tabular-nums text-ink-2 sm:table-cell">{bytes(f.size)}</td>
-                  <td className="pr-3">
+                  <td className="pr-4 sm:pr-5">
                     <div className="flex justify-end gap-0.5 opacity-0 transition-opacity duration-150 focus-within:opacity-100 group-hover/row:opacity-100 max-sm:opacity-100 [@media(hover:none)]:opacity-100">
                       <button
                         type="button"
                         aria-label={`Rename ${f.name}`}
                         onClick={() => setEdit({ id: f.id, draft: f.name, error: null })}
-                        className="grid h-8 w-8 place-items-center rounded-[7px] text-ink-2 outline-none hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="grid h-8 w-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
                         <Icon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
                       </button>
@@ -298,7 +299,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
                         type="button"
                         aria-label={`Delete ${f.name}`}
                         onClick={() => remove([f.id])}
-                        className="grid h-8 w-8 place-items-center rounded-[7px] text-ink-2 outline-none hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="grid h-8 w-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
                         <Icon d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13" />
                       </button>
@@ -311,13 +312,13 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
         </table>
       )}
 
-      <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
+      <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center px-3">
         {undo && (
-          <div key={undo.label} className="aui231-in pointer-events-auto flex max-w-full items-center gap-3 rounded-[10px] bg-ink py-1.5 pl-3.5 pr-1.5 text-[13px] text-paper shadow-[0_12px_30px_-10px_rgb(0_0_0/0.5)]">
+          <div key={undo.label} className="aui231-in pointer-events-auto flex max-w-full items-center gap-3 rounded-[12px] bg-paper py-1.5 pl-3.5 pr-1.5 text-[13px] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]">
             <span className="truncate">Deleted {undo.label}</span>
-            <button type="button" onClick={restore} className="h-7 shrink-0 rounded-[7px] px-2.5 font-medium text-paper outline-none hover:bg-paper/15 focus-visible:ring-2 focus-visible:ring-brand/60">
-              Undo
-            </button>
+            <Button variant="outline" size="xs" onClick={restore}>
+              Undo delete
+            </Button>
           </div>
         )}
       </div>

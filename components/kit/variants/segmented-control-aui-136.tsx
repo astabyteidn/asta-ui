@@ -75,15 +75,15 @@ export function CardSegmented({ segments = SEGMENTS, value, defaultValue, onChan
   return (
     <div className={cx("flex w-full max-w-[560px] flex-col gap-2", className)}>
       <div>
-        <p className="text-[13px] font-medium text-ink" id={id}>
+        <p className="text-[14px] font-medium tracking-[-0.01em] text-ink" id={id}>
           {label}
         </p>
-        {hint && <p className="mt-0.5 text-[12.5px] text-mute">{hint}</p>}
+        {hint && <p className="mt-0.5 text-[13px] text-mute">{hint}</p>}
       </div>
       <div
         role="radiogroup"
         aria-labelledby={id}
-        className="relative grid auto-rows-fr rounded-[12px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] sm:auto-cols-fr sm:grid-flow-col sm:auto-rows-auto"
+        className="relative grid auto-rows-fr rounded-[12px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:auto-cols-fr sm:grid-flow-col sm:auto-rows-auto"
       >
         {/* The sliding card: one row tall on phones, one column wide from sm up. */}
         <span aria-hidden className="pointer-events-none absolute inset-1">
@@ -91,7 +91,7 @@ export function CardSegmented({ segments = SEGMENTS, value, defaultValue, onChan
             className={cx(
               "absolute left-0 top-0 w-full rounded-[9px] bg-paper transition-[transform] duration-[380ms] motion-reduce:transition-none",
               "h-[calc(100%/var(--n))] translate-y-[calc(var(--i)*100%)] sm:h-full sm:w-[calc(100%/var(--n))] sm:translate-x-[calc(var(--i)*100%)] sm:translate-y-0",
-              "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-8px_rgb(0_0_0/0.22)]",
+              "shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
             )}
             style={vars}
           />
@@ -114,24 +114,24 @@ export function CardSegmented({ segments = SEGMENTS, value, defaultValue, onChan
               className="group relative z-[1] flex items-start gap-3 rounded-[9px] p-3 text-left outline-none transition-[opacity] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-45 sm:flex-col sm:gap-2.5 sm:p-3.5"
             >
               {s.icon && (
-                <span className={cx("grid size-9 shrink-0 place-items-center rounded-[8px] transition-[background-color,color] duration-200", on ? "bg-ink text-paper" : "bg-paper text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]")}>
+                <span className={cx("grid size-8 shrink-0 place-items-center rounded-[8px] [&_svg]:size-4 transition-[background-color,color] duration-200", on ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}>
                   {s.icon}
                 </span>
               )}
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className={cx("text-[14px] font-medium transition-[color] duration-150", on ? "text-ink" : "text-ink-2")}>{s.title}</span>
-                  {s.meta && <span className="shrink-0 text-[12.5px] font-medium tabular-nums text-ink-2">{s.meta}</span>}
+                  <span className={cx("text-[14px] font-medium tracking-[-0.01em] transition-[color] duration-150", on ? "text-ink" : "text-ink-2")}>{s.title}</span>
+                  {s.meta && <span className="shrink-0 whitespace-nowrap text-[12.5px] font-medium tabular-nums text-ink">{s.meta}</span>}
                 </span>
                 {s.caption && <span className="mt-0.5 block text-[12.5px] leading-snug text-mute">{s.caption}</span>}
               </span>
               {/* A tick so the pick is not shown by the card alone. */}
               <span
                 aria-hidden
-                className={cx("grid size-5 shrink-0 place-items-center rounded-full bg-brand text-on-brand transition-[opacity,transform] duration-200 sm:absolute sm:right-3 sm:top-3", on ? "scale-100 opacity-100" : "scale-90 opacity-0")}
+                className={cx("grid size-[18px] shrink-0 place-items-center rounded-full bg-brand text-on-brand transition-[opacity,transform] duration-200 sm:absolute sm:right-3 sm:top-3", on ? "scale-100 opacity-100" : "scale-90 opacity-0")}
                 style={{ transitionTimingFunction: EASE }}
               >
-                <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 16 16" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
                 </svg>
               </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -92,23 +93,31 @@ export function PipelineProgress({ steps = SAMPLE, title = "Deploy to production
   return (
     <section
       aria-label={title}
-      className={cx("aui106 w-full rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] sm:p-5", className)}
+      className={cx(
+        "aui106 w-full rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6",
+        className,
+      )}
     >
       <style href="asta-aui106" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="truncate text-[14.5px] font-medium tracking-[-0.01em] text-ink">{title}</h3>
+            <h3 className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">{title}</h3>
             <span
               className={cx(
-                "inline-flex shrink-0 items-center gap-1 rounded-[5px] px-1.5 text-[11.5px] font-medium leading-5",
-                state === "failed" ? "bg-ink text-paper" : state === "done" ? "bg-brand/10 text-brand" : "bg-paper-2 text-ink-2",
+                "inline-flex shrink-0 items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium leading-4",
+                state === "failed"
+                  ? "bg-ink text-paper"
+                  : state === "done" || state === "running"
+                    ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand"
+                    : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
               )}
             >
+              {state === "running" && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />}
               {headline}
             </span>
           </div>
-          {meta && <p className="mt-1 truncate text-[12.5px] text-mute">{meta}</p>}
+          {meta && <p className="mt-1 truncate text-[13px] text-mute">{meta}</p>}
         </div>
         <div className="flex items-center gap-2">
           {elapsed && (
@@ -118,14 +127,14 @@ export function PipelineProgress({ steps = SAMPLE, title = "Deploy to production
             </span>
           )}
           {state === "running" && onCancel && (
-            <button type="button" onClick={onCancel} className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+            <Button size="sm" variant="outline" onClick={onCancel}>
               Cancel run
-            </button>
+            </Button>
           )}
           {state === "failed" && onRetry && (
-            <button type="button" onClick={onRetry} className="h-8 rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50">
+            <Button size="sm" variant="solid" onClick={onRetry}>
               Retry from failed step
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -137,10 +146,10 @@ export function PipelineProgress({ steps = SAMPLE, title = "Deploy to production
         aria-valuemax={steps.length}
         aria-valuenow={done}
         aria-valuetext={valueText}
-        className="mt-4 flex gap-1"
+        className="mt-5 flex gap-1"
       >
         {steps.map((s) => (
-          <span key={s.id} className="relative h-2 flex-1 overflow-hidden rounded-[3px] bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+          <span key={s.id} className="relative h-2 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
             <span
               className={cx(
                 "absolute inset-0 origin-left transition-[transform,opacity] duration-500",
@@ -162,34 +171,31 @@ export function PipelineProgress({ steps = SAMPLE, title = "Deploy to production
         ))}
       </div>
 
-      <ol className="mt-2.5 flex gap-1">
+      {/* Phones: a vertical list so labels never truncate. Wider: one column under each segment. */}
+      <ol className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-0.5 sm:flex sm:gap-1">
         {steps.map((s, i) => (
-          <li key={s.id} className="min-w-0 flex-1" aria-current={s === current ? "step" : undefined}>
-            <div className="flex items-center gap-1.5">
+          <li
+            key={s.id}
+            className={cx(
+              "flex min-h-9 items-center justify-between gap-3 rounded-[8px] px-2 sm:block sm:min-h-0 sm:min-w-0 sm:flex-1 sm:rounded-none sm:px-0",
+              s === current && "bg-paper-2/70 sm:bg-transparent",
+            )}
+            aria-current={s === current ? "step" : undefined}
+          >
+            <div className="flex min-w-0 items-center gap-2 sm:gap-1.5">
               <StepIcon status={s.status} />
-              <span className={cx("truncate text-[12.5px]", s.status === "waiting" ? "text-mute" : "font-medium text-ink")}>
+              <span className={cx("text-[13px] sm:truncate sm:text-[12.5px]", s.status === "waiting" ? "text-mute" : "font-medium text-ink")}>
                 <span className="sr-only">Step {i + 1}: </span>
                 {s.label}
               </span>
             </div>
-            <p className="mt-0.5 truncate pl-[22px] text-[11.5px] tabular-nums text-mute max-sm:hidden">
+            <p className="shrink-0 text-[12px] tabular-nums text-mute sm:mt-0.5 sm:truncate sm:pl-[22px] sm:text-[11.5px]">
               {WORD[s.status]}
               {s.duration && ` · ${s.duration}`}
             </p>
-            <span className="sr-only sm:hidden">
-              {WORD[s.status]}
-              {s.duration && `, ${s.duration}`}
-            </span>
           </li>
         ))}
       </ol>
-
-      {current && state !== "done" && (
-        <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-mute sm:hidden" aria-hidden>
-          <span className="font-medium text-ink">{current.label}</span> · {WORD[current.status]}
-          {current.duration && ` · ${current.duration}`}
-        </p>
-      )}
     </section>
   );
 }

@@ -233,176 +233,176 @@ Standalone takes on a kit component, each with a global id (`aui-001`, `aui-002`
 | `aui-069` | [Usage overview · Credit balance](https://ui.astabyte.com/usage-overview#aui-069) | Prepaid credits with runway, burn chart and top-ups. | Radix + Base UI |
 | `aui-070` | [Usage overview · Seat usage](https://ui.astabyte.com/usage-overview#aui-070) | Seats by team, pending invites and priced add-ons. | Radix + Base UI |
 | `aui-071` | [Audit log · Live feed](https://ui.astabyte.com/audit-log#aui-071) | A live activity tail you can pause and filter. | — |
-| `aui-072` | [Audit log · Version history](https://ui.astabyte.com/audit-log#aui-072) | One record's versions, field diffs and restore. | — |
+| `aui-072` | [Audit log · Version history](https://ui.astabyte.com/audit-log#aui-072) | One record's versions, field diffs and restore. | Radix + Base UI |
 | `aui-073` | [Roles and permissions · Member roles](https://ui.astabyte.com/roles-permissions#aui-073) | A role per member, with undo and one save bar. | Radix + Base UI |
 | `aui-074` | [Roles and permissions · Role preview](https://ui.astabyte.com/roles-permissions#aui-074) | Invite someone and see what the role can do. | Radix + Base UI |
-| `aui-075` | [Security settings · Security checkup](https://ui.astabyte.com/security-settings#aui-075) | A score with one-click fixes, sorted by impact. | — |
-| `aui-076` | [Security settings · Sign-in activity](https://ui.astabyte.com/security-settings#aui-076) | Recent sign-ins that ask “Was this you?” in place. | — |
-| `aui-077` | [Webhooks · Delivery log](https://ui.astabyte.com/webhooks#aui-077) | Webhook deliveries with filters, payloads and resend. | — |
-| `aui-078` | [Webhooks · Endpoint setup](https://ui.astabyte.com/webhooks#aui-078) | Add a webhook endpoint, pick events, copy the secret. | — |
+| `aui-075` | [Security settings · Security checkup](https://ui.astabyte.com/security-settings#aui-075) | A score with one-click fixes, sorted by impact. | Radix + Base UI |
+| `aui-076` | [Security settings · Sign-in activity](https://ui.astabyte.com/security-settings#aui-076) | Recent sign-ins that ask “Was this you?” in place. | Radix + Base UI |
+| `aui-077` | [Webhooks · Delivery log](https://ui.astabyte.com/webhooks#aui-077) | Webhook deliveries with filters, payloads and resend. | Radix + Base UI |
+| `aui-078` | [Webhooks · Endpoint setup](https://ui.astabyte.com/webhooks#aui-078) | Add a webhook endpoint, pick events, copy the secret. | Radix + Base UI |
 | `aui-079` | [Feature flags · Staged rollout](https://ui.astabyte.com/feature-flags#aui-079) | Promote one flag through rollout steps with guardrails. | Radix + Base UI |
 | `aui-080` | [Feature flags · Beta opt-in](https://ui.astabyte.com/feature-flags#aui-080) | A labs page where people turn on unfinished features. | Radix + Base UI |
-| `aui-081` | [Integrations · Sync status](https://ui.astabyte.com/integrations#aui-081) | Connected apps with sync state, retry and pause. | — |
-| `aui-082` | [Integrations · Permission consent](https://ui.astabyte.com/integrations#aui-082) | OAuth-style consent with workspace and scopes. | — |
-| `aui-083` | [Status page · Status pill](https://ui.astabyte.com/status-page#aui-083) | A footer pill with each service and a refresh. | — |
-| `aui-084` | [Status page · Maintenance schedule](https://ui.astabyte.com/status-page#aui-084) | Upcoming windows on a day strip, with a calendar file. | — |
-| `aui-085` | [What's new · Release spotlight](https://ui.astabyte.com/whats-new#aui-085) | A paged dialog with one new feature per slide. | — |
+| `aui-081` | [Integrations · Sync status](https://ui.astabyte.com/integrations#aui-081) | Connected apps with sync state, retry and pause. | Radix + Base UI |
+| `aui-082` | [Integrations · Permission consent](https://ui.astabyte.com/integrations#aui-082) | OAuth-style consent with workspace and scopes. | Radix + Base UI |
+| `aui-083` | [Status page · Status pill](https://ui.astabyte.com/status-page#aui-083) | A footer pill with each service and a refresh. | Radix + Base UI |
+| `aui-084` | [Status page · Maintenance schedule](https://ui.astabyte.com/status-page#aui-084) | Upcoming windows on a day strip, with a calendar file. | Radix + Base UI |
+| `aui-085` | [What's new · Release spotlight](https://ui.astabyte.com/whats-new#aui-085) | A paged dialog with one new feature per slide. | Radix + Base UI |
 | `aui-086` | [What's new · Sidebar stack](https://ui.astabyte.com/whats-new#aui-086) | Unread updates stacked in a sidebar card. | — |
-| `aui-087` | [Cancel subscription · Downgrade offer](https://ui.astabyte.com/cancel-flow#aui-087) | Offers a cheaper plan, with what stays, before cancelling. | — |
-| `aui-088` | [Cancel subscription · Delete workspace](https://ui.astabyte.com/cancel-flow#aui-088) | Cancel and delete after ticked points and a typed name. | — |
+| `aui-087` | [Cancel subscription · Downgrade offer](https://ui.astabyte.com/cancel-flow#aui-087) | Offers a cheaper plan, with what stays, before cancelling. | Radix + Base UI |
+| `aui-088` | [Cancel subscription · Delete workspace](https://ui.astabyte.com/cancel-flow#aui-088) | Cancel and delete after ticked points and a typed name. | Radix + Base UI |
 | `aui-089` | [Motion buttons · Hold to confirm](https://ui.astabyte.com/motion-button#aui-089) | Press and hold to run an action you can't undo. | — |
 | `aui-090` | [Motion buttons · Submit states](https://ui.astabyte.com/motion-button#aui-090) | Spinner, tick or shake, with a width that never jumps. | — |
 | `aui-091` | [Badge · Status dot](https://ui.astabyte.com/badge#aui-091) | A shaped dot and a word for service states. | — |
 | `aui-092` | [Badge · Delta](https://ui.astabyte.com/badge#aui-092) | Change vs last period with an arrow and a sign. | — |
 | `aui-093` | [Avatar · Photo upload](https://ui.astabyte.com/avatar#aui-093) | Replace a profile photo with a progress ring. | Radix + Base UI |
 | `aui-094` | [Avatar · Assignee picker](https://ui.astabyte.com/avatar#aui-094) | An avatar that opens a searchable people list. | — |
-| `aui-095` | [Kbd · Shortcut sheet](https://ui.astabyte.com/kbd#aui-095) | Grouped shortcuts with a Mac / Windows switch. | — |
-| `aui-096` | [Kbd · Shortcut recorder](https://ui.astabyte.com/kbd#aui-096) | Press keys to rebind a command, with clash checks. | — |
+| `aui-095` | [Kbd · Shortcut sheet](https://ui.astabyte.com/kbd#aui-095) | Grouped shortcuts with a Mac / Windows switch. | Radix + Base UI |
+| `aui-096` | [Kbd · Shortcut recorder](https://ui.astabyte.com/kbd#aui-096) | Press keys to rebind a command, with clash checks. | Radix + Base UI |
 | `aui-097` | [Spinner · Autosave status](https://ui.astabyte.com/spinner#aui-097) | Saving, saved, offline and failed save states. | — |
-| `aui-098` | [Spinner · Loading overlay](https://ui.astabyte.com/spinner#aui-098) | Delayed overlay with a minimum time and a slow note. | — |
+| `aui-098` | [Spinner · Loading overlay](https://ui.astabyte.com/spinner#aui-098) | Delayed overlay with a minimum time and a slow note. | Radix + Base UI |
 | `aui-099` | [Tooltip · Glossary term](https://ui.astabyte.com/tooltip#aui-099) | A dotted word in text that explains itself on hover or tap. | — |
 | `aui-100` | [Tooltip · Chart readout](https://ui.astabyte.com/tooltip#aui-100) | A tooltip that reads out bar values and the change. | — |
-| `aui-101` | [Skeleton · Table loading](https://ui.astabyte.com/skeleton#aui-101) | Column-shaped table placeholders with one sweep. | — |
-| `aui-102` | [Skeleton · Slow-load notice](https://ui.astabyte.com/skeleton#aui-102) | A pulsing feed that says when loading runs slow. | — |
-| `aui-103` | [Rating · Satisfaction faces](https://ui.astabyte.com/rating#aui-103) | Five faces, a fitting follow-up and a thank-you. | — |
-| `aui-104` | [Rating · Review breakdown](https://ui.astabyte.com/rating#aui-104) | Average, total and a bar per star that filters. | — |
-| `aui-105` | [Progress · Upload queue](https://ui.astabyte.com/progress#aui-105) | Per-file bars with pause, cancel and retry. | — |
-| `aui-106` | [Progress · Pipeline steps](https://ui.astabyte.com/progress#aui-106) | A segmented bar for a multi-step job. | — |
+| `aui-101` | [Skeleton · Table loading](https://ui.astabyte.com/skeleton#aui-101) | Column-shaped table placeholders with one sweep. | Radix + Base UI |
+| `aui-102` | [Skeleton · Slow-load notice](https://ui.astabyte.com/skeleton#aui-102) | A pulsing feed that says when loading runs slow. | Radix + Base UI |
+| `aui-103` | [Rating · Satisfaction faces](https://ui.astabyte.com/rating#aui-103) | Five faces, a fitting follow-up and a thank-you. | Radix + Base UI |
+| `aui-104` | [Rating · Review breakdown](https://ui.astabyte.com/rating#aui-104) | Average, total and a bar per star that filters. | Radix + Base UI |
+| `aui-105` | [Progress · Upload queue](https://ui.astabyte.com/progress#aui-105) | Per-file bars with pause, cancel and retry. | Radix + Base UI |
+| `aui-106` | [Progress · Pipeline steps](https://ui.astabyte.com/progress#aui-106) | A segmented bar for a multi-step job. | Radix + Base UI |
 | `aui-107` | [Alert · Error summary](https://ui.astabyte.com/alert#aui-107) | Lists form errors with links that jump to each field. | — |
 | `aui-108` | [Alert · Expandable details](https://ui.astabyte.com/alert#aui-108) | A one-line alert that opens to rows and actions. | — |
 | `aui-109` | [Breadcrumb · Context switcher](https://ui.astabyte.com/breadcrumb#aui-109) | Team, project and environment, each with a menu. | — |
-| `aui-110` | [Breadcrumb · Editable path](https://ui.astabyte.com/breadcrumb#aui-110) | A file path you can click through or type into. | — |
-| `aui-111` | [Pagination · Load more](https://ui.astabyte.com/pagination#aui-111) | Seen of total, a fill bar and one Load more. | — |
+| `aui-110` | [Breadcrumb · Editable path](https://ui.astabyte.com/breadcrumb#aui-110) | A file path you can click through or type into. | Radix + Base UI |
+| `aui-111` | [Pagination · Load more](https://ui.astabyte.com/pagination#aui-111) | Seen of total, a fill bar and one Load more. | Radix + Base UI |
 | `aui-112` | [Pagination · Table footer](https://ui.astabyte.com/pagination#aui-112) | Rows per page, a range and a page you can type. | — |
-| `aui-113` | [Copy button · Copy field](https://ui.astabyte.com/copy-button#aui-113) | A read-only key field with show and copy. | — |
+| `aui-113` | [Copy button · Copy field](https://ui.astabyte.com/copy-button#aui-113) | A read-only key field with show and copy. | Radix + Base UI |
 | `aui-114` | [Copy button · Command tabs](https://ui.astabyte.com/copy-button#aui-114) | A terminal snippet per package manager, one copy. | — |
 | `aui-115` | [Toggle group · Weekday picker](https://ui.astabyte.com/toggle-group#aui-115) | Seven day keys and a sentence for repeating schedules. | — |
 | `aui-116` | [Toggle group · Filter chips](https://ui.astabyte.com/toggle-group#aui-116) | Chips with counts, an All reset and +N more. | — |
-| `aui-117` | [Range slider · Price histogram](https://ui.astabyte.com/range-slider#aui-117) | Two-thumb range over a histogram with exact fields. | — |
+| `aui-117` | [Range slider · Price histogram](https://ui.astabyte.com/range-slider#aui-117) | Two-thumb range over a histogram with exact fields. | Radix + Base UI |
 | `aui-118` | [Range slider · Time window](https://ui.astabyte.com/range-slider#aui-118) | Drag a time window across the day around busy blocks. | — |
 | `aui-119` | [Color picker · Shade scale](https://ui.astabyte.com/color-picker#aui-119) | Build a brand colour from a hue with a contrast check. | — |
 | `aui-120` | [Color picker · Label colour](https://ui.astabyte.com/color-picker#aui-120) | Recolour a label from a list of named colours. | — |
 | `aui-121` | [Avatar group · Live presence](https://ui.astabyte.com/avatar-group#aui-121) | Who is here, editing or idle, with follow. | Radix + Base UI |
 | `aui-122` | [Avatar group · Assignee picker](https://ui.astabyte.com/avatar-group#aui-122) | A face stack that opens a searchable assignee list. | Radix + Base UI |
-| `aui-123` | [Inline edit · Editable details](https://ui.astabyte.com/inline-edit#aui-123) | Record rows edited in place, with checks and errors. | — |
-| `aui-124` | [Inline edit · Autosave title](https://ui.astabyte.com/inline-edit#aui-124) | A page title and description that save as you type. | — |
-| `aui-125` | [Countdown · Trial ending](https://ui.astabyte.com/countdown#aui-125) | Trial time left with a draining bar. | — |
+| `aui-123` | [Inline edit · Editable details](https://ui.astabyte.com/inline-edit#aui-123) | Record rows edited in place, with checks and errors. | Radix + Base UI |
+| `aui-124` | [Inline edit · Autosave title](https://ui.astabyte.com/inline-edit#aui-124) | A page title and description that save as you type. | Radix + Base UI |
+| `aui-125` | [Countdown · Trial ending](https://ui.astabyte.com/countdown#aui-125) | Trial time left with a draining bar. | Radix + Base UI |
 | `aui-126` | [Countdown · Resend timer](https://ui.astabyte.com/countdown#aui-126) | A resend-code button that waits, then unlocks. | — |
 | `aui-127` | [Meter · Seat blocks](https://ui.astabyte.com/meter#aui-127) | Team seats as blocks: taken, pending and free. | — |
 | `aui-128` | [Meter · Tier thresholds](https://ui.astabyte.com/meter#aui-128) | Usage bar with tier ticks and a dashed forecast marker. | — |
-| `aui-129` | [Thinking · Agent steps](https://ui.astabyte.com/thinking#aui-129) | An agent's plan as steps with live timers. | — |
+| `aui-129` | [Thinking · Agent steps](https://ui.astabyte.com/thinking#aui-129) | An agent's plan as steps with live timers. | Radix + Base UI |
 | `aui-130` | [Thinking · Thinking bubble](https://ui.astabyte.com/thinking#aui-130) | A chat bubble with rolling status and a Stop button. | — |
-| `aui-131` | [Context meter · Composer strip](https://ui.astabyte.com/context-meter#aui-131) | A hairline gauge with replies left and Compact. | — |
-| `aui-132` | [Context meter · By turn](https://ui.astabyte.com/context-meter#aui-132) | Context split by turn. Drop the heavy ones. | — |
+| `aui-131` | [Context meter · Composer strip](https://ui.astabyte.com/context-meter#aui-131) | A hairline gauge with replies left and Compact. | Radix + Base UI |
+| `aui-132` | [Context meter · By turn](https://ui.astabyte.com/context-meter#aui-132) | Context split by turn. Drop the heavy ones. | Radix + Base UI |
 | `aui-133` | [Scrub input · Field slider](https://ui.astabyte.com/scrub-input#aui-133) | Drag across the field to set it, click to type. | — |
 | `aui-134` | [Scrub input · Ruler dial](https://ui.astabyte.com/scrub-input#aui-134) | Drag a ruler under a needle, with presets. | — |
 | `aui-135` | [Segmented control · Time range](https://ui.astabyte.com/segmented-control#aui-135) | Compact chart ranges with a gliding rule. | — |
 | `aui-136` | [Segmented control · Option cards](https://ui.astabyte.com/segmented-control#aui-136) | Icon, title and caption cards with a sliding pick. | — |
 | `aui-137` | [Tabs · Side tabs](https://ui.astabyte.com/tabs#aui-137) | Vertical settings tabs with descriptions and badges. | — |
-| `aui-138` | [Tabs · File tabs](https://ui.astabyte.com/tabs#aui-138) | Editor tabs with unsaved marks and a discard check. | — |
+| `aui-138` | [Tabs · File tabs](https://ui.astabyte.com/tabs#aui-138) | Editor tabs with unsaved marks and a discard check. | Radix + Base UI |
 | `aui-139` | [Form field · Availability check](https://ui.astabyte.com/field#aui-139) | A handle field that checks if the name is free. | — |
 | `aui-140` | [Form field · Floating label](https://ui.astabyte.com/field#aui-140) | A compact field whose label floats up on focus. | — |
 | `aui-141` | [Dropdown menu · View options](https://ui.astabyte.com/dropdown-menu#aui-141) | Sort, direction and visible columns in one menu. | — |
 | `aui-142` | [Dropdown menu · Account menu](https://ui.astabyte.com/dropdown-menu#aui-142) | Profile, workspace switch, theme and sign out. | Radix + Base UI |
-| `aui-143` | [Accordion · Searchable FAQ](https://ui.astabyte.com/accordion#aui-143) | FAQ with search, topic chips and marked matches. | — |
-| `aui-144` | [Accordion · Setup checklist](https://ui.astabyte.com/accordion#aui-144) | Onboarding steps that tick, fold and open the next. | — |
+| `aui-143` | [Accordion · Searchable FAQ](https://ui.astabyte.com/accordion#aui-143) | FAQ with search, topic chips and marked matches. | Radix + Base UI |
+| `aui-144` | [Accordion · Setup checklist](https://ui.astabyte.com/accordion#aui-144) | Onboarding steps that tick, fold and open the next. | Radix + Base UI |
 | `aui-145` | [Toast · Undo snackbar](https://ui.astabyte.com/toast#aui-145) | One snackbar to undo an action, with ⌘Z. | — |
-| `aui-146` | [Toast · Task toasts](https://ui.astabyte.com/toast#aui-146) | A toast per background task, loading to done. | — |
+| `aui-146` | [Toast · Task toasts](https://ui.astabyte.com/toast#aui-146) | A toast per background task, loading to done. | Radix + Base UI |
 | `aui-147` | [Number input · Top-up amount](https://ui.astabyte.com/number-input#aui-147) | A Rupiah amount field with grouping and quick presets. | — |
-| `aui-148` | [Number input · Add to cart](https://ui.astabyte.com/number-input#aui-148) | An Add button that turns into a quantity stepper. | — |
-| `aui-149` | [Dialog · Type to confirm](https://ui.astabyte.com/dialog#aui-149) | Type the name to delete, with progress and errors. | — |
-| `aui-150` | [Dialog · Step dialog](https://ui.astabyte.com/dialog#aui-150) | A short wizard with progress, checks and a done screen. | — |
-| `aui-151` | [Stepper · Vertical](https://ui.astabyte.com/stepper#aui-151) | Steps that open in place and fold to a summary. | — |
-| `aui-152` | [Stepper · Pipeline](https://ui.astabyte.com/stepper#aui-152) | Build, test, deploy status with logs and Retry. | — |
-| `aui-153` | [File upload · Composer attach](https://ui.astabyte.com/file-upload#aui-153) | Files as chips inside a message box. | — |
+| `aui-148` | [Number input · Add to cart](https://ui.astabyte.com/number-input#aui-148) | An Add button that turns into a quantity stepper. | Radix + Base UI |
+| `aui-149` | [Dialog · Type to confirm](https://ui.astabyte.com/dialog#aui-149) | Type the name to delete, with progress and errors. | Radix + Base UI |
+| `aui-150` | [Dialog · Step dialog](https://ui.astabyte.com/dialog#aui-150) | A short wizard with progress, checks and a done screen. | Radix + Base UI |
+| `aui-151` | [Stepper · Vertical](https://ui.astabyte.com/stepper#aui-151) | Steps that open in place and fold to a summary. | Radix + Base UI |
+| `aui-152` | [Stepper · Pipeline](https://ui.astabyte.com/stepper#aui-152) | Build, test, deploy status with logs and Retry. | Radix + Base UI |
+| `aui-153` | [File upload · Composer attach](https://ui.astabyte.com/file-upload#aui-153) | Files as chips inside a message box. | Radix + Base UI |
 | `aui-154` | [File upload · Photo grid](https://ui.astabyte.com/file-upload#aui-154) | Product photos with a cover and reorder. | — |
-| `aui-155` | [Popover · Inline confirm](https://ui.astabyte.com/popover#aui-155) | A small confirm for destructive actions, typed check. | — |
-| `aui-156` | [Popover · Profile hover card](https://ui.astabyte.com/popover#aui-156) | A delayed profile card for @mentions. | — |
+| `aui-155` | [Popover · Inline confirm](https://ui.astabyte.com/popover#aui-155) | A small confirm for destructive actions, typed check. | Radix + Base UI |
+| `aui-156` | [Popover · Profile hover card](https://ui.astabyte.com/popover#aui-156) | A delayed profile card for @mentions. | Radix + Base UI |
 | `aui-157` | [Drawer · Detail inspector](https://ui.astabyte.com/drawer#aui-157) | Side panel to step through records with J and K. | — |
 | `aui-158` | [Drawer · Snap sheet](https://ui.astabyte.com/drawer#aui-158) | Bottom sheet that snaps between peek and full. | — |
 | `aui-159` | [Timeline · Activity feed](https://ui.astabyte.com/timeline#aui-159) | A record's history with comments, changes and days. | Radix + Base UI |
 | `aui-160` | [Timeline · Milestone roadmap](https://ui.astabyte.com/timeline#aui-160) | A horizontal roadmap with a detail panel per milestone. | — |
 | `aui-161` | [Carousel · Thumbnail gallery](https://ui.astabyte.com/carousel#aui-161) | A cross-fading photo stage with a thumbnail strip. | — |
 | `aui-162` | [Carousel · Scroll-snap rail](https://ui.astabyte.com/carousel#aui-162) | A native snap rail of cards with range and arrows. | — |
-| `aui-163` | [Stat card · Goal progress](https://ui.astabyte.com/stat-card#aui-163) | A KPI against a goal, with pace and a forecast. | — |
+| `aui-163` | [Stat card · Goal progress](https://ui.astabyte.com/stat-card#aui-163) | A KPI against a goal, with pace and a forecast. | Radix + Base UI |
 | `aui-164` | [Stat card · Stat strip](https://ui.astabyte.com/stat-card#aui-164) | Several KPIs in one strip with a period switch. | — |
-| `aui-165` | [Empty state · Starter steps](https://ui.astabyte.com/empty-state#aui-165) | First-run steps that fill an empty page. | — |
-| `aui-166` | [Empty state · Filtered out](https://ui.astabyte.com/empty-state#aui-166) | No results, with filters you can drop one by one. | — |
+| `aui-165` | [Empty state · Starter steps](https://ui.astabyte.com/empty-state#aui-165) | First-run steps that fill an empty page. | Radix + Base UI |
+| `aui-166` | [Empty state · Filtered out](https://ui.astabyte.com/empty-state#aui-166) | No results, with filters you can drop one by one. | Radix + Base UI |
 | `aui-167` | [Context menu · Icon row](https://ui.astabyte.com/context-menu#aui-167) | A context menu with a quick-action icon row on top. | — |
 | `aui-168` | [Context menu · Filter commands](https://ui.astabyte.com/context-menu#aui-168) | A context menu you type into to filter its commands. | — |
 | `aui-169` | [Hover card · Link preview](https://ui.astabyte.com/hover-card#aui-169) | An inline link that previews its page on hover. | — |
-| `aui-170` | [Hover card · Issue peek](https://ui.astabyte.com/hover-card#aui-170) | An issue reference that peeks on hover, pins on click. | — |
+| `aui-170` | [Hover card · Issue peek](https://ui.astabyte.com/hover-card#aui-170) | An issue reference that peeks on hover, pins on click. | Radix + Base UI |
 | `aui-171` | [Tree view · JSON inspector](https://ui.astabyte.com/tree-view#aui-171) | Fold JSON by key and copy any path. | — |
-| `aui-172` | [Tree view · Folder picker](https://ui.astabyte.com/tree-view#aui-172) | A Move to dialog with folder search. | — |
-| `aui-173` | [File card · Attachment row](https://ui.astabyte.com/file-card#aui-173) | A file with kind, size and a download ring. | — |
+| `aui-172` | [Tree view · Folder picker](https://ui.astabyte.com/tree-view#aui-172) | A Move to dialog with folder search. | Radix + Base UI |
+| `aui-173` | [File card · Attachment row](https://ui.astabyte.com/file-card#aui-173) | A file with kind, size and a download ring. | Radix + Base UI |
 | `aui-174` | [File card · Folder card](https://ui.astabyte.com/file-card#aui-174) | A folder whose files fan out, and takes drops. | — |
 | `aui-175` | [Workspace switcher · Workspace rail](https://ui.astabyte.com/workspace-switcher#aui-175) | A tile rail with unread counts and name tags. | — |
 | `aui-176` | [Workspace switcher · Breadcrumb switcher](https://ui.astabyte.com/workspace-switcher#aui-176) | Team / project crumbs with a two-pane menu. | — |
 | `aui-177` | [Tool dock · Tool rail](https://ui.astabyte.com/tool-dock#aui-177) | Vertical tool rail with flyout tool families. | — |
-| `aui-178` | [Tool dock · Selection toolbar](https://ui.astabyte.com/tool-dock#aui-178) | Text formatting bar with an inline link field. | — |
-| `aui-179` | [Image compare · Hold to compare](https://ui.astabyte.com/image-compare#aui-179) | Hold to see the original behind a photo edit. | — |
+| `aui-178` | [Tool dock · Selection toolbar](https://ui.astabyte.com/tool-dock#aui-178) | Text formatting bar with an inline link field. | Radix + Base UI |
+| `aui-179` | [Image compare · Hold to compare](https://ui.astabyte.com/image-compare#aui-179) | Hold to see the original behind a photo edit. | Radix + Base UI |
 | `aui-180` | [Image compare · Vertical wipe](https://ui.astabyte.com/image-compare#aui-180) | A top-to-bottom before and after wipe. | — |
-| `aui-181` | [Announcement bar · Maintenance notice](https://ui.astabyte.com/announcement-bar#aui-181) | A countdown bar for planned downtime. | — |
-| `aui-182` | [Announcement bar · Trial reminder](https://ui.astabyte.com/announcement-bar#aui-182) | Trial days left with snooze and an upgrade action. | — |
+| `aui-181` | [Announcement bar · Maintenance notice](https://ui.astabyte.com/announcement-bar#aui-181) | A countdown bar for planned downtime. | Radix + Base UI |
+| `aui-182` | [Announcement bar · Trial reminder](https://ui.astabyte.com/announcement-bar#aui-182) | Trial days left with snooze and an upgrade action. | Radix + Base UI |
 | `aui-183` | [Menubar · Mega menu](https://ui.astabyte.com/menubar#aui-183) | Site menus with wide panels of links and a feature. | — |
 | `aui-184` | [Menubar · Bulk actions](https://ui.astabyte.com/menubar#aui-184) | A floating bar to move, label or act on selected rows. | — |
-| `aui-185` | [Phone input · Verify by code](https://ui.astabyte.com/phone-input#aui-185) | One-country number with WhatsApp or SMS code. | — |
-| `aui-186` | [Phone input · Number list](https://ui.astabyte.com/phone-input#aui-186) | A contact's numbers, typed, with one primary. | — |
+| `aui-185` | [Phone input · Verify by code](https://ui.astabyte.com/phone-input#aui-185) | One-country number with WhatsApp or SMS code. | Radix + Base UI |
+| `aui-186` | [Phone input · Number list](https://ui.astabyte.com/phone-input#aui-186) | A contact's numbers, typed, with one primary. | Radix + Base UI |
 | `aui-187` | [Sortable list · Rank with arrows](https://ui.astabyte.com/sortable-list#aui-187) | Reorder a ranking with arrow buttons and Alt+arrows. | — |
 | `aui-188` | [Sortable list · Photo order](https://ui.astabyte.com/sortable-list#aui-188) | Drag photo tiles into order. The first is the cover. | — |
-| `aui-189` | [Cookie consent · Consent bar](https://ui.astabyte.com/cookie-consent#aui-189) | A slim edge bar that leaves a Privacy button behind. | — |
-| `aui-190` | [Cookie consent · Preference center](https://ui.astabyte.com/cookie-consent#aui-190) | Cookie settings with a table of every cookie. | — |
+| `aui-189` | [Cookie consent · Consent bar](https://ui.astabyte.com/cookie-consent#aui-189) | A slim edge bar that leaves a Privacy button behind. | Radix + Base UI |
+| `aui-190` | [Cookie consent · Preference center](https://ui.astabyte.com/cookie-consent#aui-190) | Cookie settings with a table of every cookie. | Radix + Base UI |
 | `aui-191` | [Model picker · Mode switch](https://ui.astabyte.com/model-picker#aui-191) | Fast, Balanced or Deep, with the cost per run. | — |
 | `aui-192` | [Model picker · Compare cards](https://ui.astabyte.com/model-picker#aui-192) | Models side by side with a monthly estimate. | — |
-| `aui-193` | [Citations · Footnotes](https://ui.astabyte.com/citations#aui-193) | Superscript numbers with notes and back-links. | — |
-| `aui-194` | [Citations · Claim check](https://ui.astabyte.com/citations#aui-194) | Each claim marked backed, partly or unsourced. | — |
-| `aui-195` | [Tool approval · Plan approval](https://ui.astabyte.com/tool-approval#aui-195) | Approve an agent's steps at once and watch them run. | — |
-| `aui-196` | [Tool approval · Scope request](https://ui.astabyte.com/tool-approval#aui-196) | Per-app tool switches with a time limit. | — |
-| `aui-197` | [Agent plan · Compact progress](https://ui.astabyte.com/agent-plan#aui-197) | One-line agent run that expands to its steps. | — |
-| `aui-198` | [Agent plan · Plan review](https://ui.astabyte.com/agent-plan#aui-198) | Edit, reorder and approve an agent’s plan. | — |
+| `aui-193` | [Citations · Footnotes](https://ui.astabyte.com/citations#aui-193) | Superscript numbers with notes and back-links. | Radix + Base UI |
+| `aui-194` | [Citations · Claim check](https://ui.astabyte.com/citations#aui-194) | Each claim marked backed, partly or unsourced. | Radix + Base UI |
+| `aui-195` | [Tool approval · Plan approval](https://ui.astabyte.com/tool-approval#aui-195) | Approve an agent's steps at once and watch them run. | Radix + Base UI |
+| `aui-196` | [Tool approval · Scope request](https://ui.astabyte.com/tool-approval#aui-196) | Per-app tool switches with a time limit. | Radix + Base UI |
+| `aui-197` | [Agent plan · Compact progress](https://ui.astabyte.com/agent-plan#aui-197) | One-line agent run that expands to its steps. | Radix + Base UI |
+| `aui-198` | [Agent plan · Plan review](https://ui.astabyte.com/agent-plan#aui-198) | Edit, reorder and approve an agent’s plan. | Radix + Base UI |
 | `aui-199` | [Properties panel · Issue properties](https://ui.astabyte.com/properties-panel#aui-199) | Ticket status, assignee and priority as quick menus. | Radix + Base UI |
 | `aui-200` | [Properties panel · Object details](https://ui.astabyte.com/properties-panel#aui-200) | Read-only metadata rows with copy and raw JSON. | — |
 | `aui-201` | [Command palette · Scoped search](https://ui.astabyte.com/command-palette#aui-201) | Inline search with prefix scopes and recents. | — |
 | `aui-202` | [Command palette · Nested pages](https://ui.astabyte.com/command-palette#aui-202) | A palette that drills into pages with a breadcrumb. | — |
 | `aui-203` | [Settings panel · Notification grid](https://ui.astabyte.com/settings-panel#aui-203) | Events by channel, with column toggles and autosave. | — |
-| `aui-204` | [Settings panel · Danger zone](https://ui.astabyte.com/settings-panel#aui-204) | Transfer, archive and delete with inline confirms. | — |
-| `aui-205` | [Data table · Editable cells](https://ui.astabyte.com/data-table#aui-205) | Spreadsheet-style cells with a save bar. | — |
-| `aui-206` | [Data table · Grouped totals](https://ui.astabyte.com/data-table#aui-206) | Rows grouped by a field with subtotals. | — |
+| `aui-204` | [Settings panel · Danger zone](https://ui.astabyte.com/settings-panel#aui-204) | Transfer, archive and delete with inline confirms. | Radix + Base UI |
+| `aui-205` | [Data table · Editable cells](https://ui.astabyte.com/data-table#aui-205) | Spreadsheet-style cells with a save bar. | Radix + Base UI |
+| `aui-206` | [Data table · Grouped totals](https://ui.astabyte.com/data-table#aui-206) | Rows grouped by a field with subtotals. | Radix + Base UI |
 | `aui-207` | [Sidebar · Settings nav](https://ui.astabyte.com/sidebar#aui-207) | Grouped settings links with search and a phone select. | — |
 | `aui-208` | [Sidebar · Rail and panel](https://ui.astabyte.com/sidebar#aui-208) | An icon rail with a folding pages panel beside it. | — |
 | `aui-209` | [Kanban board · Swimlanes](https://ui.astabyte.com/kanban#aui-209) | One lane per person, drag or Shift + arrows to move. | — |
-| `aui-210` | [Kanban board · Deal pipeline](https://ui.astabyte.com/kanban#aui-210) | Stages with rupiah totals, limits and a quick add. | — |
+| `aui-210` | [Kanban board · Deal pipeline](https://ui.astabyte.com/kanban#aui-210) | Stages with rupiah totals, limits and a quick add. | Radix + Base UI |
 | `aui-211` | [Onboarding checklist · Product tour](https://ui.astabyte.com/onboarding#aui-211) | A tour card that rings the real UI, step by step. | — |
-| `aui-212` | [Onboarding checklist · Welcome survey](https://ui.astabyte.com/onboarding#aui-212) | One question at a time, then what it set up. | — |
-| `aui-213` | [Comments · Margin comments](https://ui.astabyte.com/comments#aui-213) | Review threads pinned beside each paragraph. | — |
-| `aui-214` | [Comments · Issue activity](https://ui.astabyte.com/comments#aui-214) | Comments and changes on one folding timeline. | — |
-| `aui-215` | [AI chat · Inline assistant](https://ui.astabyte.com/ai-chat#aui-215) | Rewrite selected text with a streamed suggestion. | — |
+| `aui-212` | [Onboarding checklist · Welcome survey](https://ui.astabyte.com/onboarding#aui-212) | One question at a time, then what it set up. | Radix + Base UI |
+| `aui-213` | [Comments · Margin comments](https://ui.astabyte.com/comments#aui-213) | Review threads pinned beside each paragraph. | Radix + Base UI |
+| `aui-214` | [Comments · Issue activity](https://ui.astabyte.com/comments#aui-214) | Comments and changes on one folding timeline. | Radix + Base UI |
+| `aui-215` | [AI chat · Inline assistant](https://ui.astabyte.com/ai-chat#aui-215) | Rewrite selected text with a streamed suggestion. | Radix + Base UI |
 | `aui-216` | [AI chat · Support widget](https://ui.astabyte.com/ai-chat#aui-216) | A corner chat with quick replies and human hand-off. | — |
-| `aui-217` | [Event calendar · Week agenda](https://ui.astabyte.com/event-calendar#aui-217) | Week strip over a scrolling agenda for each day. | — |
+| `aui-217` | [Event calendar · Week agenda](https://ui.astabyte.com/event-calendar#aui-217) | Week strip over a scrolling agenda for each day. | Radix + Base UI |
 | `aui-218` | [Event calendar · Day timeline](https://ui.astabyte.com/event-calendar#aui-218) | Hourly day view with overlaps and bookable slots. | — |
-| `aui-219` | [Checkout · Pay sheet](https://ui.astabyte.com/checkout#aui-219) | One-step payment for a returning customer. | — |
-| `aui-220` | [Checkout · Seat upgrade](https://ui.astabyte.com/checkout#aui-220) | Pick seats and billing cycle, see what you pay today. | — |
+| `aui-219` | [Checkout · Pay sheet](https://ui.astabyte.com/checkout#aui-219) | One-step payment for a returning customer. | Radix + Base UI |
+| `aui-220` | [Checkout · Seat upgrade](https://ui.astabyte.com/checkout#aui-220) | Pick seats and billing cycle, see what you pay today. | Radix + Base UI |
 | `aui-221` | [Team members · Seats and invite link](https://ui.astabyte.com/team-members#aui-221) | Seat usage, an invite link and a seat stepper. | Radix + Base UI |
 | `aui-222` | [Team members · Bulk actions](https://ui.astabyte.com/team-members#aui-222) | A member table with bulk role change and remove. | Radix + Base UI |
-| `aui-223` | [Notification center · Actionable inbox](https://ui.astabyte.com/notification-center#aui-223) | Notifications you approve, join or retry in place. | — |
-| `aui-224` | [Notification center · Grouped feed](https://ui.astabyte.com/notification-center#aui-224) | Updates folded into one line per page, with mute. | — |
+| `aui-223` | [Notification center · Actionable inbox](https://ui.astabyte.com/notification-center#aui-223) | Notifications you approve, join or retry in place. | Radix + Base UI |
+| `aui-224` | [Notification center · Grouped feed](https://ui.astabyte.com/notification-center#aui-224) | Updates folded into one line per page, with mute. | Radix + Base UI |
 | `aui-225` | [Chart card · Metric tabs](https://ui.astabyte.com/chart-card#aui-225) | KPI tabs with sparklines that switch the chart. | — |
 | `aui-226` | [Chart card · Share donut](https://ui.astabyte.com/chart-card#aui-226) | A donut and a ranked list of shares. | — |
-| `aui-227` | [Invoice · Paid receipt](https://ui.astabyte.com/invoice#aui-227) | A narrow receipt with status, method and a copyable ref. | — |
-| `aui-228` | [Invoice · Draft editor](https://ui.astabyte.com/invoice#aui-228) | Write an invoice with editable lines and live totals. | — |
-| `aui-229` | [Inbox · Notifications](https://ui.astabyte.com/inbox#aui-229) | Tabs, day groups and mark as read for an app header. | — |
-| `aui-230` | [Inbox · Support queue](https://ui.astabyte.com/inbox#aui-230) | Tickets with due clocks, filters and bulk actions. | — |
-| `aui-231` | [File manager · File table](https://ui.astabyte.com/file-manager#aui-231) | Sort, rename in place and delete with Undo. | — |
-| `aui-232` | [File manager · Columns](https://ui.astabyte.com/file-manager#aui-232) | Finder-style columns with a file preview. | — |
+| `aui-227` | [Invoice · Paid receipt](https://ui.astabyte.com/invoice#aui-227) | A narrow receipt with status, method and a copyable ref. | Radix + Base UI |
+| `aui-228` | [Invoice · Draft editor](https://ui.astabyte.com/invoice#aui-228) | Write an invoice with editable lines and live totals. | Radix + Base UI |
+| `aui-229` | [Inbox · Notifications](https://ui.astabyte.com/inbox#aui-229) | Tabs, day groups and mark as read for an app header. | Radix + Base UI |
+| `aui-230` | [Inbox · Support queue](https://ui.astabyte.com/inbox#aui-230) | Tickets with due clocks, filters and bulk actions. | Radix + Base UI |
+| `aui-231` | [File manager · File table](https://ui.astabyte.com/file-manager#aui-231) | Sort, rename in place and delete with Undo. | Radix + Base UI |
+| `aui-232` | [File manager · Columns](https://ui.astabyte.com/file-manager#aui-232) | Finder-style columns with a file preview. | Radix + Base UI |
 | `aui-233` | [Billing · Payment methods](https://ui.astabyte.com/billing#aui-233) | Saved cards, a default and a checked card form. | Radix + Base UI |
 | `aui-234` | [Billing · Upgrade summary](https://ui.astabyte.com/billing#aui-234) | Cycle, seats, promo and every line of the total. | Radix + Base UI |
-| `aui-235` | [Testimonials · Featured story](https://ui.astabyte.com/testimonials#aui-235) | One big quote with its result and face tabs. | — |
-| `aui-236` | [Testimonials · Review wall](https://ui.astabyte.com/testimonials#aui-236) | Packed review cards with filters and Show more. | — |
-| `aui-237` | [Prompt composer · Inline prompt](https://ui.astabyte.com/prompt-composer#aui-237) | One-line AI edit bar with accept and discard. | — |
-| `aui-238` | [Prompt composer · Context composer](https://ui.astabyte.com/prompt-composer#aui-238) | Prompt with context chips and a token meter. | — |
+| `aui-235` | [Testimonials · Featured story](https://ui.astabyte.com/testimonials#aui-235) | One big quote with its result and face tabs. | Radix + Base UI |
+| `aui-236` | [Testimonials · Review wall](https://ui.astabyte.com/testimonials#aui-236) | Packed review cards with filters and Show more. | Radix + Base UI |
+| `aui-237` | [Prompt composer · Inline prompt](https://ui.astabyte.com/prompt-composer#aui-237) | One-line AI edit bar with accept and discard. | Radix + Base UI |
+| `aui-238` | [Prompt composer · Context composer](https://ui.astabyte.com/prompt-composer#aui-238) | Prompt with context chips and a token meter. | Radix + Base UI |
 | `aui-239` | [Trace waterfall · Request timing](https://ui.astabyte.com/trace-waterfall#aui-239) | DNS, connect, TLS and wait times for one request. | — |
 | `aui-240` | [Trace waterfall · Trace list](https://ui.astabyte.com/trace-waterfall#aui-240) | Recent traces with mini waterfalls that expand inline. | — |
-| `aui-241` | [API keys · Rotate key](https://ui.astabyte.com/api-keys#aui-241) | One key with reveal, copy and safe rotation. | — |
+| `aui-241` | [API keys · Rotate key](https://ui.astabyte.com/api-keys#aui-241) | One key with reveal, copy and safe rotation. | Radix + Base UI |
 | `aui-242` | [API keys · Key usage](https://ui.astabyte.com/api-keys#aui-242) | Per-key traffic, rate limit and error rate. | — |
 
 Install a variant by its slug, e.g. `pnpm dlx asta-ui@latest add textarea-aui-003`.

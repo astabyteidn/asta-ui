@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -35,6 +36,10 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .aui084 * { animation: none !important; transition: none !important } }
 `;
 const EASE = "cubic-bezier(.16,1,.3,1)";
+const CARD =
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const KEY = "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
+const WELL = "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 const HATCH = "bg-[repeating-linear-gradient(135deg,var(--color-ink)_0_1.5px,transparent_1.5px_4px)]";
 
 const IMPACT: Record<MaintenanceImpact, { word: string; icon: string }> = {
@@ -143,20 +148,23 @@ export function MaintenanceSchedule({
 
   const pill = (on: boolean) =>
     cx(
-      "relative h-8 rounded-[7px] px-3 text-[13px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-      on ? "bg-paper text-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.08)]" : "text-mute hover:text-ink",
+      "relative h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+      on ? `${KEY} text-ink` : "text-mute hover:text-ink",
     );
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui084 w-full rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui084 w-full", CARD, className)}>
       <style href="asta-status-page-aui-084" precedence="asta">
         {CSS}
       </style>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-        <h2 id={`${uid}-h`} className="text-[16px] font-medium tracking-[-0.015em] text-ink">
-          {title}
-        </h2>
-        <div role="group" aria-label="Time zone" className="inline-flex rounded-[9px] bg-paper-2 p-0.5">
+      <header className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+        <div>
+          <h2 id={`${uid}-h`} className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">
+            {title}
+          </h2>
+          <p className="mt-0.5 text-[13px] text-mute">Times shown in {zone.label}</p>
+        </div>
+        <div role="group" aria-label="Time zone" className={cx("inline-flex gap-0.5 rounded-[8px] p-[3px]", WELL)}>
           {zones.map((z) => (
             <button key={z.id} type="button" aria-pressed={zone.id === z.id} onClick={() => setZone(z)} className={pill(zone.id === z.id)}>
               {z.label}
@@ -165,7 +173,7 @@ export function MaintenanceSchedule({
         </div>
       </header>
 
-      <div role="tablist" aria-label="Windows" className="flex gap-1 px-5 pt-3">
+      <div role="tablist" aria-label="Windows" className="mx-5 mt-4 flex gap-1 border-b border-line sm:mx-6">
         {(
           [
             ["upcoming", "Upcoming", upcoming.length],
@@ -179,20 +187,21 @@ export function MaintenanceSchedule({
             aria-selected={tab === id}
             onClick={() => setTab(id)}
             className={cx(
-              "relative h-9 px-2.5 text-[13.5px] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded-[6px]",
-              "after:absolute after:inset-x-2.5 after:-bottom-px after:h-[2px] after:origin-center after:rounded-full after:bg-ink after:transition-[transform,opacity] after:duration-300",
+              "relative -mb-px h-10 rounded-t-[6px] px-2 text-[13px] outline-none transition-[color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 first:-ml-2",
+              "after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:origin-center after:rounded-full after:bg-ink after:transition-[transform,opacity] after:duration-300 after:ease-[cubic-bezier(.16,1,.3,1)]",
               tab === id ? "font-medium text-ink after:scale-x-100 after:opacity-100" : "text-mute hover:text-ink after:scale-x-50 after:opacity-0",
             )}
           >
-            {label} <span className="tabular-nums text-mute">{n}</span>
+            {label}{" "}
+            <span className={cx("ml-1 rounded-[5px] px-1.5 py-px text-[11px] font-medium tabular-nums", tab === id ? WELL + " text-ink-2" : "text-mute")}>{n}</span>
           </button>
         ))}
       </div>
 
-      <ul role="tabpanel" aria-label={tab === "upcoming" ? "Upcoming" : "Completed"} className="border-t border-line">
+      <ul role="tabpanel" aria-label={tab === "upcoming" ? "Upcoming" : "Completed"} className="p-2 sm:p-3">
         {shown.length === 0 && (
-          <li className="px-5 py-10 text-center">
-            <p className="text-[14px] font-medium text-ink">{tab === "upcoming" ? "Nothing scheduled" : "No completed windows yet"}</p>
+          <li className={cx("m-2 rounded-[10px] px-5 py-10 text-center sm:m-3", WELL)}>
+            <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{tab === "upcoming" ? "Nothing scheduled" : "No completed windows yet"}</p>
             <p className="mt-1 text-[13px] text-mute">{tab === "upcoming" ? "We post windows at least 72 hours ahead." : "Finished windows stay here for 90 days."}</p>
           </li>
         )}
@@ -206,24 +215,24 @@ export function MaintenanceSchedule({
           const len = Math.max(15, (e - s) / 60_000);
           const isOpen = open === w.id;
           return (
-            <li key={`${w.id}-${zone.id}`} className="border-b border-line px-5 py-4 last:border-b-0" style={{ animation: `aui084-in .45s ${EASE} ${i * 50}ms both` }}>
+            <li key={`${w.id}-${zone.id}`} className={cx("rounded-[12px] p-3 transition-[background-color] duration-150 sm:p-4", running ? "bg-[color-mix(in_srgb,var(--color-brand)_4%,var(--color-paper))] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]" : "hover:bg-paper-2/70")} style={{ animation: `aui084-in .45s ${EASE} ${i * 50}ms both` }}>
               <div className="flex gap-4">
-                <div aria-hidden className={cx("flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-[10px]", running ? "bg-ink text-paper" : "bg-paper-2 text-ink")}>
-                  <span className="text-[11px] uppercase tracking-[0.06em] opacity-80">{p.month}</span>
-                  <span className="text-[19px] font-medium leading-none tabular-nums">{p.day}</span>
+                <div aria-hidden className={cx("flex h-[52px] w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-[10px]", running ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]" : `${KEY} text-ink`)}>
+                  <span className={cx("text-[10.5px] font-medium uppercase leading-none tracking-[0.08em]", running ? "text-paper/80" : "text-mute")}>{p.month}</span>
+                  <span className="text-[19px] font-medium leading-none tracking-[-0.03em] tabular-nums">{p.day}</span>
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <h3 className="text-[14.5px] font-medium text-ink">{w.title}</h3>
+                    <h3 className="text-balance text-[14px] font-medium tracking-[-0.01em] text-ink">{w.title}</h3>
                     {running && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-2 py-0.5 text-[11.5px] font-medium text-on-brand">
-                        <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-brand">
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" aria-hidden />
                         In progress · {dur(e - t)} left
                       </span>
                     )}
-                    {done && <span className="rounded-[6px] bg-paper-2 px-2 py-0.5 text-[11.5px] text-ink-2">Completed</span>}
+                    {done && <span className={cx("rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2", WELL)}>Completed</span>}
                   </div>
-                  <p className="mt-1 text-[13px] text-ink-2">
+                  <p className="mt-1 text-[12.5px] text-ink-2">
                     <span className="sr-only">{p.weekday} {p.month} {p.day}, </span>
                     <span aria-hidden>{p.weekday}, </span>
                     <span className="tabular-nums">
@@ -234,16 +243,16 @@ export function MaintenanceSchedule({
 
                   {/* The window on a 24-hour strip. Pattern and word carry the impact, not colour. */}
                   <div className="mt-3" aria-hidden>
-                    <div className="relative h-2.5 overflow-hidden rounded-full bg-paper-2">
+                    <div className={cx("relative h-2 overflow-hidden rounded-full", WELL)}>
                       {[25, 50, 75].map((x) => (
-                        <span key={x} className="absolute top-0 h-full w-px bg-line" style={{ left: `${x}%` }} />
+                        <span key={x} className="absolute top-0 h-full w-px bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" style={{ left: `${x}%` }} />
                       ))}
                       <span
                         className={cx("absolute top-0 h-full rounded-full", w.impact === "downtime" ? `bg-ink/15 ${HATCH}` : w.impact === "read-only" ? "bg-brand" : "bg-ink/25")}
                         style={{ left: `${(a / 1440) * 100}%`, width: `${Math.min(100 - (a / 1440) * 100, (len / 1440) * 100)}%` }}
                       />
                     </div>
-                    <div className="mt-1 flex justify-between text-[10.5px] tabular-nums text-mute">
+                    <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-mute">
                       <span>00</span>
                       <span>06</span>
                       <span>12</span>
@@ -253,48 +262,38 @@ export function MaintenanceSchedule({
                   </div>
 
                   <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                    <span className={cx("inline-flex items-center gap-1 rounded-[6px] px-2 py-0.5 text-[12px]", w.impact === "downtime" ? "bg-ink text-paper" : "bg-paper-2 text-ink")}>
-                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <span className={cx("inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium", w.impact === "downtime" ? "bg-ink text-paper" : w.impact === "read-only" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : `${WELL} text-ink-2`)}>
+                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d={IMPACT[w.impact].icon} />
                       </svg>
                       {IMPACT[w.impact].word}
                     </span>
                     {w.services.map((sv) => (
-                      <span key={sv} className="rounded-[6px] px-2 py-0.5 text-[12px] text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                      <span key={sv} className="rounded-[6px] px-1.5 py-0.5 text-[11.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
                         {sv}
                       </span>
                     ))}
                   </div>
 
                   {isOpen && w.details && (
-                    <p id={`${uid}-${w.id}`} className="mt-3 rounded-[10px] bg-paper-2 px-3 py-2.5 text-[13px] leading-relaxed text-ink-2" style={{ animation: `aui084-in .3s ${EASE} both` }}>
+                    <p id={`${uid}-${w.id}`} className={cx("mt-3 rounded-[10px] px-3 py-2.5 text-pretty text-[13px] leading-relaxed text-ink-2", WELL)} style={{ animation: `aui084-in .3s ${EASE} both` }}>
                       {w.details}
                     </p>
                   )}
 
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {w.details && (
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={`${uid}-${w.id}`}
-                        onClick={() => setOpen(isOpen ? null : w.id)}
-                        className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-                      >
-                        {isOpen ? "Hide details" : "Show details"}
-                      </button>
-                    )}
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
                     {!done && (
-                      <button
-                        type="button"
-                        onClick={() => download(w)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
-                      >
+                      <Button variant="outline" size="xs" onClick={() => download(w)}>
                         <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                           <path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3M8 8.75v3M6.5 10.25h3" />
                         </svg>
                         Add to calendar
-                      </button>
+                      </Button>
+                    )}
+                    {w.details && (
+                      <Button variant="ghost" size="xs" aria-expanded={isOpen} aria-controls={`${uid}-${w.id}`} onClick={() => setOpen(isOpen ? null : w.id)}>
+                        {isOpen ? "Hide details" : "Show details"}
+                      </Button>
                     )}
                   </div>
                 </div>

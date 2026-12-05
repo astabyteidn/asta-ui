@@ -59,14 +59,14 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3 p-5 sm:p-8">
-      <div role="group" aria-label="Request" className="flex max-w-full gap-1 overflow-x-auto rounded-[9px] bg-paper-2 p-0.5">
+      <div role="group" aria-label="Request" className="flex max-w-full gap-1 overflow-x-auto rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {REQUESTS.map((q, i) => (
           <button
             key={q.id}
             type="button"
             aria-pressed={i === sel}
             onClick={() => setSel(i)}
-            className="shrink-0 rounded-[7px] px-2.5 py-1 font-mono text-[12px] text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+            className="shrink-0 rounded-[7px] px-2.5 py-1.5 font-mono text-[12px] text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
           >
             {q.method} {new URL(q.url).pathname.split("/").pop()}
           </button>

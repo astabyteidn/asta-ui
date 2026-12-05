@@ -30,16 +30,16 @@ export default function Demo() {
   const next = LIBRARY.find((p) => !photos.some((x) => x.id === p.id));
 
   return (
-    <div className="flex min-h-[540px] w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-[560px] rounded-[14px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)] sm:p-5">
-        <div className="mb-1 flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Photos</p>
-            <p className="mt-0.5 text-[12.5px] text-mute">Canvas tote bag · Astabyte store</p>
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
+      <div className="w-full max-w-[560px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Product photos</p>
+            <p className="mt-1 text-[13px] text-mute">Canvas tote bag · Rp 189.000</p>
           </div>
-          <p className="shrink-0 text-[12.5px] tabular-nums text-mute">{photos.length} of 8</p>
+          <span className="shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{photos.length} of 8</span>
         </div>
-        <p className="mb-4 text-[12.5px] text-ink-2">The first photo is the cover in search and on the product card. Drag to change it.</p>
+        <p className="mb-5 mt-3 text-pretty text-[13px] leading-relaxed text-ink-2">The first photo is the cover in search and on the product card. Drag to change it.</p>
         <SortableTileGrid
           label="Product photos"
           items={photos}
@@ -54,10 +54,10 @@ export default function Demo() {
           }}
           renderTile={(p, { dragging }) => (
             <div className="relative h-full w-full" style={{ background: `color-mix(in srgb, var(--color-ink) ${p.tone}%, var(--color-paper))` }}>
-              <svg viewBox="0 0 64 64" className="absolute inset-0 m-auto h-[62%] w-[62%] text-ink" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 64 64" className="absolute inset-0 m-auto h-[62%] w-[62%] text-ink" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d={p.d} />
               </svg>
-              <span className={`absolute left-1.5 top-1.5 rounded-[5px] bg-paper/85 px-1.5 py-0.5 text-[10.5px] text-ink-2 transition-opacity duration-150 ${dragging ? "opacity-0" : "opacity-100"}`}>{p.angle}</span>
+              <span className={`absolute left-2 top-2 max-w-[calc(100%-3rem)] truncate rounded-[6px] bg-paper/90 px-1.5 py-0.5 text-[11px] text-ink-2 transition-opacity duration-150 ${dragging ? "opacity-0" : "opacity-100"}`}>{p.angle}</span>
             </div>
           )}
           trailing={
@@ -68,18 +68,20 @@ export default function Demo() {
                   setPhotos((ps) => [...ps, next]);
                   setSay(`${next.angle} added`);
                 }}
-                className="flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-[10px] text-[12px] font-medium text-ink-2 shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] outline-none transition-[background-color,color] duration-150 bg-[image:repeating-linear-gradient(135deg,transparent_0_6px,color-mix(in_srgb,var(--color-ink)_4%,transparent)_6px_7px)] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="group flex h-full w-full flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_18%,transparent)] text-[12px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
+                <span aria-hidden className="grid h-8 w-8 place-items-center rounded-[8px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-transform duration-200 group-active:scale-[0.94]">
+                  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                    <path d="M8 3v10M3 8h10" />
+                  </svg>
+                </span>
                 Add photo
               </button>
             ) : undefined
           }
         />
         {photos.length === 0 && <p className="mt-3 text-[13px] text-ink">Add at least one photo. Products without a cover are hidden from search.</p>}
-        <p className="mt-3 min-h-5 text-[12.5px] text-mute" aria-live="polite">
+        <p className="mt-4 min-h-5 text-[12px] text-mute" aria-live="polite">
           {say || "Hover a tile for the grip and the remove button."}
         </p>
       </div>

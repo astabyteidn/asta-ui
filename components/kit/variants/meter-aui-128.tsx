@@ -51,12 +51,12 @@ export function TierMeter({ label, value, tiers, forecast, format = (n) => n.toL
   const u = unit ? ` ${unit}` : "";
 
   return (
-    <div className={cx("aui128 flex w-full flex-col gap-3", className)}>
+    <div className={cx("aui128 flex w-full flex-col gap-4", className)}>
       <style href="asta-aui128" precedence="asta">{KEYFRAMES}</style>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{label}</p>
-          <p className="mt-1 text-[22px] font-medium leading-none tracking-[-0.025em] tabular-nums text-ink">
+          <p className="text-[13px] text-mute">{label}</p>
+          <p className="mt-2 whitespace-nowrap text-[32px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink">
             {format(value)}
             <span className="ml-1.5 text-[13px] font-normal tracking-normal text-mute">{unit}</span>
           </p>
@@ -72,11 +72,11 @@ export function TierMeter({ label, value, tiers, forecast, format = (n) => n.toL
           aria-valuemax={max}
           aria-valuenow={Math.min(value, max)}
           aria-valuetext={`${format(value)}${u}, ${tiers[cur]?.name ?? ""} tier${forecast !== undefined ? `. Forecast ${format(forecast)}${u}` : ""}`}
-          className="relative h-3 overflow-hidden rounded-[4px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]"
+          className="relative h-2.5 overflow-hidden rounded-full bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
         >
           <span className="absolute inset-0 origin-left animate-[aui128-sweep_1s_cubic-bezier(.16,1,.3,1)_both]">
             <span
-              className="absolute inset-0 origin-left bg-brand transition-transform duration-700"
+              className="absolute inset-0 origin-left rounded-full bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.18),transparent)] transition-transform duration-700"
               style={{ transform: `scaleX(${share})`, transitionTimingFunction: EASE }}
             />
           </span>
@@ -97,7 +97,7 @@ export function TierMeter({ label, value, tiers, forecast, format = (n) => n.toL
         )}
       </div>
 
-      <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${tiers.length}, minmax(0, 1fr))` }}>
+      <ol className="grid gap-1 rounded-[11px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" style={{ gridTemplateColumns: `repeat(${tiers.length}, minmax(0, 1fr))` }}>
         {tiers.map((t, i) => {
           const from = i === 0 ? 0 : tiers[i - 1].upTo;
           const now = i === cur;
@@ -106,24 +106,29 @@ export function TierMeter({ label, value, tiers, forecast, format = (n) => n.toL
               key={t.name}
               aria-current={now ? "step" : undefined}
               className={cx(
-                "flex min-w-0 flex-col gap-0.5 rounded-[9px] px-2.5 py-2 transition-[background-color,box-shadow] duration-300",
-                now ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "bg-paper-2",
+                "flex min-w-0 flex-col gap-0.5 rounded-[8px] px-2.5 py-2 transition-[background-color,box-shadow] duration-300",
+                now ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "",
               )}
             >
-              <p className="flex items-center gap-1.5 truncate text-[12.5px] font-medium text-ink">
+              <p className="flex items-center gap-1.5 truncate text-[12.5px] font-medium tracking-[-0.01em] text-ink">
                 {t.name}
-                {now && <span className="text-[11px] font-medium text-brand max-[420px]:sr-only">Now</span>}
+                {now && (
+                  <span className="inline-flex items-center gap-1 rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1 text-[10.5px] font-medium text-brand max-[420px]:sr-only">
+                    <span aria-hidden className="h-1 w-1 rounded-full bg-brand" />
+                    Now
+                  </span>
+                )}
               </p>
               <p className="truncate text-[11.5px] tabular-nums text-mute">
                 {i === tiers.length - 1 ? `${format(from)}+` : `to ${format(t.upTo)}`}
               </p>
-              <p className="truncate text-[12px] tabular-nums text-ink-2">{t.price}</p>
+              <p className="truncate whitespace-nowrap text-[12px] tabular-nums text-ink-2">{t.price}</p>
             </li>
           );
         })}
       </ol>
 
-      <div className="flex flex-col gap-1 text-[12.5px] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-1 text-[12px] sm:flex-row sm:items-center sm:justify-between">
         <p className="tabular-nums text-ink-2" aria-live="polite">
           {next ? (
             <>

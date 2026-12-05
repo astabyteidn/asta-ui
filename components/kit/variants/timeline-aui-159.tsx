@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/kit/avatar";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -82,17 +83,19 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
     <section
       aria-label={title}
       className={cx(
-        "w-full max-w-[520px] rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] text-ink",
         className,
       )}
     >
-      <header className="flex items-baseline justify-between gap-3 px-5 pb-2 pt-5">
-        <h3 className="text-[15px] font-medium tracking-[-0.01em]">{title}</h3>
-        {!loading && <span className="text-[12.5px] tabular-nums text-mute">{items.length} updates</span>}
+      <header className="flex items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-6">
+        <h3 className="text-[15px] font-medium tracking-[-0.015em]">{title}</h3>
+        {!loading && (
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{items.length} updates</span>
+        )}
       </header>
 
       {loading ? (
-        <ul className="space-y-4 px-5 py-3" aria-busy="true" aria-label="Loading activity">
+        <ul className="space-y-4 px-5 py-3 sm:px-6" aria-busy="true" aria-label="Loading activity">
           {[0, 1, 2].map((i) => (
             <li key={i} className="flex gap-3">
               <span className="size-8 shrink-0 animate-pulse rounded-full bg-paper-2" />
@@ -103,13 +106,18 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
       ) : items.length === 0 ? (
         <p className="px-5 py-8 text-center text-[13px] text-mute">No activity yet. Comments and changes show up here.</p>
       ) : (
-        <ol className="px-5 pb-2">
+        <ol className="px-5 pb-2 sm:px-6">
           {shown.map((it, i) => {
             const newDay = i === 0 || shown[i - 1].day !== it.day;
             const last = i === shown.length - 1;
             return (
               <li key={it.id}>
-                {newDay && <p className={cx("pb-2 text-[11.5px] font-medium uppercase tracking-[0.04em] text-mute", i > 0 && "pt-3")}>{it.day}</p>}
+                {newDay && (
+                  <p className={cx("flex items-center gap-3 pb-3 text-[12px] text-mute", i > 0 && "pt-2")}>
+                    {it.day}
+                    <span aria-hidden className="h-px flex-1 bg-line" />
+                  </p>
+                )}
                 <div className="relative flex gap-3 pb-4">
                   {/* The thread line joins this row to the next. */}
                   {!last && <span aria-hidden className="absolute bottom-0 left-4 top-9 w-px -translate-x-1/2 bg-line" />}
@@ -117,7 +125,7 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
                     <Avatar name={it.actor} src={it.avatar} size="sm" />
                   ) : (
                     <span className="grid size-8 shrink-0 place-items-center">
-                      <span className="grid size-6 place-items-center rounded-full bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                      <span className="grid size-6 place-items-center rounded-full bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
                         <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                           <path d={ICON[it.kind]} />
                         </svg>
@@ -125,14 +133,14 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
                     </span>
                   )}
                   <div className="min-w-0 flex-1 pt-1.5">
-                    <p className="flex items-baseline justify-between gap-3 text-[13px] leading-snug text-ink-2">
+                    <p className="flex items-baseline justify-between gap-3 text-[13.5px] leading-snug text-ink-2">
                       <span className="min-w-0">
                         <span className="font-medium text-ink">{it.actor}</span> {it.action}
                       </span>
                       <time className="shrink-0 text-[12px] tabular-nums text-mute">{it.time}</time>
                     </p>
                     {it.body && (
-                      <div className="mt-2 rounded-[10px] rounded-tl-[4px] bg-paper-2 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink">{it.body}</div>
+                      <div className="mt-2 text-pretty rounded-[10px] rounded-tl-[4px] bg-paper-2 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{it.body}</div>
                     )}
                   </div>
                 </div>
@@ -143,20 +151,16 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
       )}
 
       {hidden > 0 && !loading && (
-        <div className="px-5 pb-4">
-          <button
-            type="button"
-            onClick={() => setAll(true)}
-            className="h-8 w-full rounded-[8px] bg-paper-2 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-          >
+        <div className="px-5 pb-4 sm:px-6">
+          <Button variant="soft" size="sm" onClick={() => setAll(true)} className="w-full">
             Show {hidden} earlier {hidden === 1 ? "update" : "updates"}
-          </button>
+          </Button>
         </div>
       )}
 
       {onComment && (
         <form
-          className="border-t border-line p-4"
+          className="rounded-b-[14px] border-t border-line bg-[color-mix(in_srgb,var(--color-paper-2)_50%,var(--color-paper))] px-5 pb-3 pt-4 sm:px-6"
           onSubmit={(e) => {
             e.preventDefault();
             send();
@@ -179,16 +183,11 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
                 }
               }}
               placeholder="Looks good, shipping Friday"
-              className="min-h-10 flex-1 resize-none rounded-lg bg-paper px-3 py-2 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-shadow duration-200 [field-sizing:content] placeholder:text-mute focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:text-[14px]"
+              className="min-h-10 min-w-0 flex-1 resize-none rounded-[9px] bg-paper px-3 py-2 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-shadow duration-200 [field-sizing:content] placeholder:text-mute focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:text-[14px]"
             />
-            <button
-              type="submit"
-              disabled={!text.trim() || sending}
-              aria-busy={sending || undefined}
-              className="h-10 shrink-0 rounded-lg bg-ink px-3.5 text-[13.5px] font-medium text-paper outline-none transition-[background-color,opacity,transform] duration-150 hover:bg-ink-2 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 active:scale-[0.97] disabled:opacity-45"
-            >
-              {sending ? "Posting…" : "Post comment"}
-            </button>
+            <Button type="submit" variant="solid" disabled={!text.trim()} loading={sending}>
+              Post comment
+            </Button>
           </div>
           <p className="mt-1.5 min-h-[16px] text-[12px] text-mute" aria-live="polite">
             {err ? <span className="font-medium text-ink">{err}</span> : "⌘ Enter to post"}

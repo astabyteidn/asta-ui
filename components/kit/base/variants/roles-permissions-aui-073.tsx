@@ -146,17 +146,17 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui073 relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
+        "aui073 relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
       <style href="asta-aui073" precedence="asta">{CSS}</style>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
-        <div>
-          <h3 id={`${uid}-t`} className="text-[15px] font-medium tracking-[-0.01em]">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-5 pb-4 pt-5 sm:px-6">
+        <div className="min-w-0">
+          <h3 id={`${uid}-t`} className="text-balance text-[15px] font-medium tracking-[-0.015em]">
             {title}
           </h3>
-          <p className="text-[12.5px] text-mute">
+          <p className="mt-0.5 text-[13px] tabular-nums text-mute">
             {base.length} people · {base.filter((m) => m.pending).length} invited
           </p>
         </div>
@@ -173,12 +173,12 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Name or email"
-            className="h-9 w-full rounded-[8px] bg-paper-2 pl-8 pr-3 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13.5px]"
+            className="h-9 w-full rounded-[9px] bg-paper-2 pl-8 pr-3 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,box-shadow] duration-150 placeholder:text-mute focus:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13.5px]"
           />
         </label>
       </header>
 
-      <ul className={cx("divide-y divide-line", dirty > 0 && "pb-[68px]")}>
+      <ul className={cx("border-t border-line px-2 py-1.5 sm:px-3", dirty > 0 && "pb-[76px]")}>
         {shown.length === 0 && (
           <li className="px-5 py-10 text-center text-[13.5px] text-mute">
             No one matches “{query}”.{" "}
@@ -193,30 +193,31 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
           const current = roleOf(m);
           const desc = roles.find((r) => r.id === current)?.description;
           return (
-            <li key={m.id} className="px-4 py-3 sm:px-5" style={{ animation: `aui073-in .5s cubic-bezier(.16,1,.3,1) ${i * 40}ms both` }}>
+            <li key={m.id} className="rounded-[10px] px-3 py-3 transition-[background-color] duration-150 hover:bg-paper-2/70" style={{ animation: `aui073-in .5s cubic-bezier(.16,1,.3,1) ${i * 40}ms both` }}>
               <div className="flex flex-wrap items-center gap-3">
                 <span
                   aria-hidden
                   className={cx(
-                    "grid h-9 w-9 shrink-0 place-items-center rounded-full text-[12.5px] font-medium transition-opacity duration-200",
-                    m.pending ? "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] text-ink-2" : "bg-ink text-paper",
+                    "grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-medium transition-opacity duration-200",
+                    m.pending ? "bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] [background-image:repeating-linear-gradient(135deg,color-mix(in_srgb,var(--color-ink)_5%,transparent)_0_2px,transparent_2px_5px)]" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                     gone && "opacity-40",
                   )}
                 >
                   {initials(m.name)}
                 </span>
                 <div className={cx("min-w-0 flex-1 transition-opacity duration-200", gone && "opacity-50")}>
-                  <p className={cx("truncate text-[13.5px] font-medium", gone && "line-through")}>
-                    {m.name}
-                    {m.you && <span className="ml-1.5 font-normal text-mute">(you)</span>}
-                    {m.pending && <span className="ml-2 rounded-full bg-paper-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">Invited</span>}
+                  <p className={cx("flex min-w-0 items-center text-[13.5px] font-medium tracking-[-0.005em]", gone && "line-through")}>
+                    <span className="truncate">
+                    {m.name}</span>
+                    {m.you && <span className="ml-1.5 shrink-0 font-normal text-mute">(you)</span>}
+                    {m.pending && <span className="ml-2 shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Invited</span>}
                   </p>
-                  <p className="truncate text-[12.5px] text-mute">{m.email}</p>
+                  <p className="mt-0.5 truncate text-[12.5px] text-mute">{m.email}</p>
                 </div>
                 {gone ? (
                   <span className="flex items-center gap-2 text-[12.5px] text-ink-2">
                     Will be removed
-                    <button type="button" onClick={() => undo(m)} className="rounded-[6px] px-2 py-1 font-medium text-brand outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+                    <button type="button" onClick={() => undo(m)} className="rounded-[6px] px-2 py-1 font-medium text-brand outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50">
                       Undo
                     </button>
                   </span>
@@ -230,9 +231,10 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
                         onChange={(e) => change(m, e.target.value)}
                         aria-describedby={blocked === m.id ? `${uid}-${m.id}-err` : undefined}
                         className={cx(
-                          "h-9 w-full cursor-pointer appearance-none rounded-[8px] bg-paper pl-3 pr-8 text-[16px] font-medium text-ink outline-none sm:w-[132px] sm:text-[13px]",
-                          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50",
-                          changed && "shadow-[inset_0_0_0_1.5px_var(--color-brand)]",
+                          "h-9 w-full cursor-pointer appearance-none rounded-[8px] bg-paper pl-3 pr-8 text-[16px] font-medium text-ink outline-none transition-[box-shadow] duration-150 sm:w-[136px] sm:text-[13px] focus-visible:ring-2 focus-visible:ring-brand/50",
+                          changed
+                            ? "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1.5px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
+                            : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
                         )}
                       >
                         {roles.map((r) => (
@@ -241,7 +243,7 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
                           </option>
                         ))}
                       </select>
-                      <svg viewBox="0 0 16 16" className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                      <svg viewBox="0 0 16 16" className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                         <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </label>
@@ -250,7 +252,7 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
                       aria-label={`Remove ${m.name}`}
                       disabled={m.you}
                       onClick={() => remove(m)}
-                      className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35"
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35"
                     >
                       <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
                         <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
@@ -260,7 +262,7 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
                 )}
               </div>
               {(changed || blocked === m.id || (desc && !gone)) && (
-                <p className="mt-1.5 pl-12 text-[12px] text-mute" aria-live="polite">
+                <p className="mt-1.5 pl-12 text-pretty text-[12px] text-mute" aria-live="polite">
                   {blocked === m.id ? (
                     <span id={`${uid}-${m.id}-err`} className="font-medium text-ink">
                       ! Keep at least one {roleName(ownerRole)}. Make someone else {roleName(ownerRole)} first.
@@ -288,15 +290,15 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
         <div
           role="region"
           aria-label="Unsaved changes"
-          className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[10px] bg-ink px-3.5 py-2.5 text-paper shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)]"
+          className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[12px] bg-ink py-2 pl-4 pr-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(0_0_0/0.2),0_2px_4px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_50%,transparent)]"
           style={{ animation: "aui073-bar .4s cubic-bezier(.16,1,.3,1) both" }}
         >
-          <p className="text-[13px]" aria-live="polite">
+          <p className="min-w-0 text-[13px] tabular-nums" aria-live="polite">
             {state === "saved" && dirty === 0 ? "✓ Changes saved" : state === "error" ? "Couldn't save. Check your connection and try again." : `${dirty} unsaved ${dirty === 1 ? "change" : "changes"}`}
           </p>
           {dirty > 0 && (
             <div className="flex shrink-0 items-center gap-1.5">
-              <button type="button" onClick={discard} className="h-8 rounded-[7px] px-2.5 text-[13px] font-medium text-paper/80 outline-none hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60">
+              <button type="button" onClick={discard} className="h-8 rounded-[7px] px-2.5 text-[13px] font-medium text-paper/80 outline-none transition-[background-color,color] duration-150 hover:bg-white/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60">
                 Discard
               </button>
               <Button size="sm" variant="accent" loading={state === "saving"} onClick={save}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -132,7 +133,8 @@ export function TypeConfirmDialog({
       }}
       className={cx(
         "asta-tc fixed inset-0 m-auto h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[440px] overflow-y-auto overscroll-contain rounded-[14px] bg-paper p-0 text-ink",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_24px_60px_-20px_rgb(0_0_0/0.45)] backdrop:bg-[color-mix(in_srgb,var(--color-ink)_38%,transparent)]",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_32px_64px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
+        "backdrop:bg-[color-mix(in_srgb,var(--color-ink)_32%,transparent)]",
         className,
       )}
     >
@@ -141,26 +143,28 @@ export function TypeConfirmDialog({
       </style>
       <form onSubmit={submit} className="p-5 sm:p-6" noValidate>
         <div className="flex items-start gap-3">
-          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-paper-2 text-ink">
+          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M2.5 4.5h11M6 4.5V3c0-.3.2-.5.5-.5h3c.3 0 .5.2.5.5v1.5M4 4.5l.6 8.6c0 .5.5.9 1 .9h4.8c.5 0 1-.4 1-.9l.6-8.6" />
             </svg>
           </span>
           <div className="min-w-0 pt-0.5">
-            <h2 id={`${uid}-t`} className="text-[17px] font-medium tracking-[-0.02em] text-ink">
+            <h2 id={`${uid}-t`} className="text-balance text-[16px] font-medium tracking-[-0.02em] text-ink">
               {title}
             </h2>
-            <p id={`${uid}-d`} className="mt-1 text-[13.5px] leading-relaxed text-ink-2">
+            <p id={`${uid}-d`} className="mt-1 text-pretty text-[13.5px] leading-relaxed text-ink-2">
               This can&apos;t be undone. <span className="font-medium text-ink">{confirmText}</span> goes away for everyone on the team.
             </p>
           </div>
         </div>
 
         {consequences.length > 0 && (
-          <ul className="mt-4 space-y-1.5 rounded-[10px] bg-paper-2 px-3.5 py-3">
+          <ul className="mt-5 space-y-2 rounded-[10px] bg-paper-2 px-3.5 py-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {consequences.map((c) => (
               <li key={c} className="flex gap-2 text-[13px] leading-snug text-ink-2">
-                <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink" />
+                <svg aria-hidden viewBox="0 0 16 16" className="mt-px h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+                  <path d="m5 5 6 6M11 5l-6 6" />
+                </svg>
                 {c}
               </li>
             ))}
@@ -168,7 +172,7 @@ export function TypeConfirmDialog({
         )}
 
         <label htmlFor={`${uid}-f`} className="mt-5 block text-[13px] text-ink-2">
-          Type <span className="select-all rounded-[4px] bg-paper-2 px-1 py-0.5 font-mono text-[12.5px] text-ink">{confirmText}</span> to confirm
+          Type <span className="select-all rounded-[5px] bg-paper-2 px-1.5 py-0.5 font-mono text-[12px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{confirmText}</span> to confirm
         </label>
         <input
           ref={field}
@@ -186,47 +190,38 @@ export function TypeConfirmDialog({
           onChange={(e) => setValue(e.target.value)}
           onBlur={() => setTouched(true)}
           className={cx(
-            "mt-1.5 h-10 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink outline-none transition-[box-shadow] duration-150 sm:text-[14px] disabled:opacity-60",
-            showMismatch ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand)]",
+            "mt-2 h-10 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink outline-none transition-[box-shadow] duration-150 sm:text-[13.5px] disabled:opacity-60",
+            showMismatch
+              ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+              : "shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
           )}
         />
         <p id={`${uid}-m`} className="mt-1.5 min-h-[18px] text-[12.5px] text-ink" aria-live="polite">
           {showMismatch && "That doesn't match yet. Check the spelling and capitals."}
-          {match && !error && <span className="text-mute">Matches. You can delete now.</span>}
+          {match && !error && (
+            <span className="inline-flex items-center gap-1.5 text-mute">
+              <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+                <path d="m3.5 8.5 3 3 6-7" />
+              </svg>
+              Matches. You can delete now.
+            </span>
+          )}
         </p>
 
         {error && (
-          <p role="alert" className="mt-1 rounded-[8px] bg-paper-2 px-3 py-2 text-[13px] text-ink">
+          <p role="alert" className="mt-1 rounded-[10px] bg-paper-2 px-3.5 py-2.5 text-[13px] leading-relaxed text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
             <span className="font-medium">Not deleted. </span>
             {error}
           </p>
         )}
 
-        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={close}
-            disabled={busy}
-            className="h-10 rounded-[8px] px-4 text-[14px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45"
-          >
+        <div className="-mx-5 mt-5 flex flex-col-reverse gap-2 border-t border-line px-5 pt-4 sm:-mx-6 sm:flex-row sm:justify-end sm:px-6">
+          <Button variant="ghost" onClick={close} disabled={busy}>
             Keep project
-          </button>
-          <button
-            type="submit"
-            aria-disabled={!match || busy || undefined}
-            className={cx(
-              "relative inline-flex h-10 items-center justify-center gap-2 rounded-[8px] px-4 text-[14px] font-medium outline-none transition-[transform,background-color,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
-              match ? "bg-ink text-paper active:scale-[0.97]" : "bg-ink text-paper opacity-40",
-            )}
-          >
-            {busy && (
-              <svg viewBox="0 0 16 16" className="h-4 w-4 animate-spin motion-reduce:animate-none" fill="none" aria-hidden>
-                <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
-                <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            )}
-            {busy ? "Deleting…" : confirmLabel}
-          </button>
+          </Button>
+          <Button type="submit" variant="danger" loading={busy} aria-disabled={!match || undefined} aria-label={busy ? "Deleting" : undefined}>
+            {confirmLabel}
+          </Button>
         </div>
       </form>
     </dialog>

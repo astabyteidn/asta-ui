@@ -48,7 +48,7 @@ const initials = (n: string) =>
     .map((p) => p[0]!.toUpperCase())
     .join("");
 
-const FILLS = ["bg-ink text-paper", "bg-brand text-on-brand", "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]", "bg-[color-mix(in_srgb,var(--color-brand)_14%,var(--color-paper))] text-brand"];
+const FILLS = ["bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper", "bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-on-brand", "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]", "bg-[color-mix(in_srgb,var(--color-brand)_14%,var(--color-paper))] text-brand"];
 const fill = (n: string) => FILLS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % FILLS.length];
 
 function Face({ person, box }: { person: AssigneePerson; box: string }) {
@@ -171,12 +171,16 @@ export function AssigneeAvatar({ people = PEOPLE, value, defaultValue = null, on
       {open && (
         <div
           className={cx(
-            "absolute top-[calc(100%+6px)] z-30 w-[248px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[12px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.3)]",
+            "absolute top-[calc(100%+6px)] z-30 w-[248px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[12px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
             align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
           )}
           style={{ animation: "aui094-pop .2s cubic-bezier(.16,1,.3,1) both" }}
         >
-          <label className="block border-b border-line">
+          <label className="flex items-center gap-2 border-b border-line px-3 text-mute">
+            <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="m10.5 10.5 3 3" />
+            </svg>
             <span className="sr-only">Search people</span>
             <input
               ref={search}
@@ -194,7 +198,7 @@ export function AssigneeAvatar({ people = PEOPLE, value, defaultValue = null, on
               }}
               onKeyDown={keys}
               placeholder={`Assign ${label.toLowerCase()}…`}
-              className="h-10 w-full bg-transparent px-3 text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
+              className="h-11 w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
             />
           </label>
           <ul id={`${uid}-list`} role="listbox" aria-label={label} className="max-h-[240px] overflow-y-auto overscroll-contain p-1">
@@ -208,7 +212,7 @@ export function AssigneeAvatar({ people = PEOPLE, value, defaultValue = null, on
                   aria-selected={selected}
                   onPointerMove={() => setActive(i)}
                   onClick={() => pick(p)}
-                  className={cx("flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5", i === active && "bg-paper-2")}
+                  className={cx("flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 transition-[background-color] duration-150", i === active && "bg-paper-2")}
                 >
                   {p ? (
                     <Face person={p} box="h-7 w-7 text-[11px]" />

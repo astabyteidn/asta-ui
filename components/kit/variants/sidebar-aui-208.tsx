@@ -119,25 +119,30 @@ export function RailPanelSidebar({
           aria-controls={kids ? panelId : undefined}
           onClick={() => (kids ? setFolders((f) => ({ ...f, [p.id]: !isOpen })) : go(p.id))}
           className={cx(
-            "group/row flex h-8 w-full items-center gap-2 rounded-[7px] pr-2 text-left text-[13px] outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
+            "group/row flex h-8 w-full items-center gap-2 rounded-[7px] pr-2 text-left text-[13px] tracking-[-0.005em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
             depth ? "pl-8" : "pl-2",
-            on ? "bg-paper font-medium text-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
+            on ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
           )}
         >
           {kids ? (
-            <svg viewBox="0 0 16 16" className={cx("text-mute transition-transform duration-200", isOpen && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className={cx("text-mute transition-transform duration-200 motion-reduce:transition-none", isOpen && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m6 4 4 4-4 4" />
             </svg>
           ) : (
             p.icon && <span className={cx("flex", on ? "text-ink" : "text-mute")}>{p.icon}</span>
           )}
           <span className="flex-1 truncate">{p.label}</span>
-          {p.badge ? <span className="text-[11.5px] font-medium tabular-nums text-mute">{p.badge}</span> : null}
+          {p.badge ? (
+            <span className="min-w-5 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-center text-[11px] font-medium leading-none tabular-nums text-brand">
+              {p.badge}
+              <span className="sr-only"> unread</span>
+            </span>
+          ) : null}
         </button>
         {kids && (
           // perf-ok: a folder opens with grid rows, once per click.
           <div id={panelId} className="grid transition-[grid-template-rows] duration-300" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr", transitionTimingFunction: EASE }} inert={!isOpen}>
-            <ul className="flex min-h-0 flex-col gap-px overflow-hidden pt-px">{kids.map((k) => row(k, depth + 1))}</ul>
+            <ul className="relative flex min-h-0 flex-col gap-px overflow-hidden pt-px before:absolute before:bottom-1 before:left-[15px] before:top-1 before:w-px before:bg-line">{kids.map((k) => row(k, depth + 1))}</ul>
           </div>
         )}
       </li>
@@ -150,7 +155,7 @@ export function RailPanelSidebar({
       className={cx("grid h-full transition-[grid-template-columns] duration-300 motion-reduce:transition-none", className)}
       style={{ gridTemplateColumns: open ? "60px 232px" : "60px 0px", transitionTimingFunction: EASE }}
     >
-      <div ref={rail} onKeyDown={railKey} className="relative z-10 flex h-full flex-col items-center gap-1 border-r border-line bg-paper-2 py-3">
+      <div ref={rail} onKeyDown={railKey} className="relative z-10 flex h-full flex-col items-center gap-1 bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper-2))] py-3 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
         {logo && <div className="mb-2 grid h-9 w-9 place-items-center">{logo}</div>}
         <nav aria-label="Apps" className="flex flex-col items-center gap-1">
           {apps.map((a) => {
@@ -166,16 +171,16 @@ export function RailPanelSidebar({
                   onClick={() => pickApp(a.id)}
                   className={cx(
                     "relative grid h-10 w-10 place-items-center rounded-[9px] outline-none transition-[background-color,color,transform] duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 [&_svg]:h-[19px] [&_svg]:w-[19px]",
-                    on ? "bg-paper text-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.07)]" : "text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink",
+                    on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_4px_10px_-4px_color-mix(in_srgb,var(--color-ink)_14%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink",
                   )}
                 >
                   {a.icon}
-                  {a.badge ? <span aria-hidden className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-brand shadow-[0_0_0_2px_var(--color-paper-2)]" /> : null}
+                  {a.badge ? <span aria-hidden className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-brand shadow-[0_0_0_2px_var(--color-paper)]" /> : null}
                 </button>
-                {on && <span aria-hidden className="absolute -left-[10px] top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-ink" />}
+                {on && <span aria-hidden className="absolute -left-[10px] top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand" />}
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute left-full top-1/2 z-30 ml-2 -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-[6px] bg-ink px-2 py-1 text-[12px] font-medium text-paper opacity-0 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.4)] transition-[opacity,transform] duration-150 group-hover/app:translate-x-0 group-hover/app:opacity-100 group-has-[:focus-visible]/app:translate-x-0 group-has-[:focus-visible]/app:opacity-100"
+                  className="pointer-events-none absolute left-full top-1/2 z-30 ml-2.5 -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-[7px] bg-ink px-2 py-1 text-[12px] font-medium text-paper opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_8px_20px_-8px_rgb(0_0_0/0.45)] transition-[opacity,transform] duration-150 group-hover/app:translate-x-0 group-hover/app:opacity-100 group-has-[:focus-visible]/app:translate-x-0 group-has-[:focus-visible]/app:opacity-100"
                 >
                   {a.label}
                 </span>
@@ -192,7 +197,7 @@ export function RailPanelSidebar({
             onClick={() => setOpen(!open)}
             className="grid h-9 w-9 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M4.5 5.5h15v13h-15ZM9.5 5.5v13" />
               <path d={open ? "M15.5 10l-2 2 2 2" : "M13.5 10l2 2-2 2"} />
             </svg>
@@ -205,11 +210,11 @@ export function RailPanelSidebar({
       <div
         id={`${uid}-panel`}
         inert={!open}
-        className={cx("flex h-full w-[232px] min-w-0 flex-col bg-paper-2 transition-[opacity,transform] duration-300", open ? "opacity-100" : "-translate-x-2 opacity-0")}
+        className={cx("flex h-full w-[232px] min-w-0 flex-col bg-paper-2 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)] transition-[opacity,transform] duration-300 motion-reduce:transition-none", open ? "opacity-100" : "-translate-x-2 opacity-0")}
         style={{ transitionTimingFunction: EASE }}
       >
         <div className="flex h-14 shrink-0 items-center justify-between gap-2 px-4">
-          <p className="truncate text-[15px] font-normal tracking-[-0.015em] text-ink">{current?.label}</p>
+          <p className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">{current?.label}</p>
           {panelAction}
         </div>
         <nav aria-label={`${current?.label ?? ""} pages`} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-3">

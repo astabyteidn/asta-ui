@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { RankedList } from "@/components/kit/variants/sortable-list-aui-187";
 
 interface Idea {
@@ -31,26 +32,22 @@ export default function Demo() {
   const dirty = items.some((it, i) => it.id !== saved[i].id);
 
   return (
-    <div className="flex min-h-[560px] w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-[520px] rounded-[14px] bg-paper-2 p-4 sm:p-5">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3 px-1">
-          <div>
-            <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Rank Q1 for Astabyte</p>
-            <p className="mt-0.5 text-[12.5px] text-mute">The top three go to the planning call on Monday.</p>
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
+      <div className="w-full max-w-[540px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6">
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-[1_1_220px]">
+            <p className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">Rank Q1 for Astabyte</p>
+            <p className="mt-1 text-pretty text-[13px] text-mute">The top three go to the planning call on Monday.</p>
           </div>
           <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              disabled={!dirty || state === "saving"}
-              onClick={() => setItems(saved)}
-              className="h-8 rounded-md px-2.5 text-[12.5px] text-ink-2 outline-none transition-[background-color,opacity] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
-            >
-              Undo changes
-            </button>
-            <button
-              type="button"
-              disabled={!dirty || state === "saving"}
-              aria-busy={state === "saving"}
+            <Button variant="ghost" size="sm" disabled={!dirty || state === "saving"} onClick={() => setItems(saved)}>
+              Undo
+            </Button>
+            <Button
+              variant="solid"
+              size="sm"
+              disabled={!dirty}
+              loading={state === "saving"}
               onClick={() => {
                 setState("saving");
                 t.current = setTimeout(() => {
@@ -58,10 +55,9 @@ export default function Demo() {
                   setState("saved");
                 }, 900);
               }}
-              className="inline-flex h-8 items-center rounded-md bg-ink px-3 text-[13px] font-medium text-paper outline-none transition-[background-color,transform,opacity] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
-              {state === "saving" ? "Saving…" : "Save ranking"}
-            </button>
+              Save ranking
+            </Button>
           </div>
         </div>
         <RankedList
@@ -77,14 +73,14 @@ export default function Demo() {
           disabled={state === "saving"}
           renderItem={(it) => (
             <div className="min-w-0">
-              <p className="truncate text-[13.5px] font-medium text-ink">{it.title}</p>
+              <p className="truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{it.title}</p>
               <p className="mt-0.5 truncate text-[12px] text-mute">
                 {it.team} · {WORD[it.effort]} effort
               </p>
             </div>
           )}
         />
-        <p className="mt-3 min-h-5 px-1 text-[12.5px] text-mute" aria-live="polite">
+        <p className="mt-4 min-h-5 text-[12px] text-mute" aria-live="polite">
           {state === "saved" && !dirty ? "Ranking saved. Nadia and Dimas can see it now." : dirty ? "Unsaved changes" : "Use the arrows, or Alt + ↑ ↓ inside a row."}
         </p>
       </div>

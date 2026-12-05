@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { PipelineProgress, type PipelineStep } from "@/components/kit/variants/progress-aui-106";
 
 // Seconds each step takes in the fake run.
@@ -77,7 +78,7 @@ export default function Demo() {
 
   return (
     <div ref={root} className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[620px]">
+      <div className="w-full max-w-[600px]">
         <PipelineProgress
           title="Deploy astabyte-web"
           meta={
@@ -90,7 +91,7 @@ export default function Demo() {
           onCancel={() => setRun((r) => ({ ...r, at: -1, cancelled: true }))}
           onRetry={() => setRun((r) => ({ ...r, spent: r.spent.map((s, i) => (i === r.failedAt ? 0 : s)), at: r.failedAt, failedAt: -1, pushFails: false }))}
         />
-        <div className="mt-3 flex min-h-8 items-center justify-between gap-3 px-1 text-[12.5px] text-mute">
+        <div className="mt-3 flex min-h-8 items-center justify-between gap-3 px-1 text-[12px] text-mute">
           <p aria-live="polite">
             {run.failedAt >= 0
               ? "Push failed: the registry timed out. Retry picks up from that step."
@@ -101,13 +102,9 @@ export default function Demo() {
                   : "Deploying from main."}
           </p>
           {finished && (
-            <button
-              type="button"
-              onClick={() => setRun(fresh(false))}
-              className="h-8 shrink-0 rounded-[7px] px-2.5 font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
+            <Button size="sm" variant="outline" onClick={() => setRun(fresh(false))}>
               Run again
-            </button>
+            </Button>
           )}
         </div>
       </div>

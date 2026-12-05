@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -158,8 +159,6 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
     }
   };
 
-  const act = "inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50";
-
   return (
     <span
       ref={wrap}
@@ -200,7 +199,7 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
         }}
         className={cx(
           "inline-flex h-[22px] translate-y-[-1px] items-center gap-1 rounded-[6px] px-1.5 align-middle font-mono text-[12px] font-medium text-ink outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-          pinned ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "bg-paper-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))]",
+          pinned ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]" : "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] hover:bg-paper-2",
         )}
       >
         <StatusIcon status={issue.status} />
@@ -209,7 +208,7 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
 
       {open && (
         <span ref={card} id={`${uid}-c`} role="dialog" aria-label={`${issue.key} details`} className="asta-ip-card absolute z-40 block animate-[asta-ip-in_.22s_cubic-bezier(.16,1,.3,1)]" style={{ top: "100%", paddingTop: 8, width: WIDTH }}>
-          <span className="block rounded-[12px] bg-paper p-3.5 text-left font-sans shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-14px_rgb(0_0_0/0.3)]">
+          <span className="block rounded-[12px] bg-paper p-4 text-left font-sans shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]">
             <span className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11.5px] text-mute">{issue.key}</span>
               {pinned ? (
@@ -219,12 +218,12 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
                   </svg>
                 </button>
               ) : (
-                <span className="text-[11px] text-mute">Click to pin</span>
+                <span className="rounded-[5px] bg-paper-2 px-1.5 text-[11px] leading-[18px] text-mute">Click to pin</span>
               )}
             </span>
-            <span className="mt-1 line-clamp-2 block text-[14px] font-medium leading-snug tracking-[-0.01em] text-ink">{issue.title}</span>
+            <span className="mt-1.5 line-clamp-2 block text-balance text-[14px] font-medium leading-snug tracking-[-0.01em] text-ink">{issue.title}</span>
 
-            <span className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-[12.5px]">
+            <span className="mt-3.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-3 gap-y-2.5 rounded-[10px] bg-paper-2 p-3 text-[12.5px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               <span className="flex items-center gap-1.5 text-ink">
                 <StatusIcon status={issue.status} />
                 {status.word}
@@ -240,18 +239,18 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
                 </span>
               )}
               <span className="col-span-2 flex items-center gap-1.5 text-ink-2">
-                <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[9px] font-semibold text-paper">
+                <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-[9px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
                   {issue.assignee?.initials ?? issue.assignee?.name.charAt(0) ?? "?"}
                 </span>
-                {issue.assignee ? issue.assignee.name : "No one assigned"}
-                {issue.updated && <span className="ml-auto text-[11.5px] text-mute">{issue.updated}</span>}
+                <span className="truncate">{issue.assignee ? issue.assignee.name : "No one assigned"}</span>
+                {issue.updated && <span className="ml-auto shrink-0 text-[11.5px] text-mute">{issue.updated}</span>}
               </span>
             </span>
 
             {issue.labels && issue.labels.length > 0 && (
               <span className="mt-3 flex flex-wrap gap-1">
                 {issue.labels.map((l) => (
-                  <span key={l} className="rounded-[5px] px-1.5 py-0.5 text-[11.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]">
+                  <span key={l} className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                     {l}
                   </span>
                 ))}
@@ -259,20 +258,20 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
             )}
 
             {/* Actions: Tab reaches them from the chip, or pin the card first with a click or tap. */}
-            <span className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3">
+            <span className="mt-3.5 flex flex-wrap gap-1.5">
               {issue.href && (
-                <a href={issue.href} className={cx(act, "bg-ink text-paper")}>
+                <Button href={issue.href} variant="solid" size="sm">
                   Open issue
-                </a>
+                </Button>
               )}
               {onAssignToMe && (
-                <button type="button" onClick={() => onAssignToMe(issue.key)} className={cx(act, "bg-paper-2 text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))]")}>
+                <Button variant="outline" size="sm" onClick={() => onAssignToMe(issue.key)}>
                   Assign to me
-                </button>
+                </Button>
               )}
-              <button type="button" onClick={copy} className={cx(act, "text-ink-2 hover:bg-paper-2 hover:text-ink")}>
-                {copied ? "Link copied" : "Copy link"}
-              </button>
+              <Button variant="ghost" size="sm" onClick={copy}>
+                {copied ? "Link copied ✓" : "Copy link"}
+              </Button>
             </span>
           </span>
         </span>

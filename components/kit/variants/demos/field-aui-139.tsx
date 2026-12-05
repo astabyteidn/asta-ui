@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 import { AvailabilityField } from "@/components/kit/variants/field-aui-139";
 
 export default function Demo() {
@@ -19,24 +20,27 @@ export default function Demo() {
       <form
         onSubmit={submit}
         noValidate
-        className="w-full max-w-[440px] rounded-[14px] bg-paper p-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]"
+        className="w-full max-w-[460px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6"
       >
-        <p className="text-[12px] font-medium text-mute">Step 2 of 3</p>
-        <h3 className="mt-1 text-[18px] font-medium tracking-[-0.015em] text-ink">Pick your workspace address</h3>
-        <p className="mb-5 mt-1 text-[13px] text-ink-2">Teammates use it to sign in. Try “astabyte” to see a taken name.</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[12px] text-mute">Step 2 of 3</p>
+          <div className="flex gap-1" aria-hidden>
+            <span className="h-1 w-6 rounded-full bg-brand" />
+            <span className="h-1 w-6 rounded-full bg-brand" />
+            <span className="h-1 w-6 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]" />
+          </div>
+        </div>
+        <h3 className="mt-4 text-balance text-[18px] font-medium tracking-[-0.02em] text-ink">Pick your workspace address</h3>
+        <p className="mb-6 mt-1 text-pretty text-[13px] text-mute">Teammates use it to sign in. Try “astabyte” to see a taken name.</p>
         <AvailabilityField
           onAvailabilityChange={(a) => {
             setAvailable(a);
             setDone("");
           }}
         />
-        <button
-          type="submit"
-          aria-disabled={!available || undefined}
-          className="mt-3 h-10 w-full rounded-lg bg-ink text-[14px] font-medium text-paper outline-none transition-[background-color,opacity,transform] duration-150 hover:bg-ink-2 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 active:scale-[0.98] aria-disabled:opacity-45"
-        >
+        <Button type="submit" variant="solid" size="md" aria-disabled={!available || undefined} className="mt-4 w-full">
           Create workspace
-        </button>
+        </Button>
         <p className="mt-3 min-h-[18px] text-center text-[12.5px] text-ink-2" aria-live="polite">
           {done}
         </p>

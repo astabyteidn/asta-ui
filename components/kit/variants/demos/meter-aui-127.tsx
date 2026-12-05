@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { SeatBlockMeter } from "@/components/kit/variants/meter-aui-127";
 
 const PEOPLE = ["Nadia Rahma", "Dimas Arya", "Rani Putri", "Bayu Saputra", "Sari Wulandari", "Fajar Nugroho", "Intan Lestari"].map((name) => ({ name }));
-
-const BTN =
-  "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium outline-none transition-[background-color,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-45";
 
 export default function Demo() {
   const [total, setTotal] = useState(10);
@@ -22,8 +20,8 @@ export default function Demo() {
   const free = total - PEOPLE.length - pending;
 
   return (
-    <div className="flex min-h-[440px] w-full items-center justify-center p-4 sm:p-8">
-      <div className="flex w-full max-w-[500px] flex-col gap-5 rounded-[14px] bg-paper p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)] sm:p-6">
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
+      <div className="flex w-full max-w-[500px] flex-col gap-6 rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6">
         <SeatBlockMeter
           label="Team seats"
           total={total}
@@ -32,27 +30,32 @@ export default function Demo() {
           loading={loading}
           action={
             <div className="flex items-center gap-1">
-              <button type="button" aria-label="Remove a seat" disabled={loading || free <= 0} onClick={() => setTotal((n) => n - 1)} className={`${BTN} w-8 justify-center px-0 text-ink-2 hover:bg-paper-2 hover:text-ink`}>
-                −
-              </button>
-              <button type="button" disabled={loading || total >= 20} onClick={() => setTotal((n) => n + 1)} className={`${BTN} bg-paper-2 text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))]`}>
+              <Button variant="ghost" size="sm" iconOnly aria-label="Remove a seat" disabled={loading || free <= 0} onClick={() => setTotal((n) => n - 1)}>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+                  <path d="M3.5 8h9" />
+                </svg>
+              </Button>
+              <Button variant="outline" size="sm" disabled={loading || total >= 20} onClick={() => setTotal((n) => n + 1)}>
                 Add seat
-              </button>
+              </Button>
             </div>
           }
         />
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
           <div>
-            <p className="text-[13px] text-ink-2">Rp 85.000 per seat each month</p>
-            <p className="mt-0.5 text-[12.5px] tabular-nums text-mute">Next bill Rp {(total * 85000).toLocaleString("id-ID")}</p>
+            <p className="text-[12px] text-mute">Next bill · Rp 85.000 per seat</p>
+            <p className="mt-1 whitespace-nowrap text-[20px] font-medium leading-none tracking-[-0.03em] tabular-nums text-ink">
+              <span className="mr-1 text-[0.6em] text-mute">Rp</span>
+              {(total * 85000).toLocaleString("id-ID")}
+            </p>
           </div>
           <div className="flex gap-1.5">
-            <button type="button" disabled={loading || pending === 0} onClick={() => setPending((p) => p - 1)} className={`${BTN} text-ink-2 hover:bg-paper-2 hover:text-ink`}>
+            <Button variant="ghost" size="sm" disabled={loading || pending === 0} onClick={() => setPending((p) => p - 1)}>
               Revoke invite
-            </button>
-            <button type="button" disabled={loading || free <= 0} onClick={() => setPending((p) => p + 1)} className={`${BTN} bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`}>
+            </Button>
+            <Button size="sm" disabled={loading || free <= 0} onClick={() => setPending((p) => p + 1)}>
               Invite person
-            </button>
+            </Button>
           </div>
         </div>
       </div>

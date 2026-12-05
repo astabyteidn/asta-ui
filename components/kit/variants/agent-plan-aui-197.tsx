@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -114,27 +115,27 @@ export function AgentProgressPill({ title = "Agent run", steps, startedAt, finis
   const headline = failed ? `Stopped at: ${failed.label}` : finished ? `Finished: ${title}` : running ? running.label : "Starting…";
 
   return (
-    <div ref={root} className={cx("aui197 w-full overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_8px_24px_-14px_rgb(0_0_0/0.25)]", className)}>
+    <div ref={root} className={cx("aui197 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui197" precedence="asta">{CSS}</style>
-      <div className="flex items-center gap-2 p-1.5 pr-2">
+      <div className="flex items-center gap-2 p-2 pr-2.5">
         <button
           type="button"
           aria-expanded={open}
           aria-controls={`${uid}-list`}
           onClick={() => setOpen((o) => !o)}
-          className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2.5 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <StepIcon status={failed ? "failed" : finished ? "done" : "running"} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13.5px] font-medium text-ink">{headline}</span>
-            <span className="mt-1 flex items-center gap-2">
+            <span className="block truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{headline}</span>
+            <span className="mt-1.5 flex items-center gap-2.5">
               <span className="flex flex-1 gap-[3px]" aria-hidden>
                 {steps.map((s) => (
                   <span
                     key={s.id}
                     data-glow={s.status === "running" ? "" : undefined}
                     className={cx(
-                      "h-1 flex-1 rounded-full",
+                      "h-[5px] flex-1 rounded-full",
                       s.status === "done" && "bg-ink",
                       s.status === "running" && "bg-brand animate-[aui197-glow_1.4s_ease-in-out_infinite]",
                       s.status === "failed" && "bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_3px,transparent_3px_5px)]",
@@ -143,44 +144,43 @@ export function AgentProgressPill({ title = "Agent run", steps, startedAt, finis
                   />
                 ))}
               </span>
-              <span className="shrink-0 text-[11.5px] tabular-nums text-mute">
+              <span className="shrink-0 whitespace-nowrap text-[11px] tabular-nums text-mute">
                 {finished ? `${steps.length} steps` : `Step ${at + 1} of ${steps.length}`}
                 {elapsed !== null && ` · ${clock(elapsed)}`}
               </span>
             </span>
           </span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("size-3.5 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("size-4 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}>
             <path d="m4 6 4 4 4-4" />
           </svg>
         </button>
         {live && onStop && (
-          <button type="button" onClick={onStop} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
-            <span aria-hidden className="size-2 rounded-[2px] bg-current" />
+          <Button variant="outline" size="sm" onClick={onStop} iconLeft={<span aria-hidden className="block size-2 rounded-[2px] bg-current" />}>
             Stop
-          </button>
+          </Button>
         )}
         {failed && onRetry && (
-          <button type="button" onClick={onRetry} className="h-8 shrink-0 rounded-[7px] bg-ink px-2.5 text-[12.5px] font-medium text-paper outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+          <Button variant="solid" size="sm" onClick={onRetry}>
             Retry step
-          </button>
+          </Button>
         )}
       </div>
       <p className="sr-only" role="status">
         {failed ? `Failed at step ${at + 1}: ${failed.label}` : finished ? "All steps done" : running ? `Step ${at + 1} of ${steps.length}: ${running.label}` : ""}
       </p>
       {open && (
-        <ol id={`${uid}-list`} data-open className="border-t border-line px-3.5 py-2 animate-[aui197-open_.3s_cubic-bezier(.16,1,.3,1)_both]">
+        <ol id={`${uid}-list`} data-open className="mx-2 mb-2 rounded-[10px] bg-paper-2 px-3.5 py-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] animate-[aui197-open_.3s_cubic-bezier(.16,1,.3,1)_both]">
           {steps.map((s) => (
-            <li key={s.id} className="flex gap-2.5 py-1.5">
+            <li key={s.id} className="flex gap-3 py-2">
               <span className="mt-[3px]">
                 <StepIcon status={s.status} size="size-3.5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className={cx("block text-[13px]", s.status === "pending" || s.status === "skipped" ? "text-mute" : "text-ink")}>
+                <span className={cx("block text-[13.5px] leading-snug", s.status === "pending" || s.status === "skipped" ? "text-mute" : "text-ink")}>
                   {s.label}
-                  {(s.status === "failed" || s.status === "skipped") && <span className="ml-1.5 text-[11.5px] font-medium text-ink-2">· {WORD[s.status]}</span>}
+                  {(s.status === "failed" || s.status === "skipped") && <span className="ml-2 inline-flex rounded-[6px] bg-paper px-1.5 py-0.5 align-[1px] text-[11px] font-medium leading-none text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">{WORD[s.status]}</span>}
                 </span>
-                {s.detail && s.status !== "pending" && <span className={cx("mt-0.5 block truncate text-[12px] text-mute", s.status === "running" && "font-mono")}>{s.detail}</span>}
+                {s.detail && s.status !== "pending" && <span className={cx("mt-0.5 block truncate text-[12px] text-mute", s.status === "running" && "font-mono text-[11.5px]")}>{s.detail}</span>}
               </span>
             </li>
           ))}

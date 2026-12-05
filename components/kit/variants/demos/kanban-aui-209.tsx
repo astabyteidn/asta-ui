@@ -19,9 +19,12 @@ export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3 p-5 sm:p-8">
       <div className="w-full max-w-[900px]">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-[15px] font-medium text-ink">Sprint 24 · Astabyte Canvas</h3>
-          <p className="text-[12.5px] text-mute">Ends Friday, 12 Dec</p>
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2 px-1">
+          <div>
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Sprint 24 · Astabyte Canvas</h3>
+            <p className="text-[13px] text-mute">7 cards across 3 people</p>
+          </div>
+          <p className="rounded-[6px] bg-paper px-2 py-1 text-[12px] tabular-nums text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Ends Fri, 12 Dec</p>
         </div>
         <SwimlaneBoard
           columns={[
@@ -38,7 +41,7 @@ export default function Demo() {
           defaultCards={CARDS}
           onChange={(cards) => setLast(`${cards.filter((c) => c.col === "done").length} of ${cards.length} cards done.`)}
         />
-        <p className="mt-2 text-[12.5px] text-mute" aria-hidden>
+        <p className="mt-2.5 px-1 text-[12.5px] text-mute" aria-hidden>
           {last}
         </p>
       </div>

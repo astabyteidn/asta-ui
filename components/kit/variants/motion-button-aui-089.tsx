@@ -107,16 +107,21 @@ export function HoldConfirmButton({
         className={cx(
           "group/hold relative isolate inline-flex select-none items-center justify-center overflow-hidden whitespace-nowrap font-medium tracking-[-0.01em] outline-none touch-none",
           "duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45",
-          size === "sm" ? "h-8 gap-1.5 rounded-[7px] px-3 text-[13px]" : "h-10 gap-2 rounded-[8px] px-4 text-[14px]",
-          "shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[transform,box-shadow,background-color,color]",
-          phase === "done" ? (tone === "brand" ? "bg-brand text-on-brand" : "bg-ink text-paper") : "bg-paper text-ink",
+          size === "sm" ? "h-8 gap-1.5 rounded-md px-3 text-[13px]" : "h-10 gap-2 rounded-lg px-4 text-[14px]",
+          "transition-[transform,box-shadow,background-color,color]",
+          phase === "done"
+            ? cx(
+                "bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
+                tone === "brand" ? "bg-brand text-on-brand" : "bg-ink text-paper",
+              )
+            : "bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
           className,
         )}
       >
         {/* The fill. Linear while holding so it reads as time, a quick ease back when released. */}
         <span
           aria-hidden
-          className={cx("absolute inset-0 -z-10 origin-left", tone === "brand" ? "bg-[color-mix(in_srgb,var(--color-brand)_22%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_16%,transparent)]")}
+          className={cx("absolute inset-0 -z-10 origin-left", tone === "brand" ? "bg-[color-mix(in_srgb,var(--color-brand)_18%,transparent)] shadow-[inset_-1.5px_0_0_var(--color-brand)]" : "bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)] shadow-[inset_-1.5px_0_0_color-mix(in_srgb,var(--color-ink)_45%,transparent)]")}
           style={{
             transform: `scaleX(${filled ? 1 : 0})`,
             transition: phase === "holding" ? `transform ${duration}ms linear` : phase === "done" ? "none" : `transform 260ms ${EASE}`,
@@ -131,7 +136,7 @@ export function HoldConfirmButton({
           ) : (
             icon && <span className="inline-flex [&_svg]:h-4 [&_svg]:w-4">{icon}</span>
           )}
-          <span aria-live="polite">{label}</span>
+          <span aria-live="polite" className="tabular-nums">{label}</span>
         </span>
         <style href="asta-hold-confirm" precedence="asta">
           {`@keyframes asta-hold-pop { from { opacity: 0; transform: scale(.9) } to { opacity: 1; transform: none } }`}

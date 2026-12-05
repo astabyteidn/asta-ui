@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { CancelDeleteWorkspace } from "@/components/kit/variants/cancel-flow-aui-088";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -10,22 +11,22 @@ export default function Demo() {
   const [kept, setKept] = useState(false);
 
   return (
-    <div className="flex min-h-[760px] w-full flex-col items-center justify-center gap-4 p-4 sm:p-8">
+    <div className="flex min-h-[760px] w-full flex-col items-center justify-center gap-4 p-5 sm:p-8">
       {kept ? (
-        <div className="flex w-full max-w-[560px] flex-col items-center gap-3 rounded-[14px] bg-paper-2 px-6 py-10 text-center">
-          <p role="status" className="text-[15px] font-medium text-ink">
-            astabyte-studio stays as it is.
+        <div className="flex w-full max-w-[540px] flex-col items-center gap-4 rounded-[14px] bg-paper px-6 py-12 text-center shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+          <p role="status" className="text-[15px] font-medium tracking-[-0.015em] text-ink">
+            <span className="font-mono text-[14px]">astabyte-studio</span> stays as it is.
           </p>
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => {
               setKept(false);
               setRun((r) => r + 1);
             }}
-            className="h-9 rounded-md px-3 text-[13px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Show the form again
-          </button>
+          </Button>
         </div>
       ) : (
         <CancelDeleteWorkspace

@@ -75,7 +75,7 @@ export function VerticalTabs({ tabs, value, defaultValue, onChange, label, title
     <div className={cx("aui137 flex w-full flex-col gap-4 sm:flex-row sm:gap-6", className)}>
       <style href="asta-aui137" precedence="asta">{CSS}</style>
       <div className="shrink-0 sm:w-[232px]">
-        {title && <div className="mb-2 hidden px-2.5 text-[12px] font-medium text-mute sm:block">{title}</div>}
+        {title && <div className="mb-2 hidden px-3 text-[12px] font-medium text-mute sm:block">{title}</div>}
         <div
           role="tablist"
           aria-label={label}
@@ -101,20 +101,20 @@ export function VerticalTabs({ tabs, value, defaultValue, onChange, label, title
                 onClick={() => pick(t.value)}
                 className={cx(
                   "group/vt relative flex shrink-0 items-center gap-2.5 rounded-[9px] px-3 py-2 text-left outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-45 sm:items-start sm:py-2.5",
-                  on ? "bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,transparent)] hover:text-ink",
+                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2 hover:bg-paper/60 hover:text-ink",
                 )}
               >
                 {on && <span aria-hidden className="absolute -left-[5px] top-2.5 bottom-2.5 hidden w-[3px] origin-center rounded-full bg-brand animate-[aui137-bar_.35s_cubic-bezier(.16,1,.3,1)_both] sm:block" />}
                 {t.icon && <span className={cx("flex size-4 shrink-0 sm:mt-[1px] [&_svg]:size-4", on ? "text-ink" : "text-mute")}>{t.icon}</span>}
                 <span className="min-w-0 flex-1">
-                  <span className="block whitespace-nowrap text-[13.5px] font-medium">{t.label}</span>
+                  <span className="block whitespace-nowrap text-[13.5px] font-medium tracking-[-0.005em]">{t.label}</span>
                   {t.description && <span className="mt-0.5 hidden text-[12px] leading-snug text-mute sm:block">{t.description}</span>}
                 </span>
                 {t.badge && (
                   <span
                     className={cx(
-                      "shrink-0 whitespace-nowrap rounded-[5px] px-1.5 text-[11px] font-medium leading-[18px] tabular-nums sm:mt-[1px]",
-                      t.urgent ? "bg-ink text-paper" : "bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] text-mute",
+                      "shrink-0 whitespace-nowrap rounded-[6px] px-1.5 text-[11.5px] font-medium leading-[18px] tabular-nums sm:mt-[1px]",
+                      t.urgent ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                     )}
                   >
                     {t.badge}

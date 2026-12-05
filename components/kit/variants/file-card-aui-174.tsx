@@ -88,8 +88,10 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
       onDrop={drop}
       data-over={over}
       className={cx(
-        "aui174 group/fold relative overflow-hidden rounded-[13px] bg-paper transition-[box-shadow] duration-150",
-        over ? "shadow-[inset_0_0_0_2px_var(--color-brand)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--color-brand)]",
+        "aui174 group/fold relative overflow-hidden rounded-[14px] bg-paper transition-[box-shadow] duration-200",
+        over
+          ? "shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
+          : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--color-brand)]",
         className,
       )}
     >
@@ -97,7 +99,7 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
       {hit}
 
       {/* The folder itself. */}
-      <div className="relative h-[150px] overflow-hidden bg-paper-2">
+      <div className="relative m-1.5 h-[148px] overflow-hidden rounded-[10px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         <div className="absolute inset-x-6 bottom-0 top-5">
           {/* Back panel with its tab. */}
           <div className="absolute inset-0 rounded-[10px] rounded-tl-none bg-[color-mix(in_srgb,var(--color-ink)_16%,var(--color-paper-2))]" />
@@ -112,7 +114,7 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
                   key={i}
                   aria-hidden
                   className={cx(
-                    "absolute top-0 h-[92px] w-[44%] max-w-[120px] overflow-hidden rounded-[6px] bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.12),0_6px_14px_-8px_rgb(0_0_0/0.3)] transition-[transform] duration-500 will-change-transform",
+                    "absolute top-0 h-[92px] w-[44%] max-w-[120px] overflow-hidden rounded-[6px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_8px_16px_-8px_color-mix(in_srgb,var(--color-ink)_30%,transparent)] transition-[transform] duration-500 will-change-transform",
                     "[transform:var(--rest)] group-hover/fold:[transform:var(--open)] group-has-[:focus-visible]/fold:[transform:var(--open)] group-data-[over=true]/fold:[transform:var(--open)]",
                     EASE,
                   )}
@@ -138,16 +140,20 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
           <div
             className={cx("absolute inset-x-0 bottom-0 h-[58%] origin-bottom rounded-[10px] bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-ink)_5%,var(--color-paper))_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_-1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_-6px_16px_-10px_rgb(0_0_0/0.25)] transition-[transform] duration-500 [transform:perspective(500px)_rotateX(0deg)] group-hover/fold:[transform:perspective(500px)_rotateX(-16deg)] group-has-[:focus-visible]/fold:[transform:perspective(500px)_rotateX(-16deg)] group-data-[over=true]/fold:[transform:perspective(500px)_rotateX(-16deg)]", EASE)}
           >
-            <span className="absolute bottom-2.5 left-3 text-[11px] font-medium tabular-nums text-ink-2">{count ? `${count} items` : "Empty"}</span>
+            <span className="absolute bottom-2.5 left-3 rounded-[5px] bg-paper/80 px-1.5 text-[11px] font-medium leading-[18px] tabular-nums text-ink-2">{count ? `${count} items` : "Empty"}</span>
           </div>
         </div>
-        {over && <span className="absolute inset-x-0 top-2 z-[2] text-center text-[12px] font-medium text-brand">Drop to move into {name}</span>}
+        {over && (
+          <span className="absolute inset-x-0 top-2 z-[2] flex justify-center">
+            <span className="truncate rounded-[7px] bg-paper px-2 py-0.5 text-[12px] font-medium text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Drop to move into {name}</span>
+          </span>
+        )}
       </div>
 
-      <div className="@container flex items-center gap-3 px-3.5 py-3">
+      <div className="@container flex items-center gap-3 px-4 pb-3.5 pt-2.5">
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13.5px] font-medium text-ink">{name}</span>
-          <span className="mt-0.5 block truncate text-[12px] text-mute" aria-live="polite">
+          <span className="block truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{name}</span>
+          <span className="mt-0.5 block truncate text-[12px] tabular-nums text-mute" aria-live="polite">
             {dropped ? `✓ Moved ${dropped} ${dropped === 1 ? "file" : "files"} here` : [`${count} items`, size, updated].filter(Boolean).join(" · ")}
           </span>
         </span>
@@ -155,15 +161,15 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
           {people.length > 0 && (
             <span className="flex" aria-label={`Shared with ${people.join(", ")}`}>
               {people.slice(0, 3).map((p, i) => (
-                <span key={p} title={p} aria-hidden className={cx("grid h-6 w-6 place-items-center rounded-full text-[9.5px] font-medium shadow-[0_0_0_2px_var(--color-paper)]", i > 0 && "-ml-1.5", i % 2 ? "bg-brand text-on-brand" : "bg-ink text-paper")}>
+                <span key={p} title={p} aria-hidden className={cx("grid h-6 w-6 place-items-center rounded-full bg-paper-2 text-[9.5px] font-medium text-ink shadow-[0_0_0_2px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]", i > 0 && "-ml-1.5")}>
                   {initials(p)}
                 </span>
               ))}
-              {people.length > 3 && <span aria-hidden className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full bg-paper-2 text-[9.5px] font-medium text-ink-2 shadow-[0_0_0_2px_var(--color-paper)]">+{people.length - 3}</span>}
+              {people.length > 3 && <span aria-hidden className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full bg-ink text-[9.5px] font-medium tabular-nums text-paper shadow-[0_0_0_2px_var(--color-paper)]">+{people.length - 3}</span>}
             </span>
           )}
           <span className="inline-flex items-center gap-1 text-[11.5px] text-mute" title={a.label}>
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={a.d} />
             </svg>
             <span className="sr-only @[300px]:not-sr-only">{a.label}</span>

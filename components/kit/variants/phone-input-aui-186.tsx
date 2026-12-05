@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { PHONE_COUNTRIES, formatPhone, type PhoneCountry } from "@/components/kit/phone-input";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -45,7 +46,7 @@ const SAMPLE: PhoneEntry[] = [
 
 const slots = (mask: string) => mask.split("").filter((c) => c === "#").length;
 const field =
-  "h-11 w-full rounded-[8px] bg-paper text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-shadow duration-200 focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:h-9 sm:text-[13.5px]";
+  "h-11 w-full rounded-[8px] bg-paper text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-shadow duration-200 focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:h-9 sm:text-[13.5px]";
 const select = `${field} appearance-none pl-2.5 pr-7`;
 
 /** A native select with a chevron drawn in the ink colour. */
@@ -104,7 +105,7 @@ export function PhoneListInput({
     <fieldset ref={root} className={cx("aui186 w-full min-w-0", className)}>
       <style href="asta-aui186" precedence="asta">{CSS}</style>
       <legend className="text-[13px] font-medium text-ink">{label}</legend>
-      <ul className="mt-2 flex flex-col gap-2">
+      <ul className="mt-2.5 flex flex-col gap-2.5">
         {list.map((r, i) => {
           const c = country(r.country);
           const need = slots(c.mask);
@@ -115,12 +116,17 @@ export function PhoneListInput({
           return (
             <li
               key={r.id}
-              className={cx("rounded-[10px] p-3 transition-[background-color,box-shadow] duration-200", r.primary ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]")}
+              className={cx(
+                "rounded-[10px] p-3.5 transition-[background-color,box-shadow] duration-200",
+                r.primary
+                  ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
+                  : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+              )}
               style={{ animation: `aui186-in .35s ${EASE} both` }}
             >
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-[112px_96px_minmax(0,1fr)]">
                 <div>
-                  <label htmlFor={`${base}-k`} className="mb-1 block text-[11.5px] text-mute">
+                  <label htmlFor={`${base}-k`} className="mb-1.5 block text-[12px] text-mute">
                     Type
                   </label>
                   <div className="relative">
@@ -135,7 +141,7 @@ export function PhoneListInput({
                   </div>
                 </div>
                 <div>
-                  <label htmlFor={`${base}-c`} className="mb-1 block text-[11.5px] text-mute">
+                  <label htmlFor={`${base}-c`} className="mb-1.5 block text-[12px] text-mute">
                     Country
                   </label>
                   <div className="relative">
@@ -159,7 +165,7 @@ export function PhoneListInput({
                   </div>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <label htmlFor={`${base}-n`} className="mb-1 block text-[11.5px] text-mute">
+                  <label htmlFor={`${base}-n`} className="mb-1.5 block text-[12px] text-mute">
                     Number
                   </label>
                   <div className="flex gap-1.5">
@@ -183,7 +189,7 @@ export function PhoneListInput({
                       onClick={() => remove(i)}
                       disabled={list.length === 1}
                       aria-label={`Remove ${KINDS[r.kind]} number ${i + 1}`}
-                      className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-colors hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35 sm:h-9 sm:w-9"
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35 sm:h-9 sm:w-9"
                     >
                       <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
@@ -192,7 +198,7 @@ export function PhoneListInput({
                   </div>
                 </div>
               </div>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <label className="inline-flex cursor-pointer items-center gap-2 text-[12.5px] text-ink-2">
                   <input
                     type="radio"
@@ -201,7 +207,14 @@ export function PhoneListInput({
                     onChange={() => set(list.map((x) => ({ ...x, primary: x.id === r.id })))}
                     className="h-4 w-4 accent-[var(--color-brand)] outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
                   />
-                  {r.primary ? <span className="font-medium text-ink">Primary number</span> : "Make primary"}
+                  {r.primary ? (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+                      Primary number
+                      <span className="rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">Default</span>
+                    </span>
+                  ) : (
+                    "Make primary"
+                  )}
                 </label>
                 {msg && (
                   <p id={`${base}-e`} className="text-[12px] font-medium text-ink">
@@ -214,19 +227,22 @@ export function PhoneListInput({
           );
         })}
       </ul>
-      <div className="mt-2 flex items-center justify-between gap-3">
-        <button
-          type="button"
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <Button
+          variant="ghost"
+          size="sm"
           data-add
           onClick={add}
           disabled={list.length >= max}
-          className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium text-brand outline-none transition-colors hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:text-mute disabled:hover:bg-transparent"
+          className="-ml-2 text-brand hover:text-brand"
+          iconLeft={
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+              <path d="M8 3v10M3 8h10" />
+            </svg>
+          }
         >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-            <path d="M8 3v10M3 8h10" />
-          </svg>
           Add number
-        </button>
+        </Button>
         <span className="text-[12px] tabular-nums text-mute">
           {list.length} of {max}
         </span>

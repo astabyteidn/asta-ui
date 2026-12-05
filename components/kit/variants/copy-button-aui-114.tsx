@@ -108,10 +108,16 @@ export function CopyCommand({ tabs, pkg = "asta-ui", title = "Install", storageK
   };
 
   return (
-    <div className={cx("aui114 w-full overflow-hidden rounded-[12px] bg-ink text-paper shadow-[0_18px_40px_-22px_rgb(0_0_0/0.5)]", className)}>
+    <div className={cx("aui114 w-full overflow-hidden rounded-[12px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.05),transparent_48px)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_0_0_1px_rgb(255_255_255/0.04),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_40%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_14px_32px_-14px_color-mix(in_srgb,var(--color-ink)_45%,transparent)]", className)}>
       <style href="asta-aui114" precedence="asta">{CSS}</style>
-      <div className="flex items-center gap-2 border-b border-[color-mix(in_srgb,var(--color-paper)_12%,transparent)] py-1.5 pl-3 pr-1.5">
-        <span className="mr-1 hidden text-[12px] text-[color-mix(in_srgb,var(--color-paper)_62%,transparent)] sm:inline">{title}</span>
+      <div className="flex items-center gap-2 border-b border-[color-mix(in_srgb,var(--color-paper)_9%,transparent)] py-2 pl-3.5 pr-2">
+        <span aria-hidden className="mr-1 hidden items-center gap-1.5 sm:flex">
+          {[0, 1, 2].map((d) => (
+            <span key={d} className="h-2.5 w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-paper)_16%,transparent)]" />
+          ))}
+        </span>
+        <span className="mr-1 hidden text-[12px] font-medium text-[color-mix(in_srgb,var(--color-paper)_62%,transparent)] sm:inline">{title}</span>
+        <span aria-hidden className="mr-0.5 hidden h-4 w-px bg-[color-mix(in_srgb,var(--color-paper)_12%,transparent)] sm:block" />
         <div role="tablist" aria-label={`${title} with`} className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]">
           {list.map((t, i) => (
             <button
@@ -128,8 +134,8 @@ export function CopyCommand({ tabs, pkg = "asta-ui", title = "Install", storageK
               onClick={() => select(i)}
               onKeyDown={(e) => keys(e, i)}
               className={cx(
-                "h-7 shrink-0 rounded-[6px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand",
-                i === tab ? "bg-[color-mix(in_srgb,var(--color-paper)_14%,transparent)] text-paper" : "text-[color-mix(in_srgb,var(--color-paper)_62%,transparent)] hover:text-paper",
+                "h-7 shrink-0 rounded-[7px] px-2.5 text-[12.5px] font-medium tracking-[-0.01em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand",
+                i === tab ? "bg-[color-mix(in_srgb,var(--color-paper)_12%,transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_1px_2px_rgb(0_0_0/0.3)]" : "text-[color-mix(in_srgb,var(--color-paper)_62%,transparent)] hover:text-paper",
               )}
             >
               {t.label}
@@ -155,7 +161,7 @@ export function CopyCommand({ tabs, pkg = "asta-ui", title = "Install", storageK
         </button>
       </div>
       <div className="relative">
-        <pre id={`${uid}-p`} role="tabpanel" aria-labelledby={`${uid}-t${tab}`} tabIndex={0} className="overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-[1.7] outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand)]">
+        <pre id={`${uid}-p`} role="tabpanel" aria-labelledby={`${uid}-t${tab}`} tabIndex={0} className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-[1.75] outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand)]">
           <code key={tab} className="block" style={{ animation: "aui114-code .3s cubic-bezier(.16,1,.3,1) both" }}>
             {lines.map((l, i) => {
               const comment = l.trim().startsWith("#");
@@ -175,10 +181,19 @@ export function CopyCommand({ tabs, pkg = "asta-ui", title = "Install", storageK
         {state !== "idle" && (
           <span
             role="status"
-            className="absolute right-2.5 top-2.5 rounded-[6px] bg-paper px-2 py-1 text-[12px] font-medium text-ink shadow-[0_6px_16px_-8px_rgb(0_0_0/0.5)]"
+            className="absolute right-2.5 top-2.5 flex items-center gap-1.5 rounded-[8px] bg-paper px-2.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_28px_-10px_rgb(0_0_0/0.55)]"
             style={{ animation: "aui114-toast .25s cubic-bezier(.16,1,.3,1) both" }}
           >
-            {state === "copied" ? `✓ Copied ${current.label} command` : "! Couldn't copy. Select the text instead."}
+            {state === "copied" ? (
+              <>
+                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m3.5 8.5 3 3 6-7" />
+                </svg>
+                Copied {current.label} command
+              </>
+            ) : (
+              "! Couldn't copy. Select the text instead."
+            )}
           </span>
         )}
       </div>

@@ -2,10 +2,13 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { PHONE_COUNTRIES, formatPhone, type PhoneCountry } from "@/components/kit/phone-input";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
+const KEY = "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
+const WELL = "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 const CSS = `@keyframes aui185-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .aui185 * { animation: none !important; transition: none !important } }`;
 
@@ -96,30 +99,31 @@ export function PhoneVerifyField({
     return (
       <div className={cx("aui185 w-full", className)}>
         <style href="asta-aui185" precedence="asta">{CSS}</style>
-        <div role="status" className="flex items-start gap-3 rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]" style={{ animation: `aui185-in .45s ${EASE} both` }}>
-          <span aria-hidden className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-on-brand">
+        <div role="status" className={cx("flex items-start gap-3 rounded-[10px] p-4", WELL)} style={{ animation: `aui185-in .45s ${EASE} both` }}>
+          <span aria-hidden className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-on-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]">
             <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="m4 8.5 2.5 2.5 5.5-6" />
             </svg>
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[13.5px] font-medium text-ink">Code sent by {CHANNEL[channel].label}</p>
-            <p className="mt-0.5 text-[12.5px] tabular-nums text-mute">
-              To +{c.dial} {shown}. It works for 10 minutes.
+            <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">Code sent by {CHANNEL[channel].label}</p>
+            <p className="mt-0.5 text-[13px] text-mute">
+              To <span className="whitespace-nowrap tabular-nums text-ink-2">+{c.dial} {shown}</span>. It works for 10 minutes.
             </p>
           </div>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="sm"
           onClick={() => {
             setState("edit");
             onChangeNumber?.();
             window.setTimeout(() => input.current?.focus(), 0);
           }}
-          className="mt-2 h-8 rounded-[7px] px-2 -mx-2 text-[12.5px] font-medium text-brand outline-none transition-colors hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="-mx-2 mt-2 text-brand hover:text-brand"
         >
           Use a different number
-        </button>
+        </Button>
       </div>
     );
 
@@ -131,14 +135,14 @@ export function PhoneVerifyField({
       </label>
       <div
         className={cx(
-          "mt-1.5 flex h-11 items-center rounded-[8px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-shadow duration-200 sm:h-10",
+          "mt-2 flex h-11 items-center rounded-[9px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-shadow duration-200",
           message && "!shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
           "focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
           (disabled || state === "sending") && "opacity-60",
         )}
       >
-        <span className="flex h-full shrink-0 items-center gap-1.5 border-r border-line pl-3 pr-2.5 text-[14px] tabular-nums text-ink-2" title={c.name}>
-          <span className="rounded-[4px] bg-paper-2 px-1 font-mono text-[10.5px] font-medium leading-[18px] text-ink-2">{c.code}</span>+{c.dial}
+        <span className="flex h-full shrink-0 items-center gap-2 border-r border-line pl-2 pr-3 text-[14px] tabular-nums text-ink-2" title={c.name}>
+          <span className={cx("rounded-[6px] px-1.5 text-[11px] font-medium leading-[20px] text-ink-2", WELL)}>{c.code}</span>+{c.dial}
         </span>
         <input
           ref={input}
@@ -161,7 +165,7 @@ export function PhoneVerifyField({
         />
         <input type="hidden" name={`${name}_e164`} value={e164} />
       </div>
-      <p id={`${id}-m`} className={cx("mt-1.5 min-h-[18px] text-[12.5px]", message ? "font-medium text-ink" : "text-mute")} aria-live="polite">
+      <p id={`${id}-m`} className={cx("mt-2 min-h-[18px] text-[12px] text-pretty", message ? "font-medium text-ink" : "text-mute")} aria-live="polite">
         {message ? (
           <>
             <span aria-hidden>! </span>
@@ -173,25 +177,25 @@ export function PhoneVerifyField({
       </p>
 
       {channels.length > 1 && (
-        <fieldset className="mt-3" disabled={disabled || state === "sending"}>
+        <fieldset className="mt-4" disabled={disabled || state === "sending"}>
           <legend className="text-[13px] font-medium text-ink">Send the code by</legend>
-          <div className="mt-1.5 grid grid-cols-2 gap-2">
+          <div className={cx("mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-1 rounded-[10px] p-1", WELL)}>
             {channels.map((ch) => (
               <label
                 key={ch}
                 className={cx(
-                  "relative flex cursor-pointer items-center gap-2.5 rounded-[9px] p-2.5 transition-[background-color,box-shadow] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                  channel === ch ? "bg-brand/5 shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2",
+                  "relative flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2.5 py-2 transition-[background-color,box-shadow] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
+                  channel === ch ? KEY : "hover:bg-paper/60",
                 )}
               >
                 <input type="radio" name={`${name}_channel`} value={ch} checked={channel === ch} onChange={() => setChannel(ch)} className="sr-only" />
-                <span aria-hidden className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-[7px]", channel === ch ? "bg-brand text-on-brand" : "bg-paper-2 text-ink-2")}>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <span aria-hidden className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px] transition-[background-color,color] duration-150", channel === ch ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "text-mute")}>
+                  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d={CHANNEL[ch].d} />
                   </svg>
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] font-medium text-ink">{CHANNEL[ch].label}</span>
+                  <span className={cx("block text-[13px] font-medium", channel === ch ? "text-ink" : "text-ink-2")}>{CHANNEL[ch].label}</span>
                   <span className="block truncate text-[11.5px] text-mute">{CHANNEL[ch].hint}</span>
                 </span>
               </label>
@@ -200,18 +204,9 @@ export function PhoneVerifyField({
         </fieldset>
       )}
 
-      <button
-        type="submit"
-        disabled={disabled || state === "sending"}
-        className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-ink text-[13.5px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60"
-      >
-        {state === "sending" && (
-          <svg viewBox="0 0 16 16" className="h-4 w-4 animate-spin motion-reduce:animate-none" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-            <path d="M8 2a6 6 0 1 1-6 6" />
-          </svg>
-        )}
+      <Button type="submit" variant="solid" size="md" loading={state === "sending"} disabled={disabled} className="mt-5 w-full">
         {state === "sending" ? "Sending code…" : `Send code by ${CHANNEL[channel].label}`}
-      </button>
+      </Button>
     </form>
   );
 }

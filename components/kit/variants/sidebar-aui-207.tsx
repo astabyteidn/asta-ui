@@ -94,7 +94,7 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
       onClick={onBack}
       className="-ml-1.5 inline-flex h-8 items-center gap-1.5 rounded-md px-1.5 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
     >
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M10 3.5 5.5 8l4.5 4.5" />
       </svg>
       {backLabel}
@@ -114,7 +114,7 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
             id={`${uid}-select`}
             value={current}
             onChange={(e) => pick(e.target.value)}
-            className="h-11 w-full appearance-none rounded-[8px] bg-paper pl-3 pr-9 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_22%,transparent)]"
+            className="h-11 w-full appearance-none rounded-[9px] bg-paper pl-3 pr-9 text-[16px] text-ink outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
           >
             {groups.map((g) => (
               <optgroup key={g.label} label={g.label}>
@@ -137,14 +137,14 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
       <nav aria-label={title} className={cx("hidden w-full flex-col gap-3 sm:flex", className)}>
         <div className="flex flex-col gap-2 px-1">
           {backBtn}
-          <p className="text-[18px] font-normal tracking-[-0.02em] text-ink">{title}</p>
+          <p className="text-balance text-[18px] font-normal tracking-[-0.025em] text-ink">{title}</p>
         </div>
         {searchable && (
           <div className="relative px-1">
             <label htmlFor={`${uid}-q`} className="sr-only">
               Search {title.toLowerCase()}
             </label>
-            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <circle cx="11" cy="11" r="6.5" />
               <path d="m16 16 4 4" />
             </svg>
@@ -167,12 +167,12 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
                   if (first) pick(first.id);
                 }
               }}
-              className="h-9 w-full rounded-[8px] bg-paper pl-8 pr-2.5 text-[13.5px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_20%,transparent)] [&::-webkit-search-cancel-button]:hidden"
+              className="h-9 w-full rounded-[9px] bg-[color-mix(in_srgb,var(--color-ink)_4%,transparent)] pl-8 pr-2.5 text-[13.5px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow,background-color] duration-150 placeholder:text-mute hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent)] focus-visible:bg-paper focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] [&::-webkit-search-cancel-button]:hidden"
             />
           </div>
         )}
         <div ref={list} onKeyDown={onKey} className="relative flex flex-col gap-4">
-          <span ref={bar} aria-hidden className="absolute left-0 top-0 h-5 w-[2.5px] rounded-full bg-brand opacity-0" />
+          <span ref={bar} aria-hidden className="absolute left-0 top-0 z-[1] h-5 w-[3px] rounded-full bg-brand opacity-0 shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]" />
           {count === 0 && (
             <p className="px-3 py-4 text-[13px] text-mute" role="status">
               No settings match “{query.trim()}”.{" "}
@@ -183,7 +183,7 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
           )}
           {shown.map((g, gi) => (
             <div key={g.label} role="group" aria-labelledby={`${uid}-g${gi}`}>
-              <p id={`${uid}-g${gi}`} className="px-3 pb-1 text-[11.5px] font-medium tracking-[0.02em] text-mute">
+              <p id={`${uid}-g${gi}`} className="px-3 pb-1.5 text-[12px] text-mute">
                 {g.label}
               </p>
               <ul className="flex flex-col">
@@ -198,13 +198,17 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
                         disabled={it.disabled}
                         onClick={() => pick(it.id)}
                         className={cx(
-                          "flex h-9 w-full items-center gap-2.5 rounded-[8px] pl-3 pr-2 text-left text-[13.5px] outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 disabled:text-mute [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
-                          on ? "bg-paper font-medium text-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
+                          "flex h-9 w-full items-center gap-2.5 rounded-[8px] pl-3 pr-2 text-left text-[13.5px] tracking-[-0.005em] outline-none transition-[background-color,color,box-shadow] duration-150 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:text-mute [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
+                          on ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
                         )}
                       >
                         {it.icon && <span className={cx("flex", on ? "text-ink" : "text-mute")}>{it.icon}</span>}
                         <span className="flex-1 truncate">{it.label}</span>
-                        {it.tag && <span className="rounded-[5px] bg-paper-2 px-1.5 py-px text-[11px] font-medium tabular-nums text-ink-2">{it.tag}</span>}
+                        {it.tag && (
+                          <span className={cx("rounded-[6px] px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums", it.tag === "New" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}>
+                            {it.tag}
+                          </span>
+                        )}
                       </button>
                     </li>
                   );
@@ -213,7 +217,7 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
             </div>
           ))}
         </div>
-        {footer && <div className="mt-1 border-t border-line px-1 pt-3">{footer}</div>}
+        {footer && <div className="mt-1 border-t border-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] px-1 pt-3">{footer}</div>}
       </nav>
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Button, buttonClass } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -129,12 +130,12 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
   };
 
   return (
-    <div ref={root} className={cx("aui238 relative w-full rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_14px_36px_-18px_rgb(0_0_0/0.3)] focus-within:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-brand)_70%,transparent),0_14px_36px_-18px_rgb(0_0_0/0.3)]", className)}>
+    <div ref={root} className={cx("aui238 relative w-full rounded-[14px] bg-paper transition-[box-shadow] duration-200 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] focus-within:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui238" precedence="asta">{CSS}</style>
-      <div className="flex flex-wrap items-center gap-1.5 px-3 pt-3">
+      <div className="flex flex-wrap items-center gap-1.5 px-3.5 pt-3.5">
         <ul className="contents" aria-label="Attached context">
           {items.map((it) => (
-            <li key={it.id} className="inline-flex h-7 max-w-full items-center gap-1.5 rounded-[7px] bg-paper-2 pl-2 pr-0.5 text-[12.5px] text-ink animate-[aui238-in_.25s_cubic-bezier(.16,1,.3,1)_both]">
+            <li key={it.id} className="inline-flex h-7 max-w-full items-center gap-1.5 rounded-[7px] bg-paper-2 pl-2 pr-0.5 text-[12.5px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] animate-[aui238-in_.25s_cubic-bezier(.16,1,.3,1)_both]">
               <Svg d={KIND[it.kind]} className="size-3.5 text-mute" />
               <span className="max-w-[140px] truncate">{it.label}</span>
               <span className="tabular-nums text-mute">{k(it.tokens)}</span>
@@ -150,20 +151,20 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
           ))}
         </ul>
         <button
-          ref={addBtn}
-          type="button"
-          aria-haspopup="listbox"
-          aria-expanded={picker}
-          onClick={() => (picker ? closePicker() : setPicker(true))}
-          className="inline-flex h-7 items-center gap-1 rounded-[7px] px-2 text-[12.5px] font-medium text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
-          <Svg d="M8 3.5v9M3.5 8h9" className="size-3" />
-          Add context
-        </button>
+            ref={addBtn}
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={picker}
+            onClick={() => (picker ? closePicker() : setPicker(true))}
+            className={buttonClass({ variant: "outline", size: "xs" })}
+          >
+            <Svg d="M8 3.5v9M3.5 8h9" className="size-3" />
+            Add context
+          </button>
       </div>
 
       {picker && (
-        <div className="absolute left-3 top-12 z-30 w-[min(300px,calc(100%-24px))] rounded-[11px] bg-paper p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35)] animate-[aui238-pop_.2s_cubic-bezier(.16,1,.3,1)_both]">
+        <div className="absolute left-3 top-12 z-30 w-[min(300px,calc(100%-24px))] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[aui238-pop_.2s_cubic-bezier(.16,1,.3,1)_both]">
           <label htmlFor={`${uid}-s`} className="sr-only">
             Search files, docs and pages
           </label>
@@ -182,7 +183,7 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
             }}
             onKeyDown={onSearchKey}
             placeholder="Search, e.g. pricing"
-            className="h-9 w-full rounded-[8px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13px]"
+            className="h-9 w-full rounded-[8px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] placeholder:text-mute sm:text-[13px]"
           />
           <ul id={`${uid}-lb`} role="listbox" aria-label="Context you can add" className="mt-1 max-h-56 overflow-y-auto overscroll-contain">
             {options.length === 0 && <li className="px-2.5 py-3 text-[12.5px] text-mute">{query ? `Nothing matches “${query}”.` : "Everything is already attached."}</li>}
@@ -194,7 +195,7 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
                 aria-selected={i === hi}
                 onPointerMove={() => setHi(i)}
                 onClick={() => add(o)}
-                className={cx("flex cursor-pointer items-center gap-2.5 rounded-[7px] px-2.5 py-2", i === hi && "bg-paper-2")}
+                className={cx("flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2.5 py-2 transition-[background-color] duration-150", i === hi && "bg-paper-2")}
               >
                 <Svg d={KIND[o.kind]} className="size-4 text-mute" />
                 <span className="min-w-0 flex-1">
@@ -226,11 +227,11 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
         }}
         aria-describedby={`${uid}-meter`}
         placeholder="Ask about the attached context…"
-        className="block max-h-[200px] min-h-[64px] w-full resize-none bg-transparent px-3.5 pt-3 text-[16px] leading-relaxed text-ink outline-none [field-sizing:content] placeholder:text-mute sm:text-[14px]"
+        className="block max-h-[200px] min-h-[64px] w-full resize-none bg-transparent px-4 pt-3 text-[16px] leading-relaxed text-ink outline-none [field-sizing:content] placeholder:text-mute sm:text-[14px]"
       />
 
       {!text && templates.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 px-3 pb-1" role="group" aria-label="Start from a template">
+        <div className="flex flex-wrap gap-1.5 px-3.5 pb-1" role="group" aria-label="Start from a template">
           {templates.map((t) => (
             <button
               key={t.label}
@@ -239,7 +240,7 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
                 setText(t.prompt);
                 area.current?.focus();
               }}
-              className="h-7 rounded-[7px] px-2 text-[12.5px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="h-7 rounded-[7px] bg-paper-2 px-2.5 text-[12.5px] text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-paper-2))] hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               {t.label}
             </button>
@@ -247,7 +248,7 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
         </div>
       )}
 
-      <div className="flex items-center gap-3 px-3 pb-3 pt-2">
+      <div className="mt-1 flex items-center gap-3 px-3.5 pb-3.5 pt-2.5">
         <div id={`${uid}-meter`} className="min-w-0 flex-1" aria-live="polite">
           <div
             role="meter"
@@ -278,17 +279,11 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
             )}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={send}
-          disabled={!canSend}
-          aria-label="Send message"
-          className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-ink text-paper outline-none transition-[opacity,transform] duration-150 active:scale-[0.94] disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-        >
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4">
+        <Button variant="solid" size="sm" iconOnly onClick={send} disabled={!canSend} aria-label="Send message">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M8 13V3.5M4 7.5l4-4 4 4" />
           </svg>
-        </button>
+        </Button>
       </div>
     </div>
   );

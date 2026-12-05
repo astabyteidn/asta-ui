@@ -88,7 +88,7 @@ export function ThinkingBubble({
       <style href="asta-thinking-bubble" precedence="asta">
         {CSS}
       </style>
-      <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-paper">
+      <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-[11px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
         {avatar ?? name.charAt(0)}
       </span>
       <div className="flex min-w-0 flex-col items-start gap-1.5">
@@ -97,7 +97,7 @@ export function ThinkingBubble({
           aria-label={thinking ? `${name} is working: ${phrase}` : `${name}: ${stoppedLabel}`}
           className={cx(
             "flex min-w-0 max-w-full items-center gap-2.5 rounded-[14px] rounded-bl-[5px] py-2.5 pl-3.5 pr-2",
-            thinking ? "bg-paper-2" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
+            thinking ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
           )}
         >
           {thinking ? (
@@ -118,7 +118,7 @@ export function ThinkingBubble({
                   type="button"
                   onClick={onStop}
                   aria-label="Stop generating"
-                  className="ml-1 flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] bg-paper px-2 text-[12px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] outline-none transition-[transform,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper))] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="ml-1 flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] bg-paper px-2 text-[12px] font-medium tracking-[-0.01em] text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] outline-none transition-[transform,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   <span aria-hidden className="h-2 w-2 rounded-[2px] bg-ink" />
                   Stop
@@ -136,7 +136,7 @@ export function ThinkingBubble({
             </span>
           )}
         </div>
-        <span className="pl-1 text-[11.5px] text-mute transition-opacity duration-300" style={{ transitionTimingFunction: EASE }}>
+        <span className="pl-1 text-[11.5px] tabular-nums text-mute transition-opacity duration-300" style={{ transitionTimingFunction: EASE }}>
           {name}
           {thinking && many && ` · step ${(i % phrases.length) + 1} of ${phrases.length}`}
         </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -31,6 +32,8 @@ export interface StarterEmptyStateProps {
   secondary?: { label: string; onClick: () => void };
   /** Shown once every task is done. */
   onFinish?: () => void;
+  /** The task whose action is running. Its button shows a spinner. */
+  pendingId?: string | null;
   className?: string;
 }
 
@@ -57,6 +60,7 @@ export function StarterEmptyState({
   onAction,
   secondary,
   onFinish,
+  pendingId,
   className,
 }: StarterEmptyStateProps) {
   const uid = useId();
@@ -68,35 +72,30 @@ export function StarterEmptyState({
       <style href="asta-aui165" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0 max-w-[46ch]">
-          <p className="text-[12.5px] font-medium tabular-nums text-mute" style={rise(0)}>
+          <p className="inline-flex items-center gap-1.5 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" style={rise(0)}>
+            <span aria-hidden className="size-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
             {all ? "All set" : `${done} of ${tasks.length} done`}
           </p>
-          <h3 id={`${uid}-t`} className="mt-1 text-[19px] font-medium tracking-[-0.02em] text-ink sm:text-[21px]" style={rise(1)}>
+          <h3 id={`${uid}-t`} className="mt-3 text-balance text-[20px] font-medium tracking-[-0.025em] text-ink sm:text-[22px]" style={rise(1)}>
             {all ? "You’re set up" : title}
           </h3>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-mute" style={rise(2)}>
+          <p className="mt-1.5 text-pretty text-[13.5px] leading-relaxed text-mute" style={rise(2)}>
             {all ? "Everything is in place. Your first deals will show up here as they come in." : description}
           </p>
         </div>
         {all && onFinish ? (
-          <button
-            type="button"
-            onClick={onFinish}
-            className="h-9 rounded-[8px] bg-brand px-3.5 text-[13px] font-medium text-on-brand outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-            style={{ animation: `aui165-pop .4s ${EASE} both` }}
-          >
-            Open pipeline
-          </button>
+          <span style={{ animation: `aui165-pop .4s ${EASE} both` }}>
+            <Button variant="accent" onClick={onFinish}>
+              Open pipeline
+            </Button>
+          </span>
         ) : (
           secondary && (
-            <button
-              type="button"
-              onClick={secondary.onClick}
-              className="h-9 rounded-[8px] px-3 text-[13px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-              style={rise(2)}
-            >
-              {secondary.label}
-            </button>
+            <span style={rise(2)}>
+              <Button variant="outline" size="sm" onClick={secondary.onClick}>
+                {secondary.label}
+              </Button>
+            </span>
           )
         )}
       </div>
@@ -108,28 +107,30 @@ export function StarterEmptyState({
         aria-valuemax={tasks.length}
         aria-valuenow={done}
         aria-valuetext={`${done} of ${tasks.length} steps done`}
-        className="mt-5 flex gap-1"
+        className="mt-6 flex gap-1.5"
         style={rise(3)}
       >
         {tasks.map((t) => (
-          <span key={t.id} className="relative h-1 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]">
+          <span key={t.id} className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]">
             <span className="absolute inset-0 origin-left bg-brand transition-transform duration-500" style={{ transform: t.done ? "none" : "scaleX(0.001)", transitionTimingFunction: EASE }} />
           </span>
         ))}
       </div>
 
-      <ol className="mt-4 grid gap-3 md:grid-cols-3">
+      <ol className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-[repeat(3,minmax(0,1fr))]">
         {tasks.map((t, i) => (
           <li
             key={t.id}
             className={cx(
-              "flex flex-col rounded-[12px] p-4 transition-[background-color,box-shadow] duration-300",
-              t.done ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_8px_20px_-16px_rgb(0_0_0/0.3)]",
+              "flex flex-col rounded-[12px] p-4 transition-[background-color,box-shadow] duration-300 sm:p-5",
+              t.done
+                ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
+                : "bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_8px_20px_-12px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]",
             )}
             style={rise(4 + i)}
           >
             <div className="flex items-center justify-between gap-2">
-              <span aria-hidden className={cx("grid h-8 w-8 place-items-center rounded-[8px]", t.done ? "bg-paper text-mute" : "bg-brand/10 text-brand")}>
+              <span aria-hidden className={cx("grid h-8 w-8 place-items-center rounded-[8px]", t.done ? "bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]")}>
                 {typeof t.icon === "string" ? (
                   <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d={t.icon} />
@@ -139,25 +140,21 @@ export function StarterEmptyState({
                 )}
               </span>
               {t.done && (
-                <span key="done" className="inline-flex items-center gap-1 rounded-[5px] bg-brand px-1.5 text-[11.5px] font-medium leading-5 text-on-brand" style={{ animation: `aui165-pop .35s ${EASE} both` }}>
+                <span key="done" className="inline-flex items-center gap-1 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand" style={{ animation: `aui165-pop .35s ${EASE} both` }}>
                   <Check />
                   Done
                 </span>
               )}
             </div>
-            <p className={cx("mt-3 text-[14px] font-medium tracking-[-0.01em]", t.done ? "text-ink-2" : "text-ink")}>
+            <p className={cx("mt-4 text-[14px] font-medium tracking-[-0.01em]", t.done ? "text-ink-2" : "text-ink")}>
               <span className="sr-only">Step {i + 1}: </span>
               {t.title}
             </p>
-            <p className="mt-1 flex-1 text-[12.5px] leading-relaxed text-mute">{t.description}</p>
+            <p className="mt-1 flex-1 text-pretty text-[13px] leading-relaxed text-mute">{t.description}</p>
             {!t.done && (
-              <button
-                type="button"
-                onClick={() => onAction?.(t.id)}
-                className="mt-4 h-8 self-start rounded-[7px] bg-ink px-3 text-[12.5px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50"
-              >
+              <Button variant={i === tasks.findIndex((x) => !x.done) ? "solid" : "outline"} size="sm" onClick={() => onAction?.(t.id)} loading={pendingId === t.id} className="mt-4 self-start">
                 {t.actionLabel}
-              </button>
+              </Button>
             )}
           </li>
         ))}

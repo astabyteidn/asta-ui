@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/kit/button";
 import { FloatingField } from "@/components/kit/variants/field-aui-140";
 
 type Key = "name" | "email" | "company" | "tax";
@@ -44,10 +45,19 @@ export default function Demo() {
       <form
         noValidate
         onSubmit={submit}
-        className="w-full max-w-[440px] rounded-[14px] bg-paper p-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]"
+        className="w-full max-w-[480px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6"
       >
-        <h3 className="text-[16px] font-medium tracking-[-0.015em] text-ink">Billing details</h3>
-        <p className="mb-5 mt-1 text-[13px] text-ink-2">Shown on every Astabyte invoice.</p>
+        <div className="mb-6 flex items-start gap-3">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" aria-hidden>
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3.5 1.5h9v13l-2-1.2-2.5 1.2-2.5-1.2-2 1.2zM6 5.5h4M6 8.5h4" />
+            </svg>
+          </span>
+          <div>
+            <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Billing details</h3>
+            <p className="mt-0.5 text-[13px] text-mute">Shown on every Astabyte invoice.</p>
+          </div>
+        </div>
         <div className="grid gap-3">
           <FloatingField label="Full name" required autoComplete="name" {...field("name")} />
           <FloatingField label="Billing email" type="email" inputMode="email" autoComplete="email" required example="finance@astabyte.com" {...field("email")} />
@@ -56,16 +66,18 @@ export default function Demo() {
             <FloatingField label="Tax number" inputMode="numeric" autoComplete="off" example="0123456789012345" {...field("tax")} />
           </div>
         </div>
-        <div className="mt-5 flex items-center justify-between gap-3">
-          <p className="text-[12.5px] text-ink-2" aria-live="polite">
-            {saved ? "✓ Billing details saved." : ""}
+        <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
+          <p className="flex items-center gap-2 text-[12.5px] text-ink-2" aria-live="polite">
+            {saved && (
+              <>
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
+                Billing details saved.
+              </>
+            )}
           </p>
-          <button
-            type="submit"
-            className="h-10 rounded-lg bg-ink px-4 text-[14px] font-medium text-paper outline-none transition-[background-color,transform] duration-150 hover:bg-ink-2 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 active:scale-[0.97]"
-          >
+          <Button type="submit" variant="solid">
             Save details
-          </button>
+          </Button>
         </div>
       </form>
     </div>

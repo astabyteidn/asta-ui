@@ -128,24 +128,24 @@ function Level({ crumb, index, last, searchAfter, onSwitch }: { crumb: SwitcherC
           }
         }}
         className={cx(
-          "group/sw flex h-8 min-w-0 items-center gap-1.5 rounded-[7px] pl-1.5 pr-1 text-[13.5px] outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-          open ? "bg-paper-2 text-ink" : "hover:bg-paper-2",
+          "group/sw flex h-8 min-w-0 items-center gap-1.5 rounded-[7px] pl-1.5 pr-1 text-[13.5px] tracking-[-0.005em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
+          open ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper-2/70",
           last ? "font-medium text-ink" : "text-ink-2 hover:text-ink",
         )}
       >
         {crumb.icon}
         <span className="truncate">{current.label}</span>
-        <span className="text-mute transition-colors group-hover/sw:text-ink">
+        <span className="text-mute transition-[color] duration-150 group-hover/sw:text-ink">
           <Chevrons />
         </span>
       </button>
 
       {open && (
         <div
-          className={cx("asta-switch-crumb-menu absolute top-[calc(100%+6px)] z-30 w-[240px] max-w-[calc(100vw-32px)] rounded-[12px]", flip ? "right-0 origin-top-right" : "left-0 origin-top-left", "bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_36px_-12px_rgb(0_0_0/0.28)] animate-[asta-switch-crumb-in_.18s_cubic-bezier(.16,1,.3,1)]")}
+          className={cx("asta-switch-crumb-menu absolute top-[calc(100%+6px)] z-30 w-[240px] max-w-[calc(100vw-32px)] rounded-[12px]", flip ? "right-0 origin-top-right" : "left-0 origin-top-left", "bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[asta-switch-crumb-in_.18s_cubic-bezier(.16,1,.3,1)]")}
           onKeyDown={onKey}
         >
-          <p className="px-2 pb-1 pt-1 text-[11.5px] font-medium text-mute">Switch {crumb.kind.toLowerCase()}</p>
+          <p className="px-2 pb-1.5 pt-1 text-[11.5px] text-mute">Switch {crumb.kind.toLowerCase()}</p>
           {searchable && (
             <>
               <label htmlFor={`${uid}-q`} className="sr-only">
@@ -166,7 +166,7 @@ function Level({ crumb, index, last, searchAfter, onSwitch }: { crumb: SwitcherC
                 aria-expanded="true"
                 aria-controls={`${uid}-l`}
                 aria-activedescendant={shown[active] ? `${uid}-${shown[active].id}` : undefined}
-                className="mb-1 h-8 w-full rounded-[7px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13px]"
+                className="mb-1 h-9 w-full rounded-[8px] bg-paper-2 px-2.5 text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50 sm:text-[13px]"
               />
             </>
           )}
@@ -189,13 +189,13 @@ function Level({ crumb, index, last, searchAfter, onSwitch }: { crumb: SwitcherC
                   aria-selected={sel}
                   onPointerMove={() => setActive(i)}
                   onClick={() => choose(o.id)}
-                  className={cx("flex cursor-pointer items-center gap-2.5 rounded-[7px] px-2 py-1.5", i === active && "bg-paper-2")}
+                  className={cx("flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 transition-[background-color] duration-150", i === active && "bg-paper-2")}
                 >
-                  <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] text-[11px] font-medium text-ink">
+                  <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-paper-2 text-[11px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
                     {o.label.charAt(0).toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13.5px] text-ink">{o.label}</span>
+                    <span className="block truncate text-[13.5px] font-medium tracking-[-0.005em] text-ink">{o.label}</span>
                     {o.meta && <span className="block truncate text-[11.5px] text-mute">{o.meta}</span>}
                   </span>
                   {sel && (

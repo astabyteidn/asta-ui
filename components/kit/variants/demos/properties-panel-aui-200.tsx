@@ -44,21 +44,28 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="grid w-full max-w-[720px] items-start gap-4 sm:grid-cols-[1fr_360px]">
-        <div className="rounded-[14px] bg-paper p-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]">
-          <p className="px-3 pb-1 pt-2 text-[12px] font-medium text-mute">astabyte-assets / uploads</p>
-          <ul>
+      <div className="grid w-full max-w-[740px] grid-cols-[minmax(0,1fr)] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0 rounded-[14px] bg-paper p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+          <div className="flex items-center justify-between gap-3 px-3 pb-3 pt-3">
+            <div className="min-w-0">
+              <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Uploads</p>
+              <p className="mt-0.5 truncate font-mono text-[12px] text-mute">astabyte-assets/uploads</p>
+            </div>
+            <span className="shrink-0 rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">3 files</span>
+          </div>
+          <ul className="space-y-0.5 rounded-[10px] bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {FILES.map((x, i) => (
               <li key={x.name}>
                 <button
                   type="button"
                   aria-pressed={i === sel}
                   onClick={() => setSel(i)}
-                  className="flex w-full items-center justify-between gap-3 rounded-[8px] px-3 py-2.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper-2"
+                  className="flex min-h-[52px] w-full items-center gap-3 rounded-[8px] px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper/60 focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
                 >
-                  <span className="min-w-0">
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-paper text-[10px] font-semibold uppercase text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">{x.name.split(".").pop()}</span>
+                  <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13.5px] font-medium text-ink">{x.name}</span>
-                    <span className="block truncate text-[12px] text-mute">
+                    <span className="block truncate text-[12px] tabular-nums text-mute">
                       {x.type} · {x.size}
                     </span>
                   </span>
@@ -67,7 +74,7 @@ export default function Demo() {
               </li>
             ))}
           </ul>
-          <p className="min-h-[18px] px-3 pb-2 pt-1 text-[12px] text-ink-2" aria-live="polite">
+          <p className="min-h-[18px] px-3 pb-2 pt-2.5 text-[12px] text-ink-2" aria-live="polite">
             {note}
           </p>
         </div>

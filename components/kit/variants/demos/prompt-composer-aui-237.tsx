@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { InlinePromptBar, type InlinePromptStatus } from "@/components/kit/variants/prompt-composer-aui-237";
 
 const ORIGINAL = "We are very excited to let you know that starting from next month, all of the workspaces will be able to start paying based on how much they actually use the product instead of per seat.";
@@ -33,10 +34,13 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[560px] rounded-[14px] bg-paper px-5 py-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)] sm:px-7">
-        <p className="text-[12px] text-mute">Changelog draft · Astabyte 4.2</p>
-        <h3 className="mt-2 text-[19px] font-normal tracking-[-0.02em] text-ink">Usage-based billing</h3>
-        <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">
+      <div className="w-full max-w-[560px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[12px] text-mute">Changelog · Astabyte 4.2</p>
+          <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">Draft · Rani Putri</span>
+        </div>
+        <h3 className="mt-3 text-balance text-[20px] font-normal tracking-[-0.025em] text-ink">Usage-based billing</h3>
+        <p className="mt-3 text-pretty text-[14.5px] leading-relaxed text-ink-2">
           {status === "review" ? (
             <>
               <del className="text-mute decoration-[color-mix(in_srgb,var(--color-ink)_45%,transparent)]">{text}</del>{" "}
@@ -68,13 +72,9 @@ export default function Demo() {
               }}
             />
           ) : (
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-medium text-brand outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
+            <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
               Edit with AI
-            </button>
+            </Button>
           )}
         </div>
       </div>

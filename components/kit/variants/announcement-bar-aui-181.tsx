@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -28,7 +29,7 @@ export interface MaintenanceBarProps {
 }
 
 const Icon = ({ d, className = "h-4 w-4" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -51,10 +52,10 @@ function parts(ms: number) {
 function Unit({ value, label }: { value: number; label: string }) {
   return (
     <span className="inline-flex items-baseline gap-0.5">
-      <span key={value} className="inline-block min-w-[2ch] rounded-[5px] bg-paper/10 px-1 text-center tabular-nums" style={{ animation: "aui181-tick .35s cubic-bezier(.16,1,.3,1)" }}>
+      <span key={value} className="inline-block min-w-[2.4ch] rounded-[5px] bg-paper/10 px-1 py-px text-center tabular-nums shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.1)]" style={{ animation: "aui181-tick .35s cubic-bezier(.16,1,.3,1)" }}>
         {pad(value)}
       </span>
-      <span className="text-[11px] opacity-70">{label}</span>
+      <span className="text-[11px] text-paper/70">{label}</span>
     </span>
   );
 }
@@ -115,39 +116,39 @@ export function MaintenanceBar({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  const link = "rounded-[6px] px-2 py-1 text-[12.5px] font-medium underline-offset-4 outline-none transition-[background-color] duration-150 hover:bg-paper/10 focus-visible:ring-2 focus-visible:ring-paper/60";
+  const link = "rounded-[6px] px-2 py-1 text-[12.5px] font-medium outline-none transition-[background-color,color] duration-150 hover:bg-paper/10 focus-visible:ring-2 focus-visible:ring-paper/60";
 
   return (
     <div
       ref={root}
       role="region"
       aria-label="Scheduled maintenance"
-      className={cx("aui181 relative w-full overflow-hidden bg-ink text-paper", className)}
+      className={cx("aui181 relative w-full overflow-hidden bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.07),transparent)] text-paper shadow-[inset_0_-1px_0_rgb(255_255_255/0.06)]", className)}
       style={{ animation: "aui181-in .45s cubic-bezier(.16,1,.3,1) both" }}
     >
       <style href="asta-announcement-bar-aui-181" precedence="asta">{CSS}</style>
       {/* Times depend on the viewer's clock and time zone, so they render after mount, never on the server. */}
       {now === null ? (
-        <div className="h-[45px]" aria-hidden />
+        <div className="h-[49px]" aria-hidden />
       ) : (
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 text-[13px] sm:px-5">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-5 gap-y-2.5 px-4 py-2.5 text-[13px] leading-snug sm:px-5">
         <span className="flex min-w-0 flex-[1_1_300px] items-start gap-2.5 sm:items-center">
-          <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-paper/10 sm:mt-0">
+          <span className="mt-px grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-paper/10 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_rgb(255_255_255/0.12)] sm:mt-0">
             {phase === "after" ? <Icon d={CHECK} className="h-3.5 w-3.5" /> : <Icon d={WRENCH} className="h-3.5 w-3.5" />}
           </span>
           <span className="min-w-0">
             {phase === "before" && (
               <>
-                <span className="font-medium">Maintenance {day(from)}, {clock(from)}–{clock(to)}.</span> <span className="opacity-80">{impact}</span>
+                <span className="font-medium tracking-[-0.005em]">Maintenance {day(from)}, <span className="tabular-nums">{clock(from)}–{clock(to)}</span>.</span> <span className="text-paper/75">{impact}</span>
               </>
             )}
             {phase === "during" && (
               <>
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper" style={{ animation: "aui181-pulse 1.6s cubic-bezier(.16,1,.3,1) infinite" }} />
-                  Maintenance in progress until {clock(to)}.
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper shadow-[0_0_0_3px_rgb(255_255_255/0.16)]" style={{ animation: "aui181-pulse 1.6s cubic-bezier(.16,1,.3,1) infinite" }} />
+                  Maintenance in progress until <span className="tabular-nums">{clock(to)}</span>.
                 </span>{" "}
-                <span className="opacity-80">{impact}</span>
+                <span className="text-paper/75">{impact}</span>
               </>
             )}
             {phase === "after" && <span className="font-medium">Maintenance is done. Everything is back to normal, thanks for waiting.</span>}
@@ -156,7 +157,7 @@ export function MaintenanceBar({
 
         {phase !== "after" && (
           <span className="flex shrink-0 items-center gap-1.5 font-medium" aria-label={`${phase === "before" ? "Starts" : "Ends"} in ${left.d ? `${left.d} days ` : ""}${left.h} hours ${left.m} minutes`}>
-            <span className="mr-0.5 text-[12px] opacity-70">{phase === "before" ? "Starts in" : "Ends in"}</span>
+            <span className="mr-0.5 text-[12px] font-normal text-paper/70">{phase === "before" ? "Starts in" : "Ends in"}</span>
             <span aria-hidden className="inline-flex items-baseline gap-1.5">
               {left.d > 0 && <Unit value={left.d} label="d" />}
               <Unit value={left.h} label="h" />
@@ -168,13 +169,13 @@ export function MaintenanceBar({
 
         <span className="flex shrink-0 items-center gap-1 max-sm:-ml-2">
           {phase === "before" && (
-            <button type="button" onClick={addToCalendar} className={cx(link, "inline-flex items-center gap-1.5")}>
-              <Icon d={CAL} className="h-3.5 w-3.5" />
+            <Button variant="outline" size="xs" onClick={addToCalendar} iconLeft={<Icon d={CAL} />} className="mr-1">
               Add to calendar
-            </button>
+            </Button>
           )}
-          <a href={statusHref} className={cx(link, "underline")}>
+          <a href={statusHref} className={cx(link, "inline-flex items-center gap-1 text-paper/85 hover:text-paper")}>
             View status
+            <Icon d="M7 17 17 7M9 7h8v8" className="h-3 w-3" />
           </a>
           {phase !== "during" && onDismiss && (
             <button
@@ -184,7 +185,7 @@ export function MaintenanceBar({
                 setGone(true);
                 onDismiss();
               }}
-              className="ml-1 grid h-8 w-8 place-items-center rounded-[6px] outline-none transition-[background-color] duration-150 hover:bg-paper/10 focus-visible:ring-2 focus-visible:ring-paper/60"
+              className="ml-0.5 grid h-8 w-8 place-items-center rounded-[7px] text-paper/70 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-paper/60 active:scale-[0.94]"
             >
               <Icon d={X} className="h-3.5 w-3.5" />
             </button>

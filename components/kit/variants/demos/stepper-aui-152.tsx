@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@/components/kit/button";
 import { PipelineStepper, type PipelineStage } from "@/components/kit/variants/stepper-aui-152";
 
 const LOGS: Record<string, string[]> = {
@@ -48,13 +49,9 @@ export default function Demo() {
         stages={stages}
         onRetry={() => setRun((r) => ({ ...r, status: "running" }))}
       />
-      <button
-        type="button"
-        onClick={() => setRun({ at: 0, status: "running", failed: false })}
-        className="h-8 rounded-[8px] px-3 text-[12.5px] font-medium text-mute outline-none hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-      >
+      <Button variant="ghost" size="sm" onClick={() => setRun({ at: 0, status: "running", failed: false })}>
         Run it again
-      </button>
+      </Button>
     </div>
   );
 }

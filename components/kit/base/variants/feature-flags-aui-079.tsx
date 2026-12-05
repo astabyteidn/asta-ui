@@ -42,6 +42,24 @@ export interface StagedRolloutProps {
 }
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
+const CARD =
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const HAIR = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
+const WELL = `rounded-[10px] bg-paper-2 ${HAIR}`;
+const BADGE = "inline-flex items-center gap-1.5 whitespace-nowrap rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium";
+const BRAND_SOFT = "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand";
+const initials = (n: string) =>
+  n
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+const Check = () => (
+  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m4 8.3 2.6 2.6L12 5.5" />
+  </svg>
+);
 
 const HISTORY: RolloutEvent[] = [
   { who: "Rani Putri", what: "Promoted to 25%", when: "Today 10:12" },
@@ -89,35 +107,56 @@ export function StagedRollout({
     }
   };
 
+  const fill = stages.length > 1 ? cur / (stages.length - 1) : 1;
+
   return (
-    <section
-      aria-label={`${name} rollout`}
-      className={cx(
-        "w-full max-w-[520px] rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-22px_rgb(0_0_0/0.3)]",
-        className,
-      )}
-    >
-      <header className="flex items-start justify-between gap-4 p-5 pb-4">
+    <section aria-label={`${name} rollout`} className={cx("w-full max-w-[500px] text-ink", CARD, className)}>
+      <header className="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
         <div className="min-w-0">
-          <h3 className="text-[15px] font-medium tracking-[-0.01em]">{name}</h3>
-          <p className="mt-0.5 truncate font-mono text-[12px] text-mute">{flagKey}</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{description}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-balance text-[15px] font-medium tracking-[-0.015em]">{name}</h3>
+            <span className={cx(BADGE, breached ? "bg-ink text-paper" : done ? BRAND_SOFT : cx("bg-paper-2 text-ink-2", HAIR))}>
+              {breached ? <span aria-hidden>▲</span> : <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", done ? "bg-brand" : "bg-ink-2")} />}
+              {breached ? "Guardrail hit" : done ? "Fully rolled out" : "Rolling out"}
+            </span>
+          </div>
+          <p className="mt-1 truncate font-mono text-[11.5px] text-mute">{flagKey}</p>
         </div>
-        <p className="shrink-0 text-right">
-          <span className="block text-[26px] font-medium tabular-nums tracking-[-0.02em]">{pct}%</span>
-          <span className="text-[12px] text-mute">{done ? "Everyone" : "of users"}</span>
+        <p className="shrink-0 whitespace-nowrap text-right">
+          <span className="text-[34px] font-medium leading-none tracking-[-0.035em] tabular-nums">
+            {pct}
+            <span className="text-[0.55em] text-mute">%</span>
+          </span>
+          <span className="mt-1.5 block text-[12px] text-mute">{done ? "Everyone" : "of users"}</span>
         </p>
       </header>
+      <p className="mt-3 px-5 text-pretty text-[13.5px] leading-relaxed text-ink-2 sm:px-6">{description}</p>
 
-      {/* The stage track: filled up to the current stage, one tick per stage. */}
-      <div className="px-5">
-        <div className="relative h-1.5 overflow-hidden rounded-full bg-paper-2">
+      {/* The stage track: filled up to the current stage, one node per stage. */}
+      <div className="mt-6 px-5 sm:px-6">
+        <div className="relative mx-[7px] h-[14px]">
+          <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]" />
           <div
-            className="absolute inset-0 origin-left rounded-full bg-brand transition-transform duration-500 motion-reduce:transition-none"
-            style={{ transform: `scaleX(${stages.length > 1 ? cur / (stages.length - 1) : 1})`, transitionTimingFunction: EASE }}
+            className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 origin-left rounded-full bg-brand transition-[transform] duration-500 motion-reduce:transition-none"
+            style={{ transform: `scaleX(${fill})`, transitionTimingFunction: EASE }}
           />
+          {stages.map((s, i) => (
+            <span
+              key={s}
+              aria-hidden
+              className={cx(
+                "absolute top-1/2 h-[14px] w-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[background-color,box-shadow] duration-300",
+                i < cur
+                  ? "bg-brand"
+                  : i === cur
+                    ? "bg-paper shadow-[0_0_0_3px_var(--color-brand),0_0_0_7px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
+                    : "bg-paper shadow-[0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
+              )}
+              style={{ left: `${stages.length > 1 ? (i / (stages.length - 1)) * 100 : 50}%` }}
+            />
+          ))}
         </div>
-        <ol className="mt-2.5 grid text-[12px]" style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}>
+        <ol className="mt-3 grid text-[12px]" style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}>
           {stages.map((s, i) => (
             <li
               key={s}
@@ -127,31 +166,40 @@ export function StagedRollout({
                 i === cur ? "font-medium text-ink" : i < cur ? "text-ink-2" : "text-mute",
               )}
             >
-              {i < cur && <span aria-hidden>✓ </span>}
               {s}%<span className="sr-only">{i < cur ? ", passed" : i === cur ? ", current" : ", next"}</span>
             </li>
           ))}
         </ol>
       </div>
 
-      <dl className="mx-5 mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[10px] bg-line text-[12.5px]">
-        <div className="bg-paper-2 p-3">
-          <dt className="text-mute">Error rate</dt>
-          <dd className="mt-0.5 flex items-baseline gap-1.5">
-            <span className="text-[15px] font-medium tabular-nums text-ink">{health.errorRate.toFixed(2)}%</span>
-            <span className={breached ? "font-medium text-ink" : "text-mute"}>
-              {breached ? `▲ above ${guardrail}% limit` : `under ${guardrail}% limit`}
+      <dl className="mt-6 grid grid-cols-2 gap-2 px-5 sm:px-6">
+        <div className={cx(WELL, "p-3.5")}>
+          <dt className="text-[12px] text-mute">Error rate</dt>
+          <dd className="mt-1.5">
+            <span className="text-[20px] font-medium leading-none tracking-[-0.03em] tabular-nums text-ink">
+              {health.errorRate.toFixed(2)}
+              <span className="text-[0.6em] text-mute">%</span>
+            </span>
+            <span className={cx("mt-1.5 flex items-center gap-1 text-[12px]", breached ? "font-medium text-ink" : "text-mute")}>
+              {breached ? <span aria-hidden>▲</span> : <Check />}
+              {breached ? `Above ${guardrail}% limit` : `Under ${guardrail}% limit`}
             </span>
           </dd>
         </div>
-        <div className="bg-paper-2 p-3">
-          <dt className="text-mute">p95 latency</dt>
-          <dd className="mt-0.5 text-[15px] font-medium tabular-nums text-ink">{health.p95} ms</dd>
+        <div className={cx(WELL, "p-3.5")}>
+          <dt className="text-[12px] text-mute">p95 latency</dt>
+          <dd className="mt-1.5">
+            <span className="whitespace-nowrap text-[20px] font-medium leading-none tracking-[-0.03em] tabular-nums text-ink">
+              {health.p95}
+              <span className="text-[0.6em] text-mute"> ms</span>
+            </span>
+            <span className="mt-1.5 block text-[12px] text-mute">Users on the flag</span>
+          </dd>
         </div>
       </dl>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 p-5">
-        <p className="min-h-[18px] text-[12.5px] text-ink-2" role={error || breached ? "alert" : undefined}>
+      <div className="flex flex-col gap-3 px-5 py-5 sm:px-6">
+        <p className="min-h-[18px] text-pretty text-[12.5px] text-ink-2" role={error || breached ? "alert" : undefined}>
           {error ||
             (breached
               ? "Promoting is blocked until the error rate drops. Roll back or wait."
@@ -159,7 +207,7 @@ export function StagedRollout({
                 ? "Rolled out to everyone. Remove the flag from code when ready."
                 : `Next step: ${stages[cur + 1]}% of users.`)}
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2 sm:justify-end">
           <Button variant="outline" size="sm" disabled={cur === 0 || pending === "up"} loading={pending === "down"} onClick={() => move(-1)}>
             {cur === 0 ? "At first stage" : `Roll back to ${stages[cur - 1]}%`}
           </Button>
@@ -172,15 +220,18 @@ export function StagedRollout({
       </div>
 
       {history.length > 0 && (
-        <div className="border-t border-line px-5 py-4">
-          <p className="text-[12px] font-medium text-mute">History</p>
-          <ul className="mt-2 space-y-1.5">
+        <div className="border-t border-line px-5 pb-5 pt-4 sm:px-6">
+          <p className="text-[12px] text-mute">History</p>
+          <ul className="mt-2.5 space-y-2.5">
             {history.map((h, i) => (
-              <li key={i} className="flex items-baseline justify-between gap-3 text-[12.5px]">
-                <span className="min-w-0 truncate text-ink-2">
-                  <span className="text-ink">{h.who}</span> · {h.what}
+              <li key={i} className="flex items-center gap-2.5 text-[12.5px]">
+                <span aria-hidden className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper-2 text-[10.5px] font-medium text-ink-2", HAIR)}>
+                  {initials(h.who)}
                 </span>
-                <span className="shrink-0 tabular-nums text-mute">{h.when}</span>
+                <span className="min-w-0 flex-1 truncate text-ink-2">
+                  <span className="font-medium text-ink">{h.who}</span> · {h.what}
+                </span>
+                <span className="shrink-0 whitespace-nowrap tabular-nums text-mute">{h.when}</span>
               </li>
             ))}
           </ul>

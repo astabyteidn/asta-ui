@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -120,7 +121,7 @@ export function TrialCountdown({
       ref={root}
       aria-label={`${plan} trial`}
       className={cx(
-        "aui125 relative w-full rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_10px_24px_-18px_rgb(0_0_0/0.35)] transition-opacity duration-500",
+        "aui125 relative w-full rounded-[12px] bg-paper p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] transition-opacity duration-500",
         now === null && "opacity-0",
         className,
       )}
@@ -128,19 +129,21 @@ export function TrialCountdown({
       <style href="asta-aui125" precedence="asta">{CSS}</style>
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[12.5px] text-mute">{over ? `${plan} trial` : `${plan} trial · ends ${urgent ? "today" : endDate}`}</p>
+          <p className="flex items-center gap-1.5 text-[12px] text-mute">
+            <span aria-hidden className={cx("h-1.5 w-1.5 shrink-0 rounded-full", over ? "bg-mute" : "bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]")} />
+            {over ? `${plan} trial` : `${plan} trial · ends ${urgent ? "today" : endDate}`}</p>
           {over ? (
-            <p key="over" className="mt-1 text-[15px] font-medium tracking-[-0.01em] text-ink" style={{ animation: `aui125-in .4s ${EASE} both` }}>
+            <p key="over" className="mt-1.5 text-balance text-[15px] font-medium tracking-[-0.015em] text-ink" style={{ animation: `aui125-in .4s ${EASE} both` }}>
               Your trial has ended
             </p>
           ) : urgent ? (
-            <p key="urgent" role="timer" aria-live="off" className="mt-1 text-[22px] font-medium leading-tight tracking-[-0.03em] tabular-nums text-ink" style={{ animation: `aui125-in .4s ${EASE} both` }}>
+            <p key="urgent" role="timer" aria-live="off" className="mt-2 whitespace-nowrap text-[28px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink" style={{ animation: `aui125-in .4s ${EASE} both` }}>
               <span className="sr-only">Time left: </span>
               {pad(h)}:{pad(m)}:{pad(s)}
-              <span className="ml-2 align-middle text-[12px] font-normal tracking-normal text-mute">left</span>
+              <span className="ml-1.5 text-[12px] font-normal tracking-normal text-mute">left</span>
             </p>
           ) : (
-            <p key="calm" role="timer" aria-live="off" className="mt-1 text-[15px] font-medium tracking-[-0.01em] tabular-nums text-ink">
+            <p key="calm" role="timer" aria-live="off" className="mt-1.5 text-[15px] font-medium tracking-[-0.015em] tabular-nums text-ink">
               {d > 0 ? `${plural(d, "day")} ${plural(h, "hour")}` : `${plural(h, "hour")} ${plural(m, "minute")}`} left
             </p>
           )}
@@ -150,7 +153,7 @@ export function TrialCountdown({
             type="button"
             onClick={onDismiss}
             aria-label="Hide trial reminder"
-            className="-mr-1.5 -mt-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="-mr-1.5 -mt-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
               <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
@@ -167,7 +170,7 @@ export function TrialCountdown({
           aria-valuemax={100}
           aria-valuenow={Math.round(share * 100)}
           aria-valuetext={`${Math.round(share * 100)}% of the trial left`}
-          className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]"
+          className="relative mt-3.5 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_4%,transparent)]"
         >
           <span
             className={cx("absolute inset-0 origin-left rounded-full transition-transform duration-1000", urgent ? "bg-ink" : "bg-brand")}
@@ -176,7 +179,7 @@ export function TrialCountdown({
         </div>
       )}
 
-      <p className="mt-3 text-[12.5px] leading-snug text-mute">
+      <p className="mt-3 text-pretty text-[12.5px] leading-[1.5] text-mute">
         {over
           ? "Your projects are safe. Pick a plan to keep editing and publishing."
           : urgent
@@ -184,16 +187,9 @@ export function TrialCountdown({
             : "Upgrade any time. Your work and settings carry over."}
       </p>
       {onUpgrade && (
-        <button
-          type="button"
-          onClick={onUpgrade}
-          className={cx(
-            "mt-3 h-9 w-full rounded-[8px] text-[13px] font-medium outline-none transition-[opacity,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-            urgent || over ? "bg-brand text-on-brand hover:opacity-90" : "bg-ink text-paper hover:opacity-85",
-          )}
-        >
+        <Button variant={urgent || over ? "accent" : "solid"} size="sm" onClick={onUpgrade} className="mt-3.5 h-9 w-full">
           {over ? "Choose a plan" : `Upgrade to ${plan}`}
-        </button>
+        </Button>
       )}
     </section>
   );

@@ -15,7 +15,7 @@ export default function Demo() {
             if (ids.length > 3) throw new Error("You can remove up to 3 people at a time on the Pro plan. Pick fewer and try again.");
           }}
         />
-        <p className="mt-3 text-center text-[12.5px] text-mute">Select a few people to see the action bar. Removing more than three fails on purpose.</p>
+        <p className="mt-3 text-pretty text-center text-[12.5px] text-mute">Select a few people to see the action bar. Removing more than three fails on purpose.</p>
       </div>
     </div>
   );

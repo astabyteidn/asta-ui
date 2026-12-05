@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { ShadeScalePicker, hslToHex, type ShadePick } from "@/components/kit/variants/color-picker-aui-119";
 
 export default function Demo() {
@@ -11,14 +12,12 @@ export default function Demo() {
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="flex w-full max-w-[460px] flex-col gap-3">
         <div className="flex items-center justify-between gap-3 px-1">
-          <p className="text-[12.5px] text-mute">Workspace settings · Appearance</p>
-          <button
-            type="button"
-            onClick={() => setSaved(`Saved ${pick.hex} as the Astabyte brand colour.`)}
-            className="h-8 rounded-[7px] bg-ink px-3 text-[13px] font-medium text-paper outline-none transition-[background-color,transform] duration-150 hover:bg-ink-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
-          >
+          <p className="min-w-0 text-[12px] text-mute">
+            Workspace settings <span aria-hidden>/</span> <span className="font-medium text-ink-2">Appearance</span>
+          </p>
+          <Button size="sm" onClick={() => setSaved(`Saved ${pick.hex} as the Astabyte brand colour.`)}>
             Save colour
-          </button>
+          </Button>
         </div>
         <ShadeScalePicker
           onChange={(p) => {
@@ -26,7 +25,7 @@ export default function Demo() {
             setSaved("");
           }}
         />
-        <p className="min-h-[18px] px-1 text-[12.5px] text-ink-2" aria-live="polite">
+        <p className="min-h-[18px] px-1 text-[12px] text-ink-2" aria-live="polite">
           {saved}
         </p>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/kit/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -65,7 +66,7 @@ const ITEMS: BrowserNode[] = [
 
 function Icon({ kind, className = "h-4 w-4" }: { kind: BrowserKind; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={PATHS[kind]} />
     </svg>
   );
@@ -145,20 +146,20 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
   return (
     <section
       aria-label={rootLabel}
-      className={cx("w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]", className)}
+      className={cx("w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}
     >
       <style href="asta-aui232" precedence="asta">
         {CSS}
       </style>
       {/* Breadcrumb on wide screens, a Back button on a phone. */}
-      <div className="flex h-11 items-center gap-1 border-b border-line px-3 text-[12.5px]">
+      <div className="flex h-12 items-center gap-1 border-b border-line bg-paper-2/40 px-3 text-[13px] sm:px-4">
         {path.length > 0 && (
           <button
             type="button"
             onClick={() => setPath(path.slice(0, -1))}
-            className="inline-flex h-8 items-center gap-1 rounded-[7px] pl-1.5 pr-2.5 font-medium text-ink outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 sm:hidden"
+            className="inline-flex h-8 items-center gap-1 rounded-[7px] pl-1.5 pr-2.5 font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 sm:hidden"
           >
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M10 3.5 5.5 8l4.5 4.5" />
             </svg>
             {parentName ?? rootLabel}
@@ -170,7 +171,7 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
           </button>
           {nodes.map((n, i) => (
             <span key={n.id}>
-              <span aria-hidden className="mx-1.5">/</span>
+              <svg viewBox="0 0 12 12" aria-hidden className="mx-1 inline h-3 w-3 align-[-1px] text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" /></svg>
               <button type="button" aria-current={i === nodes.length - 1 ? "page" : undefined} onClick={() => setPath(path.slice(0, i + 1))} className="rounded-[4px] outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:font-medium aria-[current=page]:text-ink">
                 {n.name}
               </button>
@@ -179,7 +180,7 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
         </nav>
       </div>
 
-      <div ref={scroller} className="flex h-[300px] overflow-x-auto overscroll-x-contain">
+      <div ref={scroller} className="flex h-[320px] overflow-x-auto overscroll-x-contain">
         {columns.map((c, col) => (
           <div
             key={`${col}-${c.name}`}
@@ -190,12 +191,12 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
             aria-activedescendant={nodes[col] ? `${uid}-${nodes[col].id}` : undefined}
             onKeyDown={(e) => onKey(e, col)}
             className={cx(
-              "aui232-in w-[210px] shrink-0 overflow-y-auto overscroll-contain border-r border-line p-1.5 outline-none focus-visible:bg-[color-mix(in_srgb,var(--color-brand)_3%,transparent)] focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-brand)_45%,transparent)]",
+              "aui232-in w-[216px] shrink-0 overflow-y-auto overscroll-contain border-r border-line p-2 outline-none focus-visible:bg-[color-mix(in_srgb,var(--color-brand)_3%,transparent)] focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-brand)_45%,transparent)]",
               (col !== last || file) && "max-sm:hidden",
               "max-sm:w-full max-sm:border-r-0",
             )}
           >
-            {c.list.length === 0 && <p className="px-2 py-6 text-center text-[12.5px] text-mute">This folder is empty</p>}
+            {c.list.length === 0 && <p className="m-1 rounded-[10px] bg-paper-2 px-3 py-8 text-center text-[12.5px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">This folder is empty</p>}
             {c.list.map((n) => {
               const on = nodes[col]?.id === n.id;
               const deeper = on && col < nodes.length - 1;
@@ -208,16 +209,16 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
                   onClick={() => select(col, n.id)}
                   onDoubleClick={() => n.kind !== "folder" && onOpen?.(n)}
                   className={cx(
-                    "flex h-9 cursor-default items-center gap-2 rounded-[7px] px-2 text-[13px] transition-[background-color,color] duration-150",
-                    on && !deeper && "bg-brand text-on-brand",
-                    deeper && "bg-paper-2 text-ink",
-                    !on && "text-ink hover:bg-paper-2",
+                    "flex h-9 cursor-default items-center gap-2.5 rounded-[8px] px-2.5 text-[13px] transition-[background-color,color,box-shadow] duration-150",
+                    on && !deeper && "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_22%,transparent)]",
+                    deeper && "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
+                    !on && "text-ink-2 hover:bg-paper-2/70 hover:text-ink",
                   )}
                 >
-                  <Icon kind={n.kind} className={cx("h-4 w-4 shrink-0", !on && (n.kind === "folder" ? "text-brand" : "text-ink-2"))} />
+                  <Icon kind={n.kind} className={cx("h-4 w-4 shrink-0", n.kind === "folder" || (on && !deeper) ? "text-brand" : "text-mute")} />
                   <span className="min-w-0 flex-1 truncate">{n.name}</span>
                   {n.kind === "folder" && (
-                    <svg viewBox="0 0 12 12" className={cx("h-3 w-3 shrink-0", on && !deeper ? "" : "text-mute")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="m4.5 2.5 3.5 3.5-3.5 3.5" />
                     </svg>
                   )}
@@ -228,31 +229,23 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
         ))}
 
         {file && (
-          <aside key={file.id} aria-label={`${file.name} details`} className="aui232-in flex w-[250px] shrink-0 flex-col items-center p-5 text-center max-sm:w-full">
-            <span className="grid h-20 w-20 place-items-center rounded-[14px] bg-paper-2 text-ink-2">
+          <aside key={file.id} aria-label={`${file.name} details`} className="aui232-in flex w-[260px] shrink-0 flex-col items-center p-5 text-center max-sm:w-full sm:p-6">
+            <span className="grid h-24 w-full max-w-[200px] place-items-center rounded-[10px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               <Icon kind={file.kind} className="h-9 w-9" />
             </span>
-            <p className="mt-3 max-w-full break-words text-[14px] font-medium text-ink">{file.name}</p>
-            <p className="mt-0.5 text-[12px] text-mute">
+            <p className="mt-4 max-w-full text-balance break-words text-[14px] font-medium tracking-[-0.01em] text-ink">{file.name}</p>
+            <p className="mt-1 text-[12px] tabular-nums text-mute">
               {KIND[file.kind]}
               {file.size && ` · ${file.size}`}
             </p>
-            {file.modified && <p className="text-[12px] text-mute">{file.modified}</p>}
+            {file.modified && <p className="text-[12px] tabular-nums text-mute">{file.modified}</p>}
             <div className="mt-4 flex w-full gap-2">
-              <button
-                type="button"
-                onClick={() => onOpen?.(file)}
-                className="h-9 flex-1 rounded-[8px] bg-ink text-[13px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
-              >
-                Open
-              </button>
-              <button
-                type="button"
-                onClick={copy}
-                className="h-9 flex-1 rounded-[8px] text-[13px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-[background-color,transform] duration-150 hover:bg-paper-2 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
-              >
+              <Button variant="solid" size="sm" className="flex-1" onClick={() => onOpen?.(file)}>
+                Open file
+              </Button>
+              <Button variant="outline" size="sm" className="flex-1" onClick={copy}>
                 <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
-              </button>
+              </Button>
             </div>
           </aside>
         )}
