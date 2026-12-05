@@ -98,6 +98,16 @@
 | [Prompt composer](https://ui.astabyte.com/prompt-composer) `prompt-composer` | Organisms | A message field with @ mentions and / commands. | — |
 | [Trace waterfall](https://ui.astabyte.com/trace-waterfall) `trace-waterfall` | Organisms | Every step of an agent run on one time axis. | — |
 | [API keys](https://ui.astabyte.com/api-keys) `api-keys` | Organisms | Create, scope and revoke API keys. | — |
+| [Usage overview](https://ui.astabyte.com/usage-overview) `usage-overview` | Organisms | Metered usage with a forecast, daily chart and alerts. | Radix + Base UI |
+| [Audit log](https://ui.astabyte.com/audit-log) `audit-log` | Organisms | Workspace activity grouped by day, with filters, diffs and CSV export. | Radix + Base UI |
+| [Roles and permissions](https://ui.astabyte.com/roles-permissions) `roles-permissions` | Organisms | Set what each workspace role can do in one matrix. | — |
+| [Security settings](https://ui.astabyte.com/security-settings) `security-settings` | Organisms | Two-factor, passkeys, sessions and login alerts. | — |
+| [Webhooks](https://ui.astabyte.com/webhooks) `webhooks` | Organisms | Add, test and retry webhook endpoints. | — |
+| [Feature flags](https://ui.astabyte.com/feature-flags) `feature-flags` | Organisms | Switch flags per environment, set rollouts and targeting rules. | Radix + Base UI |
+| [Integrations](https://ui.astabyte.com/integrations) `integrations` | Organisms | Search, filter and connect apps. | — |
+| [Status page](https://ui.astabyte.com/status-page) `status-page` | Organisms | A public status page with uptime by day, incidents and email updates. | Radix + Base UI |
+| [What's new](https://ui.astabyte.com/whats-new) `whats-new` | Organisms | A changelog feed with tags, unread marks and a header popover. | — |
+| [Cancel subscription](https://ui.astabyte.com/cancel-flow) `cancel-flow` | Organisms | A cancel flow with a reason, one fair offer and a clear way out. | — |
 
 ## Motion lab
 

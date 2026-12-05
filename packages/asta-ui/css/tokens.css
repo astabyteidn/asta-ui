@@ -161,3 +161,30 @@
 @keyframes asta-announce-close { to { opacity: 0; transform: translateY(-100%); } }
 @keyframes asta-step-next { from { opacity: 0; transform: translateX(24px); } }
 @keyframes asta-step-back { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes asta-uo-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-uo-bar { from { opacity: 0; transform: scaleY(0.06) } }
+@keyframes asta-uo-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-al-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-al-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-rp-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-rp-bar { from { opacity: 0; transform: translateY(12px) } }
+@keyframes asta-rp-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-ss-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-ss-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-wh-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-wh-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-ff-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-ff-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-ig-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-ig-spin { to { transform: rotate(360deg) } }
+@keyframes asta-ig-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-sp-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-sp-tip { from { opacity: 0; transform: translateY(3px) } }
+@keyframes asta-sp-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-cl-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-cl-pop { from { opacity: 0; transform: translateY(-4px) scale(0.96) } }
+@keyframes asta-cl-pulse { 50% { opacity: 0.45 } }
+@keyframes asta-cf-next { from { opacity: 0; transform: translateX(16px) } }
+@keyframes asta-cf-back { from { opacity: 0; transform: translateX(-16px) } }
+@keyframes asta-cf-in { from { opacity: 0; transform: translateY(4px) } }
+@keyframes asta-cf-pulse { 50% { opacity: 0.45 } }

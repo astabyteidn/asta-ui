@@ -8,6 +8,7 @@ const load = (fn: () => Promise<{ default: ComponentType }>) => dynamic(fn, { ss
 
 /** slug → the same demo built on the Base UI twins. Slugs missing here have no primitives (one version only). */
 export const baseDemos: Record<string, ComponentType> = {
+  "audit-log": load(() => import("./demos/audit-log")),
   "avatar-group": load(() => import("./demos/avatar-group")),
   "avatar": load(() => import("./demos/avatar")),
   "billing": load(() => import("./demos/billing")),
@@ -24,6 +25,7 @@ export const baseDemos: Record<string, ComponentType> = {
   "drawer": load(() => import("./demos/drawer")),
   "dropdown-menu": load(() => import("./demos/dropdown-menu")),
   "empty-state": load(() => import("./demos/empty-state")),
+  "feature-flags": load(() => import("./demos/feature-flags")),
   "field": load(() => import("./demos/field")),
   "file-card": load(() => import("./demos/file-card")),
   "file-manager": load(() => import("./demos/file-manager")),
@@ -47,6 +49,7 @@ export const baseDemos: Record<string, ComponentType> = {
   "skeleton": load(() => import("./demos/skeleton")),
   "slider": load(() => import("./demos/slider")),
   "stat-card": load(() => import("./demos/stat-card")),
+  "status-page": load(() => import("./demos/status-page")),
   "stepper": load(() => import("./demos/stepper")),
   "switch": load(() => import("./demos/switch")),
   "tabs": load(() => import("./demos/tabs")),
@@ -55,5 +58,6 @@ export const baseDemos: Record<string, ComponentType> = {
   "toast": load(() => import("./demos/toast")),
   "tooltip": load(() => import("./demos/tooltip")),
   "trace-waterfall": load(() => import("./demos/trace-waterfall")),
+  "usage-overview": load(() => import("./demos/usage-overview")),
   "textarea-aui-008": load(() => import("./variants/demos/textarea-aui-008")),
 };
