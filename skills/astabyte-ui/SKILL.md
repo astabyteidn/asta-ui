@@ -7,7 +7,7 @@ description: Build and restyle React + Tailwind UI with Astabyte UI (ui.astabyte
 
 A React 19 + Tailwind CSS v4 component kit with hand-tuned motion, distributed as a [shadcn](https://ui.shadcn.com) registry. Components are copied into the project as source by default; the same components are also an npm library (`asta-ui`) for projects that would rather import than own them. Interactive components (dialog, dropdown menu, select, tooltip, tabs, checkbox, switch, slider, radio group, segmented control, avatar, command palette) come in two builds with the same props, look and motion: on Radix (`radix-ui`) or on Base UI (`@base-ui/react`). The headless library handles behaviour (focus trap, keyboard, ARIA); Astabyte adds the styling and motion. Use the build that matches the project: if it already depends on `@base-ui/react` (or `components.json` has a `base-*` style, or the `@astabyte` registry points at `/r/base/`), use Base UI; if it has `radix-ui` or `@radix-ui/*`, use Radix. A new project, or one with neither: Base UI, the default. Don't mix the two in one project.
 
-- **Kit** (94): everyday building blocks by atomic layer (Atoms, Molecules, Organisms).
+- **Kit** (104): everyday building blocks by atomic layer (Atoms, Molecules, Organisms).
 - **Motion lab** (42): focused motion components for real products: trading, payments, ecommerce, plus interaction pieces.
 
 Browse: https://ui.astabyte.com · Machine-readable index: https://ui.astabyte.com/llms.txt · Registry index: https://ui.astabyte.com/r/registry.json (Base UI: https://ui.astabyte.com/r/base/registry.json)
@@ -228,3 +228,13 @@ Props and an example for each: `references/usage/<slug>.md`. Motion lab blocks a
 - `prompt-composer`: A message field with @ mentions and / commands.
 - `trace-waterfall`: Every step of an agent run on one time axis.
 - `api-keys`: Create, scope and revoke API keys.
+- `usage-overview`: Metered usage with a forecast, daily chart and alerts.
+- `audit-log`: Workspace activity grouped by day, with filters, diffs and CSV export.
+- `roles-permissions`: Set what each workspace role can do in one matrix.
+- `security-settings`: Two-factor, passkeys, sessions and login alerts.
+- `webhooks`: Add, test and retry webhook endpoints.
+- `feature-flags`: Switch flags per environment, set rollouts and targeting rules.
+- `integrations`: Search, filter and connect apps.
+- `status-page`: A public status page with uptime by day, incidents and email updates.
+- `whats-new`: A changelog feed with tags, unread marks and a header popover.
+- `cancel-flow`: A cancel flow with a reason, one fair offer and a clear way out.

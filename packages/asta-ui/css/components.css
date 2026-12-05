@@ -857,6 +857,304 @@ details[open] > .asta-nav-sec { animation: asta-nav-rise 0.3s cubic-bezier(0.16,
   }
 }
 
+/* ---- runtime/saas.css ---- */
+/* SaaS organisms: runtime state and keyframes. */
+
+/* ---- usage-overview ---- */
+/* ---------- Usage overview: banner and alert form rise in, chart bars grow from the baseline ---------- */
+
+.asta-usage-overview-banner,
+.asta-usage-overview-alert:not([hidden]),
+.asta-usage-overview-notice {
+  animation: asta-uo-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-usage-overview-plot rect:not([data-future]) {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: opacity 0.15s;
+  animation: asta-uo-bar 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.asta-usage-overview-skeleton {
+  animation: asta-uo-pulse 1.6s ease-in-out infinite;
+}
+.asta-usage-overview-skeleton:nth-child(2) { animation-delay: 120ms }
+.asta-usage-overview-skeleton:nth-child(3) { animation-delay: 240ms }
+.asta-usage-overview-skeleton:nth-child(4) { animation-delay: 360ms }
+.asta-usage-overview-skeleton:nth-child(5) { animation-delay: 480ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-usage-overview,
+  .asta-usage-overview * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-usage-overview-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- audit-log ---- */
+/* ---------- Audit log: rows, an opened detail and the empty state rise in; skeleton rows pulse ---------- */
+
+.asta-audit-log-row:not([hidden]),
+.asta-audit-log-empty:not([hidden]) {
+  animation: asta-al-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-audit-log-detail:not([hidden]) {
+  animation: asta-al-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-audit-log-skeleton {
+  animation: asta-al-pulse 1.6s ease-in-out infinite;
+}
+.asta-audit-log-skeleton:nth-child(3) { animation-delay: 120ms }
+.asta-audit-log-skeleton:nth-child(4) { animation-delay: 240ms }
+.asta-audit-log-skeleton:nth-child(5) { animation-delay: 360ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-audit-log,
+  .asta-audit-log * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-audit-log-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- roles-permissions ---- */
+/* ---------- Roles and permissions: the add form, new columns and the save bar rise in; skeleton rows pulse ---------- */
+
+.asta-roles-permissions-form:not([hidden]),
+.asta-roles-permissions-table th[data-new] {
+  animation: asta-rp-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-roles-permissions-bar:not([hidden]) {
+  animation: asta-rp-bar 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-roles-permissions-skeleton {
+  animation: asta-rp-pulse 1.6s ease-in-out infinite;
+}
+.asta-roles-permissions-skeleton:nth-child(2) { animation-delay: 120ms }
+.asta-roles-permissions-skeleton:nth-child(3) { animation-delay: 240ms }
+.asta-roles-permissions-skeleton:nth-child(4) { animation-delay: 360ms }
+.asta-roles-permissions-skeleton:nth-child(5) { animation-delay: 480ms }
+.asta-roles-permissions-skeleton:nth-child(6) { animation-delay: 600ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-roles-permissions,
+  .asta-roles-permissions * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-roles-permissions-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- security-settings ---- */
+/* ---------- Security settings: setup, codes and confirm strips rise in; skeleton cards pulse ---------- */
+
+.asta-security-settings-setup:not([hidden]),
+.asta-security-settings-codes:not([hidden]) {
+  animation: asta-ss-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-security-settings-confirm:not([hidden]) {
+  animation: asta-ss-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-security-settings-skeleton {
+  animation: asta-ss-pulse 1.6s ease-in-out infinite;
+}
+.asta-security-settings-skeleton:nth-child(2) { animation-delay: 150ms }
+.asta-security-settings-skeleton:nth-child(3) { animation-delay: 300ms }
+.asta-security-settings-skeleton:nth-child(4) { animation-delay: 450ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-security-settings,
+  .asta-security-settings * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-security-settings-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- webhooks ---- */
+/* ---------- Webhooks: form, picked detail, confirm and new rows rise in; skeleton pulses ---------- */
+
+.asta-webhooks-form:not([hidden]),
+.asta-webhooks-detail:not([hidden]),
+.asta-webhooks-confirm:not([hidden]),
+.asta-webhooks-result > span,
+.asta-webhooks-delivery,
+.asta-webhooks-daction > [data-when] {
+  animation: asta-wh-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-webhooks-skeleton li,
+.asta-webhooks-skeleton > div {
+  animation: asta-wh-pulse 1.6s ease-in-out infinite;
+}
+.asta-webhooks-skeleton li:nth-child(2) { animation-delay: 150ms }
+.asta-webhooks-skeleton li:nth-child(3) { animation-delay: 300ms }
+.asta-webhooks-skeleton > div { animation-delay: 450ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-webhooks,
+  .asta-webhooks * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-webhooks-skeleton li,
+  .asta-webhooks-skeleton > div {
+    animation: none !important;
+  }
+}
+
+/* ---- feature-flags ---- */
+/* ---------- Feature flags: form, confirm, error, panel, new rows and rules rise in; skeleton pulses ---------- */
+
+.asta-feature-flags-form:not([hidden]),
+.asta-feature-flags-confirm:not([hidden]),
+.asta-feature-flags-error:not([hidden]),
+.asta-feature-flags-panel:not([hidden]),
+.asta-feature-flags-amount[data-dirty] > div:last-of-type,
+.asta-feature-flags-row[data-new],
+.asta-feature-flags-rule[data-new],
+.asta-feature-flags-empty:not([hidden]) {
+  animation: asta-ff-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-feature-flags-skeleton {
+  animation: asta-ff-pulse 1.6s ease-in-out infinite;
+}
+.asta-feature-flags-skeleton:nth-child(2) { animation-delay: 150ms; }
+.asta-feature-flags-skeleton:nth-child(3) { animation-delay: 300ms; }
+.asta-feature-flags-skeleton:nth-child(4) { animation-delay: 450ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-feature-flags *,
+  .asta-feature-flags *::before {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* ---- integrations ---- */
+/* ---------- Integrations: cards and footers rise in, the spinner turns, the skeleton breathes ---------- */
+
+.asta-integrations-card:not([hidden]),
+.asta-integrations-empty:not([hidden]),
+.asta-integrations-card[data-state="confirm"] .asta-integrations-confirm,
+.asta-integrations-card[data-state="error"] .asta-integrations-alert,
+.asta-integrations-card[data-connected] .asta-integrations-badge {
+  animation: asta-ig-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-integrations-spin {
+  animation: asta-ig-spin 0.8s linear infinite;
+}
+.asta-integrations-skeleton {
+  animation: asta-ig-pulse 1.6s ease-in-out infinite;
+}
+.asta-integrations-skeleton:nth-child(2) { animation-delay: 120ms }
+.asta-integrations-skeleton:nth-child(3) { animation-delay: 240ms }
+.asta-integrations-skeleton:nth-child(4) { animation-delay: 360ms }
+.asta-integrations-skeleton:nth-child(5) { animation-delay: 480ms }
+.asta-integrations-skeleton:nth-child(6) { animation-delay: 600ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-integrations,
+  .asta-integrations * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-integrations-spin,
+  .asta-integrations-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- status-page ---- */
+/* ---------- Status page: the day tooltip lifts in, the incident, an opened day and the done state rise in ---------- */
+
+.asta-status-page-banner,
+.asta-status-page-incident,
+.asta-status-page-day[open] > ul,
+.asta-status-page-done:not([hidden]) {
+  animation: asta-sp-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-status-page-tip:not([hidden]) {
+  animation: asta-sp-tip 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-status-page-skeleton {
+  animation: asta-sp-pulse 1.6s ease-in-out infinite;
+}
+.asta-status-page-skeleton:nth-child(2) { animation-delay: 150ms }
+.asta-status-page-skeleton:nth-child(3) { animation-delay: 300ms }
+.asta-status-page-skeleton:nth-child(4) { animation-delay: 450ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-status-page,
+  .asta-status-page * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* ---- changelog ---- */
+/* ---------- Changelog: revealed entries and the expanded rest rise in, the popover panel scales up from .96 ---------- */
+
+.asta-whats-new-entry:not([hidden]),
+.asta-whats-new-rest:not([hidden]),
+.asta-whats-new-nomatch:not([hidden]) {
+  animation: asta-cl-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-whats-new-panel:not([hidden]) {
+  animation: asta-cl-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-whats-new-skeleton {
+  animation: asta-cl-pulse 1.6s ease-in-out infinite;
+}
+.asta-whats-new-skeleton:nth-child(2) { animation-delay: 150ms }
+.asta-whats-new-skeleton:nth-child(3) { animation-delay: 300ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-whats-new,
+  .asta-whats-new *,
+  .asta-whats-new-pop,
+  .asta-whats-new-pop * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-whats-new-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- cancel-flow ---- */
+/* ---------- Cancel subscription: each step slides in (from the left going back), alerts and the tick rise in ---------- */
+
+.asta-cancel-flow-stage[data-dir] > .asta-cancel-flow-panel:not([hidden]) {
+  animation: asta-cf-next 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-cancel-flow-stage[data-dir="back"] > .asta-cancel-flow-panel:not([hidden]) {
+  animation-name: asta-cf-back;
+}
+.asta-cancel-flow-alert:not([hidden]),
+.asta-cancel-flow-panel:has(input[value="other"]:checked) .asta-cancel-flow-other,
+.asta-cancel-flow-done:not([hidden]) > .asta-cancel-flow-badge {
+  animation: asta-cf-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-cancel-flow-skeleton {
+  animation: asta-cf-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-cancel-flow,
+  .asta-cancel-flow * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
 @layer components {
 /* ---- css/src/core.css ---- */
 /* Core: buttons, fields, dialog, menu, tabs, badges and the other small parts.
@@ -8251,6 +8549,3170 @@ details[open] > .asta-nav-sec { animation: asta-nav-rise 0.3s cubic-bezier(0.16,
   }
   & > span {
     @apply rounded-[4px] bg-[color-mix(in_srgb,var(--paper)_18%,transparent)] px-1 font-mono text-[10.5px];
+  }
+}
+
+/* ---- css/src/saas.css ---- */
+/* SaaS organisms: usage, audit log, roles, security, webhooks, feature flags, integrations, status page, what's new, cancel flow. */
+
+/* ---- Usage overview ----
+ * <section class="asta-usage-overview" data-asta-usage>
+ *   <header class="asta-usage-overview-header"><div><h3 class="asta-usage-overview-title">Usage</h3><p class="asta-usage-overview-desc">…</p></div>
+ *     <div class="asta-usage-overview-periods"><div class="asta-usage-overview-segment" role="group">
+ *       <button data-asta-usage-period="this" aria-pressed="true">This month</button>…</div>
+ *       <div class="asta-usage-overview-stepper"><button class="asta-btn asta-btn-ghost asta-btn-xs asta-btn-icon" data-asta-usage-period="prev">…</button>
+ *         <span class="asta-usage-overview-range">Nov 14 – Dec 13</span>…</div></div></header>
+ *   <div class="asta-usage-overview-tiles"><div class="asta-usage-overview-tile"><p>Plan</p><p>Team</p><p>$49.00 per month</p></div>…</div>
+ *   <div class="asta-usage-overview-banner"><p><svg/><span>…</span></p><button class="asta-btn asta-btn-sm">Upgrade plan</button></div>
+ *   <ul class="asta-usage-overview-list">
+ *     <li class="asta-usage-overview-meter" data-id="requests" data-daily="…" data-per-day="…" data-selected>
+ *       <div class="asta-usage-overview-row">
+ *         <button class="asta-usage-overview-select" data-asta-usage-select aria-pressed="true">
+ *           <span class="asta-usage-overview-name"><span>API requests</span><span>Then $0.50 per 10K</span></span>
+ *           <span class="asta-usage-overview-usage"><span class="asta-usage-overview-numbers">…</span>
+ *             <span class="asta-usage-overview-bar" style="--tick:80%;--fill:.8;--over:.42"><span></span><span></span><span></span></span></span>
+ *           <span class="asta-usage-overview-status" data-tone="ok|warn|over"><svg/>On track</span></button>
+ *         <div class="asta-usage-overview-bell"><button class="asta-btn asta-btn-ghost asta-btn-xs" data-asta-usage-alert aria-expanded="false">…</button></div></div>
+ *       <form class="asta-usage-overview-alert" data-asta-usage-alert-form hidden>…</form></li></ul>
+ *   <section class="asta-usage-overview-chart" data-asta-usage-chart>…y axis, [data-asta-usage-plot] with the svg, tip, x axis…</section></section>
+ * Bar: --tick is where the included amount sits, --fill the share of the bar up to it, --over the share of the rest.
+ * asta.js sets aria-pressed and data-selected, redraws the chart, opens alert forms and sets data-error on messages. */
+.asta-usage-overview {
+  @apply @container w-full text-ink;
+}
+.asta-usage-overview-header {
+  @apply flex flex-wrap items-start justify-between gap-x-6 gap-y-3;
+  & > div:first-child {
+    @apply min-w-0 max-w-[440px];
+  }
+}
+.asta-usage-overview-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-usage-overview-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+.asta-usage-overview-periods {
+  @apply flex flex-wrap items-center gap-2;
+}
+.asta-usage-overview-segment {
+  @apply flex gap-1 rounded-lg bg-paper-2 p-1;
+  & > button {
+    @apply h-7 rounded-md px-2.5 text-[12.5px] text-mute outline-none transition-[color,background-color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45;
+    @apply aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)];
+  }
+}
+.asta-usage-overview-stepper {
+  @apply flex items-center gap-0.5;
+}
+.asta-usage-overview-range {
+  @apply min-w-[104px] text-center text-[12.5px] tabular-nums text-ink-2;
+}
+.asta-usage-overview-tiles {
+  @apply mt-5 grid gap-2 @min-[560px]:grid-cols-3;
+}
+.asta-usage-overview-tile {
+  @apply min-w-0 rounded-[12px] bg-paper-2 px-4 py-3;
+  & > p:nth-child(1) {
+    @apply text-[12px] text-mute;
+  }
+  & > p:nth-child(2) {
+    @apply mt-0.5 truncate text-[19px] font-medium tracking-[-0.02em] tabular-nums;
+  }
+  & > p:nth-child(3) {
+    @apply truncate text-[12px] text-ink-2;
+  }
+}
+.asta-usage-overview-banner {
+  @apply mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-[color-mix(in_srgb,var(--brand)_6%,var(--paper))] px-4 py-3;
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_35%,transparent)];
+  & > p {
+    @apply flex min-w-0 flex-1 basis-64 items-start gap-2 text-[13px];
+  }
+  & > p > svg {
+    @apply mt-px h-4 w-4 shrink-0 text-brand;
+  }
+  & b {
+    @apply font-medium;
+  }
+  & p span span {
+    @apply text-ink-2;
+  }
+}
+.asta-usage-overview-body {
+  @apply mt-6;
+}
+.asta-usage-overview-list {
+  @apply flex flex-col gap-2 @2xl:gap-0.5;
+}
+.asta-usage-overview-meter {
+  @apply rounded-[12px] bg-paper-2 transition-colors duration-200 @2xl:rounded-[10px] @2xl:bg-transparent @2xl:hover:bg-paper-2/60;
+  &[data-selected],
+  &:has(> .asta-usage-overview-alert:not([hidden])) {
+    @apply @2xl:bg-paper-2 @2xl:shadow-[inset_2px_0_0_var(--brand)];
+  }
+}
+.asta-usage-overview-row {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 p-1.5 @2xl:grid-cols-[minmax(0,1fr)_92px] @2xl:items-center;
+}
+.asta-usage-overview-select {
+  @apply col-span-2 row-start-1 grid min-w-0 items-center gap-x-4 gap-y-2.5 rounded-lg px-2.5 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply @2xl:col-span-1 @2xl:min-h-[48px] @2xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1.5fr)_160px] @2xl:py-1.5;
+}
+.asta-usage-overview-name {
+  @apply min-w-0 pr-24 @2xl:pr-0;
+  & > span {
+    @apply block truncate text-[12px] text-mute;
+  }
+  & > span:first-child {
+    @apply text-[13.5px] font-medium text-ink;
+  }
+}
+.asta-usage-overview-usage {
+  @apply flex min-w-0 flex-col gap-1.5;
+}
+.asta-usage-overview-numbers {
+  @apply flex items-baseline justify-between gap-2 text-[12.5px] tabular-nums;
+  & > span:first-child {
+    @apply truncate;
+  }
+  & b {
+    @apply font-medium;
+  }
+  & i {
+    @apply not-italic text-mute;
+  }
+  & > span + span {
+    @apply shrink-0 text-[11.5px] text-mute;
+  }
+}
+/* Three spans: the fill up to the tick, the hatched overage past it, the tick. */
+.asta-usage-overview-bar {
+  @apply relative block h-2 w-full rounded-full bg-ink/8;
+  & > span {
+    @apply absolute origin-left transition-transform duration-[600ms] ease-[cubic-bezier(.16,1,.3,1)];
+  }
+  & > span:nth-child(1) {
+    @apply inset-0 rounded-full bg-brand [transform:scaleX(var(--fill,0))];
+  }
+  & > span:nth-child(2) {
+    @apply inset-y-0 left-[var(--tick)] right-0 rounded-r-full bg-ink [transform:scaleX(var(--over,0))];
+    @apply bg-[repeating-linear-gradient(135deg,transparent_0_3px,color-mix(in_srgb,var(--paper)_32%,transparent)_3px_5px)];
+  }
+  & > span:nth-child(3) {
+    @apply -inset-y-1 left-[var(--tick)] w-0.5 -translate-x-1/2 rounded-full bg-ink;
+  }
+}
+/* Status in words with an icon. Over limit gets a blue icon and the overage cost. */
+.asta-usage-overview-status {
+  @apply inline-flex items-center gap-1.5 whitespace-nowrap text-[12.5px] text-ink-2;
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+  & > span {
+    @apply tabular-nums text-ink-2;
+  }
+  &[data-tone="warn"],
+  &[data-tone="over"] {
+    @apply font-medium text-ink;
+  }
+  &[data-tone="over"] > svg {
+    @apply text-brand;
+  }
+}
+.asta-usage-overview-bell {
+  @apply col-start-2 row-start-1 p-1 @2xl:justify-self-end;
+  & > button[data-set] {
+    @apply text-ink;
+  }
+}
+.asta-usage-overview-alert {
+  @apply mx-1.5 mb-1.5 flex flex-wrap items-end gap-x-4 gap-y-3 rounded-lg bg-paper p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)];
+  &[hidden] {
+    @apply hidden;
+  }
+  & label {
+    @apply text-[13px] font-medium;
+  }
+}
+.asta-usage-overview-field {
+  @apply flex flex-col gap-1.5;
+}
+.asta-usage-overview-input {
+  @apply relative w-fit;
+  & > input {
+    @apply h-9 w-20 rounded-lg bg-paper pl-3 pr-7 text-[16px] tabular-nums text-ink outline-none transition-shadow duration-200 sm:text-[14px];
+    @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)];
+    @apply aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--ink)];
+  }
+  & > span {
+    @apply pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-mute;
+  }
+}
+/* Hint beside the field; data-error turns it into the message, with the icon shown. */
+.asta-usage-overview-msg {
+  @apply flex min-h-9 min-w-0 flex-1 basis-48 items-center gap-1.5 text-[12px] text-mute;
+  & > svg {
+    @apply hidden h-3.5 w-3.5 shrink-0;
+  }
+  &[data-error] {
+    @apply font-medium text-ink;
+    & > svg {
+      @apply block;
+    }
+  }
+}
+.asta-usage-overview-alert-actions {
+  @apply ml-auto flex gap-2;
+}
+.asta-usage-overview-alert-error {
+  @apply flex w-full items-center gap-2 text-[12.5px] font-medium;
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-usage-overview-chart {
+  @apply mt-5 rounded-[12px] bg-paper-2 p-4 pt-3.5 sm:p-5 sm:pt-4;
+}
+.asta-usage-overview-chart-head {
+  @apply flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1;
+  & > h4 {
+    @apply text-[14px] font-medium;
+  }
+  & > p {
+    @apply text-[12px] text-ink-2;
+  }
+  & > p::before {
+    @apply mr-1.5 inline-block w-4 border-t-[1.5px] border-dashed border-ink align-middle content-[''];
+  }
+}
+.asta-usage-overview-plotwrap {
+  @apply mt-3 flex gap-2;
+}
+.asta-usage-overview-yaxis {
+  @apply relative h-[160px] w-10 shrink-0 text-right text-[11px] tabular-nums text-mute;
+  & > span {
+    @apply absolute right-0 -translate-y-1/2;
+  }
+  & > span:nth-child(1) {
+    @apply top-0;
+  }
+  & > span:nth-child(2) {
+    @apply top-1/2;
+  }
+  & > span:nth-child(3) {
+    @apply top-full;
+  }
+}
+/* The padding on top leaves room for the tip inside the scroller. */
+.asta-usage-overview-scroll {
+  @apply -mt-9 min-w-0 flex-1 overflow-x-auto overscroll-x-contain pb-1 pt-9;
+}
+.asta-usage-overview-plot {
+  @apply relative min-w-[440px] rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-4 focus-visible:ring-offset-paper-2;
+  & > svg {
+    @apply block h-[160px] w-full overflow-visible;
+  }
+  & line {
+    @apply stroke-ink/8;
+  }
+  & line[data-pace] {
+    @apply stroke-ink;
+  }
+  & rect {
+    @apply fill-brand;
+  }
+  & rect[data-over] {
+    @apply fill-ink;
+  }
+  & rect[data-future] {
+    @apply fill-ink/10;
+  }
+  &[data-active] rect:not([data-on]) {
+    @apply opacity-45;
+  }
+}
+.asta-usage-overview-pace {
+  @apply pointer-events-none absolute right-0 -translate-y-full rounded bg-paper-2/90 px-1 text-[11px] text-ink-2;
+}
+.asta-usage-overview-tip {
+  @apply pointer-events-none absolute bottom-full mb-1 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[11.5px] text-paper;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-usage-overview-xaxis {
+  @apply relative mt-1.5 h-4 text-[11px] text-mute;
+  & > span {
+    @apply absolute -translate-x-1/2 whitespace-nowrap;
+  }
+}
+/* Error and empty boxes. */
+.asta-usage-overview-notice {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-12 text-center;
+  & > span {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)];
+  }
+  & > span > svg {
+    @apply h-5 w-5;
+  }
+  & > p:nth-of-type(1) {
+    @apply mt-4 text-[14px] font-medium;
+  }
+  & > p:nth-of-type(2) {
+    @apply mt-1 max-w-[340px] text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-4 bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  }
+}
+/* Loading: five rows of three bars, in the final layout. */
+.asta-usage-overview-skeleton {
+  @apply grid h-[112px] content-center gap-4 rounded-[12px] bg-paper-2 px-4 @2xl:h-[64px] @2xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1.5fr)_160px] @2xl:items-center @2xl:bg-transparent;
+  & > span {
+    @apply h-3 w-32 rounded-full bg-ink/8;
+  }
+  & > span:nth-child(2) {
+    @apply h-2 w-full;
+  }
+  & > span:nth-child(3) {
+    @apply hidden w-20 @2xl:block;
+  }
+}
+
+/* ---- Audit log ----
+ * <section class="asta-audit-log" data-asta-audit>
+ *   <header class="asta-audit-log-header"><div><h3 class="asta-audit-log-title">Audit log</h3><p class="asta-audit-log-desc">…</p></div>
+ *     <button class="asta-btn asta-btn-outline asta-btn-sm" data-asta-audit-export>Export CSV</button></header>
+ *   <div class="asta-audit-log-filters">
+ *     <div class="asta-audit-log-bar">
+ *       <div class="asta-audit-log-control"><svg/><input type="search" name="q" aria-label="Search activity" data-asta-audit-search></div>
+ *       <label class="asta-audit-log-control asta-audit-log-select"><span>Actor</span><select name="actor" data-asta-audit-actor>…</select><svg/></label>
+ *       <div class="asta-audit-log-range" role="group" aria-label="Time range"><button aria-pressed="true" data-range="30d">30 days</button>…</div></div>
+ *     <div class="asta-audit-log-types"><span id="t">Type</span><div role="group" aria-labelledby="t">
+ *       <button class="asta-audit-log-chip" aria-pressed="false" data-type="members"><svg/><svg/>Members</button>…</div>
+ *       <span class="asta-audit-log-tail"><span data-asta-audit-count>12 events</span><button data-asta-audit-clear hidden>Clear filters</button></span></div></div>
+ *   <div class="asta-audit-log-body">
+ *     <section class="asta-audit-log-day"><h4 class="asta-audit-log-day-head">Today <span>4 events</span></h4>
+ *       <ul class="asta-audit-log-list"><li class="asta-audit-log-row" data-id data-type data-actor data-at>
+ *         <button class="asta-audit-log-summary" aria-expanded="false" aria-controls="d1">
+ *           <span class="asta-audit-log-avatar">RH</span><span class="asta-audit-log-text"><b>Rina</b> changed …</span><svg class="asta-audit-log-chevron"/>
+ *           <span class="asta-audit-log-meta"><span class="asta-audit-log-type"><svg/>Members</span><span class="asta-audit-log-where">IP · place</span><time title="…">4 min ago</time></span></button>
+ *         <div class="asta-audit-log-detail" id="d1" role="region" hidden>…asta-audit-log-changes, asta-audit-log-facts…</div></li></ul></section>
+ *     <div class="asta-audit-log-empty" hidden>…</div>
+ *     <div class="asta-audit-log-more"><button data-asta-audit-more>Load older activity</button></div></div></section>
+ * asta.js filters rows ([hidden]), keeps day counts, opens one detail at a time and exports what is shown.
+ * Avatars: asta-audit-log-avatar-icon holds an svg for keys and automations. */
+.asta-audit-log {
+  @apply @container w-full text-ink;
+}
+.asta-audit-log-header {
+  @apply flex flex-wrap items-start justify-between gap-x-6 gap-y-3;
+  & > div {
+    @apply min-w-0 max-w-[520px];
+  }
+}
+.asta-audit-log-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-audit-log-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+.asta-audit-log-filters {
+  @apply mt-5 flex flex-col gap-3;
+}
+.asta-audit-log-bar {
+  @apply grid gap-2 @xl:grid-cols-[minmax(0,1fr)_200px] @3xl:grid-cols-[minmax(0,1fr)_200px_auto];
+}
+.asta-audit-log-control {
+  @apply relative flex h-9 w-full items-center rounded-lg bg-paper text-[16px] text-ink outline-none transition-shadow duration-200 sm:text-[13.5px];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  @apply focus-within:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)];
+  @apply has-[:disabled]:opacity-45;
+  & > svg {
+    @apply pointer-events-none ml-3 h-4 w-4 shrink-0 text-mute;
+  }
+  & > input {
+    @apply h-full min-w-0 flex-1 bg-transparent px-2 outline-none placeholder:text-mute;
+  }
+}
+.asta-audit-log-select {
+  & > span {
+    @apply pl-3 text-[12.5px] text-mute;
+  }
+  & > select {
+    @apply h-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent pl-2 pr-9 outline-none;
+  }
+  & > svg {
+    @apply absolute right-3 top-1/2 m-0 -translate-y-1/2;
+  }
+}
+.asta-audit-log-range {
+  @apply flex h-9 gap-0.5 rounded-lg bg-paper-2 p-1 @xl:col-span-2 @3xl:col-span-1;
+  & > button {
+    @apply inline-flex h-7 flex-1 items-center justify-center whitespace-nowrap rounded-md px-2.5 text-[12px] font-medium text-ink-2 outline-none transition-[background-color,color,box-shadow] duration-150;
+    @apply hover:bg-ink/7 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45;
+    @apply aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)];
+  }
+}
+.asta-audit-log-types {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-2;
+  & > span:first-child {
+    @apply text-[12px] text-mute;
+  }
+  & > div {
+    @apply flex flex-wrap gap-1.5;
+  }
+}
+/* A type filter. The second svg is a check that replaces the icon while pressed, so the state is not colour alone. */
+.asta-audit-log-chip {
+  @apply inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-paper px-2.5 text-[12px] font-medium text-ink outline-none transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:bg-[color-mix(in_srgb,var(--ink)_3%,var(--paper))];
+  @apply focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-45;
+  @apply aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:shadow-none aria-pressed:hover:bg-[color-mix(in_srgb,var(--ink)_84%,var(--paper))];
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+  & > svg + svg,
+  &[aria-pressed="true"] > svg:first-child {
+    @apply hidden;
+  }
+  &[aria-pressed="true"] > svg + svg {
+    @apply block;
+  }
+}
+.asta-audit-log-tail {
+  @apply ml-auto flex items-center gap-2;
+  & > span {
+    @apply text-[12px] tabular-nums text-mute;
+  }
+}
+.asta-audit-log-body {
+  @apply mt-4 overflow-y-auto overscroll-contain;
+}
+.asta-audit-log-day {
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-audit-log-day-head {
+  @apply sticky top-0 z-[1] flex items-baseline gap-2 bg-paper px-3 pb-1.5 pt-3 text-[12px] font-medium text-ink-2;
+  & > span {
+    @apply font-normal text-mute;
+  }
+}
+.asta-audit-log-list {
+  @apply flex flex-col gap-1.5 @2xl:gap-0.5;
+}
+.asta-audit-log-row {
+  @apply rounded-[12px] bg-paper-2 transition-colors duration-200 @2xl:rounded-[10px] @2xl:bg-transparent @2xl:hover:bg-paper-2/60;
+  &:has(> [aria-expanded="true"]) {
+    @apply @2xl:bg-paper-2;
+  }
+}
+.asta-audit-log-summary {
+  @apply grid w-full grid-cols-[28px_minmax(0,1fr)_16px] items-start gap-x-3 gap-y-2 rounded-[inherit] p-3 text-left outline-none;
+  @apply focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50;
+  @apply @2xl:grid-cols-[28px_minmax(0,1fr)_96px_minmax(0,168px)_76px_16px] @2xl:items-center @2xl:py-2.5;
+}
+.asta-audit-log-avatar {
+  @apply grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-ink/7 text-[11px] font-medium text-ink-2;
+  & > img {
+    @apply h-full w-full object-cover;
+  }
+  & > svg {
+    @apply h-3.5 w-3.5;
+  }
+}
+.asta-audit-log-avatar-icon {
+  @apply bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+}
+.asta-audit-log-text {
+  @apply min-w-0 self-center break-words text-[13.5px] leading-snug text-ink-2;
+  & > b {
+    @apply font-medium text-ink;
+  }
+}
+.asta-audit-log-chevron {
+  @apply col-start-3 row-start-1 mt-1.5 h-4 w-4 text-mute transition-transform duration-200 @2xl:col-start-6 @2xl:mt-0;
+  [aria-expanded="true"] > & {
+    @apply rotate-90;
+  }
+}
+/* One wrapped line under the sentence on narrow cards; its children become grid cells on wide ones. */
+.asta-audit-log-meta {
+  @apply col-start-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-mute @2xl:contents;
+  & > time {
+    @apply tabular-nums @2xl:col-start-5 @2xl:row-start-1 @2xl:justify-self-end;
+  }
+}
+.asta-audit-log-type {
+  @apply inline-flex items-center gap-1 rounded-[5px] bg-ink/6 px-1.5 leading-5 text-ink-2 @2xl:col-start-3 @2xl:row-start-1 @2xl:justify-self-start;
+  & > svg {
+    @apply h-3 w-3;
+  }
+}
+.asta-audit-log-where {
+  @apply min-w-0 truncate @2xl:col-start-4 @2xl:row-start-1;
+}
+.asta-audit-log-detail {
+  @apply mx-2 mb-2 rounded-[10px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] @2xl:mb-3 @2xl:ml-[52px] @2xl:mr-3;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-audit-log-detail-title {
+  @apply text-[12px] font-medium text-ink-2;
+}
+.asta-audit-log-changes {
+  @apply mt-2 flex flex-col gap-2;
+  & > li {
+    @apply grid gap-1.5 text-[12.5px] @md:grid-cols-[140px_minmax(0,1fr)] @md:items-center;
+  }
+  & > li > span:first-child {
+    @apply text-mute;
+  }
+  & > li > span + span {
+    @apply flex min-w-0 flex-wrap items-center gap-1.5;
+  }
+  & svg {
+    @apply h-3.5 w-3.5 shrink-0 text-mute;
+  }
+  & del,
+  & ins {
+    @apply min-w-0 break-words rounded-[5px] px-1.5 leading-6;
+  }
+  & del {
+    @apply bg-ink/5 text-ink-2 decoration-ink/40;
+  }
+  & ins {
+    @apply bg-[color-mix(in_srgb,var(--brand)_10%,var(--paper))] font-medium text-ink no-underline;
+  }
+  /* "Not set" for an empty side. */
+  & [data-empty] {
+    @apply text-mute;
+  }
+}
+.asta-audit-log-facts {
+  @apply mt-4 grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 border-t border-ink/8 pt-3 text-[12.5px] @md:grid-cols-[140px_minmax(0,1fr)];
+  & > dt {
+    @apply text-mute;
+  }
+  & > dd {
+    @apply min-w-0 truncate text-ink-2;
+  }
+  & > dd:first-of-type {
+    @apply flex items-center gap-1;
+  }
+  & code {
+    @apply truncate font-mono text-[12px] text-ink;
+  }
+  & [data-mono] {
+    @apply font-mono text-[12px];
+  }
+}
+.asta-audit-log-empty,
+.asta-audit-log-error {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-12 text-center;
+  & > span {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&>svg]:h-5 [&>svg]:w-5;
+  }
+  & > p:first-of-type {
+    @apply mt-4 text-[14px] font-medium;
+  }
+  & > p + p {
+    @apply mt-1 max-w-[320px] text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-5;
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-audit-log-error > span {
+  @apply text-ink;
+}
+.asta-audit-log-more {
+  @apply flex flex-col items-center gap-2 px-3 pb-2 pt-5;
+  & > p {
+    @apply flex items-center gap-1.5 text-[12px] text-mute;
+  }
+  & > p[role="alert"] {
+    @apply text-[12.5px] font-medium text-ink [&>svg]:h-3.5 [&>svg]:w-3.5;
+  }
+  & [hidden] {
+    @apply hidden;
+  }
+  .asta-audit-log:has(.asta-audit-log-empty:not([hidden])) & {
+    @apply hidden;
+  }
+}
+.asta-audit-log-skeleton {
+  @apply grid grid-cols-[28px_minmax(0,1fr)] items-center gap-3 px-3 py-3 @2xl:grid-cols-[28px_minmax(0,1fr)_96px_minmax(0,168px)_76px_16px];
+  & > span {
+    @apply h-3 rounded-full bg-ink/8;
+  }
+  & > span:first-child {
+    @apply h-7 w-7;
+  }
+  & > span:nth-child(n + 3) {
+    @apply hidden @2xl:block;
+  }
+}
+
+/* ---- Roles and permissions ----
+ * <section class="asta-roles-permissions" data-asta-roles data-pick="3">
+ *   <header class="asta-roles-permissions-header">…title… <button data-asta-roles-add aria-controls="rp-form">Add role</button></header>
+ *   <form class="asta-roles-permissions-form" id="rp-form" data-asta-roles-form hidden> name, copy-from select </form>
+ *   <form class="asta-roles-permissions-matrix" data-asta-roles-matrix hx-post="/roles">
+ *     <div class="asta-roles-permissions-picker">label + <select data-asta-roles-pick> of column numbers</div>
+ *     <div class="asta-roles-permissions-scroll"><table class="asta-roles-permissions-table" role="grid">
+ *       <thead><tr><th>Permission</th><th data-role="owner" data-locked>…lock + tip…</th><th data-role="admin">…</th></tr></thead>
+ *       <tbody data-group="projects">
+ *         <tr class="asta-roles-permissions-group"><th><button class="asta-roles-permissions-toggle" data-asta-roles-toggle aria-expanded="true">…</button></th>
+ *           <td><span class="asta-roles-permissions-box"><input type="checkbox" data-asta-roles-all><span></span></span></td></tr>
+ *         <tr class="asta-roles-permissions-row"><th>…label, hint…</th>
+ *           <td><span class="asta-roles-permissions-box"><input type="checkbox" name="grant" value="admin:projects.view"><span></span></span></td></tr>
+ *       </tbody></table></div>
+ *     <div class="asta-roles-permissions-bar" data-asta-roles-bar data-state="idle|saving|saved|failed" hidden>…</div>
+ *   </form></section>
+ * Wide (container ≥ 600px): the matrix with a sticky header row and first column. Narrow: the picker shows and only the
+ * first column plus the picked one (data-pick = column number, 2…10) stay visible, as one list.
+ * asta.js sets data-collapsed on a tbody, data-mixed on group boxes, data-dirty on changed cells, data-new and
+ * data-removed on role columns, and data-state on the bar. Locked boxes use aria-disabled so the grid can pass them. */
+.asta-roles-permissions {
+  @apply @container w-full text-ink;
+}
+.asta-roles-permissions-header {
+  @apply flex flex-wrap items-start justify-between gap-x-6 gap-y-3;
+  & > div {
+    @apply min-w-0 max-w-[520px];
+  }
+}
+.asta-roles-permissions-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-roles-permissions-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+.asta-roles-permissions-form {
+  @apply mt-5 rounded-[12px] bg-paper-2 p-4 sm:p-5;
+}
+.asta-roles-permissions-fields {
+  @apply grid gap-5 @min-[600px]:grid-cols-[1fr_220px];
+}
+.asta-roles-permissions-field {
+  @apply flex flex-col gap-1.5;
+  & > label {
+    @apply text-[13px] font-medium;
+  }
+}
+.asta-roles-permissions-control {
+  @apply h-10 w-full rounded-lg bg-paper px-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute sm:text-[14px];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--ink)];
+}
+.asta-roles-permissions-select {
+  @apply relative block;
+  & > select {
+    @apply cursor-pointer appearance-none pr-9;
+  }
+  & > svg {
+    @apply pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute;
+  }
+}
+/* Hint under the name; data-error turns it into the message, with the icon shown. */
+.asta-roles-permissions-msg {
+  @apply flex min-h-4 items-center gap-1.5 text-[12px] text-mute;
+  & > svg {
+    @apply hidden h-3.5 w-3.5 shrink-0;
+  }
+  &[data-error] {
+    @apply font-medium text-ink;
+    & > svg {
+      @apply block;
+    }
+  }
+}
+.asta-roles-permissions-actions {
+  @apply mt-5 flex justify-end gap-2;
+}
+.asta-roles-permissions-matrix {
+  @apply mt-6;
+}
+.asta-roles-permissions-picker {
+  @apply mb-4 flex flex-col gap-1.5 @min-[600px]:hidden;
+  & > label {
+    @apply text-[13px] font-medium;
+  }
+}
+.asta-roles-permissions-scroll {
+  @apply overflow-hidden rounded-[12px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  @apply @min-[600px]:max-h-[560px] @min-[600px]:overflow-auto @min-[600px]:overscroll-contain;
+}
+.asta-roles-permissions-table {
+  @apply w-full border-separate border-spacing-0 text-[13px];
+  & thead {
+    @apply hidden @min-[600px]:table-header-group;
+  }
+  & thead th {
+    @apply sticky top-0 z-20 min-w-[112px] border-b border-line bg-paper px-2 py-2.5 font-normal;
+  }
+  & thead th:first-child {
+    @apply left-0 z-30 min-w-[220px] px-4 py-3 text-left text-[12px] text-mute;
+  }
+  /* The locked column's tooltip must paint over its neighbours. */
+  & thead th[data-locked] {
+    @apply z-[25];
+  }
+  & tbody th {
+    @apply border-b border-line text-left @min-[600px]:sticky @min-[600px]:left-0 @min-[600px]:z-10;
+  }
+  & tbody:last-child > tr:last-child > * {
+    @apply border-b-0 @min-[600px]:border-b;
+  }
+  /* Narrow: only the first column and the picked one. */
+  & tr > :not(:first-child) {
+    @apply hidden @min-[600px]:table-cell;
+  }
+  & [data-removed] {
+    @apply !hidden;
+  }
+}
+.asta-roles-permissions[data-pick="2"] tr > :nth-child(2),
+.asta-roles-permissions[data-pick="3"] tr > :nth-child(3),
+.asta-roles-permissions[data-pick="4"] tr > :nth-child(4),
+.asta-roles-permissions[data-pick="5"] tr > :nth-child(5),
+.asta-roles-permissions[data-pick="6"] tr > :nth-child(6),
+.asta-roles-permissions[data-pick="7"] tr > :nth-child(7),
+.asta-roles-permissions[data-pick="8"] tr > :nth-child(8),
+.asta-roles-permissions[data-pick="9"] tr > :nth-child(9),
+.asta-roles-permissions[data-pick="10"] tr > :nth-child(10) {
+  @apply table-cell;
+}
+.asta-roles-permissions-role {
+  @apply flex items-center justify-center gap-1;
+}
+.asta-roles-permissions-role-name {
+  @apply max-w-[120px] truncate text-[13px] font-medium text-ink;
+}
+.asta-roles-permissions-role-meta {
+  @apply mt-0.5 block text-[11.5px] text-mute;
+}
+.asta-roles-permissions-lock,
+.asta-roles-permissions-remove {
+  @apply grid h-5 w-5 place-items-center rounded text-mute outline-none focus-visible:ring-2 focus-visible:ring-brand/50;
+  & > svg {
+    @apply h-3.5 w-3.5;
+  }
+}
+.asta-roles-permissions-lock {
+  @apply cursor-default;
+}
+.asta-roles-permissions-remove {
+  @apply transition-colors hover:bg-ink/7 hover:text-ink disabled:opacity-45;
+  & > svg {
+    @apply h-3 w-3;
+  }
+}
+/* A wrapper around a locked box or the lock icon. The tip shows on hover and on keyboard focus. */
+.asta-roles-permissions-tipped {
+  @apply relative inline-grid;
+}
+.asta-roles-permissions-tip {
+  @apply pointer-events-none absolute left-full top-1/2 z-40 ml-2 -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[12px] font-normal text-paper opacity-0;
+  @apply transition-[opacity,translate] duration-150 ease-[cubic-bezier(.16,1,.3,1)];
+}
+.asta-roles-permissions-tipped:hover > .asta-roles-permissions-tip,
+.asta-roles-permissions-tipped:has(:focus-visible) > .asta-roles-permissions-tip {
+  @apply translate-x-0 opacity-100;
+}
+.asta-roles-permissions-group {
+  @apply bg-paper-2;
+  & > th {
+    @apply bg-paper-2 px-1.5 py-1.5 font-medium @min-[600px]:px-2;
+  }
+}
+.asta-roles-permissions-toggle {
+  @apply flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-left text-[14px] outline-none hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-brand/50 @min-[600px]:min-h-0 @min-[600px]:py-1 @min-[600px]:text-[13px];
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0 rotate-90 text-mute transition-[rotate] duration-200;
+  }
+  &[aria-expanded="false"] > svg {
+    @apply rotate-0;
+  }
+}
+.asta-roles-permissions-count {
+  @apply font-normal text-mute;
+}
+tbody[data-collapsed] > .asta-roles-permissions-row {
+  @apply hidden;
+}
+.asta-roles-permissions-row > th {
+  @apply bg-paper py-2.5 pl-10 pr-4 font-normal @min-[600px]:py-2;
+}
+.asta-roles-permissions-label {
+  @apply block text-[14px] text-ink @min-[600px]:text-[13px];
+}
+.asta-roles-permissions-hint {
+  @apply block text-[12px] text-mute;
+}
+.asta-roles-permissions-table td {
+  @apply relative border-b border-line px-4 py-2 text-right @min-[600px]:px-2 @min-[600px]:text-center;
+  &[data-dirty] {
+    @apply bg-brand/6;
+  }
+  &[data-dirty]::after {
+    @apply absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand content-[''];
+  }
+}
+.asta-roles-permissions-box {
+  @apply relative inline-grid h-[18px] w-[18px] shrink-0 place-items-center align-middle;
+  & > input {
+    @apply col-start-1 row-start-1 h-[18px] w-[18px] cursor-pointer appearance-none rounded-[6px] bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--ink)_22%,transparent)] outline-none transition-[background-color,box-shadow] duration-150;
+    @apply checked:bg-brand checked:shadow-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply data-mixed:bg-brand data-mixed:shadow-none aria-disabled:cursor-not-allowed aria-disabled:checked:bg-[color-mix(in_srgb,var(--ink)_45%,var(--paper))];
+  }
+  /* One span draws the tick, or the dash while data-mixed, as a mask filled with on-brand. */
+  & > span {
+    @apply pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 bg-on-brand opacity-0 transition-[opacity,scale] duration-200;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  & > input:checked + span,
+  & > input[data-mixed] + span {
+    @apply scale-100 opacity-100;
+  }
+  & > input[data-mixed] + span {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.5 8h7'/%3E%3C/svg%3E");
+  }
+}
+/* The save bar: ink, sticky to the bottom of the section. The icon and wording follow data-state. */
+.asta-roles-permissions-bar {
+  @apply sticky bottom-3 z-40 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-ink px-4 py-2.5 text-paper shadow-[0_12px_28px_-12px_rgb(0_0_0/0.5)];
+  &[hidden] {
+    @apply hidden;
+  }
+  & > p {
+    @apply flex min-w-0 items-center gap-2 text-[13px];
+  }
+  & > p > svg {
+    @apply hidden h-4 w-4 shrink-0;
+  }
+  & > div {
+    @apply flex gap-2;
+  }
+  &[data-state="saved"] > div {
+    @apply hidden;
+  }
+  &[data-state="saved"] > p > [data-when="saved"],
+  &[data-state="failed"] > p > [data-when="failed"] {
+    @apply block;
+  }
+  &[data-state="saved"] .asta-roles-permissions-bar-dot,
+  &[data-state="failed"] .asta-roles-permissions-bar-dot {
+    @apply hidden;
+  }
+}
+.asta-roles-permissions-bar-dot {
+  @apply h-2 w-2 shrink-0 rounded-full bg-brand;
+}
+.asta-roles-permissions-discard,
+.asta-roles-permissions-save {
+  @apply inline-flex h-8 shrink-0 select-none items-center justify-center whitespace-nowrap rounded-md px-3 text-[13px] font-medium tracking-[-0.01em] outline-none transition-[background-color,color,transform,opacity] duration-150 active:scale-[0.97];
+  @apply focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:pointer-events-none disabled:opacity-70;
+}
+.asta-roles-permissions-discard {
+  @apply text-paper/85 hover:bg-paper/10 hover:text-paper;
+}
+.asta-roles-permissions-save {
+  @apply bg-paper text-ink hover:bg-paper-2;
+}
+.asta-roles-permissions-skeleton {
+  @apply flex h-11 items-center gap-4 px-4;
+  &:nth-child(3n + 2) {
+    @apply bg-paper-2;
+  }
+  & > span:first-child {
+    @apply h-3 w-40 rounded-full bg-ink/8;
+  }
+  & > span:last-child {
+    @apply ml-auto h-[18px] w-[18px] rounded-[6px] bg-ink/8;
+  }
+}
+.asta-roles-permissions-error {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-10 text-center;
+  & > svg {
+    @apply h-5 w-5 text-ink;
+  }
+  & > p:nth-of-type(1) {
+    @apply mt-3 text-[14px] font-medium;
+  }
+  & > p:nth-of-type(2) {
+    @apply mt-1 text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-4;
+  }
+}
+
+/* ---- Security settings ----
+ * <div class="asta-security-settings" data-asta-security>
+ *   <header class="asta-security-settings-header"><h3 class="asta-security-settings-title">Security</h3><p class="asta-security-settings-desc">…</p></header>
+ *   <div class="asta-security-settings-cards">
+ *     <section class="asta-security-settings-card asta-security-settings-2fa" data-state="off|setup|codes|on">
+ *       <div class="asta-security-settings-head"><span class="asta-security-settings-icon">svg</span>
+ *         <div><h4>Two-factor authentication</h4><div class="asta-security-settings-sub"><span class="asta-security-settings-status">…</span></div></div>
+ *         <div class="asta-security-settings-aside">[data-asta-security-2fa-start] or [data-asta-security-ask]</div></div>
+ *       <form class="asta-security-settings-setup" data-show="setup" hidden>…qr, key, code, msg, actions…</form>
+ *       <div class="asta-security-settings-codes" data-show="codes" hidden>…list, copy, download, done…</div>
+ *       <div class="asta-security-settings-confirm" role="group" hidden>…[data-asta-security-keep] [data-asta-security-go]</div></section>
+ *     <section class="asta-security-settings-card"> head + <ul class="asta-security-settings-list"><li class="asta-security-settings-row">
+ *       <div class="asta-security-settings-main"><p>Name</p><p>Meta</p></div> button </li></ul></section> </div></div>
+ * asta.js keeps [data-show] parts in step with data-state, checks the code, asks before removing or signing out, and
+ * marks rows [data-busy] while a sign out runs. */
+.asta-security-settings {
+  @apply @container w-full text-ink;
+}
+.asta-security-settings-header {
+  @apply max-w-[560px];
+}
+.asta-security-settings-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-security-settings-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+.asta-security-settings-cards {
+  @apply mt-5 flex flex-col gap-3;
+}
+.asta-security-settings-card {
+  @apply rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] sm:p-5;
+}
+.asta-security-settings-head {
+  @apply flex flex-wrap items-start gap-x-4 gap-y-3;
+  & > div:nth-child(2) {
+    @apply min-w-[180px] flex-1;
+  }
+  & h4 {
+    @apply text-[14.5px] font-medium tracking-[-0.01em];
+  }
+}
+.asta-security-settings-icon {
+  @apply grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-paper-2 text-ink-2;
+  & > svg {
+    @apply h-[18px] w-[18px];
+  }
+}
+.asta-security-settings-sub {
+  @apply mt-0.5 text-[12.5px] leading-relaxed text-mute;
+}
+.asta-security-settings-aside {
+  @apply flex items-center gap-2 @max-[479px]:w-full @max-[479px]:pl-[52px];
+  /* The switch says On or Off in words too. */
+  & > .asta-security-settings-state {
+    @apply w-6 text-right text-[12.5px] text-ink-2 before:content-['Off'];
+  }
+  &:has(input:checked) > .asta-security-settings-state {
+    @apply before:content-['On'];
+  }
+}
+/* On/Off in words, with a filled dot for on and a ring for off. */
+.asta-security-settings-status {
+  @apply mr-2 inline-flex items-center gap-1.5 font-medium text-ink-2;
+  &::before {
+    @apply h-2 w-2 rounded-full shadow-[inset_0_0_0_1.5px_currentColor] content-[''];
+  }
+  &[data-on] {
+    @apply text-ink before:bg-brand before:shadow-none;
+  }
+}
+/* A failed action, in words with an icon. */
+.asta-security-settings-fail {
+  @apply mt-3 flex w-full items-center gap-1.5 text-[12.5px] font-medium text-ink sm:pl-[52px];
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+}
+.asta-security-settings-setup {
+  @apply mt-4 rounded-[12px] bg-paper-2 p-4 sm:p-5;
+}
+.asta-security-settings-setup-grid {
+  @apply grid gap-5 @min-[560px]:grid-cols-[auto_1fr] @min-[560px]:items-center;
+}
+.asta-security-settings-qr {
+  @apply h-36 w-36 rounded-[10px] bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)];
+}
+.asta-security-settings-step {
+  @apply min-w-0;
+  & > p:first-child {
+    @apply text-[13px] font-medium;
+  }
+  & > p:nth-child(2) {
+    @apply mt-0.5 text-[12.5px] text-mute;
+  }
+}
+.asta-security-settings-key-row {
+  @apply mt-2.5 flex flex-wrap items-center gap-2;
+  & > .asta-copy-button {
+    @apply bg-paper;
+  }
+}
+.asta-security-settings-key {
+  @apply min-w-0 break-all rounded-lg bg-paper px-3 py-2 font-mono text-[12.5px] leading-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+}
+.asta-security-settings-field {
+  @apply mt-5 flex flex-col gap-1.5;
+  & > label {
+    @apply text-[13px] font-medium;
+  }
+}
+.asta-security-settings-code {
+  @apply h-11 w-full max-w-[220px] rounded-lg bg-paper px-3 text-center font-mono text-[18px] tracking-[0.3em] tabular-nums text-ink outline-none transition-shadow duration-200 placeholder:text-mute;
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--ink)];
+}
+/* Hint under the code field; data-error turns it into the message, with the icon shown. */
+.asta-security-settings-msg {
+  @apply flex min-h-4 items-center gap-1.5 text-[12px] text-mute;
+  & > svg {
+    @apply hidden h-3.5 w-3.5 shrink-0;
+  }
+  &[data-error] {
+    @apply font-medium text-ink;
+    & > svg {
+      @apply block;
+    }
+  }
+}
+.asta-security-settings-actions {
+  @apply mt-4 flex justify-end gap-2;
+}
+.asta-security-settings-codes {
+  @apply mt-4 rounded-[12px] bg-brand/6 p-4 ring-1 ring-inset ring-brand/35 sm:p-5;
+  & > p:first-child {
+    @apply flex items-center gap-1.5 text-[14px] font-medium;
+    & > svg {
+      @apply h-4 w-4 shrink-0;
+    }
+  }
+  & > p:nth-child(2) {
+    @apply mt-1 text-[12.5px] text-ink-2;
+  }
+}
+.asta-security-settings-codes-list {
+  @apply mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 rounded-lg bg-paper p-3 font-mono text-[13px] tabular-nums @min-[560px]:grid-cols-5;
+}
+.asta-security-settings-codes-actions {
+  @apply mt-3 flex flex-wrap items-center gap-2;
+  & > .asta-copy-button {
+    @apply bg-paper;
+  }
+  & > :last-child {
+    @apply ml-auto;
+  }
+}
+.asta-security-settings-confirm {
+  @apply mt-3 flex w-full flex-wrap items-center justify-between gap-3 rounded-[10px] bg-paper-2 p-3;
+  & > p {
+    @apply min-w-0 flex-1 basis-[200px] text-[12.5px] text-ink-2;
+  }
+  & > div {
+    @apply flex gap-2;
+  }
+}
+.asta-security-settings-list {
+  @apply mt-2 divide-y divide-ink/8;
+}
+.asta-security-settings-row {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-2 py-3 transition-opacity duration-200;
+  &[data-busy] {
+    @apply opacity-60;
+  }
+  & > .asta-security-settings-fail {
+    @apply mt-0;
+  }
+}
+.asta-security-settings-device {
+  @apply mr-1 hidden h-9 w-9 shrink-0 place-items-center rounded-[10px] text-mute sm:grid;
+  & > svg {
+    @apply h-[18px] w-[18px];
+  }
+}
+.asta-security-settings-main {
+  @apply min-w-0 flex-1;
+  .asta-security-settings-list-indent & {
+    @apply sm:pl-[52px];
+  }
+  & > p:first-child {
+    @apply flex min-w-0 items-center gap-2 text-[13.5px] font-medium;
+    & > span:first-child {
+      @apply truncate;
+    }
+  }
+  & > p:nth-child(2) {
+    @apply mt-0.5 truncate text-[12px] text-mute;
+  }
+  & b {
+    @apply font-normal text-ink-2;
+  }
+}
+.asta-security-settings-badge {
+  @apply shrink-0 rounded-[5px] bg-brand px-1.5 text-[11px] font-medium leading-5 text-on-brand;
+}
+.asta-security-settings-empty {
+  @apply mt-4 rounded-[10px] bg-paper-2 px-4 py-3 text-[12.5px] text-mute;
+}
+.asta-security-settings-footer {
+  @apply mt-2 border-t border-ink/8 pt-4;
+  & > div:first-child {
+    @apply flex flex-wrap items-center justify-between gap-3;
+    & > p {
+      @apply text-[12.5px] text-mute;
+    }
+  }
+  & > .asta-security-settings-confirm {
+    @apply mt-0;
+  }
+}
+.asta-security-settings-skeleton {
+  @apply flex gap-4;
+  &::before {
+    @apply h-9 w-9 shrink-0 rounded-[10px] bg-ink/8 content-[''];
+  }
+  &::after {
+    @apply mt-1 h-3 w-full max-w-[280px] rounded-full bg-ink/8 content-[''];
+  }
+}
+.asta-security-settings-error {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-10 text-center;
+  & > svg {
+    @apply h-5 w-5 text-ink;
+  }
+  & > p:nth-of-type(1) {
+    @apply mt-3 text-[14px] font-medium;
+  }
+  & > p:nth-of-type(2) {
+    @apply mt-1 text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-4;
+  }
+}
+
+/* ---- Webhooks ----
+ * <section class="asta-webhooks" data-asta-webhooks>
+ *   <header class="asta-webhooks-header"><div><h3 class="asta-webhooks-title">Webhooks</h3><p class="asta-webhooks-desc">…</p></div>
+ *     <button class="asta-btn asta-btn-sm" data-asta-webhooks-create aria-expanded="false" aria-controls="wh-form">Add endpoint</button></header>
+ *   <form class="asta-webhooks-form" id="wh-form" data-asta-webhooks-form novalidate hidden>
+ *     …url + description in .asta-webhooks-field, fieldset.asta-webhooks-events of .asta-webhooks-group
+ *     (label.asta-webhooks-check with input[data-asta-webhooks-all="invoice"], then one per event)… </form>
+ *   <div class="asta-webhooks-layout">
+ *     <ul class="asta-webhooks-list"><li><button class="asta-webhooks-item" aria-current="true" aria-controls="wh-d1">
+ *       <span class="asta-webhooks-url">…</span><span class="asta-webhooks-item-row">.asta-webhooks-status .asta-webhooks-rate</span>
+ *       <span class="asta-webhooks-item-meta">3 events · Billing</span></button></li></ul>
+ *     <section class="asta-webhooks-detail" id="wh-d1" data-id="we1">
+ *       head, .asta-webhooks-controls (switch + [data-asta-webhooks-test]), p.asta-webhooks-result, .asta-webhooks-secret,
+ *       .asta-webhooks-deliveries (ul.asta-webhooks-dlist > li.asta-webhooks-delivery), .asta-webhooks-delete</section>
+ *   </div></section>
+ * States come from attributes: .asta-webhooks-status[data-status=enabled|disabled|failing], the switch's aria-checked,
+ * [aria-current] on the picked item, li[data-failed] and li[data-retry=pending|ok|failed] on a delivery, aria-busy on
+ * buttons (the core asta-btn spinner). Detail panels that aren't picked carry hidden. */
+.asta-webhooks {
+  @apply @container w-full text-ink;
+}
+.asta-webhooks-header {
+  @apply flex flex-wrap items-start justify-between gap-x-6 gap-y-3;
+  & > div {
+    @apply min-w-0 max-w-[520px];
+  }
+}
+.asta-webhooks-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-webhooks-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+
+/* Add endpoint form */
+.asta-webhooks-form {
+  @apply mt-5 rounded-[12px] bg-paper-2 p-4 sm:p-5;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-webhooks-fields {
+  @apply grid gap-5 @min-[640px]:grid-cols-2;
+}
+.asta-webhooks-field {
+  @apply flex flex-col gap-1.5;
+  & > label {
+    @apply text-[13px] font-medium;
+  }
+  & > label > span {
+    @apply font-normal text-mute;
+  }
+}
+.asta-webhooks-control {
+  @apply h-10 w-full rounded-lg bg-paper px-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute sm:text-[14px];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--ink)];
+}
+.asta-webhooks-control-mono {
+  @apply font-mono sm:text-[13px];
+}
+/* Hint under a field; data-error turns it into the message, with the icon shown. */
+.asta-webhooks-msg {
+  @apply flex min-h-4 items-center gap-1.5 text-[12px] text-mute;
+  & > svg {
+    @apply hidden h-3.5 w-3.5 shrink-0;
+  }
+  &[data-error] {
+    @apply font-medium text-ink;
+    & > svg {
+      @apply block;
+    }
+  }
+}
+.asta-webhooks-events {
+  @apply mt-5 min-w-0;
+  & > legend {
+    @apply text-[13px] font-medium;
+  }
+}
+.asta-webhooks-groups {
+  @apply my-2 grid gap-3 @min-[600px]:grid-cols-3;
+}
+.asta-webhooks-group {
+  @apply rounded-[10px] bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  & > div {
+    @apply ml-[26px] flex flex-col;
+  }
+}
+.asta-webhooks-check {
+  @apply flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-[13px] text-ink transition-colors hover:bg-ink/4;
+  & > span:last-child {
+    @apply min-w-0;
+  }
+  & b {
+    @apply font-medium;
+  }
+  & code {
+    @apply font-mono text-[12px] text-ink-2;
+  }
+  & b + code {
+    @apply ml-1 text-[11.5px] text-mute;
+  }
+}
+/* A checkbox with a tick for checked and a dash for :indeterminate (the group box). */
+.asta-webhooks-box {
+  @apply relative grid h-[18px] w-[18px] shrink-0 place-items-center;
+  & > input {
+    @apply col-start-1 row-start-1 h-[18px] w-[18px] cursor-pointer appearance-none rounded-[6px] bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--ink)_22%,transparent)] outline-none transition-[background-color,box-shadow] duration-200;
+    @apply checked:bg-brand checked:shadow-none indeterminate:bg-brand indeterminate:shadow-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+  & > svg {
+    @apply pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-on-brand opacity-0 transition-[opacity,transform] duration-300;
+  }
+  & > input:checked:not(:indeterminate) + svg,
+  & > input:indeterminate + svg + svg {
+    @apply scale-100 opacity-100;
+  }
+}
+.asta-webhooks-alert {
+  @apply mt-4 flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-[13px] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-webhooks-actions {
+  @apply mt-5 flex justify-end gap-2;
+}
+
+/* List and detail: side by side from 760px, stacked below. */
+.asta-webhooks-body {
+  @apply mt-6;
+}
+.asta-webhooks-layout {
+  @apply grid items-start gap-4 @min-[760px]:grid-cols-[minmax(0,300px)_minmax(0,1fr)];
+}
+.asta-webhooks-list {
+  @apply flex flex-col gap-1.5;
+}
+.asta-webhooks-item {
+  @apply flex w-full flex-col gap-1.5 rounded-[12px] px-4 py-3 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper-2/60 focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply aria-[current=true]:bg-paper-2 aria-[current=true]:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent)];
+}
+.asta-webhooks-url {
+  @apply w-full truncate font-mono text-[12.5px] font-medium;
+}
+.asta-webhooks-item-row {
+  @apply flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1;
+}
+.asta-webhooks-item-meta {
+  @apply w-full truncate text-[12px] text-mute;
+}
+/* Status in words, each with its own icon: a tick (enabled, blue), a pause ring (disabled), a warning (failing). */
+.asta-webhooks-status {
+  @apply inline-flex items-center gap-1.5 whitespace-nowrap text-[12.5px] text-ink;
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+  &[data-status="enabled"] > svg {
+    @apply text-brand;
+  }
+  &[data-status="disabled"] {
+    @apply text-mute;
+  }
+  &[data-status="failing"] {
+    @apply font-medium;
+  }
+}
+/* 24 h success rate. The bar's length comes from --asta-rate (0–1); the number always shows. */
+.asta-webhooks-rate {
+  @apply inline-flex items-center gap-2 text-[12.5px] tabular-nums text-ink-2;
+  & > span:first-child {
+    @apply h-1 w-10 overflow-hidden rounded-full bg-ink/10;
+  }
+  & > span:first-child > span {
+    @apply block h-full origin-left rounded-full bg-ink [transform:scaleX(var(--asta-rate,0))];
+  }
+  &[data-empty] {
+    @apply text-mute;
+  }
+}
+.asta-webhooks-detail {
+  @apply @container scroll-mt-4 rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] sm:p-5;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-webhooks-detail-head {
+  @apply flex flex-wrap items-start justify-between gap-3;
+  & > div {
+    @apply min-w-0 flex-1;
+  }
+  & h4 {
+    @apply break-all font-mono text-[13.5px] font-medium outline-none;
+  }
+  & h4 + p {
+    @apply mt-1 text-[12.5px] text-mute;
+  }
+}
+.asta-webhooks-controls {
+  @apply mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-paper-2 px-3 py-2.5;
+  & > span {
+    @apply flex min-w-0 items-center gap-3;
+  }
+  & > span > span {
+    @apply min-w-0;
+  }
+  & > span > span > span {
+    @apply block text-[12px] text-mute;
+  }
+  & > span > span > span:first-child {
+    @apply text-[13px] font-medium text-ink;
+  }
+  /* Each line has an "on" and an "off" wording; the switch picks one. */
+  &:has([role="switch"][aria-checked="true"]) [data-when="off"],
+  &:has([role="switch"][aria-checked="false"]) [data-when="on"] {
+    @apply hidden;
+  }
+}
+.asta-webhooks-switch {
+  @apply relative h-6 w-10 shrink-0 rounded-full bg-ink/18 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2;
+  @apply disabled:opacity-60 aria-checked:bg-brand;
+  &::after {
+    @apply absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.2)] transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] content-[''];
+  }
+  &[aria-checked="true"]::after {
+    @apply translate-x-4;
+  }
+}
+/* The test result line, written by asta.js or the server. data-ok gives it the blue tick. */
+.asta-webhooks-result {
+  @apply text-[12.5px];
+  & > span {
+    @apply mt-2 flex items-center gap-1.5 font-medium text-ink;
+  }
+  & > span > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+  & > span[data-ok] {
+    @apply font-normal;
+    & > svg {
+      @apply text-brand;
+    }
+  }
+}
+.asta-webhooks-secret {
+  @apply mt-5;
+  & > h5 {
+    @apply text-[13px] font-medium;
+  }
+  & > p {
+    @apply mt-0.5 text-[12px] text-mute;
+  }
+}
+.asta-webhooks-secret-row {
+  @apply mt-2 flex flex-col gap-2 @min-[460px]:flex-row;
+  & > code {
+    @apply flex h-9 min-w-0 flex-1 items-center overflow-x-auto whitespace-nowrap rounded-lg bg-paper-2 px-3 font-mono text-[12.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  }
+  & > span {
+    @apply flex gap-2;
+  }
+  & > span > * {
+    @apply h-9 flex-1;
+  }
+}
+.asta-webhooks-deliveries {
+  @apply mt-6;
+  & > h5 {
+    @apply text-[13px] font-medium;
+  }
+}
+.asta-webhooks-dhead {
+  @apply mt-2 hidden gap-3 px-2 pb-1.5 text-[11.5px] text-mute @lg:grid @lg:grid-cols-[minmax(0,1fr)_150px_64px_72px_84px];
+  & > span:nth-child(3) {
+    @apply text-right;
+  }
+}
+.asta-webhooks-dlist {
+  @apply mt-1 flex flex-col;
+}
+/* One delivery: event, response, duration, when, then Retry for a failed one. The meta line becomes columns at @lg. */
+.asta-webhooks-delivery {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 border-t border-ink/8 px-2 py-2.5 first:border-t-0;
+  @apply @lg:grid-cols-[minmax(0,1fr)_150px_64px_72px_84px];
+  & > code {
+    @apply truncate font-mono text-[12.5px] text-ink;
+  }
+}
+.asta-webhooks-dmeta {
+  @apply flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12px] @lg:contents;
+  & > span {
+    @apply tabular-nums text-mute;
+  }
+  & > span:nth-child(2) {
+    @apply @lg:text-right;
+  }
+}
+.asta-webhooks-code {
+  @apply inline-flex items-center gap-1.5 whitespace-nowrap !text-ink-2;
+  & > svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+  & > svg:first-child {
+    @apply text-brand;
+  }
+  & > svg + svg {
+    @apply hidden;
+  }
+  .asta-webhooks-delivery[data-failed] & {
+    @apply font-medium !text-ink;
+    & > svg:first-child {
+      @apply hidden;
+    }
+    & > svg + svg {
+      @apply block;
+    }
+  }
+}
+.asta-webhooks-daction {
+  @apply col-start-2 row-span-2 row-start-1 flex flex-col items-end gap-0.5 @lg:col-start-5 @lg:row-span-1;
+  & > button {
+    @apply hidden;
+  }
+  & > span {
+    @apply hidden items-center gap-1 text-[11px] font-medium text-ink;
+  }
+  & > span > svg {
+    @apply h-3 w-3 text-brand;
+  }
+  .asta-webhooks-delivery[data-failed] & > button {
+    @apply inline-flex;
+  }
+  .asta-webhooks-delivery[data-retry="failed"] & > [data-when="failed"],
+  .asta-webhooks-delivery[data-retry="ok"]:not([data-failed]) & > [data-when="ok"] {
+    @apply inline-flex;
+  }
+  & > [data-when="ok"] {
+    @apply text-[11.5px] font-normal text-ink-2;
+  }
+}
+.asta-webhooks-dempty {
+  @apply mt-2 rounded-[10px] bg-paper-2 px-3 py-4 text-center text-[12.5px] text-mute;
+  .asta-webhooks-deliveries:has(.asta-webhooks-delivery) & {
+    @apply hidden;
+  }
+}
+.asta-webhooks-deliveries:not(:has(.asta-webhooks-delivery)) .asta-webhooks-dhead {
+  @apply hidden;
+}
+.asta-webhooks-delete {
+  @apply mt-6 border-t border-ink/8 pt-4;
+  & > button {
+    @apply -ml-3;
+  }
+  &:has(> .asta-webhooks-confirm:not([hidden])) > button {
+    @apply hidden;
+  }
+}
+.asta-webhooks-confirm {
+  @apply flex flex-wrap items-center justify-between gap-3;
+  & > p {
+    @apply min-w-0 flex-1 text-[12.5px] text-ink-2;
+  }
+  & > div {
+    @apply flex gap-2;
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-webhooks-empty {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-12 text-center;
+  & > span {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)] [&>svg]:h-5 [&>svg]:w-5;
+  }
+  & > p:first-of-type {
+    @apply mt-4 text-[14px] font-medium;
+  }
+  & > p + p {
+    @apply mt-1 max-w-[320px] text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-5;
+  }
+  /* Shown only while the list has no items and the form is closed. */
+  .asta-webhooks:has(.asta-webhooks-list > li) &,
+  .asta-webhooks:has(.asta-webhooks-form:not([hidden])) & {
+    @apply hidden;
+  }
+}
+.asta-webhooks:not(:has(.asta-webhooks-list > li)) .asta-webhooks-layout {
+  @apply hidden;
+}
+/* Loading: <div class="asta-webhooks-skeleton" aria-busy="true"><ul><li></li><li></li><li></li></ul><div></div></div> */
+.asta-webhooks-skeleton {
+  @apply grid gap-4 @min-[760px]:grid-cols-[minmax(0,300px)_minmax(0,1fr)];
+  & > ul {
+    @apply flex flex-col gap-1.5;
+  }
+  & li {
+    @apply h-[88px] rounded-[12px] bg-paper-2;
+  }
+  & > div {
+    @apply h-[360px] rounded-[12px] bg-paper-2;
+  }
+}
+.asta-webhooks-error {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-10 text-center [&>svg]:h-5 [&>svg]:w-5;
+  & > p:first-of-type {
+    @apply mt-3 text-[14px] font-medium;
+  }
+  & > p + p {
+    @apply mt-1 text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-4;
+  }
+}
+
+/* ---- Feature flags ----
+ * <section class="asta-feature-flags" data-asta-flags data-env="staging" data-url="/flags">
+ *   <header class="asta-feature-flags-header"><div><h3 class="asta-feature-flags-title">Feature flags</h3><p class="asta-feature-flags-desc">…</p></div>
+ *     <button class="asta-btn asta-btn-sm" data-asta-flags-create aria-expanded="false" aria-controls="ff-form">New flag</button></header>
+ *   <form class="asta-feature-flags-form" id="ff-form" data-asta-flags-form hidden> …two .asta-feature-flags-field… </form>
+ *   <div class="asta-feature-flags-toolbar">…asta-segmented [data-asta-flags-env]… <label class="asta-feature-flags-search">…</label></div>
+ *   …asta-segmented [data-asta-flags-filter] with <span data-count="on">…
+ *   <div class="asta-feature-flags-head" aria-hidden="true"><span>Flag</span><span>Owner</span><span>Rollout</span><span>On</span></div>
+ *   <ul class="asta-feature-flags-list">
+ *     <li class="asta-feature-flags-row" data-key="new-checkout" data-development="on 100" data-staging="on 100" data-production="on 25" data-stale>
+ *       <div class="asta-feature-flags-grid">
+ *         <div class="asta-feature-flags-main"><button class="asta-feature-flags-toggle" aria-expanded="false">chevron, key, .asta-feature-flags-stale, name</button>
+ *           <p class="asta-feature-flags-text">…</p><p class="asta-feature-flags-envs"><span data-env="development" data-on>Dev on</span>…</p></div>
+ *         <div class="asta-feature-flags-switch"><span data-saving-text>Saving…</span> …asta-switch [data-asta-flags-switch]…</div>
+ *         <div class="asta-feature-flags-owner">…</div>
+ *         <div class="asta-feature-flags-rollout"><span class="asta-feature-flags-bar"><span data-on style="--value:.25"></span></span><span>25%</span></div></div>
+ *       <div class="asta-feature-flags-confirm" role="group" hidden>…[data-asta-flags-keep] [data-asta-flags-confirm]</div>
+ *       <div class="asta-feature-flags-error" role="alert" hidden><span></span>[data-asta-flags-dismiss]</div>
+ *       <div class="asta-feature-flags-panel" hidden>.asta-feature-flags-amount + .asta-feature-flags-rules</div></li> </ul>
+ *   <div class="asta-feature-flags-empty" hidden>…</div></section>
+ * asta.js sets data-saving on the row, data-dirty on .asta-feature-flags-amount and aria-invalid on fields. */
+.asta-feature-flags {
+  @apply @container w-full text-ink;
+}
+.asta-feature-flags-header {
+  @apply flex flex-wrap items-start justify-between gap-x-6 gap-y-3;
+  & > div {
+    @apply min-w-0 max-w-[520px];
+  }
+}
+.asta-feature-flags-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-feature-flags-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+
+/* New flag form */
+.asta-feature-flags-form {
+  @apply mt-5 rounded-[12px] bg-paper-2 p-4 sm:p-5;
+}
+.asta-feature-flags-fields {
+  @apply grid gap-4 @min-[640px]:grid-cols-2;
+}
+.asta-feature-flags-field {
+  @apply flex min-w-0 flex-col gap-1.5;
+  & > label {
+    @apply text-[13px] font-medium text-ink;
+  }
+}
+.asta-feature-flags-control {
+  @apply h-10 w-full min-w-0 rounded-lg bg-paper px-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute sm:text-[14px];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--ink)];
+  @apply disabled:opacity-45;
+}
+.asta-feature-flags-mono {
+  @apply font-mono;
+}
+.asta-feature-flags-msg {
+  @apply flex items-start gap-1.5 text-[12.5px] text-mute [&>svg]:mt-0.5 [&>svg]:hidden [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0;
+  &[data-error] {
+    @apply font-medium text-ink [&>svg]:block;
+  }
+}
+.asta-feature-flags-alert {
+  @apply mt-4 flex items-center gap-2 rounded-[10px] bg-paper px-3 py-2 text-[13px] text-ink [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0;
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+}
+.asta-feature-flags-actions {
+  @apply mt-5 flex flex-wrap items-center justify-between gap-3;
+  & > p {
+    @apply text-[12.5px] text-mute;
+  }
+  & > div {
+    @apply flex gap-2;
+  }
+}
+
+/* Toolbar */
+.asta-feature-flags-toolbar {
+  @apply mt-6 flex flex-col gap-3 @2xl:flex-row @2xl:items-center;
+  & > .asta-segmented {
+    @apply self-start;
+  }
+}
+.asta-feature-flags-search {
+  @apply relative min-w-0 flex-1;
+  & > svg {
+    @apply pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute;
+  }
+  & > input {
+    @apply h-9 pl-9;
+  }
+}
+.asta-feature-flags-filter {
+  @apply mt-3 [&_[data-count]]:tabular-nums [&_[data-count]]:text-mute;
+}
+
+/* List */
+.asta-feature-flags-body {
+  @apply mt-4;
+}
+.asta-feature-flags-head,
+.asta-feature-flags-head {
+  @apply hidden gap-4 px-3 pb-2 text-[12px] text-mute @2xl:grid;
+  & > span:last-child {
+    @apply text-right;
+  }
+  .asta-feature-flags-body:has(.asta-feature-flags-empty:not([hidden])) > & {
+    @apply @2xl:hidden;
+  }
+}
+.asta-feature-flags-list {
+  @apply flex flex-col gap-2 @2xl:gap-0.5;
+}
+.asta-feature-flags-row {
+  @apply rounded-[12px] bg-paper-2 transition-colors duration-200 @2xl:rounded-[10px];
+  &:not(:has(> .asta-feature-flags-panel:not([hidden]), > .asta-feature-flags-confirm:not([hidden]))) {
+    @apply @2xl:bg-transparent @2xl:hover:bg-[color-mix(in_srgb,var(--paper-2)_60%,transparent)];
+  }
+}
+.asta-feature-flags-grid {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 p-4 @2xl:min-h-[76px] @2xl:grid-cols-[minmax(0,1fr)_150px_140px_52px] @2xl:px-3 @2xl:py-3;
+}
+.asta-feature-flags-main {
+  @apply min-w-0;
+}
+.asta-feature-flags-toggle {
+  @apply -m-1 flex max-w-full items-start gap-2 rounded-md p-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--brand)_50%,transparent)];
+  & > svg {
+    @apply mt-0.5 h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
+  }
+  &:hover > svg {
+    @apply text-ink;
+  }
+  &[aria-expanded="true"] > svg {
+    @apply rotate-90;
+  }
+  & > span {
+    @apply min-w-0;
+  }
+}
+.asta-feature-flags-key {
+  @apply flex flex-wrap items-center gap-x-2 gap-y-1;
+  & > code {
+    @apply break-all font-mono text-[12.5px] font-medium;
+  }
+}
+.asta-feature-flags-stale {
+  @apply rounded-[5px] bg-[color-mix(in_srgb,var(--ink)_7%,transparent)] px-1.5 text-[11px] font-medium leading-5 text-ink-2;
+}
+.asta-feature-flags-name {
+  @apply mt-0.5 block break-words text-[13.5px] text-ink-2 @2xl:truncate;
+}
+.asta-feature-flags-text {
+  @apply mt-0.5 line-clamp-2 pl-[22px] text-[12.5px] text-mute @2xl:line-clamp-1;
+}
+.asta-feature-flags-envs {
+  @apply mt-1.5 flex flex-wrap gap-x-3 gap-y-1 pl-[22px] text-[11.5px] text-mute;
+  & > span {
+    @apply inline-flex items-center gap-1;
+    &::before {
+      @apply h-1.5 w-1.5 rounded-full shadow-[inset_0_0_0_1px_currentColor] content-[""];
+    }
+    &[data-on]::before {
+      @apply bg-brand shadow-none;
+    }
+    &[aria-current="true"] {
+      @apply text-ink-2;
+    }
+  }
+}
+.asta-feature-flags-switch {
+  @apply col-start-2 row-start-1 flex items-center gap-2 self-start @2xl:col-start-4 @2xl:self-center @2xl:justify-self-end;
+  & > [data-saving-text] {
+    @apply hidden text-[11.5px] text-mute @2xl:sr-only;
+    .asta-feature-flags-row[data-saving] & {
+      @apply inline;
+    }
+  }
+}
+.asta-feature-flags-cell-label {
+  @apply text-[11.5px] text-mute @2xl:sr-only;
+}
+.asta-feature-flags-owner {
+  @apply col-span-2 flex items-baseline justify-between gap-2 text-[12.5px] @2xl:col-span-1 @2xl:col-start-2 @2xl:row-start-1 @2xl:flex-col @2xl:gap-0.5;
+  & > span:nth-child(2) {
+    @apply min-w-0 flex-1 truncate text-ink-2 @2xl:w-full;
+  }
+  & > span:last-child {
+    @apply text-[12px] tabular-nums text-mute;
+  }
+}
+.asta-feature-flags-rollout {
+  @apply col-span-2 flex items-center gap-3 @2xl:col-span-1 @2xl:col-start-3 @2xl:row-start-1;
+  & > span:last-child {
+    @apply w-[64px] shrink-0 text-right text-[12.5px] tabular-nums text-ink-2 [&>span]:text-mute;
+  }
+}
+.asta-feature-flags-bar {
+  @apply relative h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)];
+  & > span {
+    @apply absolute inset-0 origin-left rounded-full [transform:scaleX(var(--value,1))] bg-[color-mix(in_srgb,var(--ink)_30%,transparent)] transition-[transform,background-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)];
+    &[data-on] {
+      @apply bg-brand;
+    }
+  }
+}
+
+/* Production confirm and save error */
+.asta-feature-flags-confirm {
+  @apply mx-4 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-paper p-3 @2xl:mx-3 @2xl:mb-3;
+  & > p {
+    @apply flex min-w-0 items-start gap-2 text-[12.5px] text-ink-2 [&>svg]:mt-px [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0 [&>svg]:text-ink [&_b]:font-medium [&_b]:text-ink;
+  }
+  & > div {
+    @apply flex gap-2;
+  }
+}
+.asta-feature-flags-error {
+  @apply mx-4 mb-4 flex items-center gap-2 rounded-[10px] bg-paper px-3 py-2 text-[12.5px] text-ink @2xl:mx-3 @2xl:mb-3;
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0;
+  & > span {
+    @apply min-w-0 flex-1;
+  }
+}
+
+/* Expanded panel: rollout + targeting */
+.asta-feature-flags-panel {
+  @apply grid gap-5 border-t border-[color-mix(in_srgb,var(--ink)_8%,transparent)] p-4 @2xl:px-3 @min-[640px]:grid-cols-[minmax(0,240px)_minmax(0,1fr)];
+  & h4 {
+    @apply text-[13px] font-medium;
+  }
+}
+.asta-feature-flags-amount {
+  & > div:first-of-type {
+    @apply mt-3 flex items-center gap-3 [&>.asta-slider]:min-w-0 [&>.asta-slider]:flex-1;
+  }
+  & > div:last-of-type {
+    @apply mt-3 hidden gap-2;
+  }
+  &[data-dirty] > div:last-of-type {
+    @apply flex;
+  }
+}
+.asta-feature-flags-percent {
+  @apply relative w-[76px] shrink-0;
+  & > input {
+    @apply h-9 pr-6 tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none;
+  }
+  & > span {
+    @apply pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[13px] text-mute;
+  }
+}
+.asta-feature-flags-rules {
+  @apply min-w-0;
+  & > p:first-of-type {
+    @apply mt-0.5 text-[12px] text-mute;
+  }
+  & > ul {
+    @apply mt-3 flex flex-col gap-1.5;
+  }
+  & > ul:empty {
+    @apply hidden;
+  }
+}
+.asta-feature-flags-rule {
+  @apply flex min-h-10 items-center gap-2 rounded-lg bg-paper py-1.5 pl-3 pr-1.5 text-[13px];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  & > span {
+    @apply min-w-0 flex-1 break-words [&>i]:not-italic [&>i]:text-mute;
+  }
+  & code {
+    @apply rounded-[5px] bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] px-1.5 font-mono text-[12px];
+  }
+}
+.asta-feature-flags-norules {
+  @apply mt-3 hidden rounded-lg bg-paper px-3 py-2.5 text-[12.5px] text-ink-2;
+  .asta-feature-flags-rules > ul:empty + & {
+    @apply block;
+  }
+}
+.asta-feature-flags-addrule {
+  @apply mt-3 grid gap-x-2 gap-y-3 @min-[560px]:grid-cols-[minmax(0,1fr)_minmax(0,.8fr)_minmax(0,1fr)_auto];
+  & > .asta-btn {
+    @apply @min-[560px]:mt-[26px];
+  }
+}
+
+/* States */
+.asta-feature-flags-empty,
+.asta-feature-flags-failed {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-12 text-center;
+  & > p:first-of-type {
+    @apply mt-4 text-[14px] font-medium;
+  }
+  & > p:nth-of-type(2) {
+    @apply mt-1 text-[12.5px] text-mute;
+  }
+  & > .asta-btn {
+    @apply mt-4;
+  }
+}
+.asta-feature-flags-empty > span {
+  @apply grid h-11 w-11 place-items-center rounded-full bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&>svg]:h-5 [&>svg]:w-5;
+}
+.asta-feature-flags-failed {
+  @apply py-10 [&>svg]:h-5 [&>svg]:w-5;
+  & > p:first-of-type {
+    @apply mt-3;
+  }
+}
+.asta-feature-flags-skeleton {
+  @apply grid h-[104px] grid-cols-[1fr_auto] items-center gap-4 rounded-[12px] bg-paper-2 px-4 @2xl:h-[76px] @2xl:grid-cols-[minmax(0,1fr)_150px_140px_52px] @2xl:bg-transparent @2xl:px-3;
+  & > span {
+    @apply h-3 w-44 max-w-full rounded-full bg-[color-mix(in_srgb,var(--ink)_8%,transparent)];
+  }
+  & > span:last-child {
+    @apply h-6 w-10 justify-self-end @2xl:col-start-4;
+  }
+}
+
+/* ---- Integrations ----
+ * <section class="asta-integrations" data-asta-integrations>
+ *   <header class="asta-integrations-header"><h3 class="asta-integrations-title">Integrations</h3><p class="asta-integrations-desc">…</p></header>
+ *   <div class="asta-integrations-toolbar">
+ *     <div class="asta-integrations-search"><svg/><input type="search" data-asta-integrations-search><button data-asta-integrations-clear hidden>×</button></div>
+ *     <button class="asta-integrations-filter" data-asta-integrations-filter aria-pressed="false"><span class="asta-integrations-check"><svg/></span>Connected only<span class="asta-integrations-num">3</span></button></div>
+ *   <div class="asta-integrations-tabs" role="tablist"><button class="asta-integrations-tab" role="tab" data-category="all" aria-selected="true">All<span class="asta-integrations-num" data-count></span></button>…</div>
+ *   <div class="asta-integrations-panel" role="tabpanel">
+ *     <ul class="asta-integrations-grid">
+ *       <li class="asta-integrations-card" data-id="chatline" data-category="communication" data-connected data-state="">
+ *         <div class="asta-integrations-top"><span class="asta-integrations-glyph"><svg/></span><span class="asta-integrations-badge">Connected</span></div>
+ *         <h5 class="asta-integrations-name">…</h5><p class="asta-integrations-meta">Communication<span> · #ops</span></p><p class="asta-integrations-text">…</p>
+ *         <div class="asta-integrations-actions">
+ *           <div class="asta-integrations-idle"><button data-asta-integrations-connect>…</button><span class="asta-integrations-lock">Needs the Scale plan</span></div>
+ *           <div class="asta-integrations-on">[data-asta-integrations-manage] [data-asta-integrations-disconnect]</div>
+ *           <div class="asta-integrations-confirm" role="group">…[data-asta-integrations-keep] [data-asta-integrations-confirm]</div>
+ *           <div class="asta-integrations-busy">Disconnecting…</div>
+ *           <div class="asta-integrations-alert" role="alert"><p>…</p>[data-asta-integrations-retry] [data-asta-integrations-dismiss]</div></div></li></ul>
+ *     <div class="asta-integrations-empty" data-reason="search|connected" hidden>…</div></div></section>
+ * data-connected shows the badge and the account. data-state (connecting, confirm, disconnecting, error) picks the footer.
+ * asta.js filters by search, tab and the Connected filter, updates the counts and runs connect and disconnect. */
+.asta-integrations {
+  @apply @container w-full text-ink;
+}
+.asta-integrations-header {
+  @apply max-w-[560px];
+}
+.asta-integrations-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-integrations-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+.asta-integrations-toolbar {
+  @apply mt-5 flex flex-col gap-3 @min-[640px]:flex-row @min-[640px]:items-center;
+}
+.asta-integrations-search {
+  @apply relative min-w-0 flex-1;
+  & > svg {
+    @apply pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute;
+  }
+  & > input {
+    @apply h-10 w-full rounded-lg bg-paper pl-9 pr-9 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute disabled:opacity-60 sm:text-[14px] [&::-webkit-search-cancel-button]:appearance-none;
+    @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+    @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)];
+  }
+}
+.asta-integrations-clear {
+  @apply absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 [&>svg]:h-3.5 [&>svg]:w-3.5;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-integrations-filter {
+  @apply inline-flex h-10 shrink-0 select-none items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-md bg-paper px-3 text-[13px] font-medium tracking-[-0.01em] text-ink outline-none @min-[640px]:self-auto;
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] transition-[background-color,box-shadow,transform] duration-150 hover:bg-paper-2 active:scale-[0.97];
+  @apply focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45;
+  &[aria-pressed="true"] {
+    @apply bg-[color-mix(in_srgb,var(--brand)_8%,var(--paper))] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_45%,transparent)];
+  }
+  & > .asta-integrations-num {
+    @apply bg-transparent px-0 text-[13px] text-mute;
+  }
+}
+.asta-integrations-check {
+  @apply grid h-4 w-4 place-items-center rounded-[5px] shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--ink)_28%,transparent)] transition-colors;
+  & > svg {
+    @apply h-3 w-3 opacity-0;
+  }
+  [aria-pressed="true"] > & {
+    @apply bg-brand text-on-brand shadow-none [&>svg]:opacity-100;
+  }
+}
+.asta-integrations-tabs {
+  @apply -mx-1 mt-4 flex gap-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none];
+}
+.asta-integrations-tab {
+  @apply inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-ink-2 outline-none transition-[background-color,color,box-shadow] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45;
+  &[aria-selected="true"] {
+    @apply bg-ink text-paper hover:bg-ink hover:text-paper;
+    & > .asta-integrations-num {
+      @apply bg-paper/18 text-paper;
+    }
+  }
+}
+.asta-integrations-num {
+  @apply min-w-[18px] rounded-[5px] bg-ink/6 px-1 text-center text-[11.5px] tabular-nums leading-[18px] text-ink-2;
+}
+.asta-integrations-panel {
+  @apply mt-4;
+}
+.asta-integrations-grid {
+  @apply grid grid-cols-1 gap-3 @min-[560px]:grid-cols-2 @min-[820px]:grid-cols-3;
+}
+.asta-integrations-card {
+  @apply flex min-h-[204px] flex-col rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04)];
+  &[data-connected] {
+    @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_30%,transparent),0_1px_2px_rgb(0_0_0/0.04)];
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-integrations-top {
+  @apply flex items-start justify-between gap-3;
+}
+/* A generic monogram: an SVG shape plus one or two letters. Never a real brand. */
+.asta-integrations-glyph {
+  @apply grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-paper-2 text-ink [&>svg]:h-8 [&>svg]:w-8;
+}
+.asta-integrations-badge {
+  @apply hidden items-center gap-1 rounded-[6px] bg-[color-mix(in_srgb,var(--brand)_10%,var(--paper))] px-1.5 text-[11.5px] font-medium leading-[22px] text-brand [&>svg]:h-3 [&>svg]:w-3;
+  [data-connected] > .asta-integrations-top > & {
+    @apply inline-flex;
+  }
+}
+.asta-integrations-name {
+  @apply mt-3 truncate text-[14px] font-medium tracking-[-0.01em];
+}
+.asta-integrations-meta {
+  @apply mt-0.5 truncate text-[12px] text-mute;
+  & > span {
+    @apply hidden;
+  }
+  [data-connected] > & > span {
+    @apply inline;
+  }
+}
+.asta-integrations-text {
+  @apply mt-2 line-clamp-2 flex-1 text-[13px] leading-snug text-ink-2;
+}
+.asta-integrations-actions {
+  @apply mt-4;
+  & > * {
+    @apply hidden;
+  }
+}
+/* One footer at a time, picked from the card's data-connected and data-state. */
+.asta-integrations-idle {
+  @apply flex-wrap items-center gap-x-3 gap-y-2;
+  .asta-integrations-card:not([data-connected]):not([data-state="error"]) & {
+    @apply flex;
+  }
+}
+.asta-integrations-on {
+  @apply gap-2;
+  .asta-integrations-card[data-connected]:not([data-state="confirm"], [data-state="disconnecting"], [data-state="error"]) & {
+    @apply flex;
+  }
+}
+.asta-integrations-confirm,
+.asta-integrations-alert {
+  @apply flex-col gap-2.5;
+  & > div {
+    @apply flex gap-2;
+  }
+}
+.asta-integrations-confirm {
+  & > p {
+    @apply text-[12.5px] leading-snug text-ink-2;
+  }
+  .asta-integrations-card[data-state="confirm"] & {
+    @apply flex;
+  }
+}
+.asta-integrations-alert {
+  & > p {
+    @apply flex items-start gap-1.5 text-[12.5px] font-medium leading-snug text-ink [&>svg]:mt-px [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0;
+  }
+  .asta-integrations-card[data-state="error"] & {
+    @apply flex;
+  }
+}
+.asta-integrations-busy {
+  .asta-integrations-card[data-state="disconnecting"] & {
+    @apply flex;
+  }
+  & > .asta-btn {
+    @apply text-ink-2;
+  }
+}
+/* The connect button swaps its words while busy; the spinner sits inside the busy words. */
+.asta-integrations-connect {
+  & [data-when="busy"] {
+    @apply hidden items-center gap-1.5;
+  }
+  &[aria-busy="true"] {
+    @apply opacity-70;
+    & [data-when="busy"] {
+      @apply inline-flex;
+    }
+    & [data-when="rest"] {
+      @apply hidden;
+    }
+  }
+}
+.asta-integrations-spin {
+  @apply h-3.5 w-3.5;
+}
+.asta-integrations-lock {
+  @apply inline-flex items-center gap-1 text-[12px] text-mute [&>svg]:h-3.5 [&>svg]:w-3.5;
+}
+.asta-integrations-empty {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-12 text-center;
+  & > span {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)] [&>svg]:h-5 [&>svg]:w-5;
+  }
+  & > p:first-of-type {
+    @apply mt-4 max-w-full break-words text-[14px] font-medium;
+  }
+  & > p + p {
+    @apply mt-1 max-w-[320px] text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-5;
+  }
+  & [data-when] {
+    @apply hidden;
+  }
+  &[data-reason="search"] [data-when="search"],
+  &[data-reason="connected"] [data-when="connected"],
+  &[data-reason="none"] [data-when="none"] {
+    @apply inline;
+  }
+  &[data-reason="search"] > button[data-when="search"],
+  &[data-reason="connected"] > button[data-when="connected"] {
+    @apply inline-flex;
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-integrations-skeleton {
+  @apply flex min-h-[204px] flex-col gap-3 rounded-[12px] bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
+  & > span {
+    @apply h-2.5 w-full rounded-full bg-ink/6;
+  }
+  & > span:nth-child(1) {
+    @apply h-10 w-10 rounded-[10px] bg-ink/8;
+  }
+  & > span:nth-child(2) {
+    @apply mt-1 h-3 w-28 bg-ink/8;
+  }
+  & > span:nth-child(4) {
+    @apply w-2/3;
+  }
+  & > span:nth-child(5) {
+    @apply mt-auto h-8 w-20 rounded-md bg-ink/8;
+  }
+}
+.asta-integrations-error {
+  @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-12 text-center [&>svg]:h-5 [&>svg]:w-5;
+  & > p:first-of-type {
+    @apply mt-3 text-[14px] font-medium;
+  }
+  & > p + p {
+    @apply mt-1 text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-4;
+  }
+}
+
+/* ---- Status page ----
+ * <section class="asta-status-page" data-asta-status data-today="2026-12-05">
+ *   <header class="asta-status-page-header"><div><h3 class="asta-status-page-title">…</h3><p class="asta-status-page-desc">…</p></div>
+ *     <p class="asta-status-page-updated">Updated <time>…</time></p></header>
+ *   <div class="asta-status-page-banner" role="status" data-status="operational|degraded|outage|maintenance">
+ *     <span class="asta-status-page-mark" data-status="…" aria-hidden="true"><svg/></span><p>All systems operational</p></div>
+ *   <article class="asta-status-page-incident">…impact, title, .asta-status-page-affects,
+ *     <ol class="asta-status-page-stages"><li data-state="done|current|todo" aria-current="step">…</li></ol>
+ *     <ol class="asta-status-page-updates"><li><p><b>Monitoring</b><time> · …</time></p><p>…</p></li></ol></article>
+ *   <section class="asta-status-page-section"><div class="asta-status-page-section-head"><h4>Components</h4>
+ *     <fieldset class="asta-status-page-range"><label><input type="radio" name="range" value="30"><span>30 days</span></label>…</fieldset>
+ *     <span class="asta-status-page-range-narrow">Last 30 days</span></div>
+ *     <ul class="asta-status-page-components"><li class="asta-status-page-component">
+ *       <div class="asta-status-page-component-head"><div><p>API</p><p>…</p></div><span class="asta-status-page-status" data-status="degraded">…</span></div>
+ *       <div class="asta-status-page-track"><div class="asta-status-page-strip" role="listbox" tabindex="0" data-asta-status-strip>
+ *         <i role="option"></i> … one per day, oldest first; data-s="d|x|m|n" (degraded, outage, maintenance, no data),
+ *         data-u="99.41" uptime, data-t="incident title" </div><span class="asta-status-page-tip" aria-hidden="true" hidden></span></div>
+ *       <div class="asta-status-page-axis"><span><span data-days="30">30 days ago</span>…</span><span>…uptime</span><span>Today</span></div></li></ul>
+ *     <ul class="asta-status-page-legend">…</ul></section>
+ *   <section class="asta-status-page-section"><h4>Past incidents</h4><div class="asta-status-page-days">
+ *     <details class="asta-status-page-day" open><summary>…</summary><ul><li class="asta-status-page-past">…</li></ul></details></div></section>
+ *   <section class="asta-status-page-subscribe"><form data-asta-status-subscribe novalidate>…</form>
+ *     <div class="asta-status-page-done" hidden>…</div></section></section>
+ * The range switch and the 30-day narrow view are CSS only: ranges are 30, 60 and 90, and any [data-days] span shows
+ * only for the picked range. asta.js adds the day tooltip, arrow keys and the subscribe form. */
+.asta-status-page {
+  @apply @container w-full text-ink;
+}
+.asta-status-page-header {
+  @apply flex flex-wrap items-end justify-between gap-x-6 gap-y-2;
+  & > div {
+    @apply min-w-0 max-w-[520px];
+  }
+}
+.asta-status-page-title {
+  @apply text-[17px] font-medium tracking-[-0.02em];
+}
+.asta-status-page-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+.asta-status-page-updated {
+  @apply text-[12px] text-mute;
+  & > time {
+    @apply tabular-nums text-ink-2;
+  }
+}
+
+/* The round status glyph. Operational is the only blue one; outage is solid; the rest are rings. */
+.asta-status-page-mark {
+  @apply grid h-4 w-4 shrink-0 place-items-center rounded-full text-ink shadow-[inset_0_0_0_1.5px_currentColor];
+  & > svg {
+    @apply h-2.5 w-2.5;
+  }
+  &[data-status="operational"] {
+    @apply bg-brand text-on-brand shadow-none;
+  }
+  &[data-status="outage"] {
+    @apply bg-ink text-paper shadow-none;
+  }
+}
+.asta-status-page-banner {
+  @apply mt-5 flex items-center gap-3 rounded-[12px] bg-paper-2 px-4 py-3.5;
+  & > p {
+    @apply min-w-0 flex-1 text-[15px] font-medium tracking-[-0.01em];
+  }
+  & > .asta-status-page-mark {
+    @apply h-7 w-7;
+    & > svg {
+      @apply h-4 w-4;
+    }
+  }
+  &[data-status="operational"] {
+    @apply bg-[color-mix(in_srgb,var(--brand)_7%,var(--paper))] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_30%,transparent)];
+  }
+  &[data-status="outage"] {
+    @apply bg-ink text-paper;
+    & > .asta-status-page-mark {
+      @apply bg-paper text-ink;
+    }
+  }
+}
+/* Degraded days and the partial-outage banner share one hatch, so the pattern says it as well as the colour. */
+.asta-status-page-hatch {
+  @apply hidden h-7 w-16 rounded-[4px] bg-ink/10 bg-[repeating-linear-gradient(135deg,var(--ink-2)_0_1.5px,transparent_1.5px_4px)] @min-[480px]:block;
+}
+
+.asta-status-page-incident {
+  @apply mt-4 rounded-[14px] bg-paper-2 p-4 sm:p-5;
+}
+.asta-status-page-impact {
+  @apply flex items-center gap-1.5 text-[12px] font-medium text-ink;
+}
+.asta-status-page-incident-title {
+  @apply mt-2 break-words text-[15px] font-medium tracking-[-0.01em];
+}
+.asta-status-page-affects {
+  @apply mt-1.5 flex flex-wrap items-center gap-1 text-[12px] text-mute;
+  & > span {
+    @apply rounded-[5px] bg-paper px-1.5 leading-5 text-ink-2;
+  }
+}
+.asta-status-page-stages {
+  @apply mt-4 grid grid-cols-4 gap-1.5;
+  & > li {
+    @apply min-w-0;
+    &::before {
+      @apply block h-1 rounded-full bg-ink/10 content-[''];
+    }
+    & > span {
+      @apply mt-1.5 flex items-center gap-1 truncate text-[11.5px] text-mute;
+      & > svg {
+        @apply hidden h-3 w-3 shrink-0;
+      }
+    }
+    &[data-state="done"] {
+      @apply before:bg-ink;
+      & > span {
+        @apply text-ink-2;
+        & > svg {
+          @apply block;
+        }
+      }
+    }
+    &[data-state="current"] {
+      @apply before:bg-brand;
+      & > span {
+        @apply font-medium text-ink;
+      }
+    }
+  }
+}
+.asta-status-page-updates {
+  @apply mt-5 flex flex-col gap-4;
+  & > li {
+    @apply relative pl-5;
+    &::before {
+      @apply absolute left-0 top-[5px] h-2 w-2 rounded-full shadow-[inset_0_0_0_1.5px_var(--mute)] content-[''];
+    }
+    &:first-child::before {
+      @apply bg-brand shadow-none;
+    }
+    &:not(:last-child)::after {
+      @apply absolute bottom-[-18px] left-[3.5px] top-4 w-px bg-ink/12 content-[''];
+    }
+    & > p:first-child {
+      @apply text-[12.5px];
+      & > b {
+        @apply font-medium text-ink;
+      }
+      & > time {
+        @apply text-mute;
+      }
+    }
+    & > p + p {
+      @apply mt-1 break-words text-[13px] leading-relaxed text-ink-2;
+    }
+  }
+}
+
+.asta-status-page-section {
+  @apply mt-8;
+  & h4 {
+    @apply text-[14px] font-medium;
+  }
+}
+.asta-status-page-section-head {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+.asta-status-page-range {
+  @apply flex gap-0.5 rounded-lg bg-paper-2 p-1;
+  & > legend {
+    @apply sr-only;
+  }
+  & > label {
+    @apply relative cursor-pointer;
+  }
+  & input {
+    @apply sr-only;
+  }
+  & span {
+    @apply block h-7 rounded-md px-2.5 text-[12.5px] leading-7 text-mute transition-[background-color,color,box-shadow] duration-150 hover:text-ink;
+  }
+  & input:checked + span {
+    @apply bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)];
+  }
+  & input:focus-visible + span {
+    @apply ring-2 ring-brand/50;
+  }
+}
+.asta-status-page-range-narrow {
+  @apply hidden text-[12.5px] text-mute;
+}
+.asta-status-page-components {
+  @apply mt-3 rounded-[14px] px-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent)] sm:px-5;
+}
+.asta-status-page-component {
+  @apply border-b border-ink/8 py-4 last:border-0;
+}
+.asta-status-page-component-head {
+  @apply flex items-start justify-between gap-3;
+  & > div {
+    @apply min-w-0;
+  }
+  & > div > p:first-child {
+    @apply break-words text-[13.5px] font-medium;
+  }
+  & > div > p + p {
+    @apply mt-0.5 text-[12px] text-mute;
+  }
+}
+.asta-status-page-status {
+  @apply inline-flex shrink-0 items-center gap-1.5 text-[12.5px] font-medium text-ink;
+  &[data-status="operational"] {
+    @apply font-normal text-ink-2;
+  }
+}
+.asta-status-page-track {
+  @apply relative mt-3;
+}
+/* One <i> per day. Operational days are shorter blue bars; degraded is hatched; outage is a full black bar. */
+.asta-status-page-strip {
+  @apply flex h-8 cursor-default items-end gap-[2px] rounded-[3px] outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-4 focus-visible:ring-offset-paper;
+  & > i {
+    @apply h-[72%] min-w-0 flex-1 rounded-[2px] bg-brand transition-[opacity,box-shadow] duration-150;
+  }
+  & > i[data-s="d"] {
+    @apply h-full bg-ink/10 bg-[repeating-linear-gradient(135deg,var(--ink-2)_0_1.5px,transparent_1.5px_4px)];
+  }
+  & > i[data-s="x"] {
+    @apply h-full bg-ink;
+  }
+  & > i[data-s="m"] {
+    @apply bg-brand/35;
+  }
+  & > i[data-s="n"] {
+    @apply h-[30%] bg-ink/10;
+  }
+  &[data-hover] > i:not([data-shown]) {
+    @apply opacity-55;
+  }
+  &:focus-visible > i[aria-selected="true"] {
+    @apply shadow-[0_0_0_1.5px_var(--paper),0_0_0_3px_var(--ink)];
+  }
+}
+/* asta.js sets left from the day's bar and data-align="start|end" near the edges. */
+.asta-status-page-tip {
+  @apply pointer-events-none absolute bottom-[calc(100%+8px)] z-10 w-max max-w-[220px] -translate-x-1/2 rounded-[8px] bg-ink px-2.5 py-2 text-left text-[12px] leading-snug text-paper shadow-[0_8px_24px_-10px_rgb(0_0_0/0.45)];
+  &[data-align="start"] {
+    @apply translate-x-0;
+  }
+  &[data-align="end"] {
+    @apply -translate-x-full;
+  }
+  & > b {
+    @apply block font-medium;
+  }
+  & > span {
+    @apply mt-0.5 block text-paper/80;
+  }
+  & > span + span {
+    @apply mt-1 text-paper;
+  }
+}
+.asta-status-page-axis {
+  @apply mt-1.5 flex items-center justify-between gap-2 text-[11.5px] text-mute;
+  & > span:nth-child(2) {
+    @apply tabular-nums text-ink-2;
+  }
+}
+/* Range swap, CSS only. Each [data-days] span shows for its range; older bars hide. */
+.asta-status-page [data-days] {
+  @apply hidden;
+}
+.asta-status-page:has(.asta-status-page-range input[value="30"]:checked) {
+  & [data-days="30"] {
+    @apply inline;
+  }
+  & .asta-status-page-strip > i:nth-last-child(n + 31) {
+    @apply hidden;
+  }
+}
+.asta-status-page:has(.asta-status-page-range input[value="60"]:checked) {
+  & [data-days="60"] {
+    @apply inline;
+  }
+  & .asta-status-page-strip > i:nth-last-child(n + 61) {
+    @apply hidden;
+  }
+}
+.asta-status-page:has(.asta-status-page-range input[value="90"]:checked) [data-days="90"] {
+  @apply inline;
+}
+/* Narrow: always the last 30 days, no switch. */
+@container (width < 560px) {
+  .asta-status-page .asta-status-page-range {
+    @apply hidden;
+  }
+  .asta-status-page .asta-status-page-range-narrow {
+    @apply inline;
+  }
+  .asta-status-page .asta-status-page-strip > i:nth-last-child(n + 31) {
+    @apply hidden;
+  }
+  /* !important: the :has() range rules above are more specific. */
+  .asta-status-page.asta-status-page [data-days] {
+    @apply !hidden;
+  }
+  .asta-status-page.asta-status-page [data-days="30"] {
+    @apply !inline;
+  }
+}
+.asta-status-page-legend {
+  @apply mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[12px] text-mute;
+  & > li {
+    @apply flex items-center gap-1.5;
+  }
+  & > li > span {
+    @apply flex h-3.5 w-2 items-end;
+  }
+  & > li > span > i {
+    @apply h-[72%] w-full rounded-[1.5px] bg-brand;
+    &[data-s="d"] {
+      @apply h-full bg-ink/10 bg-[repeating-linear-gradient(135deg,var(--ink-2)_0_1.5px,transparent_1.5px_4px)];
+    }
+    &[data-s="x"] {
+      @apply h-full bg-ink;
+    }
+    &[data-s="n"] {
+      @apply h-[30%] bg-ink/10;
+    }
+  }
+}
+
+.asta-status-page-days {
+  @apply mt-2 divide-y divide-ink/8;
+}
+.asta-status-page-day {
+  & > summary {
+    @apply flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-md py-2 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 [&::-webkit-details-marker]:hidden;
+    & > time {
+      @apply text-[13px] font-medium text-ink;
+    }
+    & > span {
+      @apply flex-1 text-[12.5px] text-mute;
+    }
+    & > svg {
+      @apply h-4 w-4 text-mute transition-transform duration-200;
+    }
+  }
+  &[open] > summary > svg {
+    @apply rotate-180;
+  }
+  & > ul {
+    @apply flex flex-col gap-2 pb-4;
+  }
+}
+.asta-status-page-past {
+  @apply rounded-[12px] bg-paper-2 px-4 py-3;
+  & > p:first-child {
+    @apply flex items-start gap-2;
+    & > .asta-status-page-mark {
+      @apply mt-0.5;
+    }
+    & > span:last-child {
+      @apply min-w-0 break-words text-[13.5px] font-medium;
+    }
+  }
+  & > p:nth-child(2) {
+    @apply mt-1 break-words pl-6 text-[12.5px] leading-relaxed text-ink-2;
+  }
+  & > p:nth-child(3) {
+    @apply mt-1.5 pl-6 text-[12px] text-mute;
+  }
+}
+/* Loading: <ul class="asta-status-page-components" aria-busy="true" aria-label="Loading system status"> of four
+ * <li class="asta-status-page-component asta-status-page-skeleton"><span></span><span></span></li>. */
+.asta-status-page-skeleton {
+  & > span:first-child {
+    @apply block h-3 w-28 rounded-full bg-ink/8;
+  }
+  & > span + span {
+    @apply mt-3 block h-8 rounded-[3px] bg-ink/6;
+  }
+}
+/* Error: <div class="asta-status-page-error" role="alert"><svg/><p>…</p><p>…</p><button class="asta-btn asta-btn-outline asta-btn-sm">Try again</button></div> */
+.asta-status-page-error {
+  @apply mt-5 flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-10 text-center;
+  & > svg {
+    @apply h-5 w-5 text-ink;
+  }
+  & > p:first-of-type {
+    @apply mt-3 text-[14px] font-medium;
+  }
+  & > p + p {
+    @apply mt-1 max-w-[340px] text-[12.5px] text-mute;
+  }
+  & > .asta-btn {
+    @apply mt-4;
+  }
+}
+.asta-status-page-empty {
+  @apply mt-3 rounded-[12px] bg-paper-2 px-4 py-6 text-center text-[13px] text-mute;
+}
+
+.asta-status-page-subscribe {
+  @apply mt-8 rounded-[14px] p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent)] sm:p-5;
+  & h4 {
+    @apply text-[14px] font-medium;
+  }
+  & form > p:first-child {
+    @apply mt-1 text-[12.5px] text-mute;
+  }
+  & label {
+    @apply mt-4 block text-[13px] font-medium;
+  }
+}
+.asta-status-page-subscribe-row {
+  @apply mt-1.5 flex flex-col gap-2 @min-[480px]:flex-row;
+}
+.asta-status-page-control {
+  @apply h-10 w-full min-w-0 rounded-lg bg-paper px-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute sm:text-[14px];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--ink)];
+}
+/* Hint under the field; data-error turns it into the message, with the icon shown. */
+.asta-status-page-msg {
+  @apply mt-1.5 flex min-h-4 items-center gap-1.5 text-[12px] text-mute;
+  & > svg {
+    @apply hidden h-3.5 w-3.5 shrink-0;
+  }
+  &[data-error] {
+    @apply font-medium text-ink;
+    & > svg {
+      @apply block;
+    }
+  }
+}
+.asta-status-page-done {
+  @apply mt-3 flex flex-wrap items-center justify-between gap-3 [&[hidden]]:hidden;
+  & > p {
+    @apply flex min-w-0 items-start gap-2 text-[13px] text-ink-2;
+    & > span:last-child {
+      @apply min-w-0 break-words;
+    }
+    & b {
+      @apply font-medium text-ink;
+    }
+  }
+}
+
+/* ---- Changelog ----
+ * <section class="asta-whats-new" data-asta-whats-new data-page-size="4">
+ *   <header class="asta-whats-new-header"><div><h3 class="asta-whats-new-title" tabindex="-1">What's new <span class="asta-whats-new-count">2 unread</span></h3>
+ *     <p class="asta-whats-new-desc">…</p></div><button class="asta-btn asta-btn-outline asta-btn-sm" data-asta-whats-new-read>Mark all as read</button></header>
+ *   <div class="asta-whats-new-toolbar"><div class="asta-whats-new-filters" role="group"><button class="asta-whats-new-filter" data-asta-whats-new-tag="all" aria-pressed="true">All</button>…</div>
+ *     <label class="asta-whats-new-search">…<input type="search" data-asta-whats-new-search></label></div>
+ *   <ol class="asta-whats-new-list">
+ *     <li class="asta-whats-new-entry" data-tags="new improved" data-unread>
+ *       <div class="asta-whats-new-meta"><span class="asta-whats-new-version">v2.14</span><time>…</time><span class="asta-whats-new-unread">Unread</span></div>
+ *       <article class="asta-whats-new-article"><div class="asta-whats-new-tags"><span class="asta-whats-new-tag" data-tag="new">…New</span></div>
+ *         <h4 class="asta-whats-new-entry-title">…</h4><div class="asta-whats-new-body"><p>…</p><div class="asta-whats-new-rest" hidden>…</div></div>
+ *         <div class="asta-whats-new-actions"><button class="asta-whats-new-more" aria-expanded="false">…</button><button class="asta-whats-new-react" aria-pressed="false">…</button></div></article></li>
+ *     <li … data-later hidden> (revealed by Load more) </ol>
+ *   <div class="asta-whats-new-nomatch" hidden>…[data-asta-whats-new-clear]</div>
+ *   <div class="asta-whats-new-loadmore"><button class="asta-btn asta-btn-outline asta-btn-sm" data-asta-whats-new-load>Load more updates</button></div></section>
+ * Popover: <div class="asta-whats-new-pop" data-asta-whats-new-pop><button class="asta-btn asta-btn-outline asta-whats-new-trigger" aria-expanded="false"
+ *   aria-controls="p1">…<span class="asta-whats-new-badge">2</span></button><div class="asta-whats-new-panel" id="p1" role="dialog" hidden>…</div></div>
+ * Unread state comes from data-unread on entries and items; colour is never the only signal (dot + word). */
+.asta-whats-new {
+  @apply @container w-full text-ink;
+}
+.asta-whats-new-header {
+  @apply flex flex-wrap items-start justify-between gap-x-6 gap-y-3;
+  & > div {
+    @apply min-w-0 max-w-[520px];
+  }
+  & > .asta-btn[hidden] {
+    @apply hidden;
+  }
+}
+.asta-whats-new-title {
+  @apply flex flex-wrap items-center gap-x-2.5 text-[17px] font-medium tracking-[-0.02em] outline-none;
+}
+.asta-whats-new-count {
+  @apply rounded-[5px] bg-brand px-1.5 text-[11px] font-medium leading-5 tracking-normal text-on-brand;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-whats-new-desc {
+  @apply mt-1 text-[13px] leading-relaxed text-mute;
+}
+.asta-whats-new-toolbar {
+  @apply mt-5 flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:justify-between;
+}
+.asta-whats-new-filters {
+  @apply flex gap-1 overflow-x-auto rounded-lg bg-paper-2 p-1;
+}
+.asta-whats-new-filter {
+  @apply inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45;
+  @apply aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)];
+  & > svg {
+    @apply h-3 w-3;
+  }
+}
+.asta-whats-new-search {
+  @apply relative block @xl:w-[260px];
+  & > svg {
+    @apply pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute;
+  }
+  & > input {
+    @apply h-9 w-full rounded-lg bg-paper pl-9 pr-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute disabled:opacity-45 sm:text-[13.5px];
+    @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+    @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)];
+  }
+}
+.asta-whats-new-list {
+  @apply mt-2 flex flex-col divide-y divide-ink/8;
+}
+.asta-whats-new-entry {
+  @apply grid gap-3 py-6 @2xl:grid-cols-[150px_minmax(0,1fr)] @2xl:gap-8;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-whats-new-meta {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-mute @2xl:flex-col @2xl:items-start @2xl:pt-0.5;
+}
+.asta-whats-new-version {
+  @apply font-mono text-[12.5px] font-medium text-ink;
+}
+/* Dot plus the word. Shown only while the entry or item has data-unread. */
+.asta-whats-new-unread {
+  @apply hidden items-center gap-1.5 text-[12px] font-medium text-brand;
+  &::before {
+    @apply h-2 w-2 rounded-full bg-brand content-[''];
+  }
+  [data-unread] > * > &,
+  [data-unread] > & {
+    @apply inline-flex;
+  }
+}
+.asta-whats-new-article {
+  @apply min-w-0;
+}
+.asta-whats-new-tags {
+  @apply flex flex-wrap gap-1;
+}
+/* Icon plus word. "New" is tinted brand, the others neutral. */
+.asta-whats-new-tag {
+  @apply inline-flex items-center gap-1 rounded-[5px] bg-ink/6 px-1.5 text-[11.5px] font-medium leading-5 text-ink-2;
+  & > svg {
+    @apply h-3 w-3;
+  }
+  &[data-tag="new"] {
+    @apply bg-brand/10 text-brand;
+  }
+}
+.asta-whats-new-entry-title {
+  @apply mt-2.5 break-words text-[15.5px] font-medium tracking-[-0.015em] outline-none focus-visible:underline;
+}
+.asta-whats-new-body,
+.asta-whats-new-rest {
+  @apply flex flex-col gap-3;
+  & p {
+    @apply text-[13.5px] leading-relaxed text-ink-2;
+  }
+  & ul {
+    @apply flex flex-col gap-1.5 text-[13.5px] leading-relaxed text-ink-2;
+  }
+  & li {
+    @apply flex gap-2.5 before:mt-[9px] before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-ink/40 before:content-[''];
+  }
+  & code {
+    @apply rounded-[5px] bg-ink/6 px-1 py-px font-mono text-[0.88em] text-ink;
+  }
+  & figcaption {
+    @apply mt-2 text-[12px] text-mute;
+  }
+}
+.asta-whats-new-body {
+  @apply mt-2;
+}
+.asta-whats-new-rest[hidden] {
+  @apply hidden;
+}
+/* Collapsed entries clamp their first paragraph to three lines. */
+.asta-whats-new-entry:has(.asta-whats-new-more[aria-expanded="false"]) .asta-whats-new-body > p:first-child {
+  @apply line-clamp-3;
+}
+/* Image placeholder: hatched box at the ratio set inline (style="aspect-ratio:16/9"). */
+.asta-whats-new-image {
+  @apply grid w-full place-items-center rounded-[10px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  @apply aspect-video bg-[repeating-linear-gradient(135deg,color-mix(in_srgb,var(--ink)_5%,transparent)_0_1px,transparent_1px_10px)];
+  & > svg {
+    @apply h-6 w-6;
+  }
+}
+.asta-whats-new-actions {
+  @apply mt-3 flex flex-wrap items-center gap-2;
+}
+.asta-whats-new-more {
+  @apply -ml-2.5 text-brand hover:text-brand;
+  & > svg {
+    @apply h-3.5 w-3.5 transition-transform duration-200;
+  }
+  &[aria-expanded="true"] > svg {
+    @apply rotate-180;
+  }
+  & [data-when="open"],
+  &[aria-expanded="true"] [data-when="closed"] {
+    @apply hidden;
+  }
+  &[aria-expanded="true"] [data-when="open"] {
+    @apply inline;
+  }
+}
+.asta-whats-new-react {
+  @apply ml-auto tabular-nums shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] aria-pressed:bg-brand/10 aria-pressed:text-brand;
+  & > svg {
+    @apply h-3.5 w-3.5;
+  }
+}
+.asta-whats-new-loadmore {
+  @apply flex flex-col items-center gap-2 border-t border-ink/8 pt-5;
+  &[hidden] {
+    @apply hidden;
+  }
+  & > p {
+    @apply flex items-center gap-1.5 text-[12.5px] font-medium text-ink [&>svg]:h-3.5 [&>svg]:w-3.5;
+  }
+  & > p[hidden] {
+    @apply hidden;
+  }
+}
+.asta-whats-new-empty,
+.asta-whats-new-nomatch,
+.asta-whats-new-error {
+  @apply mt-4 flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-10 text-center;
+  & > svg {
+    @apply h-5 w-5 text-mute;
+  }
+  & > p:first-of-type {
+    @apply mt-3 max-w-full break-words text-[14px] font-medium;
+  }
+  & > p + p {
+    @apply mt-1 max-w-[300px] text-[12.5px] text-mute;
+  }
+  & > button {
+    @apply mt-4;
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-whats-new-empty {
+  @apply py-12;
+  & > span {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&>svg]:h-5 [&>svg]:w-5;
+  }
+  & > p:first-of-type {
+    @apply mt-4;
+  }
+}
+.asta-whats-new-error > svg {
+  @apply text-ink;
+}
+.asta-whats-new-skeleton {
+  @apply grid gap-3 py-6 @2xl:grid-cols-[150px_minmax(0,1fr)] @2xl:gap-8;
+  & > span {
+    @apply flex flex-col gap-2;
+  }
+  & > span + span {
+    @apply gap-3;
+  }
+  & span span {
+    @apply h-3 rounded-full bg-ink/8;
+  }
+}
+
+/* Popover */
+.asta-whats-new-pop {
+  @apply relative inline-block text-ink;
+}
+.asta-whats-new-trigger {
+  @apply h-9 gap-1.5 rounded-md px-3 text-[13px] max-sm:h-11;
+  & > svg {
+    @apply h-4 w-4;
+  }
+}
+.asta-whats-new-badge {
+  @apply grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brand px-1 text-[11px] font-medium tabular-nums text-on-brand;
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-whats-new-panel {
+  @apply absolute right-0 top-[calc(100%+8px)] z-50 flex max-h-[min(520px,70vh)] w-[min(380px,calc(100vw-32px))] origin-top-right flex-col overflow-hidden rounded-[12px] bg-paper text-left outline-none;
+  @apply shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.28)] focus-visible:ring-2 focus-visible:ring-brand/50;
+  &[hidden] {
+    @apply hidden;
+  }
+  &[data-align="start"] {
+    @apply left-0 right-auto origin-top-left;
+  }
+}
+.asta-whats-new-panel-head {
+  @apply flex items-center justify-between gap-3 px-4 pb-2 pt-3.5;
+  & > h3 {
+    @apply text-[14px] font-medium tracking-[-0.01em];
+  }
+  & > button {
+    @apply -mr-1.5 text-brand hover:text-brand;
+  }
+  & > button[hidden] {
+    @apply hidden;
+  }
+}
+.asta-whats-new-panel-list {
+  @apply flex-1 overflow-y-auto overscroll-contain px-2 pb-2;
+}
+.asta-whats-new-item {
+  @apply relative rounded-[10px] px-2.5 py-2.5 transition-colors duration-150 hover:bg-paper-2;
+  & > div:first-child {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mute;
+  }
+  & > div:first-child > .asta-whats-new-version {
+    @apply text-[12px] text-ink-2;
+  }
+  & > div:first-child > .asta-whats-new-unread {
+    @apply ml-auto;
+  }
+  & > p:nth-of-type(1) {
+    @apply mt-1 line-clamp-2 text-[13.5px] font-medium leading-snug;
+  }
+  & > p:nth-of-type(2) {
+    @apply mt-0.5 line-clamp-2 text-[12.5px] leading-relaxed text-mute;
+  }
+  & code {
+    @apply rounded-[5px] bg-ink/6 px-1 py-px font-mono text-[0.88em] text-ink;
+  }
+  & > .asta-whats-new-tags {
+    @apply mt-1.5;
+  }
+}
+.asta-whats-new-panel-foot {
+  @apply border-t border-ink/8 p-2;
+  & > a,
+  & > button {
+    @apply w-full;
+  }
+}
+
+/* ---- Cancel subscription ----
+ * <section class="asta-cancel-flow" data-asta-cancel aria-labelledby="cf-title">
+ *   <header class="asta-cancel-flow-header"><h2 id="cf-title">Cancel subscription</h2><p>Astabyte Pro <span>· $96.00 a month · 8 seats</span></p></header>
+ *   <ol class="asta-cancel-flow-steps" aria-label="Progress">
+ *     <li data-state="current" aria-current="step"><span class="asta-cancel-flow-dot" aria-hidden="true"><span>1</span><svg>tick</svg></span>
+ *       <span class="asta-cancel-flow-step-label">Reason<span class="asta-sr-only" data-slot="state">, current step</span></span></li> … </ol>
+ *   <div class="asta-cancel-flow-stage">
+ *     <div class="asta-cancel-flow-panel" data-panel="reason">
+ *       <h3 class="asta-cancel-flow-heading" tabindex="-1">Why are you cancelling?</h3><p class="asta-cancel-flow-lead">…</p>
+ *       <fieldset class="asta-cancel-flow-reasons"><label class="asta-cancel-flow-reason"><input type="radio" name="reason" value="expensive" data-offer="discount"><span>Too expensive</span></label> …</fieldset>
+ *       <div class="asta-cancel-flow-other">label + textarea.asta-cancel-flow-control</div>
+ *       <p class="asta-cancel-flow-msg" data-hint="…" data-error-text="…"><svg/><span>…</span></p>
+ *       <div class="asta-cancel-flow-actions">[data-asta-cancel-keep] [data-asta-cancel-next]</div></div>
+ *     <div class="asta-cancel-flow-panel" data-panel="offer" hidden>.asta-cancel-flow-back, .asta-cancel-flow-offer[data-offer-panel=discount|pause|talk],
+ *       .asta-cancel-flow-choice: [data-asta-cancel-accept] [data-asta-cancel-continue]</div>
+ *     <div class="asta-cancel-flow-panel" data-panel="confirm" hidden>ul.asta-cancel-flow-summary, .asta-cancel-flow-alert, [data-asta-cancel-confirm]</div>
+ *     <div class="asta-cancel-flow-panel asta-cancel-flow-done" data-panel="done|kept|back" hidden>…</div></div></section>
+ * Steps: data-state="done|current|todo". The other textarea shows while the "other" radio is checked. asta.js sets
+ * hidden on panels, data-dir="back" on the stage, data-error on the message and aria-busy on the busy button. */
+.asta-cancel-flow {
+  @apply @container w-full rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] sm:p-7;
+}
+.asta-cancel-flow-header {
+  & > h2 {
+    @apply text-[13px] font-medium text-mute;
+  }
+  & > p {
+    @apply mt-0.5 break-words text-[15px] font-medium tracking-[-0.01em];
+  }
+  & > p > span {
+    @apply font-normal text-mute;
+  }
+}
+.asta-cancel-flow-steps {
+  @apply mt-5 grid grid-cols-4;
+  & > li {
+    @apply relative flex flex-col items-center gap-1.5 text-center;
+  }
+  /* The line to the previous dot fills blue once that step is reached. */
+  & > li + li::before {
+    @apply absolute right-1/2 top-3 h-px w-full bg-ink/12 content-[''];
+  }
+  & > li + li::after {
+    @apply absolute right-1/2 top-3 h-px w-full origin-left scale-x-0 bg-brand transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] content-[''];
+  }
+  & > li:is([data-state="done"], [data-state="current"]) + li:is([data-state="done"], [data-state="current"])::after {
+    @apply scale-x-100;
+  }
+}
+.asta-cancel-flow-dot {
+  @apply relative z-10 grid h-6 w-6 place-items-center rounded-full bg-paper text-[12px] font-medium tabular-nums text-mute shadow-[0_0_0_4px_var(--paper),inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent)] transition-[background-color,color] duration-300;
+  & > svg {
+    @apply hidden h-3.5 w-3.5;
+  }
+  [data-state="current"] > & {
+    @apply bg-ink text-paper shadow-[0_0_0_4px_var(--paper)];
+  }
+  [data-state="done"] > & {
+    @apply bg-brand text-on-brand shadow-[0_0_0_4px_var(--paper)];
+    & > span {
+      @apply hidden;
+    }
+    & > svg {
+      @apply block;
+    }
+  }
+}
+.asta-cancel-flow-step-label {
+  @apply text-[12px] text-mute;
+  [data-state="current"] > & {
+    @apply font-medium text-ink;
+  }
+}
+.asta-cancel-flow-stage {
+  @apply mt-6 overflow-x-clip [overflow-clip-margin:8px];
+}
+.asta-cancel-flow-panel[hidden] {
+  @apply hidden;
+}
+.asta-cancel-flow-heading {
+  @apply text-[19px] font-medium leading-tight tracking-[-0.02em] outline-none;
+}
+.asta-cancel-flow-lead {
+  @apply mt-1.5 text-[13.5px] leading-relaxed text-mute;
+}
+.asta-cancel-flow-back {
+  @apply -ml-2 mb-3 inline-flex h-8 items-center gap-1 rounded-md px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
+  & > svg {
+    @apply h-4 w-4;
+  }
+}
+.asta-cancel-flow-reasons {
+  @apply mt-4 flex min-w-0 flex-col gap-1;
+}
+.asta-cancel-flow-reason {
+  @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 transition-[background-color,box-shadow] duration-150 hover:bg-ink/4;
+  &:has(> input:checked) {
+    @apply bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_45%,transparent)] hover:bg-paper-2;
+  }
+  & > input {
+    @apply h-[18px] w-[18px] shrink-0 cursor-pointer appearance-none rounded-full bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--ink)_26%,transparent)] outline-none transition-shadow duration-200;
+    @apply checked:shadow-[inset_0_0_0_5px_var(--brand)] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+  & > span {
+    @apply min-w-0 break-words text-[14px] text-ink;
+  }
+}
+/* The textarea for "Other", shown only while that radio is checked. */
+.asta-cancel-flow-other {
+  @apply mt-3 hidden flex-col gap-1.5;
+  & > label {
+    @apply text-[13px] font-medium;
+  }
+  & > label > span {
+    @apply font-normal text-mute;
+  }
+  .asta-cancel-flow-panel:has(input[value="other"]:checked) & {
+    @apply flex;
+  }
+}
+.asta-cancel-flow-control {
+  @apply w-full rounded-lg bg-paper px-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute sm:text-[14px];
+  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply focus:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)];
+  &:is(textarea) {
+    @apply min-h-[84px] resize-y py-2.5 leading-relaxed;
+  }
+  &:is(select) {
+    @apply h-10 cursor-pointer appearance-none pr-9;
+  }
+}
+.asta-cancel-flow-select {
+  @apply relative mt-1.5 block max-w-[220px];
+  & > svg {
+    @apply pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute;
+  }
+}
+/* Hint under the reasons; data-error turns it into the message, with the icon shown. */
+.asta-cancel-flow-msg {
+  @apply mt-3 flex min-h-4 items-center gap-1.5 text-[12.5px] text-mute;
+  & > svg {
+    @apply hidden h-3.5 w-3.5 shrink-0;
+  }
+  &[data-error] {
+    @apply font-medium text-ink;
+    & > svg {
+      @apply block;
+    }
+  }
+}
+.asta-cancel-flow-actions {
+  @apply mt-5 flex flex-col-reverse gap-2 @min-[420px]:flex-row @min-[420px]:justify-end;
+}
+/* Accept and continue carry the same weight: two equal outline buttons. */
+.asta-cancel-flow-choice {
+  @apply mt-5 grid gap-2 @min-[420px]:grid-cols-2;
+}
+.asta-cancel-flow-offer {
+  @apply mt-4 rounded-[12px] bg-paper-2 p-4 sm:p-5;
+  &[hidden] {
+    @apply hidden;
+  }
+  & > p {
+    @apply text-[14px] leading-relaxed text-ink-2;
+  }
+  & > label {
+    @apply mt-4 block text-[13px] font-medium;
+  }
+  & > small {
+    @apply mt-2 block text-[12.5px] text-mute;
+  }
+}
+.asta-cancel-flow-deal {
+  @apply flex flex-wrap items-baseline gap-x-2;
+  & > b {
+    @apply text-[28px] font-medium leading-none tracking-[-0.03em] text-ink;
+  }
+  & > span {
+    @apply text-[14px] text-ink-2;
+  }
+}
+.asta-cancel-flow-price {
+  @apply mt-3 text-[13.5px] tabular-nums text-ink-2;
+  & > s {
+    @apply text-mute;
+  }
+  & > b {
+    @apply font-medium text-ink;
+  }
+}
+.asta-cancel-flow-summary {
+  @apply mt-4 flex flex-col divide-y divide-ink/8 rounded-[12px] bg-paper-2 px-4;
+  & > li {
+    @apply flex items-start gap-3 py-3;
+  }
+  & > li > span:first-child {
+    @apply mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-paper text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&>svg]:h-4 [&>svg]:w-4;
+  }
+  & > li > span:last-child {
+    @apply min-w-0;
+  }
+  & b {
+    @apply block break-words text-[13.5px] font-medium text-ink;
+  }
+  & small {
+    @apply mt-0.5 block text-[12.5px] text-mute;
+  }
+}
+.asta-cancel-flow-alert {
+  @apply mt-4 flex items-start gap-2 rounded-lg bg-paper px-3 py-2.5 text-[13px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  & > svg {
+    @apply mt-px h-4 w-4 shrink-0;
+  }
+  &[hidden] {
+    @apply hidden;
+  }
+}
+.asta-cancel-flow-done {
+  @apply flex flex-col items-center py-2 text-center;
+  &[hidden] {
+    @apply hidden;
+  }
+  & > .asta-cancel-flow-heading {
+    @apply mt-4;
+  }
+  & > .asta-cancel-flow-lead {
+    @apply max-w-[380px] break-words;
+  }
+  & > small {
+    @apply mt-3 block min-h-4 text-[12.5px] text-mute;
+  }
+}
+.asta-cancel-flow-badge {
+  @apply grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand [&>svg]:h-5 [&>svg]:w-5;
+}
+.asta-cancel-flow-done-actions {
+  @apply mt-6 grid w-full gap-2 @min-[420px]:w-auto @min-[420px]:grid-cols-2;
+}
+.asta-cancel-flow-skeleton {
+  @apply flex flex-col gap-2;
+  & > span {
+    @apply h-11 rounded-lg bg-ink/5;
+  }
+  & > span:first-child {
+    @apply h-5 w-48 rounded-full bg-ink/8;
+  }
+  & > span:nth-child(2) {
+    @apply mb-3 h-3 w-64 max-w-full rounded-full bg-ink/8;
   }
 }
 }

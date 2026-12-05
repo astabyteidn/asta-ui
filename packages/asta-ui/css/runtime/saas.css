@@ -1,0 +1,333 @@
+/* SaaS organisms: runtime state and keyframes. */
+
+/* ---- usage-overview ---- */
+/* ---------- Usage overview: banner and alert form rise in, chart bars grow from the baseline ---------- */
+
+@keyframes asta-uo-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-uo-bar { from { opacity: 0; transform: scaleY(0.06) } }
+@keyframes asta-uo-pulse { 50% { opacity: 0.45 } }
+
+.asta-usage-overview-banner,
+.asta-usage-overview-alert:not([hidden]),
+.asta-usage-overview-notice {
+  animation: asta-uo-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-usage-overview-plot rect:not([data-future]) {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: opacity 0.15s;
+  animation: asta-uo-bar 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.asta-usage-overview-skeleton {
+  animation: asta-uo-pulse 1.6s ease-in-out infinite;
+}
+.asta-usage-overview-skeleton:nth-child(2) { animation-delay: 120ms }
+.asta-usage-overview-skeleton:nth-child(3) { animation-delay: 240ms }
+.asta-usage-overview-skeleton:nth-child(4) { animation-delay: 360ms }
+.asta-usage-overview-skeleton:nth-child(5) { animation-delay: 480ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-usage-overview,
+  .asta-usage-overview * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-usage-overview-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- audit-log ---- */
+/* ---------- Audit log: rows, an opened detail and the empty state rise in; skeleton rows pulse ---------- */
+
+@keyframes asta-al-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-al-pulse { 50% { opacity: 0.45 } }
+
+.asta-audit-log-row:not([hidden]),
+.asta-audit-log-empty:not([hidden]) {
+  animation: asta-al-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-audit-log-detail:not([hidden]) {
+  animation: asta-al-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-audit-log-skeleton {
+  animation: asta-al-pulse 1.6s ease-in-out infinite;
+}
+.asta-audit-log-skeleton:nth-child(3) { animation-delay: 120ms }
+.asta-audit-log-skeleton:nth-child(4) { animation-delay: 240ms }
+.asta-audit-log-skeleton:nth-child(5) { animation-delay: 360ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-audit-log,
+  .asta-audit-log * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-audit-log-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- roles-permissions ---- */
+/* ---------- Roles and permissions: the add form, new columns and the save bar rise in; skeleton rows pulse ---------- */
+
+@keyframes asta-rp-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-rp-bar { from { opacity: 0; transform: translateY(12px) } }
+@keyframes asta-rp-pulse { 50% { opacity: 0.45 } }
+
+.asta-roles-permissions-form:not([hidden]),
+.asta-roles-permissions-table th[data-new] {
+  animation: asta-rp-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-roles-permissions-bar:not([hidden]) {
+  animation: asta-rp-bar 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-roles-permissions-skeleton {
+  animation: asta-rp-pulse 1.6s ease-in-out infinite;
+}
+.asta-roles-permissions-skeleton:nth-child(2) { animation-delay: 120ms }
+.asta-roles-permissions-skeleton:nth-child(3) { animation-delay: 240ms }
+.asta-roles-permissions-skeleton:nth-child(4) { animation-delay: 360ms }
+.asta-roles-permissions-skeleton:nth-child(5) { animation-delay: 480ms }
+.asta-roles-permissions-skeleton:nth-child(6) { animation-delay: 600ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-roles-permissions,
+  .asta-roles-permissions * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-roles-permissions-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- security-settings ---- */
+/* ---------- Security settings: setup, codes and confirm strips rise in; skeleton cards pulse ---------- */
+
+@keyframes asta-ss-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-ss-pulse { 50% { opacity: 0.45 } }
+
+.asta-security-settings-setup:not([hidden]),
+.asta-security-settings-codes:not([hidden]) {
+  animation: asta-ss-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-security-settings-confirm:not([hidden]) {
+  animation: asta-ss-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-security-settings-skeleton {
+  animation: asta-ss-pulse 1.6s ease-in-out infinite;
+}
+.asta-security-settings-skeleton:nth-child(2) { animation-delay: 150ms }
+.asta-security-settings-skeleton:nth-child(3) { animation-delay: 300ms }
+.asta-security-settings-skeleton:nth-child(4) { animation-delay: 450ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-security-settings,
+  .asta-security-settings * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-security-settings-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- webhooks ---- */
+/* ---------- Webhooks: form, picked detail, confirm and new rows rise in; skeleton pulses ---------- */
+
+@keyframes asta-wh-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-wh-pulse { 50% { opacity: 0.45 } }
+
+.asta-webhooks-form:not([hidden]),
+.asta-webhooks-detail:not([hidden]),
+.asta-webhooks-confirm:not([hidden]),
+.asta-webhooks-result > span,
+.asta-webhooks-delivery,
+.asta-webhooks-daction > [data-when] {
+  animation: asta-wh-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-webhooks-skeleton li,
+.asta-webhooks-skeleton > div {
+  animation: asta-wh-pulse 1.6s ease-in-out infinite;
+}
+.asta-webhooks-skeleton li:nth-child(2) { animation-delay: 150ms }
+.asta-webhooks-skeleton li:nth-child(3) { animation-delay: 300ms }
+.asta-webhooks-skeleton > div { animation-delay: 450ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-webhooks,
+  .asta-webhooks * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-webhooks-skeleton li,
+  .asta-webhooks-skeleton > div {
+    animation: none !important;
+  }
+}
+
+/* ---- feature-flags ---- */
+/* ---------- Feature flags: form, confirm, error, panel, new rows and rules rise in; skeleton pulses ---------- */
+
+@keyframes asta-ff-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-ff-pulse { 50% { opacity: 0.45 } }
+
+.asta-feature-flags-form:not([hidden]),
+.asta-feature-flags-confirm:not([hidden]),
+.asta-feature-flags-error:not([hidden]),
+.asta-feature-flags-panel:not([hidden]),
+.asta-feature-flags-amount[data-dirty] > div:last-of-type,
+.asta-feature-flags-row[data-new],
+.asta-feature-flags-rule[data-new],
+.asta-feature-flags-empty:not([hidden]) {
+  animation: asta-ff-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-feature-flags-skeleton {
+  animation: asta-ff-pulse 1.6s ease-in-out infinite;
+}
+.asta-feature-flags-skeleton:nth-child(2) { animation-delay: 150ms; }
+.asta-feature-flags-skeleton:nth-child(3) { animation-delay: 300ms; }
+.asta-feature-flags-skeleton:nth-child(4) { animation-delay: 450ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-feature-flags *,
+  .asta-feature-flags *::before {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* ---- integrations ---- */
+/* ---------- Integrations: cards and footers rise in, the spinner turns, the skeleton breathes ---------- */
+
+@keyframes asta-ig-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-ig-spin { to { transform: rotate(360deg) } }
+@keyframes asta-ig-pulse { 50% { opacity: 0.45 } }
+
+.asta-integrations-card:not([hidden]),
+.asta-integrations-empty:not([hidden]),
+.asta-integrations-card[data-state="confirm"] .asta-integrations-confirm,
+.asta-integrations-card[data-state="error"] .asta-integrations-alert,
+.asta-integrations-card[data-connected] .asta-integrations-badge {
+  animation: asta-ig-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-integrations-spin {
+  animation: asta-ig-spin 0.8s linear infinite;
+}
+.asta-integrations-skeleton {
+  animation: asta-ig-pulse 1.6s ease-in-out infinite;
+}
+.asta-integrations-skeleton:nth-child(2) { animation-delay: 120ms }
+.asta-integrations-skeleton:nth-child(3) { animation-delay: 240ms }
+.asta-integrations-skeleton:nth-child(4) { animation-delay: 360ms }
+.asta-integrations-skeleton:nth-child(5) { animation-delay: 480ms }
+.asta-integrations-skeleton:nth-child(6) { animation-delay: 600ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-integrations,
+  .asta-integrations * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-integrations-spin,
+  .asta-integrations-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- status-page ---- */
+/* ---------- Status page: the day tooltip lifts in, the incident, an opened day and the done state rise in ---------- */
+
+@keyframes asta-sp-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-sp-tip { from { opacity: 0; transform: translateY(3px) } }
+@keyframes asta-sp-pulse { 50% { opacity: 0.45 } }
+
+.asta-status-page-banner,
+.asta-status-page-incident,
+.asta-status-page-day[open] > ul,
+.asta-status-page-done:not([hidden]) {
+  animation: asta-sp-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-status-page-tip:not([hidden]) {
+  animation: asta-sp-tip 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-status-page-skeleton {
+  animation: asta-sp-pulse 1.6s ease-in-out infinite;
+}
+.asta-status-page-skeleton:nth-child(2) { animation-delay: 150ms }
+.asta-status-page-skeleton:nth-child(3) { animation-delay: 300ms }
+.asta-status-page-skeleton:nth-child(4) { animation-delay: 450ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-status-page,
+  .asta-status-page * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* ---- changelog ---- */
+/* ---------- Changelog: revealed entries and the expanded rest rise in, the popover panel scales up from .96 ---------- */
+
+@keyframes asta-cl-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes asta-cl-pop { from { opacity: 0; transform: translateY(-4px) scale(0.96) } }
+@keyframes asta-cl-pulse { 50% { opacity: 0.45 } }
+
+.asta-whats-new-entry:not([hidden]),
+.asta-whats-new-rest:not([hidden]),
+.asta-whats-new-nomatch:not([hidden]) {
+  animation: asta-cl-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-whats-new-panel:not([hidden]) {
+  animation: asta-cl-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-whats-new-skeleton {
+  animation: asta-cl-pulse 1.6s ease-in-out infinite;
+}
+.asta-whats-new-skeleton:nth-child(2) { animation-delay: 150ms }
+.asta-whats-new-skeleton:nth-child(3) { animation-delay: 300ms }
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-whats-new,
+  .asta-whats-new *,
+  .asta-whats-new-pop,
+  .asta-whats-new-pop * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .asta-whats-new-skeleton {
+    animation: none !important;
+  }
+}
+
+/* ---- cancel-flow ---- */
+/* ---------- Cancel subscription: each step slides in (from the left going back), alerts and the tick rise in ---------- */
+
+@keyframes asta-cf-next { from { opacity: 0; transform: translateX(16px) } }
+@keyframes asta-cf-back { from { opacity: 0; transform: translateX(-16px) } }
+@keyframes asta-cf-in { from { opacity: 0; transform: translateY(4px) } }
+@keyframes asta-cf-pulse { 50% { opacity: 0.45 } }
+
+.asta-cancel-flow-stage[data-dir] > .asta-cancel-flow-panel:not([hidden]) {
+  animation: asta-cf-next 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-cancel-flow-stage[data-dir="back"] > .asta-cancel-flow-panel:not([hidden]) {
+  animation-name: asta-cf-back;
+}
+.asta-cancel-flow-alert:not([hidden]),
+.asta-cancel-flow-panel:has(input[value="other"]:checked) .asta-cancel-flow-other,
+.asta-cancel-flow-done:not([hidden]) > .asta-cancel-flow-badge {
+  animation: asta-cf-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asta-cancel-flow-skeleton {
+  animation: asta-cf-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asta-cancel-flow,
+  .asta-cancel-flow * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
