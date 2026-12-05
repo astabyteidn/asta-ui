@@ -2,6 +2,12 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.11.1 — 2026-12-05
+
+- **A sign-in that looks like the kit.** The card and its six variants are built from Field, Input, PasswordInput, Checkbox, Badge, Avatar, OtpInput, PasswordField and Button, with one product mark on a brand tile, a soft brand wash and a brand primary button. Serif headlines, dark cards, mono kickers and made-up logos are gone. Social first no longer clips on phones.
+- **Calmer field icons.** The password reveal shows a plain eye while hidden and draws the slash once the password is visible. Field icons use the 1.75 stroke of the icon set.
+- **The agent skill asks for real colour.** It tells agents to build from kit parts, keep the brand blue visible and use sans labels, instead of a black and white screen.
+
 ## 0.11.0 — 2026-12-05
 
 - **Ten SaaS organisms.** Usage and limits, audit log, roles and permissions, security settings, webhooks, feature flags, integrations, status page, what's new and a cancel flow.
