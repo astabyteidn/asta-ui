@@ -64,7 +64,7 @@ export function Field({ label, hint, error, required, aside, className, children
       <div className="grid text-[12.5px] leading-snug">
         {error ? (
           <p id={`${id}-error`} role="alert" className="flex items-start gap-1.5 text-ink animate-[kit-field-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
-            <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <circle cx="12" cy="12" r="8.5" />
               <path d="M12 7.5v5" />
               <path d="M12 16h.01" />
