@@ -42,20 +42,22 @@ export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputEl
 
 function Eye({ hidden }: { hidden: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
-      <circle
-        cx="12" cy="12" r="2.75"
-        className="origin-center transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] [transform-box:fill-box] motion-reduce:transition-none"
-        style={{ transform: hidden ? "scale(.55)" : "scale(1)" }}
-      />
-      <path
-        d="m4.5 4.5 15 15"
-        pathLength={1}
-        strokeDasharray={1}
-        strokeDashoffset={hidden ? 0 : 1}
-        className="transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
-      />
+      <circle cx="12" cy="12" r="2.75" />
+      {/* Hidden shows a plain eye ("show it"). Visible draws the slash in, with a paper gap so it never crosses the outline. */}
+      {[4.5, 1.75].map((w) => (
+        <path
+          key={w}
+          d="m4.5 4.5 15 15"
+          pathLength={1}
+          strokeDasharray={1}
+          strokeDashoffset={hidden ? 1 : 0}
+          stroke={w > 2 ? "var(--color-paper)" : undefined}
+          strokeWidth={w}
+          className="transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
+        />
+      ))}
     </svg>
   );
 }

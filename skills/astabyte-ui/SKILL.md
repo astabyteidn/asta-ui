@@ -79,34 +79,43 @@ Components are half the job. The other half is the page around them, and that is
 
 **1. Install before you write.** List every part the page needs and check the catalogue below. Install what exists (`navbar`, `pricing`, `testimonials`, `accordion`, `footer`, `sign-in`, `sidebar`, `stat-card`, `chart-card`, `data-table`, `checkout`, `invoice`, `empty-state`, `toast`) in one `add` call. Then read their props and an example in one command: `cat references/usage/{navbar,pricing,footer}.md` (in this skill's folder; every kit slug has one). Don't open the installed source to learn the props. Write by hand only what's missing, with the same tokens, radii and type.
 
-**2. Set up the look once.** Add the tokens (`paper`, `paper-2`, `ink`, `ink-2`, `mute`, `brand`) to the project CSS, Geist as the sans font and Geist Mono for numbers and labels. If the product has a brand colour, map it to `brand`. Otherwise keep the kit blue. There is one accent. Everything else is white, black and greys.
+**2. Build from kit pieces, never from raw elements.** Inside anything you write, every text field is `Input` (or `PasswordInput`) wrapped in `Field` for its label, hint and error. Every button is `Button`, every checkbox `Checkbox`, every toggle `Switch`, every status or label chip `Badge`, every person `Avatar` or `AvatarGroup`, every code entry `OtpInput`, every new password `PasswordField`. A styled `<input>`, `<button>` or hand-drawn checkbox is a bug: it drifts from the kit's focus ring, sizes and states. Plain elements are fine only for layout and text.
 
-**3. Type does the work.**
+**3. Set up the look once, with real colour.** Add the tokens (`paper`, `paper-2`, `ink`, `ink-2`, `mute`, `brand`) to the project CSS and Geist as the sans font. If the product has a brand colour, map it to `brand`. Otherwise keep the kit blue. Brand is one hue, but it must be visible on every screen, or the page reads as an unfinished black and white wireframe:
+- The primary action is `Button variant="accent"` (brand fill). Black `solid` is for a second strong action or dark surfaces.
+- Selected, active and current states use brand: the active tab, the chosen plan, the current step, the checked box, links.
+- Give each screen one brand moment: the product mark as a brand tile, an icon in a brand tile (`bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-brand`), or a stage washed with a soft brand tint (`color-mix(in_srgb,var(--color-brand)_8%,var(--color-paper))`).
+- Tints of brand (6–16% mixed into `paper`) are the only other colours. No second hue.
+- Labels, kickers and eyebrows are sans, sentence case. Mono only for code, keys and ids. No serif display type unless the brand has one.
+
+**4. Type does the work.**
 - One display style: weight 500, tight tracking (`tracking-[-0.03em]`), sentence case. Page titles and hero headlines are big: `text-[clamp(2.6rem,6vw,5.5rem)]` with `leading-[1.02]`.
 - Body is 16–18px in `ink-2`. Secondary text is `mute`. Two weights at most.
 - Numbers use `tabular-nums`.
 
-**4. Space, not lines.** Sections are separated by space (`py-24` and up on desktop) and by `paper-2` surfaces. No borders between sections, no dividers between cards, no grid or dot backgrounds. Corners: buttons 6–9px, cards and panels 10–14px. Pills only for switches, avatars, badges and dots. Shadows only on things that float (menus, dialogs, toasts).
+**5. Space, not lines.** Sections are separated by space (`py-24` and up on desktop) and by `paper-2` surfaces. No borders between sections, no dividers between cards, no grid or dot backgrounds. Corners: buttons 6–9px, cards and panels 10–14px. Pills only for switches, avatars, badges and dots. Shadows only on things that float (menus, dialogs, toasts).
 
-**5. A hero, not a template.**
+**6. A hero, not a template.**
 - One headline that says what the product does, in the product's words. One line under it. One primary action and at most one secondary.
 - Show the product itself: a real screen built from kit components (an invoice, a table, the dashboard), flat on a `paper-2` stage. Not a tilted card, not a card with notification chips floating on it.
 - The headline is one colour. No highlighted or gradient word.
 
-**6. Don't ship these.** They are what make a page read as generated:
+**7. Don't ship these.** They are what make a page read as generated:
 - Invented proof: user counts, ratings, revenue, "trusted by" logo walls of made-up companies. Use numbers only if the user gave them. Testimonials, when asked for, say one specific thing.
 - A "New:" pill above the headline, tick lists like "No credit card · Cancel anytime" under every button, "Most popular" ribbons on more than one plan.
 - Gradient blobs, glows, glass, blur, tilted or stacked cards, decorative illustrations, emoji.
 - A second accent colour. Green and red appear only for real status, always with a word or icon.
+- A whole screen in black, white and grey with brand only on a link. That reads as a wireframe.
+- Mixed styles in one family: a dark card beside light ones, a serif headline, mono uppercase kickers, a made-up letter logo per screen.
 - Feature grids of icon + title + two lines repeated six times. Three to four features, each shown with real UI, beats six icons.
 - Long copy. One idea per sentence. No slop words.
 
-**7. Phones first.** Flex and grid children that hold text or tables get `min-w-0`. Wide tables scroll inside `overflow-x-auto`. A sidebar becomes a drawer below `lg`. Check `document.documentElement.scrollWidth` at 390px: it must equal 390.
+**8. Phones first.** Flex and grid children that hold text or tables get `min-w-0`. Wide tables scroll inside `overflow-x-auto`. A sidebar becomes a drawer below `lg`. Check `document.documentElement.scrollWidth` at 390px: it must equal 390.
 
 ## Rules when using or editing these components
 
 - **Tokens, never hard-coded colours.** Use `paper` / `paper-2` (surfaces), `ink` / `ink-2` (text), `mute` (secondary text), `brand` (the one highlight colour) and `signal`, as Tailwind classes (`bg-paper`, `text-ink`, `text-mute`, `bg-brand`) or `var(--color-*)`. Canvas code reads them with `getComputedStyle`. Rebrand by remapping the tokens, not by editing components.
-- **One accent.** Keep to dark/light surfaces, greys and the accent. In market UI, up = accent and down = neutral (no green/red unless the user asks).
+- **One accent, used with intent.** Surfaces are white and greys; brand carries the primary action, selection and one moment per screen (see Compose the page, step 3). In market UI, up = accent and down = neutral (no green/red unless the user asks).
 - **Motion:** animate `transform` and `opacity` only; ease with `cubic-bezier(.16,1,.3,1)` or springs, exits included (never `ease-in`); interpolate values every frame rather than stepping; loops fade out instead of snapping back; honour `prefers-reduced-motion`.
 - **Motion budget:** a press 100–160ms, tooltips and menus 120–250ms, dialogs and drawers 200–500ms, exits quicker than entrances. Things opened from the keyboard many times a day (command palette) appear at once or fade in 120ms at most. Surfaces enter from scale 0.9 or more with opacity, never `scale(0)`. List transitioned properties, never `transition-all`.
 - **Pause:** anything that moves on its own for more than 5 seconds needs a visible, keyboard-reachable pause (WCAG 2.2.2). Put one switch in a shared place (the page header or the frame around the demos), not one per block.

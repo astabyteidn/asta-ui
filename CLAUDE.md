@@ -34,7 +34,7 @@ Touched the HTML + CSS layer? Also `bun run css --check`.
 
 **Component pages** show the HTML example (`lib/html-usage.ts`). A new kit component needs a `css/examples/<slug>.html` and its classes in `css/src/`.
 
-**Kit files.** Tokens only (`paper`, `ink`, `mute`, `signal`, `brand`), never hard-coded colours. Local `cx`. They may import other kit files. Don't write `asChild` as a literal: Base UI projects rewrite it.
+**Kit files.** Tokens only (`paper`, `ink`, `mute`, `signal`, `brand`), never hard-coded colours. Local `cx`. They may import other kit files, and organisms and variants must: every field is `Input`/`PasswordInput` in `Field`, every button `Button`, checkbox `Checkbox`, switch `Switch`, chip `Badge`, person `Avatar`. Never hand-style a raw `<input>`, `<button>` or checkbox. Don't write `asChild` as a literal: Base UI projects rewrite it.
 
 **Motion lab.** Real use cases (trading, payments, ecommerce) that look like finished product UI and fill the card. One focused, looping motion moment per card. Fake data and brands only.
 
@@ -61,7 +61,7 @@ Touched the HTML + CSS layer? Also `bun run css --check`.
 - Finish by rendering it and looking: 390px and 1440px, a keyboard-only pass (Tab, Enter, Esc, arrows), reduced motion on, and motion paused. Say what you didn't check.
 
 **Look.**
-- Kit components: white ground, black and white, one blue (`brand` #2f54eb).
+- Kit components: white ground, greys, one blue (`brand` #2f54eb) that is always visible. The primary action is `Button variant="accent"`, selected and current states are brand, and each component has one brand moment (a brand tile, a brand-tinted stage or icon). Tints of brand mixed into `paper` are the only other colours. A component in pure black and white reads as a wireframe. Labels in sans, no serif, no mono uppercase kickers, one product mark.
 - Site skin (warm tactile, `body.ui-site` in `app/globals.css`, site only, never in the published tokens): a soft grey ground (`--color-chrome` #efefed), white surfaces as `.ui-panel` (hairline, lit inner edge, short drop), the selected row as `.ui-key`, live demos framed in `.ui-window`. Headlines regular weight, not bold. Labels in sans, mono only for code and commands. No lime, green, red or gold. Market up = blue, down = neutral, always with a sign or arrow too.
 - Slight rounding: buttons 6–9px, cards 10–14px. Pills only for switches, avatars and dots.
 - Header is sticky, 56px. Once the page scrolls a solid paper bar fades in (no glass/blur, no gradient tail, no drop shadow, no bottom border). Docs sidebars stick at `top-14`. The docs shell is centred at 1600px (`.px-shell`).
