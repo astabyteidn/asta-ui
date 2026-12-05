@@ -49,7 +49,9 @@ bun run dev    # http://localhost:3792
 
 These keep the kit consistent. A PR that breaks them will get a change request.
 
-**Colour.** Use tokens only: `paper`, `ink`, `mute`, `signal`, `brand`. No hard-coded colours. One accent, blue.
+**Colour.** Use tokens only: `paper`, `ink`, `mute`, `signal`, `brand`. No hard-coded colours. One accent, blue, and it must show: the primary action is `Button variant="accent"`, selected states are brand, and each component has one brand moment. Pure black and white reads as a wireframe.
+
+**Compose.** Organisms and variants are built from kit pieces: `Field` + `Input`, `Button`, `Checkbox`, `Switch`, `Badge`, `Avatar`. Don't hand-style raw inputs, buttons or checkboxes.
 
 **Motion.** Animate `transform` and `opacity` only. Use one easing, `cubic-bezier(.16,1,.3,1)`, or a spring, for exits too. Respect `prefers-reduced-motion`. Put keyframes in `<style href="asta-<name>" precedence="asta">`.
 - Keep it short: 100–160ms for a press, 120–250ms for menus, 200–500ms for dialogs. Exits are quicker than entrances.
