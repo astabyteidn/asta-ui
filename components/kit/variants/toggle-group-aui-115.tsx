@@ -1,0 +1,162 @@
+"use client";
+
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+
+const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+
+const EASE = "cubic-bezier(.16,1,.3,1)";
+const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
+
+/** 0 is Monday, 6 is Sunday. */
+export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface WeekdayToggleProps {
+  value?: Weekday[];
+  defaultValue?: Weekday[];
+  onChange?: (days: Weekday[]) => void;
+  /** Visible label above the days. */
+  label?: string;
+  /** Show the Weekdays / Weekends / Every day shortcuts. */
+  presets?: boolean;
+  /** Ask for at least one day. The hint shows once someone clears the last day. */
+  required?: boolean;
+  disabled?: boolean;
+  className?: string;
+}
+
+const SHORT = ["M", "T", "W", "T", "F", "S", "S"];
+const NAME = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const ABBR = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS: Weekday[] = [0, 1, 2, 3, 4];
+const WEEKENDS: Weekday[] = [5, 6];
+const ALL: Weekday[] = [0, 1, 2, 3, 4, 5, 6];
+const same = (a: Weekday[], b: Weekday[]) => a.length === b.length && b.every((d) => a.includes(d));
+
+/** "Every weekday", "Mon, Wed and Fri", and so on. */
+export function describeWeekdays(days: Weekday[]) {
+  const d = [...days].sort((a, b) => a - b);
+  if (!d.length) return "Doesn't repeat";
+  if (same(d, ALL)) return "Every day";
+  if (same(d, WEEKDAYS)) return "Every weekday";
+  if (same(d, WEEKENDS)) return "Every weekend";
+  if (d.length === 1) return `Every ${NAME[d[0]]}`;
+  const names = d.map((x) => ABBR[x]);
+  return `Every ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+/**
+ * aui-115 · A weekday picker for repeating schedules. Signature: seven round day keys that press on and off, presets
+ * that light up when the pick matches them, and a plain sentence that says what will repeat.
+ */
+export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label = "Repeat on", presets = true, required, disabled, className }: WeekdayToggleProps) {
+  const id = useId();
+  const [inner, setInner] = useState<Weekday[]>(defaultValue);
+  const [touched, setTouched] = useState(false);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [focusDay, setFocusDay] = useState(0);
+  const days = value ?? inner;
+  const set = (next: Weekday[]) => {
+    const sorted = [...next].sort((a, b) => a - b) as Weekday[];
+    if (value === undefined) setInner(sorted);
+    onChange?.(sorted);
+  };
+  const toggle = (d: Weekday) => {
+    setTouched(true);
+    set(days.includes(d) ? days.filter((x) => x !== d) : [...days, d]);
+  };
+  const onKey = (e: KeyboardEvent, i: number) => {
+    const n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? 6 : null;
+    if (n === null) return;
+    e.preventDefault();
+    const next = (n + 7) % 7;
+    setFocusDay(next);
+    refs.current[next]?.focus();
+  };
+  const invalid = required && touched && !days.length;
+  const PRESETS: [string, Weekday[]][] = [
+    ["Weekdays", WEEKDAYS],
+    ["Weekends", WEEKENDS],
+    ["Every day", ALL],
+  ];
+
+  return (
+    <div className={cx("flex w-full max-w-[380px] flex-col gap-2.5", disabled && "opacity-50", className)}>
+      <span id={`${id}-l`} className="text-[13px] font-medium text-ink">
+        {label}
+      </span>
+      <div role="toolbar" aria-labelledby={`${id}-l`} aria-describedby={`${id}-s`} className="flex justify-between gap-1.5">
+        {ALL.map((d, i) => {
+          const on = days.includes(d);
+          return (
+            <button
+              key={d}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              type="button"
+              aria-pressed={on}
+              aria-label={NAME[d]}
+              title={NAME[d]}
+              disabled={disabled}
+              tabIndex={i === focusDay ? 0 : -1}
+              onFocus={() => setFocusDay(i)}
+              onClick={() => toggle(d)}
+              onKeyDown={(e) => onKey(e, i)}
+              className={cx(
+                "relative grid aspect-square w-full max-w-11 place-items-center rounded-full text-[13.5px] font-medium transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[.94]",
+                on
+                  ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.12),0_4px_10px_-4px_rgb(0_0_0/0.3)]"
+                  : cx("bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2 hover:text-ink", d >= 5 ? "text-mute" : "text-ink-2"),
+                FOCUS,
+              )}
+              style={{ transitionTimingFunction: EASE }}
+            >
+              {SHORT[d]}
+            </button>
+          );
+        })}
+      </div>
+      <p id={`${id}-s`} aria-live="polite" className={cx("text-[13px]", invalid ? "font-medium text-ink" : "text-ink-2")}>
+        {invalid ? (
+          <span className="flex items-center gap-1.5">
+            <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+              <circle cx="8" cy="8" r="6" />
+              <path d="M8 5v3.5M8 11h.01" />
+            </svg>
+            Pick at least one day.
+          </span>
+        ) : (
+          describeWeekdays(days)
+        )}
+      </p>
+      {presets && (
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick picks">
+          {PRESETS.map(([name, set_]) => {
+            const on = same(days, set_);
+            return (
+              <button
+                key={name}
+                type="button"
+                disabled={disabled}
+                aria-pressed={on}
+                onClick={() => {
+                  setTouched(true);
+                  set(set_);
+                }}
+                className={cx(
+                  "h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium transition-[background-color,color,box-shadow] duration-150",
+                  on ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_35%,transparent)]" : "text-ink-2 hover:bg-paper-2 hover:text-ink",
+                  FOCUS,
+                )}
+              >
+                {name}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default WeekdayToggle;
