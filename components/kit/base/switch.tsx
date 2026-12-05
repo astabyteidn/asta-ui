@@ -63,7 +63,7 @@ export function Switch({ checked, defaultChecked = false, onCheckedChange, size 
       onKeyUp={() => setPress(false)}
       onBlur={() => setPress(false)}
       className={cx(
-        "relative shrink-0 rounded-full outline-none transition-[background-color,box-shadow] duration-300",
+        "relative inline-flex shrink-0 rounded-full outline-none transition-[background-color,box-shadow] duration-300",
         "focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-45",
         on ? "bg-brand shadow-[inset_0_1px_2px_rgb(0_0_0/0.15)]" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,var(--color-paper))] shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]",
       )}
