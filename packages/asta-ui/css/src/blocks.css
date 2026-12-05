@@ -8,14 +8,23 @@
  *   <h3 class="asta-sign-in-title">Welcome back</h3> … <button type="submit" class="asta-btn asta-sign-in-submit">…</button></form></div>
  * A field with an error: wrap its asta-input in <div class="asta-sign-in-shake">. */
 .asta-sign-in {
-  @apply relative w-full max-w-[380px] overflow-hidden rounded-xl bg-paper p-6 text-ink sm:p-7;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)];
+  @apply relative w-full max-w-[400px] overflow-hidden rounded-[14px] bg-paper px-6 pt-7 text-ink sm:px-7;
+  @apply shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  /* One brand moment: a soft brand wash behind the mark. */
+  @apply bg-[linear-gradient(color-mix(in_srgb,var(--brand)_13%,var(--paper)),var(--paper)_176px)];
+}
+.asta-sign-in-mark {
+  @apply mb-5 grid h-10 w-10 place-items-center rounded-[11px] bg-brand text-on-brand;
+  @apply shadow-[inset_0_1px_0_rgb(255_255_255/0.28),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--brand)_40%,transparent),0_8px_20px_-8px_color-mix(in_srgb,var(--brand)_70%,transparent)];
+  & > svg {
+    @apply h-5 w-5;
+  }
 }
 .asta-sign-in-form {
   @apply flex flex-col;
 }
 .asta-sign-in-title {
-  @apply text-[20px] font-medium tracking-[-0.02em] text-ink;
+  @apply text-[22px] font-medium tracking-[-0.025em] text-ink;
 }
 .asta-sign-in-subtitle {
   @apply mt-1 text-[14px] leading-snug text-mute;
@@ -37,16 +46,16 @@
   @apply h-6;
 }
 .asta-sign-in-fields {
-  @apply flex flex-col gap-3;
+  @apply flex flex-col gap-3.5;
 }
 .asta-sign-in-shake {
   @apply animate-[asta-blk-shake_.42s_cubic-bezier(.16,1,.3,1)] motion-reduce:animate-none;
 }
 .asta-sign-in-options {
-  @apply mt-3 flex items-center justify-between gap-3 text-[13px];
+  @apply mt-4 flex items-center justify-between gap-3 text-[13px];
 }
 .asta-sign-in-link {
-  @apply text-brand outline-none hover:underline focus-visible:underline;
+  @apply font-medium text-brand outline-none hover:underline focus-visible:underline;
 }
 .asta-sign-in-alert {
   @apply mt-4 rounded-lg bg-paper-2 px-3 py-2 text-[13px] text-ink animate-[asta-field-in_.3s_cubic-bezier(.16,1,.3,1)_both];
@@ -55,9 +64,9 @@
   @apply mt-5 w-full;
 }
 .asta-sign-in-footer {
-  @apply mt-4 text-center text-[13px] text-mute;
+  @apply -mx-6 mt-6 bg-paper-2 px-6 py-3.5 text-center text-[13px] text-mute shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_6%,transparent)] sm:-mx-7 sm:px-7;
   & a {
-    @apply font-medium text-ink outline-none hover:underline focus-visible:underline;
+    @apply font-medium text-brand outline-none hover:underline focus-visible:underline;
   }
 }
 .asta-sign-in-reveal {
@@ -67,16 +76,16 @@
   }
 }
 .asta-sign-in-reveal-slash {
-  @apply origin-center transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)];
+  @apply opacity-0 transition-opacity duration-200 ease-[cubic-bezier(.16,1,.3,1)];
   .asta-sign-in-reveal[aria-pressed="true"] & {
-    @apply scale-0 opacity-0;
+    @apply opacity-100;
   }
 }
 .asta-sign-in-done {
-  @apply flex min-h-[380px] flex-col items-center justify-center text-center animate-[asta-blk-pop_.5s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none;
+  @apply flex min-h-[420px] pb-7 flex-col items-center justify-center text-center animate-[asta-blk-pop_.5s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none;
 }
 .asta-sign-in-done-icon {
-  @apply flex h-14 w-14 items-center justify-center rounded-full bg-brand text-on-brand;
+  @apply flex h-14 w-14 items-center justify-center rounded-[16px] bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_10px_24px_-10px_color-mix(in_srgb,var(--brand)_80%,transparent)];
   & > svg {
     @apply h-7 w-7 animate-[asta-blk-pop_.5s_.15s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none;
   }

@@ -1,18 +1,38 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
+import { Badge } from "@/components/kit/badge";
 import { Button } from "@/components/kit/button";
+import { Checkbox } from "@/components/kit/checkbox";
+import { Field } from "@/components/kit/field";
+import { Input, PasswordInput } from "@/components/kit/input";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]";
-const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
-
 const CSS = `
-@keyframes kit-signin-pop { from { opacity: 0; transform: scale(.92) translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes kit-signin-pop { from { opacity: 0; transform: scale(.94) translateY(6px) } to { opacity: 1; transform: none } }
 @keyframes kit-signin-draw { from { stroke-dashoffset: 24 } to { stroke-dashoffset: 0 } }
 @media (prefers-reduced-motion: reduce) { .kit-signin * { animation: none !important } }
 `;
+
+// The house surface: a lit top edge, a hairline ring and a short two-layer drop.
+const SURFACE =
+  "bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]";
+const TINT = "color-mix(in_srgb,var(--color-brand)_13%,var(--color-paper))";
+
+/** The product mark on a brand tile. Swap it for your own logo. */
+const Mark = () => (
+  <span
+    aria-hidden
+    className="grid h-10 w-10 place-items-center rounded-[11px] bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.28),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--color-brand)_40%,transparent),0_8px_20px_-8px_color-mix(in_srgb,var(--color-brand)_70%,transparent)]"
+  >
+    <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor">
+      <circle cx="6.5" cy="12.5" r="3.5" />
+      <circle cx="13.5" cy="12.5" r="3.5" opacity=".7" />
+      <circle cx="10" cy="6.5" r="3.5" opacity=".85" />
+    </svg>
+  </span>
+);
 
 const GoogleGlyph = () => (
   <svg viewBox="0 0 16 16" aria-hidden>
@@ -27,75 +47,12 @@ const GitHubGlyph = () => (
     />
   </svg>
 );
-
-interface FieldProps {
-  label: string;
-  type: string;
-  value: string;
-  onChange: (v: string) => void;
-  onBlur: () => void;
-  error?: string;
-  /** Bumped on every failed submit so the field shakes again. */
-  shake: number;
-  name: string;
-  autoComplete: string;
-  inputMode?: "email" | "text";
-  placeholder?: string;
-  end?: ReactNode;
-}
-
-function Field({ label, type, value, onChange, onBlur, error, shake, name, autoComplete, inputMode, placeholder, end }: FieldProps) {
-  const id = useId();
-  const box = useRef<HTMLDivElement>(null);
-  const hasError = !!error;
-  // Shake once when an error shows up, and again on every failed submit.
-  useEffect(() => {
-    if (!hasError || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    box.current?.animate(
-      [{ transform: "none" }, { transform: "translateX(-6px)" }, { transform: "translateX(5px)" }, { transform: "translateX(-3px)" }, { transform: "translateX(2px)" }, { transform: "none" }],
-      { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" },
-    );
-  }, [hasError, shake]);
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-medium text-ink">
-        {label}
-      </label>
-      <div ref={box} className="relative">
-        <input
-          id={id}
-          name={name}
-          type={type}
-          value={value}
-          autoComplete={autoComplete}
-          inputMode={inputMode}
-          autoCapitalize="none"
-          spellCheck={false}
-          placeholder={placeholder}
-          onChange={(e) => onChange(e.target.value)}
-          onBlur={onBlur}
-          aria-invalid={!!error || undefined}
-          aria-describedby={error ? `${id}-err` : undefined}
-          className={cx(
-            "h-10 w-full rounded-lg bg-paper px-3 text-[16px] sm:text-[14px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute",
-            !!end && "pr-11",
-            error
-              ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)] focus-visible:ring-2 focus-visible:ring-ink/30"
-              : `${RING} focus-visible:ring-2 focus-visible:ring-brand/50`,
-          )}
-        />
-        {end && <div className="absolute inset-y-0 right-1 flex items-center">{end}</div>}
-      </div>
-      <p
-        id={`${id}-err`}
-        role={error ? "alert" : undefined}
-        className={cx("grid text-[12.5px] text-ink transition-[grid-template-rows,opacity] duration-300", EASE, error ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
-      >
-        <span className="overflow-hidden">{error}</span>
-      </p>
-    </div>
-  );
-}
+const MailGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+    <path d="m4 7 8 6 8-6" />
+  </svg>
+);
 
 const validEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
@@ -109,17 +66,16 @@ export interface SignInCardProps {
 }
 
 /**
- * An email + password card with social sign-in, inline validation (errors appear on blur or submit and the
- * field shakes once), a submit that shows progress and a success state that morphs in.
+ * An email + password card built from kit parts: Field, Input, PasswordInput, Checkbox, Badge and Button.
+ * Social sign-in sits on top, errors appear on blur or submit (the field shakes), the submit shows progress
+ * and a success state morphs in.
  */
 export function SignInCard({ title = "Welcome back", subtitle = "Sign in to continue to your workspace.", onSubmit, onSocial, className }: SignInCardProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [touched, setTouched] = useState({ email: false, password: false });
-  const [reveal, setReveal] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [formError, setFormError] = useState("");
-  const [shake, setShake] = useState(0);
 
   const check = {
     email: (v: string) => (!v.trim() ? "Enter your email." : !validEmail(v) ? "Enter an email like name@company.com." : ""),
@@ -140,7 +96,6 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
     setTouched({ email: true, password: true });
     setFormError("");
     if (errors.email || errors.password) {
-      setShake((n) => n + 1);
       const first = e.currentTarget.elements.namedItem(errors.email ? "email" : "password");
       if (first instanceof HTMLInputElement) first.focus();
       return;
@@ -163,108 +118,102 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
   };
 
   return (
-    <div className={cx("kit-signin relative w-full max-w-[380px] overflow-hidden rounded-xl bg-paper p-6 sm:p-7", "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.25)]", className)}>
+    <div className={cx("kit-signin relative w-full max-w-[400px] overflow-hidden rounded-[14px]", SURFACE, className)}>
       <style href="asta-sign-in" precedence="asta">{CSS}</style>
+      {/* One brand moment: a soft brand wash behind the mark. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-44" style={{ background: `linear-gradient(${TINT}, transparent)` }} />
+
       {state === "done" ? (
-        <div className="flex min-h-[380px] flex-col items-center justify-center text-center" style={{ animation: "kit-signin-pop .5s cubic-bezier(.16,1,.3,1) both" }} role="status">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-on-brand">
-            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <div className="relative flex min-h-[460px] flex-col items-center justify-center px-7 text-center" style={{ animation: "kit-signin-pop .5s cubic-bezier(.16,1,.3,1) both" }} role="status">
+          <span className="grid h-14 w-14 place-items-center rounded-[16px] bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_10px_24px_-10px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]">
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray="24" style={{ animation: "kit-signin-draw .5s .15s cubic-bezier(.16,1,.3,1) both" }} />
             </svg>
           </span>
           <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-ink">You&apos;re in</h3>
-          <p className="mt-1.5 max-w-[26ch] text-[14px] leading-snug text-mute">
+          <p className="mt-1.5 max-w-[30ch] break-words text-[14px] leading-snug text-mute">
             Signed in as <span className="text-ink">{email}</span>.
           </p>
-          <Button variant="soft" size="sm" className="mt-6" onClick={reset}>
+          <Badge tone="accent" dot className="mt-4">
+            Session kept for 30 days
+          </Badge>
+          <Button variant="outline" size="sm" className="mt-6" onClick={reset}>
             Sign out
           </Button>
         </div>
       ) : (
-        <form noValidate onSubmit={submit} className="flex flex-col">
-          <h3 className="text-[20px] font-medium tracking-[-0.02em] text-ink">{title}</h3>
-          <p className="mt-1 text-[14px] leading-snug text-mute">{subtitle}</p>
+        <form noValidate onSubmit={submit} className="relative flex flex-col">
+          <div className="px-6 pt-7 sm:px-7">
+            <Mark />
+            <h3 className="mt-5 text-[22px] font-medium tracking-[-0.025em] text-ink">{title}</h3>
+            <p className="mt-1 text-[14px] leading-snug text-mute">{subtitle}</p>
 
-          <div className="mt-6 grid grid-cols-2 gap-2">
-            <Button variant="outline" iconLeft={<GoogleGlyph />} onClick={() => onSocial?.("google")}>
-              Google
+            <div className="mt-6 grid grid-cols-2 gap-2">
+              <Button variant="outline" iconLeft={<GoogleGlyph />} onClick={() => onSocial?.("google")}>
+                Google
+              </Button>
+              <Button variant="outline" iconLeft={<GitHubGlyph />} onClick={() => onSocial?.("github")}>
+                GitHub
+              </Button>
+            </div>
+
+            <div className="my-5 flex items-center gap-3 text-[12px] text-mute" aria-hidden>
+              <span className="h-px flex-1 bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]" />
+              or with email
+              <span className="h-px flex-1 bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]" />
+            </div>
+
+            <div className="flex flex-col gap-3.5">
+              <Field label="Email" error={show("email") || undefined}>
+                <Input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="maya@astabyte.com"
+                  iconLeft={<MailGlyph />}
+                  state={show("email") ? "error" : "default"}
+                  value={email}
+                  onChange={(e) => edit("email", e.target.value)}
+                  onBlur={() => email && setTouched((t) => ({ ...t, email: true }))}
+                />
+              </Field>
+              <Field
+                label="Password"
+                error={show("password") || undefined}
+                aside={
+                  <a href="#" onClick={(e) => e.preventDefault()} className="rounded-sm font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
+                    Forgot password?
+                  </a>
+                }
+              >
+                <PasswordInput
+                  placeholder="At least 8 characters"
+                  state={show("password") ? "error" : "default"}
+                  value={password}
+                  onChange={(e) => edit("password", e.target.value)}
+                  onBlur={() => password && setTouched((t) => ({ ...t, password: true }))}
+                />
+              </Field>
+            </div>
+
+            <Checkbox name="remember" defaultChecked label="Keep me signed in for 30 days" className="mt-4" />
+
+            {formError && (
+              <p role="alert" className="mt-4 rounded-[9px] px-3 py-2.5 text-[13px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]" style={{ background: TINT }}>
+                {formError}
+              </p>
+            )}
+
+            <Button type="submit" variant="accent" loading={state === "loading"} className="mb-6 mt-5 w-full">
+              Sign in
             </Button>
-            <Button variant="outline" iconLeft={<GitHubGlyph />} onClick={() => onSocial?.("github")}>
-              GitHub
-            </Button>
           </div>
-
-          <div className="my-5 flex items-center gap-3 text-[12px] text-mute" aria-hidden>
-            <span className="h-px flex-1 bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" />
-            or
-            <span className="h-px flex-1 bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" />
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <Field
-              label="Email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              placeholder="you@company.com"
-              value={email}
-              onChange={(v) => edit("email", v)}
-              onBlur={() => email && setTouched((t) => ({ ...t, email: true }))}
-              error={show("email")}
-              shake={shake}
-            />
-            <Field
-              label="Password"
-              name="password"
-              type={reveal ? "text" : "password"}
-              autoComplete="current-password"
-              placeholder="At least 8 characters…"
-              value={password}
-              onChange={(v) => edit("password", v)}
-              onBlur={() => password && setTouched((t) => ({ ...t, password: true }))}
-              error={show("password")}
-              shake={shake}
-              end={
-                <button
-                  type="button"
-                  onClick={() => setReveal((v) => !v)}
-                  aria-label={reveal ? "Hide password" : "Show password"}
-                  aria-pressed={reveal}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
-                    <circle cx="12" cy="12" r="2.75" />
-                    <path d="m4.5 4.5 15 15" className={cx("transition-[stroke-dashoffset] duration-300", EASE)} strokeDasharray="22" strokeDashoffset={reveal ? 22 : 0} />
-                  </svg>
-                </button>
-              }
-            />
-          </div>
-
-          <div className="mt-3 flex items-center justify-between text-[13px]">
-            <label className="flex cursor-pointer items-center gap-2 text-ink-2">
-              <input type="checkbox" name="remember" defaultChecked className="h-3.5 w-3.5 accent-[var(--color-brand)]" />
-              Remember me
-            </label>
-            <a href="#" onClick={(e) => e.preventDefault()} className="text-brand outline-none hover:underline focus-visible:underline">
-              Forgot password?
-            </a>
-          </div>
-
-          {formError && (
-            <p role="alert" className="mt-4 rounded-lg bg-paper-2 px-3 py-2 text-[13px] text-ink">
-              {formError}
-            </p>
-          )}
-
-          <Button type="submit" variant="solid" size="md" loading={state === "loading"} className="mt-5 w-full">
-            Sign in
-          </Button>
-          <p className="mt-4 text-center text-[13px] text-mute">
-            New here?{" "}
-            <a href="#" onClick={(e) => e.preventDefault()} className="font-medium text-ink outline-none hover:underline focus-visible:underline">
+          <p className="bg-paper-2 px-6 py-3.5 text-center text-[13px] text-mute shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:px-7">
+            New to Astabyte?{" "}
+            <a href="#" onClick={(e) => e.preventDefault()} className="rounded-sm font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/50">
               Create an account
             </a>
           </p>

@@ -176,12 +176,12 @@ Standalone takes on a kit component, each with a global id (`aui-001`, `aui-002`
 | `aui-012` | [Navbar · App header](https://ui.astabyte.com/navbar#aui-012) | App header with search, workspace, bell and avatar. | — |
 | `aui-013` | [Navbar · Docs header](https://ui.astabyte.com/navbar#aui-013) | Docs header with search and a version switch. | — |
 | `aui-014` | [Navbar · Reading](https://ui.astabyte.com/navbar#aui-014) | Hides on scroll and shows how far you've read. | — |
-| `aui-015` | [Sign-in card · Magic link](https://ui.astabyte.com/sign-in#aui-015) | Send a sign-in link and watch it land. | — |
-| `aui-016` | [Sign-in card · Painted split](https://ui.astabyte.com/sign-in#aui-016) | Sign-in beside a painting. | — |
-| `aui-017` | [Sign-in card · Social first](https://ui.astabyte.com/sign-in#aui-017) | Providers first, email behind a link. | — |
-| `aui-018` | [Sign-in card · Two-step](https://ui.astabyte.com/sign-in#aui-018) | Email first, then password. | — |
-| `aui-019` | [Sign-in card · Passkey](https://ui.astabyte.com/sign-in#aui-019) | Passkey with a password fallback. | — |
-| `aui-020` | [Sign-in card · Sign up](https://ui.astabyte.com/sign-in#aui-020) | Sign up with a live avatar and a strength meter. | — |
+| `aui-015` | [Sign-in card · Magic link](https://ui.astabyte.com/sign-in#aui-015) | Send a sign-in link and watch it land. | Radix + Base UI |
+| `aui-016` | [Sign-in card · Painted split](https://ui.astabyte.com/sign-in#aui-016) | Sign-in beside a painting. | Radix + Base UI |
+| `aui-017` | [Sign-in card · Social first](https://ui.astabyte.com/sign-in#aui-017) | Providers first, email behind a link. | Radix + Base UI |
+| `aui-018` | [Sign-in card · Two-step](https://ui.astabyte.com/sign-in#aui-018) | Email first, then password. | Radix + Base UI |
+| `aui-019` | [Sign-in card · Passkey](https://ui.astabyte.com/sign-in#aui-019) | Passkey with a password fallback. | Radix + Base UI |
+| `aui-020` | [Sign-in card · Sign up](https://ui.astabyte.com/sign-in#aui-020) | Sign up with a live avatar and a strength meter. | Radix + Base UI |
 | `aui-021` | [Pricing · Comparison table](https://ui.astabyte.com/pricing#aui-021) | Plans compared feature by feature. | — |
 | `aui-022` | [Pricing · Painted plan](https://ui.astabyte.com/pricing#aui-022) | One plan on a painted card. | — |
 | `aui-023` | [Pricing · Usage calculator](https://ui.astabyte.com/pricing#aui-023) | Drag usage, watch the price. | — |
