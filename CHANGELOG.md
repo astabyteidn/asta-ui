@@ -2,6 +2,13 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.11.0 — 2026-12-05
+
+- **Ten SaaS organisms.** Usage and limits, audit log, roles and permissions, security settings, webhooks, feature flags, integrations, status page, what's new and a cancel flow.
+- **At least three variants for every component.** 174 new variants, aui-069 to aui-242, each with its own demo.
+- **The variants look finished.** Surfaces with a lit edge and a soft two-layer shadow, the kit Button, tighter type and resting states that look like a real product. Long amounts, paths and file names no longer get cut off on phones.
+- **The Base UI switch keeps its size.** Its root renders inline-flex, so it no longer collapses to a thin line.
+
 ## 0.10.0 — 2026-12-03
 
 - **A tactile Button.** Solid, accent and danger get a lit top edge, a faint sheen, an inner ring and a two-layer shadow. Outline gets a lit edge and a soft drop. Soft, ghost and link stay flat. React, Base UI and the HTML + CSS layer match.
