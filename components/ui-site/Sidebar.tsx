@@ -240,7 +240,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
   );
 }
 
-/** Desktop only: a sticky column. On phones the same index lives in the header menu (MobileMenu). */
+/** Desktop only: a sticky column. On smaller screens the same index opens as a sheet from the panel bar (PanelBar) and sits in the header menu (MobileMenu). */
 export default function Sidebar({ items }: { items: UiItem[] }) {
   const path = usePathname();
   const aside = useRef<HTMLElement>(null);
