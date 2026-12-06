@@ -50,9 +50,9 @@ export default function UiHome() {
               Components and motion, tuned by hand for <b className="font-semibold text-ink">pointer, touch and keys.</b> In React or plain HTML + CSS.
             </p>
             <div className="ui-rise mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3" style={{ animationDelay: "520ms" }}>
-              <Link href="#kit" className="btn btn-primary btn-lg">
+              <Link href="/button" className="btn btn-primary btn-lg">
                 <span className="sm:hidden">Components</span>
-                <span className="hidden sm:inline">Browse components</span> <span className="btn-arrow down" />
+                <span className="hidden sm:inline">Browse components</span> <span className="btn-arrow" />
               </Link>
               <Link href="/introduction" className="btn btn-quiet btn-lg">
                 <span className="sm:hidden">Docs</span>
