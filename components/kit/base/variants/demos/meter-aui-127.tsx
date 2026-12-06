@@ -32,8 +32,8 @@ export default function Demo() {
           action={
             <div className="flex items-center gap-1">
               <Button variant="ghost" size="sm" iconOnly aria-label="Remove a seat" disabled={loading || free <= 0} onClick={() => setTotal((n) => n - 1)}>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  <path d="M3.5 8h9" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                  <path d="M4 12h16" />
                 </svg>
               </Button>
               <Button variant="outline" size="sm" disabled={loading || total >= 20} onClick={() => setTotal((n) => n + 1)}>

@@ -196,8 +196,8 @@ export function GroupedDataTable({
                       >
                         <span className="sticky left-4 flex items-center gap-2.5">
                           <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-                            <svg viewBox="0 0 16 16" className={cx("h-3 w-3 text-ink-2 transition-transform duration-300 motion-reduce:transition-none", open && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="m6 4 4 4-4 4" />
+                            <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-ink-2 transition-transform duration-300 motion-reduce:transition-none", open && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="m9 6 6 6-6 6" />
                             </svg>
                           </span>
                           <span className="whitespace-nowrap font-medium tracking-[-0.01em] text-ink">{g}</span>

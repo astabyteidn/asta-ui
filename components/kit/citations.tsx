@@ -76,9 +76,9 @@ const parse = (p: string): Part[] => {
 };
 
 const arrow = (
-  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M7 17 17 7" />
-    <path d="M9 7h8v8" />
+  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M5 19 19 5" />
+    <path d="M11 5h8v8" />
   </svg>
 );
 
@@ -218,10 +218,10 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
 
       {sources.length === 0 ? (
         <p className="flex items-center gap-2 text-[12.5px] text-mute">
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <circle cx="12" cy="12" r="8.5" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
             <path d="M12 7.5v5" />
-            <path d="M12 16h.01" />
+            <path d="M12 16.25h.01" />
           </svg>
           No sources were used for this answer. Check it before you rely on it.
         </p>
@@ -241,8 +241,8 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
                 className="flex h-7 items-center gap-1 rounded-md px-2 text-[12.5px] font-medium text-ink-2 outline-none transition-colors duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 {all ? "Show less" : `Show all ${sources.length}`}
-                <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", all && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m6 9.5 6 6 6-6" />
+                <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", all && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
             )}

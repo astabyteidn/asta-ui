@@ -84,16 +84,17 @@ function Mark({ status }: { status: AgentStepStatus }) {
   if (status === "done")
     return (
       <span className="flex h-4 w-4 items-center justify-center rounded-full bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]">
-        <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m3.5 8.5 3 3 6-7" />
+        <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m4 12 5.5 5.5L20 7" />
         </svg>
       </span>
     );
   if (status === "failed")
     return (
       <span className="flex h-4 w-4 items-center justify-center rounded-full shadow-[inset_0_0_0_1.5px_var(--color-ink)] text-ink">
-        <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
-          <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+        <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+          <path d="m5 5 14 14" />
+          <path d="M19 5 5 19" />
         </svg>
       </span>
     );
@@ -185,8 +186,8 @@ export function AgentSteps({ steps, title = "Working on it", onStop, onRetry, co
             {done} of {steps.length}
             {running && ` · ${fmt(total)}`}
           </span>
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300" style={{ transform: open ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="m4 6 4 4 4-4" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300" style={{ transform: open ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
         {running && onStop && (

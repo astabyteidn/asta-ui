@@ -177,9 +177,9 @@ const SECTIONS: DocsNavbarSection[] = [
 const DATES: Record<string, string> = { "v3.2": "Nov 2026", "v3.1": "Aug 2026", "v2.9": "Mar 2026" };
 
 const SearchIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <circle cx="10.5" cy="10.5" r="6" />
-    <path d="m15 15 5 5" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="10.75" cy="10.75" r="6.75" />
+    <path d="m15.75 15.75 4.75 4.75" />
   </svg>
 );
 /** Generic source-repository glyph (a branch), not a brand logo. */
@@ -193,8 +193,8 @@ const RepoIcon = () => (
   </svg>
 );
 const Chevron = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m9.5 6 6 6-6 6" />
+  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9 6 6 6-6 6" />
   </svg>
 );
 

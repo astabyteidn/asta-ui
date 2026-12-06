@@ -45,8 +45,8 @@ const SAMPLE: StarterTask[] = [
 ];
 
 const Check = () => (
-  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m4 8.5 2.5 2.5 5.5-6" />
+  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m4 12 5.5 5.5L20 7" />
   </svg>
 );
 

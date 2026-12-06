@@ -83,8 +83,8 @@ function Box({ state, locked }: { state: boolean | "mixed"; locked?: boolean }) 
       {state === "mixed" ? (
         <span className="h-[1.5px] w-2 rounded-full bg-current" />
       ) : state ? (
-        <svg key="t" viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ animation: `aui203-tick .2s ${EASE} both` }}>
-          <path d="m3.5 8.5 3 3 6-7" />
+        <svg key="t" viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" style={{ animation: `aui203-tick .2s ${EASE} both` }}>
+          <path d="m4 12 5.5 5.5L20 7" />
         </svg>
       ) : null}
     </span>
@@ -174,14 +174,15 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
             </svg>
           )}
           {status === "saved" && (
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m3.5 8.5 3 3 6-7" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m4 12 5.5 5.5L20 7" />
             </svg>
           )}
           {status === "error" && (
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-              <circle cx="8" cy="8" r="6" />
-              <path d="M8 5v3.5M8 11h.01" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5" />
+              <path d="M12 16.25h.01" />
             </svg>
           )}
           {word}
@@ -245,9 +246,10 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
                       >
                         <Box state={on || lock} locked={lock} />
                         {lock && (
-                          <svg viewBox="0 0 16 16" className="absolute bottom-0.5 right-0.5 h-3 w-3 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-                            <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
-                            <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+                          <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="absolute bottom-0.5 right-0.5 h-3 w-3 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden>
+                            <rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" />
+                            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+                            <path d="M12 14.75v2" />
                           </svg>
                         )}
                       </button>
@@ -260,9 +262,10 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
         ))}
       </table>
       <p className="flex items-center gap-2 border-t border-line bg-paper-2/60 px-5 py-3 text-[12px] text-mute sm:px-6">
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
-          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" />
+          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+          <path d="M12 14.75v2" />
         </svg>
         Locked cells are required for account safety.
       </p>

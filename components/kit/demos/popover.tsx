@@ -36,8 +36,8 @@ function CopyField() {
       >
         <span className={`transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${copied ? "-translate-y-3 opacity-0" : ""}`}>Copy</span>
         <span className={`absolute inset-0 flex items-center justify-center gap-1 text-brand transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${copied ? "" : "translate-y-3 opacity-0"}`} aria-hidden={!copied}>
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m4 12 5.5 5.5L20 7" />
           </svg>
           Copied
         </span>

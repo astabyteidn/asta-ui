@@ -112,8 +112,8 @@ function StatusIcon({ status, small }: { status: PlanStepStatus; small?: boolean
   if (status === "skipped")
     return (
       <span className={cx(box, "grid shrink-0 place-items-center rounded-full text-mute shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]")} aria-hidden>
-        <svg viewBox="0 0 24 24" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 12h14" />
+        <svg viewBox="0 0 24 24" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 12h16" />
         </svg>
       </span>
     );
@@ -230,11 +230,11 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
                     style={{ transitionTimingFunction: CURVE }}
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.55"
+                    strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
-                    <path d="m9.5 6 6 6-6 6" />
+                    <path d="m9 6 6 6-6 6" />
                   </svg>
                 )}
               </>

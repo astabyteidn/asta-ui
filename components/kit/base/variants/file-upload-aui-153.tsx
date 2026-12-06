@@ -199,8 +199,9 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
                   aria-label={up ? `Cancel ${it.file.name}` : `Remove ${it.file.name}`}
                   className="grid h-7 w-7 shrink-0 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-                    <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               </li>
@@ -236,8 +237,8 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
             aria-label="Attach files"
             className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
           >
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m13 7.5-5.3 5.3a3.2 3.2 0 0 1-4.5-4.5l5.6-5.6a2.1 2.1 0 0 1 3 3L6.3 11.2a1.1 1.1 0 0 1-1.5-1.5l5-5" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M15.36 8.64L8.29 15.71A1.88 1.88 0 0 0 10.94 18.36L18.01 11.29A3.75 3.75 0 0 0 12.71 5.99L3.16 15.54" />
             </svg>
           </button>
           <span className="truncate text-[12px] text-mute" aria-live="polite">

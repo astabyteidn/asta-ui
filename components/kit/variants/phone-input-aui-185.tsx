@@ -101,8 +101,8 @@ export function PhoneVerifyField({
         <style href="asta-aui185" precedence="asta">{CSS}</style>
         <div role="status" className={cx("flex items-start gap-3 rounded-[10px] p-4", WELL)} style={{ animation: `aui185-in .45s ${EASE} both` }}>
           <span aria-hidden className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-on-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]">
-            <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m4 8.5 2.5 2.5 5.5-6" />
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 12 5.5 5.5L20 7" />
             </svg>
           </span>
           <div className="min-w-0 flex-1">

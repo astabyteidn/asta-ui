@@ -164,8 +164,8 @@ export function ModelCompareCards({
                   )}
                 >
                   {on && (
-                    <svg viewBox="0 0 16 16" className="aui192-pop h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m3.5 8.5 3 3 6-7" />
+                    <svg viewBox="0 0 24 24" className="aui192-pop h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m4 12 5.5 5.5L20 7" />
                     </svg>
                   )}
                 </span>

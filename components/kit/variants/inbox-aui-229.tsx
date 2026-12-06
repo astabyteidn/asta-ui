@@ -188,8 +188,8 @@ export function NotificationInbox({ notifications = NOTES, onOpen, title = "Noti
         {shown.length === 0 && (
           <div className="flex flex-col items-center px-6 py-10 text-center">
             <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                <path d="m3.5 8.5 3 3 6-7" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m4 12 5.5 5.5L20 7" />
               </svg>
             </span>
             <p className="mt-3 text-[14px] font-medium tracking-[-0.01em] text-ink">{tab === "mentions" ? "No mentions yet" : "You're all caught up"}</p>

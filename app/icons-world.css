@@ -88,7 +88,7 @@
 .icon-hover:is(:hover, :focus-visible) [data-icon="clock-alert"] > :nth-child(3) { animation-name: ic-flash; }
 
 /* Weather and nature */
-.icon-hover:is(:hover, :focus-visible) [data-icon="cloud-sun"] > :nth-child(1) { transform-box: view-box; transform-origin: 8px 8px; animation-name: ic-sun; }
+.icon-hover:is(:hover, :focus-visible) [data-icon="cloud-sun"] > :nth-child(n+2):nth-child(-n+6) { animation-name: ic-fade; }
 .icon-hover:is(:hover, :focus-visible) :is([data-icon="cloud-sun"], [data-icon="cloud-moon"]) > :last-child { --d: 1.5px; animation-name: ic-x; }
 .icon-hover:is(:hover, :focus-visible) [data-icon="cloud-moon"] > :nth-child(1) { --r: -20deg; animation-name: ic-tilt; }
 .icon-hover:is(:hover, :focus-visible) :is([data-icon="cloud-rain"], [data-icon="cloud-snow"]) > :nth-child(2) { --d: 2px; animation-name: ic-y; }

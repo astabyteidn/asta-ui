@@ -51,7 +51,7 @@ const ROLES: RichOption[] = [
   { value: "owner", label: "Owner", description: "Billing, members and every project", icon: icon("M4 8.5 7.5 13 12 5.5 16.5 13 20 8.5 18.5 17h-13ZM5.5 20.5h13"), meta: "1 seat" },
   { value: "admin", label: "Admin", description: "Manage members and settings", icon: icon("M12 3.5 19 6v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6ZM9 12l2 2 4-4") },
   { value: "editor", label: "Editor", description: "Create and publish in any project", icon: icon("M4.5 19.5 5 16 15.5 5.5a2.1 2.1 0 0 1 3 3L8 19ZM13.5 7.5l3 3") },
-  { value: "viewer", label: "Viewer", description: "Read and comment, no edits", icon: icon("M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0ZM9.25 12a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0-5.5 0") },
+  { value: "viewer", label: "Viewer", description: "Read and comment, no edits", icon: icon("M2.75 12C4.6 7.9 8 5.5 12 5.5s7.4 2.4 9.25 6.5C19.4 16.1 16 18.5 12 18.5S4.6 16.1 2.75 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0") },
 ];
 
 /** Measured once on open: does the list fit below, inside the nearest clipping box? */
@@ -204,9 +204,9 @@ export function RichSelect({ options = ROLES, value, defaultValue, onChange, lab
           <span className="block truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{sel?.label}</span>
           <span className="block truncate text-[12.5px] text-mute">{sel?.description}</span>
         </span>
-        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m8 9 4-4 4 4" />
-          <path d="m8 15 4 4 4-4" />
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m7 9 5-5 5 5" />
+          <path d="m7 15 5 5 5-5" />
         </svg>
       </button>
       {name && <input type="hidden" name={name} value={current ?? ""} />}
@@ -231,8 +231,8 @@ export function RichSelect({ options = ROLES, value, defaultValue, onChange, lab
           <span aria-hidden className="pointer-events-none absolute inset-x-1.5 top-1.5 rounded-[9px] bg-paper-2" style={glide(active)} />
           <span aria-hidden className="pointer-events-none absolute right-4 top-1.5 z-10 flex items-center" style={glide(picked)}>
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-on-brand shadow-[0_4px_10px_-4px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]">
-              <svg key={current} viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="16" style={{ animation: `aui043-draw .5s ${EASE} .15s both` }}>
-                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              <svg key={current} viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="16" style={{ animation: `aui043-draw .5s ${EASE} .15s both` }}>
+                <path d="m4 12 5.5 5.5L20 7" />
               </svg>
             </span>
           </span>

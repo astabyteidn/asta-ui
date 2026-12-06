@@ -184,9 +184,9 @@ export function DataTable<T>({
         <div className="flex flex-wrap items-center gap-2">
           {searchable && (
             <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg bg-paper px-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:max-w-[280px]">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <circle cx="10.5" cy="10.5" r="6" />
-                <path d="m15 15 5 5" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <circle cx="10.75" cy="10.75" r="6.75" />
+                <path d="m15.75 15.75 4.75 4.75" />
               </svg>
               <input
                 type="search"
@@ -249,13 +249,13 @@ export function DataTable<T>({
                             )}
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="2.7"
+                            strokeWidth="2.25"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             aria-hidden
                           >
-                            <path d="M12 20V5" />
-                            <path d="m6 11 6-6 6 6" />
+                            <path d="M12 20V4" />
+                            <path d="m6 10 6-6 6 6" />
                           </svg>
                         </button>
                       ) : (
@@ -273,10 +273,10 @@ export function DataTable<T>({
                     {q ? (
                       <div className="mx-auto flex max-w-[260px] flex-col items-center gap-1.5">
                         <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-mute">
-                          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                            <circle cx="10.5" cy="10.5" r="6" />
-                            <path d="m15 15 5 5" />
-                            <path d="M8 10.5h5" />
+                          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <circle cx="10.75" cy="10.75" r="6.75" />
+                            <path d="m15.75 15.75 4.75 4.75" />
+                            <path d="M8 10.75h5.5" />
                           </svg>
                         </span>
                         <p className="mt-1.5 text-[14px] font-medium text-ink">No matches</p>

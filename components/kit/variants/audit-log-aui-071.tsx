@@ -142,8 +142,9 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
               }}
               className="aui071-in pointer-events-auto inline-flex h-7 items-center gap-1.5 rounded-[8px] bg-brand px-2.5 text-[12px] font-medium tabular-nums text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.15),0_8px_20px_-8px_color-mix(in_srgb,var(--color-brand)_70%,transparent)] outline-none transition-transform duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
             >
-              <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M6 9.5v-7M2.8 5.5 6 2.3l3.2 3.2" />
+              <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 20V4" />
+                <path d="m6 10 6-6 6 6" />
               </svg>
               {paused ? `${arrived} new · Resume` : `${unseen} new`}
             </button>
@@ -173,7 +174,7 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
           {!loading && visible.length === 0 && (
             <li className="flex flex-col items-center px-6 py-14 text-center">
               <span aria-hidden className="mb-3 grid h-8 w-8 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M2 8h3l1.5-4 3 8L11 8h3" /></svg>
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12h4l2.5-7 5 14 2.5-7h4" /></svg>
               </span>
               <p className="text-[13.5px] font-medium text-ink">Nothing yet</p>
               <p className="mt-1 text-[12.5px] text-mute">{filter === "all" ? "New activity shows up here as it happens." : `No ${CAT[filter].toLowerCase()} events so far.`}</p>

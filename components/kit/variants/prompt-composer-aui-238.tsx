@@ -280,8 +280,9 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
           </p>
         </div>
         <Button variant="solid" size="sm" iconOnly onClick={send} disabled={!canSend} aria-label="Send message">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M8 13V3.5M4 7.5l4-4 4 4" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 20V4" />
+            <path d="m6 10 6-6 6 6" />
           </svg>
         </Button>
       </div>

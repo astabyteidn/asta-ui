@@ -162,13 +162,14 @@ export function InlineTitleEditor({
             ) : status === "pending" ? (
               <span className="h-1.5 w-1.5 rounded-full bg-ink shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]" aria-hidden />
             ) : status === "error" ? (
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                <circle cx="8" cy="8" r="6" />
-                <path d="M8 5v3.5M8 11h.01" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7.5v5" />
+                <path d="M12 16.25h.01" />
               </svg>
             ) : (
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m3.5 8.5 3 3 6-7" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m4 12 5.5 5.5L20 7" />
               </svg>
             )}
             {label[status]}

@@ -14,9 +14,9 @@ const LIFT = "shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.
 type Btn = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & { children?: ReactNode };
 
 const ArrowIcon = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M4 12h15" />
-    <path d="m13 6 6 6-6 6" />
+  <svg viewBox="0 0 24 24" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M4 12h16" />
+    <path d="m14 6 6 6-6 6" />
   </svg>
 );
 
@@ -203,11 +203,11 @@ export function CopyButton({ value, children = "Copy", className, ...rest }: Btn
           className={cx("col-start-1 row-start-1 h-4 w-4 transition-[transform,opacity] duration-300", EASE, done ? "scale-50 opacity-0" : "scale-100 opacity-100")}
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"
+          strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
           aria-hidden
         >
-          <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
-          <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
+          <rect x="9.5" y="9.5" width="11" height="11" rx="2" />
+          <path d="M14.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1" />
         </svg>
         {done && (
           <svg viewBox="0 0 24 24" className="col-start-1 row-start-1 h-4 w-4 text-brand" style={{ animation: "kit-pop .45s cubic-bezier(.16,1,.3,1) both" }} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -290,12 +290,12 @@ export function ConfirmButton({
           confirmLabel
         ) : (
           <>
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M4 7h16" />
-              <path d="M9.5 7V4.5h5V7" />
-              <path d="m6 7 1 13h10l1-13" />
-              <path d="M10 11v5.5" />
-              <path d="M14 11v5.5" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 6.5h16" />
+              <path d="M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5" />
+              <path d="m6 6.5.9 12.6a2 2 0 0 0 2 1.9h6.2a2 2 0 0 0 2-1.9L18 6.5" />
+              <path d="M10 10.5v6" />
+              <path d="M14 10.5v6" />
             </svg>
             {children}
           </>

@@ -193,8 +193,8 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
                   onClick={() => setFolded((f) => (isFolded ? f.filter((x) => x !== l.id) : [...f, l.id]))}
                   className="sticky left-4 z-[3] mb-2 flex h-8 items-center gap-2 rounded-[7px] bg-paper px-1.5 text-[13px] font-medium tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 sm:left-5"
                 >
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute transition-transform duration-200 motion-reduce:transition-none" style={{ transform: isFolded ? "rotate(-90deg)" : "none" }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m4 6 4 4 4-4" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute transition-transform duration-200 motion-reduce:transition-none" style={{ transform: isFolded ? "rotate(-90deg)" : "none" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m6 9 6 6 6-6" />
                   </svg>
                   <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-paper-2 text-[10px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
                     {l.initials ?? l.name.charAt(0)}

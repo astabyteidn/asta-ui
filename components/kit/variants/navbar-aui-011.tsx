@@ -102,8 +102,8 @@ const Badge = ({ icon, size = "h-7 w-7" }: { icon: CenteredNavbarIcon; size?: st
 );
 
 const Chevron = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m9.5 6 6 6-6 6" />
+  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", className)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9 6 6 6-6 6" />
   </svg>
 );
 

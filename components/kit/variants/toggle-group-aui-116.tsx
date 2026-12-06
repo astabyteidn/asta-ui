@@ -31,8 +31,8 @@ export interface FilterChipGroupProps {
 
 const Check = ({ on }: { on: boolean }) => (
   <span aria-hidden className={cx("grid overflow-hidden transition-[opacity,transform] duration-200", on ? "w-3.5 opacity-100" : "w-0 -translate-x-1 opacity-0")} style={{ transitionTimingFunction: EASE }}>
-    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
+    <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m4 12 5.5 5.5L20 7" />
     </svg>
   </span>
 );

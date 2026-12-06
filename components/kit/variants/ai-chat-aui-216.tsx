@@ -174,8 +174,8 @@ export function SupportChatWidget({
               <p className="truncate text-[12px] text-mute">{human ? "Online now" : status}</p>
             </div>
             <button type="button" onClick={close} aria-label="Close chat" className="grid size-9 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
-              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
+              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
           </header>
@@ -228,9 +228,10 @@ export function SupportChatWidget({
           {error && (
             <p role="alert" className="flex items-center justify-between gap-2 border-t border-line bg-paper-2/70 px-3.5 py-2 text-[12.5px] text-ink">
               <span className="flex min-w-0 items-center gap-1.5">
-                <svg viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  <circle cx="8" cy="8" r="6" />
-                  <path d="M8 5v3.5M8 11h.01" />
+                <svg viewBox="0 0 24 24" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7.5v5" />
+                  <path d="M12 16.25h.01" />
                 </svg>
                 {error}
               </span>
@@ -267,8 +268,9 @@ export function SupportChatWidget({
               className="max-h-24 min-h-9 flex-1 resize-none rounded-[10px] bg-paper-2 px-3 py-2 text-[16px] leading-snug text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-mute focus-visible:bg-paper focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[13.5px]"
             />
             <button type="submit" disabled={!draft.trim() || typing} aria-label="Send message" className={cx("grid size-9 shrink-0 place-items-center rounded-[9px] bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.2)] transition-[opacity,transform] duration-150 active:scale-[.95] disabled:opacity-30", FOCUS)}>
-              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M8 12.5v-9M4 7l4-3.5L12 7" />
+              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 20V4" />
+                <path d="m6 10 6-6 6 6" />
               </svg>
             </button>
           </form>
@@ -296,11 +298,13 @@ export function SupportChatWidget({
         )}
         style={{ transitionTimingFunction: EASE }}
       >
-        <svg viewBox="0 0 24 24" className={cx("absolute size-6 transition-[opacity,transform] duration-200", open ? "rotate-45 scale-90 opacity-0" : "opacity-100")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z" />
+        <svg viewBox="0 0 24 24" className={cx("absolute size-6 transition-[opacity,transform] duration-200", open ? "rotate-45 scale-90 opacity-0" : "opacity-100")} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M3.5 20.5V6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5V15a2.5 2.5 0 0 1-2.5 2.5H6.5Z" />
+          <path d="M8 9h8" />
+          <path d="M8 12.75h5" />
         </svg>
-        <svg viewBox="0 0 24 24" className={cx("absolute size-6 transition-[opacity,transform] duration-200", open ? "opacity-100" : "-rotate-45 scale-90 opacity-0")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-          <path d="m7 10 5 5 5-5" />
+        <svg viewBox="0 0 24 24" className={cx("absolute size-6 transition-[opacity,transform] duration-200", open ? "opacity-100" : "-rotate-45 scale-90 opacity-0")} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
         </svg>
         {unread > 0 && !open && (
           <span aria-hidden className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-medium tabular-nums text-on-brand ring-2 ring-paper">

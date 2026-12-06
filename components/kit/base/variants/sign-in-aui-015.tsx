@@ -56,8 +56,8 @@ const Plane = ({ className, style }: { className?: string; style?: CSSProperties
 );
 const MailGlyph = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-    <path d="m4 7 8 6 8-6" />
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="m3.5 7.5 8.5 5.75 8.5-5.75" />
   </svg>
 );
 
@@ -286,8 +286,8 @@ export function MagicLinkSignIn({
       ) : stage === "done" ? (
         <div className="relative flex min-h-[420px] flex-col items-center justify-center px-7 text-center" role="status" style={rise(0)}>
           <Mark>
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 12 5.5 5.5L20 7" />
             </svg>
           </Mark>
           <h3 ref={heading} tabIndex={-1} className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-ink outline-none">

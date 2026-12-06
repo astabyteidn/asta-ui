@@ -210,8 +210,9 @@ export function AccountMenu({
               <span className="block max-w-[150px] truncate text-[13px] font-medium leading-tight tracking-[-0.01em] text-ink">{name}</span>
               <span className="block max-w-[150px] truncate text-[11.5px] leading-tight text-mute">{wsName}</span>
             </span>
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-mute max-sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m5 6.5 3-3 3 3M5 9.5l3 3 3-3" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute max-sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m7 9 5-5 5 5" />
+              <path d="m7 15 5 5 5-5" />
             </svg>
           </>
         )}

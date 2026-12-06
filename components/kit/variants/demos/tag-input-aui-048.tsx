@@ -44,10 +44,10 @@ export default function Demo() {
         </div>
         <div className="mt-3 flex items-center justify-between gap-3" style={rise(2)}>
           <span className="flex min-w-0 items-center gap-2 text-[12.5px] text-mute">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M3.5 12h17" />
-              <path d="M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5C9.5 17.9 8.5 15 8.5 12s1-5.9 3.5-8.5Z" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3a12.13 12.13 0 0 1 0 18a12.13 12.13 0 0 1 0-18Z" />
             </svg>
             <span className="truncate">Anyone at Astabyte can view</span>
           </span>

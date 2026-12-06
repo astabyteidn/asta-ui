@@ -90,9 +90,9 @@ export default function ContextMeterDemo() {
                 aria-label="Send message"
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-on-brand outline-none transition-transform duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
               >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M12 20V5" />
-                  <path d="m6 11 6-6 6 6" />
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M12 20V4" />
+                  <path d="m6 10 6-6 6 6" />
                 </svg>
               </button>
             </div>

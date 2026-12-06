@@ -47,8 +47,8 @@ function flatten(list: NestedCommand[], path: string[] = []): Row[] {
 }
 
 const Chevron = () => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m6 3.5 4.5 4.5L6 12.5" />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m9 6 6 6-6 6" />
   </svg>
 );
 
@@ -197,9 +197,9 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
           ))}
         </div>
         <div className="flex items-center gap-2.5 border-b border-line px-4 pb-2.5 pt-1.5">
-          <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="m10.5 10.5 3 3" />
+          <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <circle cx="10.75" cy="10.75" r="6.75" />
+            <path d="m15.75 15.75 4.75 4.75" />
           </svg>
           <input
             ref={input}

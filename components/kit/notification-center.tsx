@@ -43,9 +43,9 @@ const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).g
 
 function BellIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M6.5 10a5.5 5.5 0 0 1 11 0v3.5l1.5 3h-14l1.5-3Z" />
-      <path d="M10 19.5a2 2 0 0 0 4 0" />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M6 9.25a6 6 0 0 1 12 0c0 3.5 1 5.3 2 6.4.4.45.1 1.1-.5 1.1h-15c-.6 0-.9-.65-.5-1.1 1-1.1 2-2.9 2-6.4Z" />
+      <path d="M10.25 19.75a1.75 1.75 0 0 0 3.5 0" />
     </svg>
   );
 }

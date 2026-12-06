@@ -105,9 +105,9 @@ export function SearchableFaq({ items = ITEMS, title = "Frequently asked questio
         Search questions
       </label>
       <div className="relative mt-1.5">
-        <svg viewBox="0 0 16 16" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-          <circle cx="7" cy="7" r="4.5" />
-          <path d="m10.5 10.5 3 3" />
+        <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <circle cx="10.75" cy="10.75" r="6.75" />
+          <path d="m15.75 15.75 4.75 4.75" />
         </svg>
         <input
           id={`${uid}-q`}
@@ -176,8 +176,8 @@ export function SearchableFaq({ items = ITEMS, title = "Frequently asked questio
                       <span className="mb-1 block text-[12px] font-normal tracking-normal text-mute">{i.category}</span>
                       <Mark text={i.question} q={q} />
                     </span>
-                    <svg viewBox="0 0 16 16" className="mt-6 h-4 w-4 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[state=open]/faq:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                      <path d="m4 6 4 4 4-4" />
+                    <svg viewBox="0 0 24 24" className="mt-6 h-4 w-4 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[state=open]/faq:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                      <path d="m6 9 6 6 6-6" />
                     </svg>
                   </button>
                 </h3>
@@ -198,8 +198,8 @@ export function SearchableFaq({ items = ITEMS, title = "Frequently asked questio
                       <div className="mt-3 flex min-h-7 items-center gap-1.5 text-[12px] text-mute">
                         {i.id in voted ? (
                           <span role="status" className="inline-flex items-center gap-1.5" style={{ animation: "aui143-in .3s cubic-bezier(.16,1,.3,1) both" }}>
-                            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                              <path d="m3.5 8.5 3 3 6-7" />
+                            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                              <path d="m4 12 5.5 5.5L20 7" />
                             </svg>
                             Thanks, that helps us improve this answer.
                           </span>

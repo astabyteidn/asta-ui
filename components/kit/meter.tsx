@@ -93,10 +93,10 @@ export function Meter({ label, value = 0, max, segments, format = (n) => n.toLoc
         </p>
         {warn ? (
           <p key="warn" className="asta-meter-a flex animate-[asta-meter-fade_.4s_cubic-bezier(.16,1,.3,1)_both] items-center gap-1.5 font-medium text-ink">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M10.27 4.5A2 2 0 0 1 13.73 4.5L21.24 17.5A2 2 0 0 1 19.51 20.5L4.49 20.5A2 2 0 0 1 2.76 17.5Z" />
               <path d="M12 9.5v4" />
-              <path d="M12 17h.01" />
+              <path d="M12 16.75h.01" />
             </svg>
             {warning}
           </p>

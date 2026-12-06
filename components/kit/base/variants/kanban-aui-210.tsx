@@ -164,9 +164,10 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                   </h4>
                   <span className={cx("inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 text-[11px] font-medium leading-none tabular-nums", over ? "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]" : "text-mute")}>
                     {over && (
-                      <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                        <circle cx="8" cy="8" r="6" />
-                        <path d="M8 5v3.5M8 11h.01" />
+                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7.5v5" />
+                        <path d="M12 16.25h.01" />
                       </svg>
                     )}
                     {here.length}
@@ -200,15 +201,16 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                       <span className="flex items-center gap-0.5">
                         {si > 0 && (
                           <button type="button" aria-label={`Move ${d.company} back to ${stages[si - 1].title}`} onClick={() => shift(d, -1)} className={iconBtn}>
-                            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                              <path d="M10 3.5 5.5 8l4.5 4.5" />
+                            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                              <path d="m15 6-6 6 6 6" />
                             </svg>
                           </button>
                         )}
                         {!lastStage && (
                           <button type="button" aria-label={`Mark ${d.company} as lost`} onClick={() => lose(d)} className={iconBtn}>
-                            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-                              <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                              <path d="m5 5 14 14" />
+                              <path d="M19 5 5 19" />
                             </svg>
                           </button>
                         )}
@@ -221,8 +223,8 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                             nudge
                             className="ml-0.5"
                             iconRight={
-                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                <path d="m6 3.5 4.5 4.5L6 12.5" />
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                <path d="m9 6 6 6-6 6" />
                               </svg>
                             }
                           >
@@ -232,8 +234,8 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                         )}
                         {lastStage && (
                           <span className="inline-flex items-center gap-1 text-[12px] font-medium text-brand" data-advance={d.id} tabIndex={-1}>
-                            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                              <path d="m3.5 8.5 3 3 6-7" />
+                            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                              <path d="m4 12 5.5 5.5L20 7" />
                             </svg>
                             Won
                           </span>

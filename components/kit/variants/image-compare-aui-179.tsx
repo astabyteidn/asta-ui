@@ -193,8 +193,8 @@ export function HoldCompare({
                 <span className={cx("mt-1.5 flex items-center gap-1 px-0.5 pb-0.5 text-[12px]", on ? "font-medium text-ink" : "text-mute")}>
                   <span className="truncate">{p.name}</span>
                   {on && (
-                    <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m3.5 8.5 3 3 6-7" />
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m4 12 5.5 5.5L20 7" />
                     </svg>
                   )}
                 </span>

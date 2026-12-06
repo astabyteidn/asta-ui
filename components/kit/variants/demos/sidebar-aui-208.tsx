@@ -107,7 +107,8 @@ export default function Demo() {
           panelAction={
             <button type="button" aria-label={`New in ${a.label}`} className="grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[color,transform] duration-150 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-                <path d="M12 5v14M5 12h14" />
+                <path d="M12 4v16" />
+                <path d="M4 12h16" />
               </svg>
             </button>
           }

@@ -15,9 +15,9 @@ export default function OtpInputDemo() {
       <div className="flex w-full max-w-sm flex-col items-center gap-8">
         <div className="flex flex-col items-center gap-2 text-center">
           <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-paper-2 text-ink">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="6.5" y="3" width="11" height="18" rx="2" />
-              <path d="M11 17.5h2" />
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="6.5" y="3" width="11" height="18" rx="2.5" />
+              <path d="M11 18h2" />
             </svg>
           </span>
           <p className="mt-1 text-[16px] font-medium tracking-[-0.01em] text-ink">Check your phone</p>

@@ -222,8 +222,8 @@ export function PhoneInput({
         >
           <span className="rounded-[4px] bg-paper-2 px-1 font-mono text-[10.5px] font-medium leading-[18px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">{country.code}</span>
           <span className="tabular-nums text-ink-2">+{country.dial}</span>
-          <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-mute transition-transform duration-200", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="m6 9.5 6 6 6-6" />
+          <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-mute transition-transform duration-200", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
         <span aria-hidden className="h-5 w-px bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" />
@@ -288,8 +288,8 @@ export function PhoneInput({
                 <span className="flex-1 truncate">{c.name}</span>
                 <span className="tabular-nums text-mute">+{c.dial}</span>
                 {c.code === country.code && (
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m4 12 5.5 5.5L20 7" />
                   </svg>
                 )}
               </div>
@@ -300,10 +300,10 @@ export function PhoneInput({
       </div>
       {message ? (
         <p id={`${id}-err`} role="alert" className="flex items-start gap-1.5 text-[12px] text-ink-2">
-          <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <circle cx="12" cy="12" r="8.5" />
+          <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
             <path d="M12 7.5v5" />
-            <path d="M12 16h.01" />
+            <path d="M12 16.25h.01" />
           </svg>
           {message}
         </p>

@@ -180,8 +180,8 @@ export function SetupChecklist({ steps = STEPS, done, defaultDone = ["site"], on
                   <span className={cx("truncate text-[14px] tracking-[-0.01em]", ok ? "text-mute line-through decoration-1" : "font-medium text-ink")}>{s.title}</span>
                   <span className="flex shrink-0 items-center gap-2">
                     {s.estimate && !ok && <span className="rounded-[6px] bg-paper px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-[380px]:hidden">{s.estimate}</span>}
-                    <svg viewBox="0 0 16 16" className="h-4 w-4 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[state=open]/step:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                      <path d="m4 6 4 4 4-4" />
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[state=open]/step:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                      <path d="m6 9 6 6 6-6" />
                     </svg>
                   </span>
                 </button>

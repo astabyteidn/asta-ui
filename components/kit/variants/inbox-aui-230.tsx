@@ -209,8 +209,8 @@ export function SupportQueue({ tickets = TICKETS, me = "Nadia Lestari", onOpen, 
         {shown.length === 0 && (
           <li className="flex flex-col items-center px-6 py-12 text-center">
             <span aria-hidden className="mb-3 grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                <path d="m3.5 8.5 3 3 6-7" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m4 12 5.5 5.5L20 7" />
               </svg>
             </span>
             <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{view === "mine" ? "Nothing assigned to you" : view === "unassigned" ? "Every ticket has an owner" : "The queue is empty"}</p>
@@ -237,8 +237,9 @@ export function SupportQueue({ tickets = TICKETS, me = "Nadia Lestari", onOpen, 
                   Close {sel.length === 1 ? "ticket" : "tickets"}
                 </Button>
                 <button type="button" aria-label="Clear selection" onClick={() => setPicked([])} className={cx(chip, "w-8 justify-center px-0 text-paper hover:bg-white/10")}>
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden>
-                    <path d="m6 6 12 12M18 6 6 18" />
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               </>

@@ -95,9 +95,10 @@ export function LoadMorePager({
       {error ? (
         <div role="alert" className="aui111-in flex flex-col items-center gap-2">
           <p className="flex max-w-[340px] items-start gap-2 text-pretty text-left text-[13px] leading-snug text-ink">
-            <svg aria-hidden viewBox="0 0 16 16" className="mt-px h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-              <circle cx="8" cy="8" r="6" />
-              <path d="M8 5v3.3M8 10.8v.1" />
+            <svg aria-hidden viewBox="0 0 24 24" className="mt-px h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5" />
+              <path d="M12 16.25h.01" />
             </svg>
             {error}
           </p>

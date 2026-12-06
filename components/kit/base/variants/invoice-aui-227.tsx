@@ -64,13 +64,15 @@ const DEFAULT_LINES: ReceiptLine[] = [
  * than a bill. Download and email have their own busy, done and failed states.
  */
 const Check = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m3.5 8.5 3 3 6-7" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m4 12 5.5 5.5L20 7" />
   </svg>
 );
 const Down = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 3.5V15" />
+    <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
+    <path d="M5 20.5h14" />
   </svg>
 );
 

@@ -243,8 +243,8 @@ export function CancelDeleteWorkspace({
                       : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
                 )}
               >
-                <svg viewBox="0 0 16 16" className={cx("h-3 w-3 transition-[opacity,transform] duration-150", ticked[i] ? "opacity-100" : "scale-90 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m3.5 8.5 3 3 6-7" />
+                <svg viewBox="0 0 24 24" className={cx("h-3 w-3 transition-[opacity,transform] duration-150", ticked[i] ? "opacity-100" : "scale-90 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m4 12 5.5 5.5L20 7" />
                 </svg>
               </span>
               <span className="text-pretty text-[13.5px] leading-snug text-ink-2">{c}</span>

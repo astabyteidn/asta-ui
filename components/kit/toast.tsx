@@ -238,9 +238,9 @@ function Toast({
             aria-label="Dismiss"
             className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m6 6 12 12" />
-              <path d="M18 6 6 18" />
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m5 5 14 14" />
+              <path d="M19 5 5 19" />
             </svg>
           </button>
         )}

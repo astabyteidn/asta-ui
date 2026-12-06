@@ -44,8 +44,8 @@ const PRO: DowngradePlan = { name: "Pro", price: 1_490_000, features: ["Unlimite
 const STARTER: DowngradePlan = { name: "Starter", price: 390_000, features: ["Unlimited projects", "3 seats", "Custom domains", "Version history, 30 days"] };
 
 const Tick = () => (
-  <svg viewBox="0 0 16 16" className="mt-[3px] h-3.5 w-3.5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m3.5 8.5 3 3 6-7" />
+  <svg viewBox="0 0 24 24" className="mt-[3px] h-3.5 w-3.5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m4 12 5.5 5.5L20 7" />
   </svg>
 );
 const Dash = () => (

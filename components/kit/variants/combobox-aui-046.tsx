@@ -199,9 +199,9 @@ export function AssignCombobox({ people = TEAM, value, defaultValue = ["lena", "
           )}
           {picked.length === 0 && (
             <span className="flex h-7 w-7 items-center justify-center rounded-full text-mute shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]" aria-hidden>
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 5v14" />
-                <path d="M5 12h14" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 4v16" />
+                <path d="M4 12h16" />
               </svg>
             </span>
           )}
@@ -211,8 +211,8 @@ export function AssignCombobox({ people = TEAM, value, defaultValue = ["lena", "
             {summary}
           </span>
         </span>
-        <svg viewBox="0 0 24 24" className={cx("h-4 w-4 shrink-0 text-mute transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m6 9.5 6 6 6-6" />
+        <svg viewBox="0 0 24 24" className={cx("h-4 w-4 shrink-0 text-mute transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
       {name && ids.map((id) => <input key={id} type="hidden" name={name} value={id} />)}
@@ -227,9 +227,9 @@ export function AssignCombobox({ people = TEAM, value, defaultValue = ["lena", "
           style={{ animation: `aui046-pop .3s ${EASE} both` }}
         >
           <div className="flex items-center gap-2 px-3.5 shadow-[0_1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <circle cx="10.5" cy="10.5" r="6" />
-              <path d="m15 15 5 5" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="10.75" cy="10.75" r="6.75" />
+              <path d="m15.75 15.75 4.75 4.75" />
             </svg>
             <input
               ref={input}
@@ -293,8 +293,8 @@ export function AssignCombobox({ people = TEAM, value, defaultValue = ["lena", "
                     )}
                   >
                     {on && (
-                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="16" style={{ animation: `aui046-draw .35s ${EASE} both` }}>
-                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="16" style={{ animation: `aui046-draw .35s ${EASE} both` }}>
+                        <path d="m4 12 5.5 5.5L20 7" />
                       </svg>
                     )}
                   </span>

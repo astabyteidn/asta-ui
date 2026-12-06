@@ -248,8 +248,8 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
               className={topCls(open === m)}
             >
               {menu.label}
-              <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open === m && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                <path d="m4 6 4 4 4-4" />
+              <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open === m && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
           ),
@@ -330,8 +330,9 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
                 </span>
                 <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-brand">
                   {menus[open].feature!.cta}
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                    <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <path d="M4 12h16" />
+                    <path d="m14 6 6 6-6 6" />
                   </svg>
                 </span>
               </a>

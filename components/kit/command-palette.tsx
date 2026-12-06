@@ -161,9 +161,9 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
           @keyframes kit-cmd-fade-out { to { opacity: 0 } }
         `}</style>
       <div className="flex items-center gap-2.5 px-4 shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
-        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <circle cx="10.5" cy="10.5" r="6" />
-          <path d="m15 15 5 5" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="10.75" cy="10.75" r="6.75" />
+          <path d="m15.75 15.75 4.75 4.75" />
         </svg>
         <input
           ref={input}
@@ -231,13 +231,13 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
                       className="h-3.5 w-3.5 text-mute"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2.4"
+                      strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden
                     >
-                      <path d="M19 5v6.5a2.5 2.5 0 0 1-2.5 2.5H5" />
-                      <path d="m9 10-4 4 4 4" />
+                      <path d="M20 4v7.5a2.5 2.5 0 0 1-2.5 2.5H4" />
+                      <path d="m10 8-6 6 6 6" />
                     </svg>
                   )}
                 </div>
@@ -248,10 +248,10 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
         {flat.length === 0 && (
           <div className="flex flex-col items-center px-4 py-10 text-center" role="status">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper-2 text-mute">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <circle cx="10.5" cy="10.5" r="6" />
-                <path d="m15 15 5 5" />
-                <path d="M8 10.5h5" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <circle cx="10.75" cy="10.75" r="6.75" />
+                <path d="m15.75 15.75 4.75 4.75" />
+                <path d="M8 10.75h5.5" />
               </svg>
             </span>
             <p className="mt-3 text-[14px] text-ink">No results for &ldquo;{q}&rdquo;</p>

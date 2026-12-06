@@ -117,10 +117,10 @@ export function SlugInput({
       />
 
       <div className="mt-3 flex min-h-10 items-center gap-2 rounded-[9px] bg-paper-2 py-1.5 pl-3 pr-1.5 text-[13px]">
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M3.5 12h17" />
-          <path d="M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5C9.5 17.9 8.5 15 8.5 12s1-5.9 3.5-8.5Z" />
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <path d="M12 3a12.13 12.13 0 0 1 0 18a12.13 12.13 0 0 1 0-18Z" />
         </svg>
         <div className="flex min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap">
           <span className="min-w-[3ch] truncate text-mute">{base}</span>
@@ -203,9 +203,9 @@ export function SlugInput({
               <path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M4.5 19.5 5 16 15.5 5.5a2.1 2.1 0 0 1 3 3L8 19Z" />
-              <path d="m13.5 7.5 3 3" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M3.5 20.5L5.5 15.5L16 5A2.12 2.12 0 0 1 19 8L8.5 18.5Z" />
+              <path d="M13 8L16 11" />
             </svg>
           )}
         </button>

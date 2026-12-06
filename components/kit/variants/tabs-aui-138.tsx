@@ -169,15 +169,16 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
                 >
                   {t.dirty && <span aria-hidden className="size-[7px] rounded-full bg-ink-2 transition-opacity duration-150 group-hover/ft:opacity-0" />}
                   <svg
-                    viewBox="0 0 16 16"
+                    viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.6"
+                    strokeWidth="2.25"
                     strokeLinecap="round"
                     aria-hidden
                     className={cx("absolute size-3 transition-opacity duration-150", t.dirty ? "opacity-0 group-hover/ft:opacity-100" : on ? "opacity-100" : "opacity-0 group-hover/ft:opacity-100")}
                   >
-                    <path d="m4 4 8 8M12 4l-8 8" />
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               </div>
@@ -191,8 +192,9 @@ export function FileTabs({ tabs, activeId, onSelect, onClose, onAdd, renderPanel
             aria-label="New file"
             className="flex w-10 shrink-0 items-center justify-center border-l border-line text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden className="size-3.5">
-              <path d="M8 3v10M3 8h10" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden className="size-3.5">
+              <path d="M12 4v16" />
+              <path d="M4 12h16" />
             </svg>
           </button>
         )}

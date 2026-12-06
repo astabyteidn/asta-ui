@@ -280,8 +280,9 @@ export function SortableTileGrid<T extends { id: string }>({
                   onClick={() => onRemove(it)}
                   className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_#fff] outline-none transition-[opacity,color,transform] duration-150 hover:text-ink active:scale-[0.94] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 sm:opacity-0 sm:group-hover/cell:opacity-100"
                 >
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                    <path d="m4 4 8 8M12 4l-8 8" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               )}

@@ -192,8 +192,8 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
                       {dur >= slowAfter && <span className="sr-only">Slow, </span>}
                       {ms(dur)}
                     </span>
-                    <svg viewBox="0 0 16 16" className={cx("size-3.5 text-mute transition-transform duration-200", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m4 6 4 4 4-4" />
+                    <svg viewBox="0 0 24 24" className={cx("size-3.5 text-mute transition-transform duration-200", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m6 9 6 6 6-6" />
                     </svg>
                   </span>
                 </button>

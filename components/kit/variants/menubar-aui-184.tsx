@@ -68,8 +68,8 @@ const Tick = ({ v }: { v?: boolean | "mixed" }) => (
     {v === "mixed" ? (
       <span className="h-[1.5px] w-2.5 rounded-full bg-current" />
     ) : v ? (
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m3.5 8.5 3 3 6-7" />
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m4 12 5.5 5.5L20 7" />
       </svg>
     ) : null}
   </span>
@@ -234,8 +234,8 @@ export function BulkActionMenubar({
               )}
             >
               {menu.label}
-              <svg viewBox="0 0 16 16" className={cx("h-3 w-3 opacity-70 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open !== m && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                <path d="m4 6 4 4 4-4" />
+              <svg viewBox="0 0 24 24" className={cx("h-3 w-3 opacity-70 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open !== m && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+                <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             {open === m && (
@@ -298,8 +298,9 @@ export function BulkActionMenubar({
           aria-label="Clear selection"
           className="ml-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-paper/70 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper/10 hover:text-paper focus-visible:ring-2 focus-visible:ring-brand active:scale-[0.94]"
         >
-          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="m5 5 14 14" />
+            <path d="M19 5 5 19" />
           </svg>
         </button>
       )}

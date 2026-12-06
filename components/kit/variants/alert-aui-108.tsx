@@ -134,8 +134,8 @@ export function DetailsAlert({
             className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[7px] px-2 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <span className="max-[420px]:sr-only">{isOpen ? hideLabel : showLabel}</span>
-            <svg viewBox="0 0 16 16" className={cx("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m4 6 4 4 4-4" />
+            <svg viewBox="0 0 24 24" className={cx("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
         )}
@@ -149,8 +149,9 @@ export function DetailsAlert({
             }}
             className="-mr-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="m5 5 14 14" />
+              <path d="M19 5 5 19" />
             </svg>
           </button>
         )}

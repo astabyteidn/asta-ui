@@ -143,8 +143,10 @@ export function AttachmentFile({ name, size, kind, detail, onDownload, onOpen, c
                 <path d="m3.5 8.5 3 3 6-7" />
               </svg>
             ) : (
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 3.5V15" />
+                <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
+                <path d="M5 20.5h14" />
               </svg>
             )}
           </button>

@@ -94,8 +94,9 @@ export function ErrorSummaryAlert({ errors, title, description, focusKey, onJump
                   }}
                   className="group/err -mx-2 flex items-start gap-2 rounded-[7px] px-2 py-1.5 text-[13px] leading-snug text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
-                  <svg viewBox="0 0 16 16" className="mt-[2px] h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover/err:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+                  <svg viewBox="0 0 24 24" className="mt-[2px] h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover/err:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M4 12h16" />
+                    <path d="m14 6 6 6-6 6" />
                   </svg>
                   <span className="underline decoration-[color-mix(in_srgb,var(--color-ink)_30%,transparent)] underline-offset-[3px] group-hover/err:decoration-ink">{e.message}</span>
                 </a>

@@ -191,8 +191,8 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
                         </span>
                       )}
                       {!isMuted && g.entries.some((e) => e.excerpt) && (
-                        <svg viewBox="0 0 16 16" className={cx("h-4 w-4 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:text-ink", on && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                          <path d="m4 6 4 4 4-4" />
+                        <svg viewBox="0 0 24 24" className={cx("h-4 w-4 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:text-ink", on && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                          <path d="m6 9 6 6 6-6" />
                         </svg>
                       )}
                     </span>

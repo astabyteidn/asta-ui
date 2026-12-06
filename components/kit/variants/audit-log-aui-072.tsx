@@ -116,7 +116,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
         <div className="flex min-w-0 items-center gap-3">
           <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5V5H5M8 5v3l2 1.5" /></svg>
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.03 14.9A8.49 8.49 0 1 0 6 6L3.5 8.5" /><path d="M3.5 4v4.5H8" /><path d="M12 7.5V12l3 2" /></svg>
           </span>
           <div className="min-w-0">
             <h3 id={`${uid}-t`} className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">
@@ -201,7 +201,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
             <div className="mt-5 border-t border-line pt-4">
               {state === "done" ? (
                 <p role="status" className="flex items-center gap-2 text-[13px] font-medium text-ink">
-                  <svg viewBox="0 0 16 16" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m3.5 8.5 3 3 6-7" /></svg>
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m4 12 5.5 5.5L20 7" /></svg>
                   Restored. It&apos;s now the live version, saved as a new entry.
                 </p>
               ) : confirm || state === "saving" || state === "error" ? (

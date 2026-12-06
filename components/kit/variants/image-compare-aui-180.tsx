@@ -128,8 +128,8 @@ export function WipeCompare({
           {topLabel}
         </span>
         <span className={cx(TAG, "bottom-3 left-3 transition-opacity duration-200", pos > 88 && "opacity-0")}>
-          <svg viewBox="0 0 16 16" className="h-3 w-3 text-brand" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="m4 6 4 4 4-4" />
+          <svg viewBox="0 0 24 24" className="h-3 w-3 text-brand" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 9 6 6 6-6" />
           </svg>
           {bottomLabel}
         </span>
@@ -153,8 +153,9 @@ export function WipeCompare({
               drag && "scale-[1.06] cursor-grabbing",
             )}
           >
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m5 6 3-3 3 3M5 10l3 3 3-3" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m7 9 5-5 5 5" />
+              <path d="m7 15 5 5 5-5" />
             </svg>
           </div>
         </div>

@@ -166,9 +166,9 @@ export function CtaFooter({
               )}
             >
               {primary.label}
-              <svg viewBox="0 0 24 24" aria-hidden className={cx("h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5 motion-reduce:transition-none", EASE)} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 12h15" />
-                <path d="m13 6 6 6-6 6" />
+              <svg viewBox="0 0 24 24" aria-hidden className={cx("h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5 motion-reduce:transition-none", EASE)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 12h16" />
+                <path d="m14 6 6 6-6 6" />
               </svg>
             </a>
             {secondary && (
@@ -223,8 +223,8 @@ export function CtaFooter({
                   </option>
                 ))}
               </select>
-              <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m6 9.5 6 6 6-6" />
+              <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m6 9 6 6 6-6" />
               </svg>
             </div>
           </div>

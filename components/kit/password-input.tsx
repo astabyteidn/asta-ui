@@ -43,13 +43,13 @@ export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputEl
 function Eye({ hidden }: { hidden: boolean }) {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
-      <circle cx="12" cy="12" r="2.75" />
+      <path d="M2.75 12C4.6 7.9 8 5.5 12 5.5s7.4 2.4 9.25 6.5C19.4 16.1 16 18.5 12 18.5S4.6 16.1 2.75 12Z" />
+      <circle cx="12" cy="12" r="3" />
       {/* Hidden shows a plain eye ("show it"). Visible draws the slash in, with a paper gap so it never crosses the outline. */}
       {[4.5, 1.75].map((w) => (
         <path
           key={w}
-          d="m4.5 4.5 15 15"
+          d="m3.5 3.5 17 17"
           pathLength={1}
           strokeDasharray={1}
           strokeDashoffset={hidden ? 1 : 0}

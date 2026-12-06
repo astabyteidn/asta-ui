@@ -6,9 +6,9 @@ import { EmptyState, type EmptyStateVariant } from "@/components/kit/base/empty-
 import { SegmentedControl } from "@/components/kit/base/segmented-control";
 
 const plus = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M12 5v14" />
-    <path d="M5 12h14" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 4v16" />
+    <path d="M4 12h16" />
   </svg>
 );
 

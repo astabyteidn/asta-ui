@@ -238,9 +238,10 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["üëç", "ü
             <p id={`${uid}-err`} className="flex min-h-[18px] items-center gap-1.5 pl-1 text-[12px] font-medium text-ink">
               {error && (
                 <>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                    <circle cx="8" cy="8" r="6" />
-                    <path d="M8 5v3.5M8 11h.01" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7.5v5" />
+                    <path d="M12 16.25h.01" />
                   </svg>
                   Write something first, or close without a comment.
                 </>

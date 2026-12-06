@@ -146,8 +146,9 @@ export function PaySheet({
                 aria-label="Close"
                 className="grid size-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
-                <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-                  <path d="m4.5 4.5 7 7m0-7-7 7" />
+                <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  <path d="m5 5 14 14" />
+                  <path d="M19 5 5 19" />
                 </svg>
               </button>
             )}
@@ -167,8 +168,8 @@ export function PaySheet({
               </span>
               <span className="flex shrink-0 items-center gap-1 font-medium text-ink">
                 {open ? "Hide" : "Show"}
-                <svg viewBox="0 0 16 16" className={cx("size-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-                  <path d="m4 6 4 4 4-4" />
+                <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className={cx("size-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
                 </svg>
               </span>
             </button>
@@ -237,9 +238,10 @@ export function PaySheet({
           <div className="p-5">
             {state === "declined" && (
               <p role="alert" className="mb-3 flex gap-2 rounded-[10px] bg-paper-2 px-3 py-2.5 text-[12.5px] leading-snug text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" style={{ animation: `aui219-in .3s ${EASE} both` }}>
-                <svg viewBox="0 0 16 16" className="mt-px size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  <circle cx="8" cy="8" r="6" />
-                  <path d="M8 5v3.5M8 11h.01" />
+                <svg viewBox="0 0 24 24" className="mt-px size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7.5v5" />
+                  <path d="M12 16.25h.01" />
                 </svg>
                 <span className="text-pretty">
                   <span className="font-medium">Payment declined.</span> {m?.label} didn&apos;t go through and you weren&apos;t charged. Pick another method or try again.

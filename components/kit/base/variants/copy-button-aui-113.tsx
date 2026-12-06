@@ -151,12 +151,12 @@ export function CopyField({ label, value, secret, keepEnd = 4, hint, timeout = 1
           )}
         >
           <span className="relative h-4 w-4" aria-hidden>
-            <svg viewBox="0 0 16 16" className={cx("absolute inset-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", done ? "scale-75 opacity-0" : "opacity-100")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-              <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
-              <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
+            <svg strokeLinecap="round" viewBox="0 0 24 24" className={cx("absolute inset-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", done ? "scale-75 opacity-0" : "opacity-100")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+              <rect x="9.5" y="9.5" width="11" height="11" rx="2" />
+              <path d="M14.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1" />
             </svg>
-            <svg viewBox="0 0 16 16" className={cx("absolute inset-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", done ? "opacity-100" : "scale-75 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m3.5 8.5 3 3 6-7" />
+            <svg viewBox="0 0 24 24" className={cx("absolute inset-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", done ? "opacity-100" : "scale-75 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 12 5.5 5.5L20 7" />
             </svg>
           </span>
           <span className="grid">

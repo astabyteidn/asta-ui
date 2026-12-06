@@ -116,15 +116,15 @@ export function DayTimeline({ events, title, subtitle, startHour = 8, endHour = 
           <div className="flex shrink-0 items-center gap-0.5 rounded-[8px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
             {onPrev && (
               <button type="button" aria-label="Previous day" onClick={onPrev} className={navBtn}>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-                  <path d="M10 3.5 5.5 8l4.5 4.5" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+                  <path d="m15 6-6 6 6 6" />
                 </svg>
               </button>
             )}
             {onNext && (
               <button type="button" aria-label="Next day" onClick={onNext} className={navBtn}>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-                  <path d="m6 3.5 4.5 4.5L6 12.5" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+                  <path d="m9 6 6 6-6 6" />
                 </svg>
               </button>
             )}

@@ -66,9 +66,9 @@ export function ChatComposer({ placeholder = "Write a message…", onSend, accep
                 className="grid h-5 w-5 place-items-center rounded-md text-mute transition-colors hover:bg-paper hover:text-ink"
                 aria-label={`Remove ${f.name}`}
               >
-                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m6 6 12 12" />
-                  <path d="M18 6 6 18" />
+                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 5 14 14" />
+                  <path d="M19 5 5 19" />
                 </svg>
               </button>
             </li>
@@ -128,9 +128,9 @@ export function ChatComposer({ placeholder = "Write a message…", onSend, accep
               ready ? "bg-ink text-paper" : "bg-paper-2 text-mute",
             )}
           >
-            <svg viewBox="0 0 24 24" className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", ready && "-translate-y-px")} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M12 20V5" />
-              <path d="m6 11 6-6 6 6" />
+            <svg viewBox="0 0 24 24" className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", ready && "-translate-y-px")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 20V4" />
+              <path d="m6 10 6-6 6 6" />
             </svg>
           </button>
         </div>

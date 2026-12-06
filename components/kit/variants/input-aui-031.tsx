@@ -152,9 +152,9 @@ export function AffixInput({
               {units.reduce((a, b) => (b.length > a.length ? b : a), "")}
             </span>
           </span>
-          <svg viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-300 group-hover/u:translate-y-px" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="m8 9 4-4 4 4" />
-            <path d="m8 15 4 4 4-4" />
+          <svg viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-300 group-hover/u:translate-y-px" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m7 9 5-5 5 5" />
+            <path d="m7 15 5 5 5-5" />
           </svg>
         </button>
       ) : (
@@ -168,9 +168,9 @@ export function AffixInput({
           aria-label={copied ? "Copied" : "Copy"}
           className="relative grid h-full w-9 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform] duration-200 hover:bg-paper-2 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
-          <svg viewBox="0 0 24 24" className={cx("absolute h-4 w-4 transition-[transform,opacity] duration-300", copied ? "scale-50 opacity-0" : "opacity-100")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
-            <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
+          <svg viewBox="0 0 24 24" className={cx("absolute h-4 w-4 transition-[transform,opacity] duration-300", copied ? "scale-50 opacity-0" : "opacity-100")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <rect x="9.5" y="9.5" width="11" height="11" rx="2" />
+            <path d="M14.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1" />
           </svg>
           <svg viewBox="0 0 24 24" className={cx("absolute h-4 w-4 text-brand transition-opacity duration-200", copied ? "opacity-100" : "opacity-0")} fill="none" stroke="currentColor" strokeWidth="2.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset] duration-500" style={{ strokeDashoffset: copied ? 0 : 1, transitionTimingFunction: EASE }} />

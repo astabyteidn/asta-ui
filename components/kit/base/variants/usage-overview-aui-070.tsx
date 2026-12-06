@@ -180,8 +180,8 @@ export function SeatUsage({
               onClick={() => setAdd((a) => a - 1)}
               className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                <path d="M3.5 8h9" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="M4 12h16" />
               </svg>
             </button>
             <output aria-live="polite" className="w-10 text-center text-[15px] font-medium tabular-nums text-ink">
@@ -194,8 +194,9 @@ export function SeatUsage({
               onClick={() => setAdd((a) => a + 1)}
               className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                <path d="M3.5 8h9M8 3.5v9" />
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="M12 4v16" />
+                <path d="M4 12h16" />
               </svg>
             </button>
           </div>

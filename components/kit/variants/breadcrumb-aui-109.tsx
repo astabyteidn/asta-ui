@@ -42,8 +42,9 @@ const ITEMS: SwitcherCrumb[] = [
 ];
 
 const Chevrons = () => (
-  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m5 6.5 3-3 3 3M5 9.5l3 3 3-3" />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m7 9 5-5 5 5" />
+    <path d="m7 15 5 5 5-5" />
   </svg>
 );
 
@@ -199,8 +200,8 @@ function Level({ crumb, index, last, searchAfter, onSwitch }: { crumb: SwitcherC
                     {o.meta && <span className="block truncate text-[11.5px] text-mute">{o.meta}</span>}
                   </span>
                   {sel && (
-                    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m3.5 8.5 3 3 6-7" />
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m4 12 5.5 5.5L20 7" />
                     </svg>
                   )}
                 </li>

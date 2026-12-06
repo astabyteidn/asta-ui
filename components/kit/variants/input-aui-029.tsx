@@ -119,10 +119,10 @@ export function FloatingInput({
           style={{ animation: "aui029-in .3s cubic-bezier(.16,1,.3,1) both" }}
         >
           {error && (
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <circle cx="12" cy="12" r="8.5" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
               <path d="M12 7.5v5" />
-              <path d="M12 16h.01" />
+              <path d="M12 16.25h.01" />
             </svg>
           )}
           {msg}

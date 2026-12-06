@@ -123,8 +123,8 @@ export function TableFooterPager({
                 </option>
               ))}
             </select>
-            <svg viewBox="0 0 16 16" className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-              <path d="m4 6 4 4 4-4" />
+            <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+              <path d="m6 9 6 6 6-6" />
             </svg>
           </span>
         </label>

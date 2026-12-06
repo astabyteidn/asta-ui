@@ -210,8 +210,8 @@ export function SeatUpgrade({
                 onClick={() => commit(seats - 1)}
                 className="grid h-full w-10 place-items-center rounded-l-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 disabled:opacity-35"
               >
-                <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  <path d="M3.5 8h9" />
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                  <path d="M4 12h16" />
                 </svg>
               </button>
               <input
@@ -245,8 +245,9 @@ export function SeatUpgrade({
                 onClick={() => commit(seats + 1)}
                 className="grid h-full w-10 place-items-center rounded-r-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 disabled:opacity-35"
               >
-                <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                  <path d="M8 3.5v9M3.5 8h9" />
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                  <path d="M12 4v16" />
+                  <path d="M4 12h16" />
                 </svg>
               </button>
             </div>
@@ -273,9 +274,10 @@ export function SeatUpgrade({
 
         {state === "error" && (
           <p role="alert" className="flex gap-2 rounded-[10px] bg-paper-2 px-3 py-2.5 text-[12.5px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" style={{ animation: `aui220-in .3s ${EASE} both` }}>
-            <svg viewBox="0 0 16 16" className="mt-px size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <circle cx="8" cy="8" r="6" />
-              <path d="M8 5v3.5M8 11h.01" />
+            <svg viewBox="0 0 24 24" className="mt-px size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5" />
+              <path d="M12 16.25h.01" />
             </svg>
             <span className="text-pretty">
               <span className="font-medium">Card declined, so nothing changed.</span> Update the card in Billing and try again.

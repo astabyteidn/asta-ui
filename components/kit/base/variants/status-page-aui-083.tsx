@@ -172,8 +172,8 @@ export function StatusWidget({ services = SERVICES, checkedAt, onRefresh, href =
       >
         <Mark status={worst} />
         {META[worst].banner}
-        <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180", side === "top" && "-scale-y-100")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-          <path d="m4 6 4 4 4-4" />
+        <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180", side === "top" && "-scale-y-100")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
 
