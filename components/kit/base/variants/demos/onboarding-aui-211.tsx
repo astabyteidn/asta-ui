@@ -26,9 +26,9 @@ export default function Demo() {
           <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[12px] font-semibold text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">A</span>
           <span className="text-[14px] font-medium tracking-[-0.01em] text-ink max-[420px]:hidden">Astabyte</span>
           <div data-tour="search" className="ml-auto flex h-8 w-full max-w-[220px] items-center gap-2 rounded-[8px] bg-paper-2 px-2.5 text-[12.5px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <circle cx="7" cy="7" r="4.5" />
-              <path d="m10.5 10.5 3 3" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <circle cx="10.75" cy="10.75" r="6.75" />
+              <path d="m15.75 15.75 4.75 4.75" />
             </svg>
             Search
             <kbd className="ml-auto grid h-5 min-w-5 place-items-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">/</kbd>

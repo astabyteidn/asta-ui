@@ -246,8 +246,8 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
                     <option key={l}>{l}</option>
                   ))}
                 </select>
-                <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m6 9.5 6 6 6-6" />
+                <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
                 </svg>
               </div>
             </div>

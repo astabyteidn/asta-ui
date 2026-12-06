@@ -163,8 +163,8 @@ export function TreeCheckbox({
                   onClick={() => setOpen((o) => (o.includes(g.id) ? o.filter((x) => x !== g.id) : [...o, g.id]))}
                   className="relative grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300" style={{ transform: `rotate(${isOpen ? 90 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m9.5 6 6 6-6 6" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300" style={{ transform: `rotate(${isOpen ? 90 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m9 6 6 6-6 6" />
                   </svg>
                 </button>
                 <label htmlFor={gid} className="relative flex min-w-0 flex-1 cursor-pointer select-none items-center gap-3 rounded-[7px] py-0.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">

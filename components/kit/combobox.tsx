@@ -212,9 +212,9 @@ export function Combobox(props: ComboboxProps) {
                   onClick={() => setMany(many.filter((x) => x !== v))}
                   className="flex h-6 w-6 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
                 >
-                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m6 6 12 12" />
-                    <path d="M18 6 6 18" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               </span>
@@ -274,12 +274,12 @@ export function Combobox(props: ComboboxProps) {
             className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.4"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden
           >
-            <path d="m6 9.5 6 6 6-6" />
+            <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
       </div>

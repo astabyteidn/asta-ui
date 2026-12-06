@@ -72,8 +72,8 @@ const Mark = ({ name, size = "sm" }: { name: string; size?: "sm" | "md" }) => (
   </span>
 );
 const Check = () => (
-  <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
+  <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m4 12 5.5 5.5L20 7" />
   </svg>
 );
 
@@ -190,8 +190,9 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
       </span>
       <button type="button" data-part="project" aria-haspopup="dialog" aria-expanded={open === "project"} onClick={() => (open === "project" ? close() : openMenu("project"))} className={cx(crumb, FOCUS)}>
         <span className="truncate max-sm:max-w-[110px]">{project?.name}</span>
-        <svg viewBox="0 0 16 16" className="size-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m5 6 3-3 3 3M5 10l3 3 3-3" />
+        <svg viewBox="0 0 24 24" className="size-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m7 9 5-5 5 5" />
+          <path d="m7 15 5 5 5-5" />
         </svg>
       </button>
 
@@ -207,9 +208,9 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
           style={{ animation: `aui176-in .2s ${EASE} both` }}
         >
           <div className="flex items-center gap-1 border-b border-line px-3">
-            <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <circle cx="7" cy="7" r="4.5" />
-              <path d="m10.5 10.5 3 3" />
+            <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <circle cx="10.75" cy="10.75" r="6.75" />
+              <path d="m15.75 15.75 4.75 4.75" />
             </svg>
             <label htmlFor={`${id}-q`} className="sr-only">
               Find a team or project
@@ -300,8 +301,9 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
               )}
               {onCreateProject && peekTeam && (
                 <button type="button" onClick={() => onCreateProject(peekTeam.id)} className={cx("mt-1 flex h-10 w-full items-center gap-2 rounded-[8px] px-2 text-left text-[13px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", FOCUS)}>
-                  <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                    <path d="M8 3.5v9M3.5 8h9" />
+                  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <path d="M12 4v16" />
+                    <path d="M4 12h16" />
                   </svg>
                   New project
                 </button>

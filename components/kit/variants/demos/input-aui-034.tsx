@@ -54,9 +54,9 @@ export default function Demo() {
           >
             Add {SYMBOL[code]}
             {amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M4 12h15" />
-              <path d="m13 6 6 6-6 6" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 12h16" />
+              <path d="m14 6 6 6-6 6" />
             </svg>
           </button>
         </div>

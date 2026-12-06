@@ -153,8 +153,8 @@ export function StatusFooter({
       </span>
       {status.label}
       {status.href && (
-        <svg viewBox="0 0 24 24" aria-hidden className={cx("h-3 w-3 text-mute transition-transform duration-300 group-hover/st:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m9.5 6 6 6-6 6" />
+        <svg viewBox="0 0 24 24" aria-hidden className={cx("h-3 w-3 text-mute transition-transform duration-300 group-hover/st:translate-x-0.5", EASE)} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m9 6 6 6-6 6" />
         </svg>
       )}
     </>
@@ -266,10 +266,10 @@ export function StatusFooter({
             <label htmlFor={langId} className="sr-only">
               Language
             </label>
-            <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M3.5 12h17" />
-              <path d="M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5C9.5 17.9 8.5 15 8.5 12s1-5.9 3.5-8.5Z" />
+            <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3a12.13 12.13 0 0 1 0 18a12.13 12.13 0 0 1 0-18Z" />
             </svg>
             <select
               id={langId}
@@ -287,8 +287,8 @@ export function StatusFooter({
                 </option>
               ))}
             </select>
-            <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m6 9.5 6 6 6-6" />
+            <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m6 9 6 6 6-6" />
             </svg>
           </div>
           <button

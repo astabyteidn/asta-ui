@@ -95,11 +95,11 @@ export function ClipboardButton({ value, label, copiedLabel = "Copied", timeout 
           className={cx("absolute inset-0 transition-[opacity,transform] duration-300 motion-reduce:transition-none", EASE, done ? "rotate-[-30deg] scale-50 opacity-0" : "scale-100 opacity-100")}
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.25" strokeLinecap="round"
+          strokeWidth="2" strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
-          <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" strokeLinecap="round" />
+          <rect x="9.5" y="9.5" width="11" height="11" rx="2" />
+          <path d="M14.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1" />
         </svg>
         <svg
           viewBox="0 0 24 24"

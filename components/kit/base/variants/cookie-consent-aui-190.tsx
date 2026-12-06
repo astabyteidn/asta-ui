@@ -146,8 +146,8 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
                     className="-ml-1.5 mt-1.5 inline-flex h-7 items-center gap-1 rounded-[6px] px-1.5 text-[12px] font-medium tabular-nums text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     {expanded ? "Hide" : "Show"} {c.cookies.length} {c.cookies.length === 1 ? "cookie" : "cookies"}
-                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300" style={{ transform: expanded ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m4 6 4 4 4-4" />
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300" style={{ transform: expanded ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m6 9 6 6 6-6" />
                     </svg>
                   </button>
                 </div>
@@ -218,8 +218,8 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
             </span>
           ) : state === "done" ? (
             <span className="inline-flex items-center gap-1.5 text-ink">
-              <svg viewBox="0 0 16 16" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m3.5 8.5 3 3 6-7" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m4 12 5.5 5.5L20 7" />
               </svg>
               Saved. Your choices apply on the next page load.
             </span>

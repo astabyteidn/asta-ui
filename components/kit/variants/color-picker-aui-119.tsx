@@ -186,8 +186,8 @@ export function ShadeScalePicker({ hue, defaultHue = 228, step, defaultStep = "6
               style={{ backgroundColor: c, color: ink }}
             >
               {picked && (
-                <svg viewBox="0 0 16 16" className="absolute left-1/2 top-1.5 size-3.5 -translate-x-1/2" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  <path d="m3.5 8.5 3 3 6-7" />
+                <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="absolute left-1/2 top-1.5 size-3.5 -translate-x-1/2" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  <path d="m4 12 5.5 5.5L20 7" />
                 </svg>
               )}
               <span className="max-sm:hidden">{k}</span>

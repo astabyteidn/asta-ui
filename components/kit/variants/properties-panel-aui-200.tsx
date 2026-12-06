@@ -102,16 +102,16 @@ function CopyButton({ label, value, onCopy }: { label: string; value: string; on
       aria-label={state === "done" ? `${label} copied` : state === "fail" ? `Couldn't copy ${label}` : `Copy ${label}`}
       className="relative grid size-7 shrink-0 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
     >
-      <svg viewBox="0 0 16 16" className={cx("size-3.5 transition-[transform,opacity] duration-200", state !== "idle" && "scale-90 opacity-0")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
-        <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
+      <svg viewBox="0 0 24 24" className={cx("size-3.5 transition-[transform,opacity] duration-200", state !== "idle" && "scale-90 opacity-0")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <rect x="9.5" y="9.5" width="11" height="11" rx="2" />
+        <path d="M14.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1" />
       </svg>
       <span aria-hidden className={cx("absolute inset-0 grid place-items-center text-ink transition-[transform,opacity] duration-200", state === "idle" ? "scale-90 opacity-0" : "opacity-100")} style={{ transitionTimingFunction: EASE }}>
         {state === "fail" ? (
           <span className="text-[13px] font-medium">!</span>
         ) : (
-          <svg viewBox="0 0 16 16" className="size-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m3.5 8.5 3 3 6-7" />
+          <svg viewBox="0 0 24 24" className="size-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m4 12 5.5 5.5L20 7" />
           </svg>
         )}
       </span>
@@ -177,8 +177,8 @@ export function ObjectDetails({ name = "brand-kit-v4.zip", meta = "application/z
                 className="my-1 flex h-10 w-full items-center justify-between rounded-[8px] px-2 text-[12px] font-medium text-ink-2 outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 {s.title}
-                <svg viewBox="0 0 16 16" className={cx("size-4 text-mute transition-transform duration-300", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m4 6 4 4 4-4" />
+                <svg viewBox="0 0 24 24" className={cx("size-4 text-mute transition-transform duration-300", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
             </h4>

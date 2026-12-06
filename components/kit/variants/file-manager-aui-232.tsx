@@ -159,8 +159,8 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
             onClick={() => setPath(path.slice(0, -1))}
             className="inline-flex h-8 items-center gap-1 rounded-[7px] pl-1.5 pr-2.5 font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 sm:hidden"
           >
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M10 3.5 5.5 8l4.5 4.5" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m15 6-6 6 6 6" />
             </svg>
             {parentName ?? rootLabel}
           </button>
@@ -171,7 +171,7 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
           </button>
           {nodes.map((n, i) => (
             <span key={n.id}>
-              <svg viewBox="0 0 12 12" aria-hidden className="mx-1 inline h-3 w-3 align-[-1px] text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden className="mx-1 inline h-3 w-3 align-[-1px] text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
               <button type="button" aria-current={i === nodes.length - 1 ? "page" : undefined} onClick={() => setPath(path.slice(0, i + 1))} className="rounded-[4px] outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:font-medium aria-[current=page]:text-ink">
                 {n.name}
               </button>
@@ -218,8 +218,8 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
                   <Icon kind={n.kind} className={cx("h-4 w-4 shrink-0", n.kind === "folder" || (on && !deeper) ? "text-brand" : "text-mute")} />
                   <span className="min-w-0 flex-1 truncate">{n.name}</span>
                   {n.kind === "folder" && (
-                    <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m4.5 2.5 3.5 3.5-3.5 3.5" />
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m9 6 6 6-6 6" />
                     </svg>
                   )}
                 </div>

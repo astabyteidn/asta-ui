@@ -144,7 +144,8 @@ export function TopUpAmountInput({
             className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
-              <path d="m6 6 12 12M18 6 6 18" />
+              <path d="m5 5 14 14" />
+              <path d="M19 5 5 19" />
             </svg>
           </button>
         )}

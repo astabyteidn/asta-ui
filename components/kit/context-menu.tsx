@@ -292,8 +292,8 @@ function Panel({ uid, items, label, at, bounds, focusFirst, closing, onExited, o
             <span className="flex-1 truncate">{it.label}</span>
             {it.shortcut && !it.items && <kbd className="font-sans text-[11.5px] tracking-wide text-mute">{it.shortcut}</kbd>}
             {it.items && (
-              <svg viewBox="0 0 24 24" className="-mr-1 h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m9.5 6 6 6-6 6" />
+              <svg viewBox="0 0 24 24" className="-mr-1 h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m9 6 6 6-6 6" />
               </svg>
             )}
           </button>

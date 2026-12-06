@@ -103,8 +103,12 @@ export function UndoSnackbar({
       <style href="asta-aui145" precedence="asta">{CSS}</style>
       <div className="relative flex items-center gap-1.5 overflow-hidden rounded-[12px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.06),transparent)] py-2 pl-2 pr-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(0_0_0/0.25),0_2px_4px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_45%,transparent)]">
         <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[rgb(255_255_255/0.08)] text-paper/80 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
-          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 6.5h16" />
+            <path d="M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5" />
+            <path d="m6 6.5.9 12.6a2 2 0 0 0 2 1.9h6.2a2 2 0 0 0 2-1.9L18 6.5" />
+            <path d="M10 10.5v6" />
+            <path d="M14 10.5v6" />
           </svg>
         </span>
         <p className="ml-1 min-w-0 flex-1 truncate text-[13.5px] tracking-[-0.005em]">{shown}</p>
@@ -128,8 +132,9 @@ export function UndoSnackbar({
           aria-label="Dismiss"
           className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-paper/70 outline-none transition-[background-color,color] duration-150 hover:bg-[rgb(255_255_255/0.1)] hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/70"
         >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="m5 5 14 14" />
+            <path d="M19 5 5 19" />
           </svg>
         </button>
         {/* The timer is the bar's own animation: it pauses with it and closes the snackbar when it ends. */}

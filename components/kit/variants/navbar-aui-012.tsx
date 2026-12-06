@@ -101,26 +101,26 @@ const initials = (name: string) =>
     .toUpperCase();
 
 const Chevrons = () => (
-  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m8 9 4-4 4 4" />
-    <path d="m8 15 4 4 4-4" />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m7 9 5-5 5 5" />
+    <path d="m7 15 5 5 5-5" />
   </svg>
 );
 const Check = () => (
-  <svg viewBox="0 0 24 24" className="ml-auto h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  <svg viewBox="0 0 24 24" className="ml-auto h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m4 12 5.5 5.5L20 7" />
   </svg>
 );
 const SearchIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <circle cx="10.5" cy="10.5" r="6" />
-    <path d="m15 15 5 5" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="10.75" cy="10.75" r="6.75" />
+    <path d="m15.75 15.75 4.75 4.75" />
   </svg>
 );
 const Bell = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M6.5 10a5.5 5.5 0 0 1 11 0v3.5l1.5 3h-14l1.5-3Z" />
-    <path d="M10 19.5a2 2 0 0 0 4 0" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M6 9.25a6 6 0 0 1 12 0c0 3.5 1 5.3 2 6.4.4.45.1 1.1-.5 1.1h-15c-.6 0-.9-.65-.5-1.1 1-1.1 2-2.9 2-6.4Z" />
+    <path d="M10.25 19.75a1.75 1.75 0 0 0 3.5 0" />
   </svg>
 );
 const GroupIcon = ({ group }: { group: string }) => (

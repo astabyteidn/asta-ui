@@ -3,10 +3,10 @@
 import { Breadcrumb, type Crumb } from "@/components/kit/breadcrumb";
 
 const Home = (
-  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M4 10.5 12 4l8 6.5" />
-    <path d="M6 9v10.5h12V9" />
-    <path d="M10 19.5v-5h4v5" />
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9v10.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+    <path d="M9.75 20.5V15.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v5" />
   </svg>
 );
 

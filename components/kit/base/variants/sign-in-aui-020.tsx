@@ -38,14 +38,14 @@ const Mark = () => (
 );
 const MailGlyph = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-    <path d="m4 7 8 6 8-6" />
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="m3.5 7.5 8.5 5.75 8.5-5.75" />
   </svg>
 );
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M4 12h15" />
-    <path d="m13 6 6 6-6 6" />
+    <path d="M4 12h16" />
+    <path d="m14 6 6 6-6 6" />
   </svg>
 );
 
@@ -55,10 +55,10 @@ const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 /** An error line that matches Field's, for the parts that aren't wrapped in a Field. */
 const ErrorLine = ({ id, children }: { id: string; children: string }) => (
   <p id={id} role="alert" className="mt-1.5 flex items-start gap-1.5 text-[12.5px] leading-snug text-ink" style={{ animation: `aui020-in .3s ${EASE} both` }}>
-    <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <circle cx="12" cy="12" r="8.5" />
+    <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="12" r="9" />
       <path d="M12 7.5v5" />
-      <path d="M12 16h.01" />
+      <path d="M12 16.25h.01" />
     </svg>
     {children}
   </p>

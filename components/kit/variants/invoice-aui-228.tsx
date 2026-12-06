@@ -293,8 +293,9 @@ export function InvoiceEditor({
             }}
             className="mt-1 inline-flex h-9 items-center gap-1.5 rounded-[7px] px-2 text-[13px] font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden>
-              <path d="M12 5v14M5 12h14" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="M12 4v16" />
+              <path d="M4 12h16" />
             </svg>
             Add item
           </button>

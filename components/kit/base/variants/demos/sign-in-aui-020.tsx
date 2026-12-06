@@ -32,8 +32,8 @@ export default function Demo() {
             {FEATURES.map((f) => (
               <li key={f} className="flex items-center gap-2.5 text-[14px] text-ink">
                 <span className="grid h-5 w-5 place-items-center rounded-[6px] bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]">
-                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m4 12 5.5 5.5L20 7" />
                   </svg>
                 </span>
                 {f}

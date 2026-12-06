@@ -51,8 +51,8 @@ function StepIcon({ status, size = "size-4" }: { status: PillStepStatus; size?: 
   if (status === "done")
     return (
       <span aria-hidden className={cx(size, "flex shrink-0 items-center justify-center rounded-full bg-ink text-paper animate-[aui197-pop_.3s_cubic-bezier(.16,1,.3,1)_both]")}>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-[70%]">
-          <path d="m4 8.5 2.5 2.5L12 5.5" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-[70%]">
+          <path d="m4 12 5.5 5.5L20 7" />
         </svg>
       </span>
     );
@@ -151,8 +151,8 @@ export function AgentProgressPill({ title = "Agent run", steps, startedAt, finis
               </span>
             </span>
           </span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("size-4 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}>
-            <path d="m4 6 4 4 4-4" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx("size-4 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}>
+            <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
         {live && onStop && (

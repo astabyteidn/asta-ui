@@ -190,13 +190,13 @@ export function InlineEdit({ value, defaultValue = "", onSave, onCancel, placeho
             className="h-[0.85em] w-[0.85em] shrink-0 text-mute opacity-0 transition-[opacity,translate] duration-200 ease-[cubic-bezier(.16,1,.3,1)] -translate-x-0.5 group-hover/ie:translate-x-0 group-hover/ie:opacity-100 group-focus-visible/ie:translate-x-0 group-focus-visible/ie:opacity-100 motion-reduce:transition-none"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.4"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden
           >
-            <path d="M4.5 19.5 5 16 15.5 5.5a2.1 2.1 0 0 1 3 3L8 19Z" />
-            <path d="m13.5 7.5 3 3" />
+            <path d="M3.5 20.5L5.5 15.5L16 5A2.12 2.12 0 0 1 19 8L8.5 18.5Z" />
+            <path d="M13 8L16 11" />
           </svg>
         </button>
       )}
@@ -207,12 +207,12 @@ export function InlineEdit({ value, defaultValue = "", onSave, onCancel, placeho
           className="h-[0.9em] w-[0.9em] shrink-0 text-brand animate-[asta-inline-edit-tick_1.7s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none"
           fill="none"
           stroke="currentColor"
-          strokeWidth="3"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
         >
-          <path d="m5 12.5 4.5 4.5L19 7.5" />
+          <path d="m4 12 5.5 5.5L20 7" />
         </svg>
       )}
       <span role="status" className="sr-only">

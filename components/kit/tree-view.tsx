@@ -48,9 +48,9 @@ function FolderIcon({ open }: { open: boolean }) {
 }
 function FileIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M6 3.5h8l4.5 4.5v12.5H6Z" />
-      <path d="M14 3.5V8h4.5" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8Z" />
+      <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19" />
     </svg>
   );
 }
@@ -272,8 +272,8 @@ export function TreeView({ nodes, selected, defaultSelected = null, onSelect, ex
               className="grid h-4 w-4 shrink-0 place-items-center text-mute"
             >
               {folder && (
-                <svg viewBox="0 0 24 24" className={cx("h-3 w-3 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m9.5 6 6 6-6 6" />
+                <svg viewBox="0 0 24 24" className={cx("h-3 w-3 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m9 6 6 6-6 6" />
                 </svg>
               )}
             </span>

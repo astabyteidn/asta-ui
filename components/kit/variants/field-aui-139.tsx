@@ -173,13 +173,14 @@ export function AvailabilityField({
         <span className="grid w-8 shrink-0 place-items-center pr-1" aria-hidden>
           {state.kind === "checking" && <span className="size-4 animate-spin rounded-full border-[1.5px] border-line border-t-ink-2 motion-reduce:animate-none" />}
           {state.kind === "free" && (
-            <svg viewBox="0 0 16 16" className="size-4 text-brand animate-[aui139-pop_.3s_cubic-bezier(.16,1,.3,1)_both]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m3.5 8.5 3 3 6-7" />
+            <svg viewBox="0 0 24 24" className="size-4 text-brand animate-[aui139-pop_.3s_cubic-bezier(.16,1,.3,1)_both]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 12 5.5 5.5L20 7" />
             </svg>
           )}
           {state.kind === "taken" && (
-            <svg viewBox="0 0 16 16" className="size-4 text-ink animate-[aui139-pop_.3s_cubic-bezier(.16,1,.3,1)_both]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-              <path d="m4.5 4.5 7 7m0-7-7 7" />
+            <svg viewBox="0 0 24 24" className="size-4 text-ink animate-[aui139-pop_.3s_cubic-bezier(.16,1,.3,1)_both]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="m5 5 14 14" />
+              <path d="M19 5 5 19" />
             </svg>
           )}
         </span>

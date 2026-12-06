@@ -49,12 +49,12 @@ export function DropdownMenu({ children, groups, align = "start", variant = "out
           className="-mr-1 h-3.5 w-3.5 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[state=open]/trigger:rotate-180"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.55"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
         >
-          <path d="m6 9.5 6 6 6-6" />
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </Menu.Trigger>
 

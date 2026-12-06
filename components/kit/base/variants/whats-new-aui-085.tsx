@@ -45,8 +45,9 @@ const SAMPLE: SpotlightSlide[] = [
 ];
 
 const Arrow = ({ flip }: { flip?: boolean }) => (
-  <svg viewBox="0 0 16 16" className={cx("h-3.5 w-3.5", flip && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
+  <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5", flip && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M4 12h16" />
+    <path d="m14 6 6 6-6 6" />
   </svg>
 );
 
@@ -149,8 +150,9 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
             aria-label="Close"
             className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-[8px] bg-paper text-ink-2 outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
           >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-              <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="m5 5 14 14" />
+              <path d="M19 5 5 19" />
             </svg>
           </button>
         </div>

@@ -245,10 +245,10 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
         )}
         {error && !paid && (
           <p ref={errorEl} role="alert" tabIndex={-1} className="-mt-3 flex items-start gap-1.5 text-[12.5px] font-medium text-ink outline-none @min-[560px]:justify-end">
-            <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z" />
+            <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M10.27 4.5A2 2 0 0 1 13.73 4.5L21.24 17.5A2 2 0 0 1 19.51 20.5L4.49 20.5A2 2 0 0 1 2.76 17.5Z" />
               <path d="M12 9.5v4" />
-              <path d="M12 17h.01" />
+              <path d="M12 16.75h.01" />
             </svg>
             {error}
           </p>

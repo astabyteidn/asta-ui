@@ -182,9 +182,9 @@ export function ReviewTextarea({
                 aria-label={`Remove ${p.alt}`}
                 className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-ink text-paper opacity-0 outline-none transition-[opacity,transform] duration-200 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90 [@media(hover:none)]:opacity-100"
               >
-                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m6 6 12 12" />
-                  <path d="M18 6 6 18" />
+                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 5 14 14" />
+                  <path d="M19 5 5 19" />
                 </svg>
               </button>
             </li>
@@ -250,9 +250,9 @@ export function ReviewTextarea({
         >
           {sent ? "Posted" : "Post review"}
           {!sent && (
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M4 12h15" />
-              <path d="m13 6 6 6-6 6" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 12h16" />
+              <path d="m14 6 6 6-6 6" />
             </svg>
           )}
         </button>

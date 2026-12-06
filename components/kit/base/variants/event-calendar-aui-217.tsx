@@ -153,13 +153,13 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
         </Button>
         <div className="flex items-center gap-0.5 rounded-[8px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           <button type="button" aria-label="Previous week" onClick={() => shift(-1)} className={navBtn}>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-              <path d="M10 3.5 5.5 8l4.5 4.5" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+              <path d="m15 6-6 6 6 6" />
             </svg>
           </button>
           <button type="button" aria-label="Next week" onClick={() => shift(1)} className={navBtn}>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-              <path d="m6 3.5 4.5 4.5L6 12.5" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+              <path d="m9 6 6 6-6 6" />
             </svg>
           </button>
         </div>
@@ -222,7 +222,7 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
                 <div className="flex min-h-[44px] items-center justify-between gap-3 px-5 py-2">
                   <p className="text-[13px] text-mute">Nothing scheduled</p>
                   {onAdd && (
-                    <Button variant="ghost" size="xs" onClick={() => onAdd(d)} className="text-brand" iconLeft={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden><path d="M8 3.5v9M3.5 8h9" /></svg>}>
+                    <Button variant="ghost" size="xs" onClick={() => onAdd(d)} className="text-brand" iconLeft={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M12 4v16" /><path d="M4 12h16" /></svg>}>
                       Add event
                     </Button>
                   )}

@@ -130,8 +130,8 @@ export function HoldConfirmButton({
         {/* A light tint fills while holding so the label stays readable; the button turns solid once confirmed. */}
         <span className="relative inline-flex items-center gap-[inherit]">
           {phase === "done" ? (
-            <svg viewBox="0 0 16 16" className="h-4 w-4 animate-[asta-hold-pop_.32s_cubic-bezier(.16,1,.3,1)] motion-reduce:animate-none" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m3.5 8.5 3 3 6-7" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4 animate-[asta-hold-pop_.32s_cubic-bezier(.16,1,.3,1)] motion-reduce:animate-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m4 12 5.5 5.5L20 7" />
             </svg>
           ) : (
             icon && <span className="inline-flex [&_svg]:h-4 [&_svg]:w-4">{icon}</span>

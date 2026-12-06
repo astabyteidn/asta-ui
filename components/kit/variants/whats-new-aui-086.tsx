@@ -71,8 +71,8 @@ export function WhatsNewStackCard({ updates = SAMPLE, onOpen, onDismiss, onDismi
     return (
       <div className={cx("aui086 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-[10px] bg-paper-2 px-3 py-2.5 text-[12.5px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", className)} role="status">
         <style href="asta-aui086" precedence="asta">{CSS}</style>
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-ink-2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m3.5 8.5 3 3 6-7" />
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-ink-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m4 12 5.5 5.5L20 7" />
         </svg>
         You’re up to date.{" "}
         {onOpenAll && (
@@ -132,8 +132,9 @@ export function WhatsNewStackCard({ updates = SAMPLE, onOpen, onDismiss, onDismi
                     aria-label={`Dismiss ${u.title}`}
                     className="-mr-1.5 -mt-1.5 grid h-7 w-7 shrink-0 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
-                    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                      <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                    <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+                      <path d="m5 5 14 14" />
+                      <path d="M19 5 5 19" />
                     </svg>
                   </button>
                 </div>
@@ -146,8 +147,9 @@ export function WhatsNewStackCard({ updates = SAMPLE, onOpen, onDismiss, onDismi
                     className="group/rd -mx-1.5 mt-2 inline-flex h-7 items-center gap-1 rounded-[6px] px-1.5 text-[12.5px] font-medium text-brand outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     Read the update
-                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover/rd:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover/rd:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M4 12h16" />
+                      <path d="m14 6 6 6-6 6" />
                     </svg>
                   </button>
                 )}

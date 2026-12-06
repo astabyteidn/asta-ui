@@ -170,18 +170,19 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
               {/* Tools show on hover or focus, and always on touch screens. */}
               <div className="absolute right-1.5 top-1.5 flex gap-1 opacity-0 transition-opacity duration-150 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 [@media(hover:none)]:opacity-100">
                 <button type="button" className={iconBtn} disabled={i === 0} onClick={() => move(i, i - 1)} aria-label={`Move ${im.name} earlier`}>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M10 3.5 5.5 8l4.5 4.5" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m15 6-6 6 6 6" />
                   </svg>
                 </button>
                 <button type="button" className={iconBtn} disabled={i === images.length - 1} onClick={() => move(i, i + 1)} aria-label={`Move ${im.name} later`}>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m6 3.5 4.5 4.5L6 12.5" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m9 6 6 6-6 6" />
                   </svg>
                 </button>
                 <button type="button" className={iconBtn} onClick={() => remove(im)} aria-label={`Remove ${im.name}`}>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                    <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               </div>
@@ -217,8 +218,9 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
               )}
             >
               <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
-                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M8 3.5v9M3.5 8h9" />
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M12 4v16" />
+                  <path d="M4 12h16" />
                 </svg>
               </span>
               <span className="text-[12.5px] font-medium">{over ? "Drop to add" : images.length === 0 ? "Add product photos" : "Add photos"}</span>

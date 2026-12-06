@@ -162,11 +162,11 @@ export function Thinking({
           style={{ transitionTimingFunction: CURVE }}
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.55"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="m9.5 6 6 6-6 6" />
+          <path d="m9 6 6 6-6 6" />
         </svg>
       )}
     </>

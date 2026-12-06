@@ -177,9 +177,9 @@ export function AssigneeAvatar({ people = PEOPLE, value, defaultValue = null, on
           style={{ animation: "aui094-pop .2s cubic-bezier(.16,1,.3,1) both" }}
         >
           <label className="flex items-center gap-2 border-b border-line px-3 text-mute">
-            <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="7" cy="7" r="4.5" />
-              <path d="m10.5 10.5 3 3" />
+            <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="10.75" cy="10.75" r="6.75" />
+              <path d="m15.75 15.75 4.75 4.75" />
             </svg>
             <span className="sr-only">Search people</span>
             <input
@@ -218,8 +218,9 @@ export function AssigneeAvatar({ people = PEOPLE, value, defaultValue = null, on
                     <Face person={p} box="h-7 w-7 text-[11px]" />
                   ) : (
                     <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-mute shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]">
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                        <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <path d="m5 5 14 14" />
+                        <path d="M19 5 5 19" />
                       </svg>
                     </span>
                   )}

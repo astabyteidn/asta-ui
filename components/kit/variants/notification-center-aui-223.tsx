@@ -159,8 +159,8 @@ export function ActionableNotifications({ items = ITEMS, onAction, title = "Noti
       {shown.length === 0 ? (
         <div className="px-5 pb-12 pt-8 text-center sm:px-6" style={{ animation: `aui223-in .4s ${EASE} both` }}>
           <span aria-hidden className="mx-auto grid h-10 w-10 place-items-center rounded-[10px] bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m3.5 8.5 3 3 6-7" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 12 5.5 5.5L20 7" />
             </svg>
           </span>
           <p className="mt-3 text-[14px] font-medium tracking-[-0.01em] text-ink">You&apos;re all caught up</p>
@@ -190,8 +190,8 @@ export function ActionableNotifications({ items = ITEMS, onAction, title = "Noti
 
                   {result ? (
                     <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-ink-2" style={{ animation: `aui223-in .3s ${EASE} both` }}>
-                      <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="m3.5 8.5 3 3 6-7" />
+                      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="m4 12 5.5 5.5L20 7" />
                       </svg>
                       {result}
                     </p>
@@ -218,9 +218,10 @@ export function ActionableNotifications({ items = ITEMS, onAction, title = "Noti
                   )}
                   {err && (
                     <p role="alert" className="mt-2 flex items-start gap-1.5 text-[12.5px] font-medium text-ink">
-                      <svg viewBox="0 0 16 16" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-                        <circle cx="8" cy="8" r="6" />
-                        <path d="M8 5v3.5M8 11h.01" />
+                      <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7.5v5" />
+                        <path d="M12 16.25h.01" />
                       </svg>
                       {err}
                     </p>

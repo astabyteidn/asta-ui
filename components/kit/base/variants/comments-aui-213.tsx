@@ -233,8 +233,8 @@ export function MarginComments({ paragraphs, defaultThreads = [], currentUser, t
                                 size="xs"
                                 onClick={() => resolve(t, true)}
                                 iconLeft={
-                                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                    <path d="m3.5 8.5 3 3 6-7" />
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                    <path d="m4 12 5.5 5.5L20 7" />
                                   </svg>
                                 }
                               >

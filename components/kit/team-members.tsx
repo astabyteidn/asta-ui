@@ -195,9 +195,9 @@ function EmailChips({
               }}
               className="grid h-5 w-5 place-items-center rounded text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
             >
-              <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m6 6 12 12" />
-                <path d="M18 6 6 18" />
+              <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m5 5 14 14" />
+                <path d="M19 5 5 19" />
               </svg>
             </button>
           </span>
@@ -526,9 +526,9 @@ export function TeamMembers({
                     onClick={() => remove(m)}
                     className={iconBtn}
                   >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m6 6 12 12" />
-                      <path d="M18 6 6 18" />
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m5 5 14 14" />
+                      <path d="M19 5 5 19" />
                     </svg>
                   </button>
                 </div>
@@ -548,9 +548,9 @@ export function TeamMembers({
               return (
                 <li key={inv.id} ref={inviteFlip.reg(inv.id)} className="flex h-[52px] items-center gap-3 px-1 sm:px-3" style={{ animation: `kit-tm-in .4s ${CURVE}` }}>
                   <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] text-mute">
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-                      <path d="m4 7 8 6 8-6" />
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                      <path d="m3.5 7.5 8.5 5.75 8.5-5.75" />
                     </svg>
                   </span>
                   <div className="min-w-0 flex-1">

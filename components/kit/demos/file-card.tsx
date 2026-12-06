@@ -5,7 +5,7 @@ import { FileCard } from "@/components/kit/file-card";
 import { SegmentedControl } from "@/components/kit/segmented-control";
 
 const FileIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="M4.5 9h15" />
     <path d="M4.5 15h15" />
     <path d="M10 4 8.5 20" />
@@ -13,9 +13,9 @@ const FileIcon = () => (
   </svg>
 );
 const VideoIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <rect x="3" y="6" width="12.5" height="12" rx="2" />
-    <path d="m15.5 10.5 5.5-3.5v10l-5.5-3.5" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="3" y="6" width="12.5" height="12" rx="2.5" />
+    <path d="M15.5 10.5L19.52 8.31A1 1 0 0 1 21 9.18L21 14.82A1 1 0 0 1 19.52 15.69L15.5 13.5" />
   </svg>
 );
 

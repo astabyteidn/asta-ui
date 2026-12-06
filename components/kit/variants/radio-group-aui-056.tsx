@@ -131,9 +131,9 @@ export function SegmentRadio({ options = OPTIONS, value, defaultValue = "1w", on
             className={cx("mb-1 inline-flex h-6 items-center gap-1 rounded-[6px] px-2 text-[12px] font-medium tabular-nums", up ? "bg-[color-mix(in_srgb,var(--color-brand)_30%,transparent)] text-paper" : "bg-paper/10 text-paper/70")}
             style={{ animation: `aui056-fade .4s ${EASE} both` }}
           >
-            <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: up ? "none" : "rotate(180deg)" }}>
-              <path d="M12 20V5" />
-              <path d="m6 11 6-6 6 6" />
+            <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: up ? "none" : "rotate(180deg)" }}>
+              <path d="M12 20V4" />
+              <path d="m6 10 6-6 6 6" />
             </svg>
             {up ? "+" : "−"}
             {Math.abs(opt.change).toFixed(1)}%

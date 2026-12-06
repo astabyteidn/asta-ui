@@ -136,8 +136,8 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
                   style={{ transitionTimingFunction: EASE }}
                 >
                   {x.state === "done" && (
-                    <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m3.5 8.5 3 3 6-7" />
+                    <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m4 12 5.5 5.5L20 7" />
                     </svg>
                   )}
                   {x.state === "current" && <span className="size-2 rounded-full bg-brand" />}
@@ -186,8 +186,8 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
                     <li key={t.label} className={cx("flex items-start gap-2 text-[13px]", t.done ? "text-mute" : "text-ink")}>
                       <span aria-hidden className={cx("mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full", t.done ? "bg-brand text-on-brand" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]")}>
                         {t.done && (
-                          <svg viewBox="0 0 16 16" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m3.5 8.5 3 3 6-7" />
+                          <svg viewBox="0 0 24 24" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="m4 12 5.5 5.5L20 7" />
                           </svg>
                         )}
                       </span>

@@ -137,9 +137,9 @@ export function SuggestTagInput({
                   aria-label={`Remove ${tag}`}
                   className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-[5px] opacity-60 outline-none transition-[opacity,background-color] hover:bg-[color-mix(in_srgb,var(--color-paper)_14%,transparent)] hover:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/60"
                 >
-                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m6 6 12 12" />
-                    <path d="M18 6 6 18" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               </li>
@@ -206,9 +206,9 @@ export function SuggestTagInput({
               )}
               style={{ animation: `aui049-sug .45s ${EASE} ${Math.min(i, 6) * 40}ms both` }}
             >
-              <svg viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 5v14" />
-                <path d="M5 12h14" />
+              <svg viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 4v16" />
+                <path d="M4 12h16" />
               </svg>
               {s}
             </button>

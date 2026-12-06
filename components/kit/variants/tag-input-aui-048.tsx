@@ -156,9 +156,9 @@ export function EmailTagInput({
                   aria-label={`Remove ${e}`}
                   className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
-                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m6 6 12 12" />
-                    <path d="M18 6 6 18" />
+                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m5 5 14 14" />
+                    <path d="M19 5 5 19" />
                   </svg>
                 </button>
               </li>
@@ -205,10 +205,10 @@ export function EmailTagInput({
       <p id={`${id}-status`} aria-live="polite" className="mt-2 flex h-5 items-center gap-1.5 overflow-hidden pl-1 text-[12px] text-mute">
         <span key={status} className={cx("flex items-center gap-1.5", bad.length > 0 && "text-ink")} style={{ animation: `aui048-line .4s ${EASE} both` }}>
           {bad.length > 0 && (
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <circle cx="12" cy="12" r="8.5" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
               <path d="M12 7.5v5" />
-              <path d="M12 16h.01" />
+              <path d="M12 16.25h.01" />
             </svg>
           )}
           {status}

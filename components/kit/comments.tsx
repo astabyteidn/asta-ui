@@ -125,12 +125,12 @@ function Like({ count, liked, pop, onToggle }: { count: number; liked: boolean; 
         className="h-3.5 w-3.5"
         fill={liked ? "currentColor" : "none"}
         stroke="currentColor"
-        strokeWidth="2.25" strokeLinecap="round"
+        strokeWidth="2" strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
         style={pop && liked ? { animation: `kit-cm-pop .45s ${CURVE}` } : undefined}
       >
-        <path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10Z" />
+        <path d="M12 20.5L4.56 11.65A4.5 4.5 0 1 1 12 6.69A4.5 4.5 0 1 1 19.44 11.65Z" />
       </svg>
       <span className="relative inline-flex overflow-hidden">
         <span key={count} style={pop ? { animation: `kit-cm-roll .35s ${CURVE}` } : undefined}>

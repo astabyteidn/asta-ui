@@ -45,8 +45,8 @@ export interface VerticalStepperProps {
 
 function Check() {
   return (
-    <svg viewBox="0 0 16 16" className="aui151-pop h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="m3.5 8.5 3 3 6-7" />
+    <svg viewBox="0 0 24 24" className="aui151-pop h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m4 12 5.5 5.5L20 7" />
     </svg>
   );
 }

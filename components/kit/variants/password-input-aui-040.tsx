@@ -42,9 +42,9 @@ export interface ChecklistPasswordProps {
 function Eye({ open }: { open: boolean }) {
   return (
     <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0Z" />
-      <circle cx="12" cy="12" r="2.75" className="origin-center transition-transform duration-300 [transform-box:fill-box]" style={{ transform: open ? "none" : "scale(0)" /* perf-ok: eye pupil */, transitionTimingFunction: EASE }} />
-      <path d="m4.5 4.5 15 15" className="origin-center transition-[opacity,transform] duration-300 [transform-box:fill-box]" style={{ opacity: open ? 0 : 1, transform: open ? "scale(.4)" : "none", transitionTimingFunction: EASE }} />
+      <path d="M2.75 12C4.6 7.9 8 5.5 12 5.5s7.4 2.4 9.25 6.5C19.4 16.1 16 18.5 12 18.5S4.6 16.1 2.75 12Z" />
+      <circle cx="12" cy="12" r="3" className="origin-center transition-transform duration-300 [transform-box:fill-box]" style={{ transform: open ? "none" : "scale(0)" /* perf-ok: eye pupil */, transitionTimingFunction: EASE }} />
+      <path d="m3.5 3.5 17 17" className="origin-center transition-[opacity,transform] duration-300 [transform-box:fill-box]" style={{ opacity: open ? 0 : 1, transform: open ? "scale(.4)" : "none", transitionTimingFunction: EASE }} />
     </svg>
   );
 }
@@ -139,8 +139,8 @@ export function ChecklistPassword({
             <span className="sr-only">{passed[i] ? ", done" : ", not yet"}</span>
             {passed[i] && (
               <span aria-hidden className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `aui040-tick .4s ${EASE} both` }}>
-                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m4 12 5.5 5.5L20 7" />
                 </svg>
               </span>
             )}

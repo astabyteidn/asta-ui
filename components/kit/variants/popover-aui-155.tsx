@@ -228,9 +228,10 @@ export function ConfirmPopover({
             )}
             {error && (
               <p role="alert" className="mt-3 flex items-start gap-2 rounded-[8px] bg-paper-2 px-2.5 py-2 text-[12.5px] leading-snug text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-                <svg viewBox="0 0 16 16" className="mt-0.5 size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-                  <circle cx="8" cy="8" r="6" />
-                  <path d="M8 5v3.5M8 11h.01" />
+                <svg viewBox="0 0 24 24" className="mt-0.5 size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7.5v5" />
+                  <path d="M12 16.25h.01" />
                 </svg>
                 {error}
               </p>

@@ -125,8 +125,8 @@ export function RailPanelSidebar({
           )}
         >
           {kids ? (
-            <svg viewBox="0 0 16 16" className={cx("text-mute transition-transform duration-200 motion-reduce:transition-none", isOpen && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m6 4 4 4-4 4" />
+            <svg viewBox="0 0 24 24" className={cx("text-mute transition-transform duration-200 motion-reduce:transition-none", isOpen && "rotate-90")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m9 6 6 6-6 6" />
             </svg>
           ) : (
             p.icon && <span className={cx("flex", on ? "text-ink" : "text-mute")}>{p.icon}</span>

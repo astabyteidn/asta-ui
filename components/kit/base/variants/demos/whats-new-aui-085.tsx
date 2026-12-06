@@ -39,9 +39,9 @@ const Search = () => (
   <div className="flex h-full items-center justify-center p-6">
     <div className={`${card} w-[80%] overflow-hidden`}>
       <div className="flex items-center gap-2 border-b border-line px-3 py-2 text-[11px] text-ink">
-        <svg viewBox="0 0 16 16" className="h-3 w-3 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-          <circle cx="7" cy="7" r="4.5" />
-          <path d="m10.5 10.5 3 3" />
+        <svg viewBox="0 0 24 24" className="h-3 w-3 text-mute" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+          <circle cx="10.75" cy="10.75" r="6.75" />
+          <path d="m15.75 15.75 4.75 4.75" />
         </svg>
         pricing
         <span className="h-3 w-px animate-pulse bg-brand motion-reduce:animate-none" />

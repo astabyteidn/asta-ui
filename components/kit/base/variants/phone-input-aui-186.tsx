@@ -52,8 +52,8 @@ const select = `${field} appearance-none pl-2.5 pr-7`;
 
 /** A native select with a chevron drawn in the ink colour. */
 const Chevron = () => (
-  <svg viewBox="0 0 16 16" className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-    <path d="m4 6 4 4 4-4" />
+  <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+    <path d="m6 9 6 6 6-6" />
   </svg>
 );
 
@@ -192,8 +192,12 @@ export function PhoneListInput({
                       aria-label={`Remove ${KINDS[r.kind]} number ${i + 1}`}
                       className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35 sm:h-9 sm:w-9"
                     >
-                      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M4 6.5h16" />
+                        <path d="M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5" />
+                        <path d="m6 6.5.9 12.6a2 2 0 0 0 2 1.9h6.2a2 2 0 0 0 2-1.9L18 6.5" />
+                        <path d="M10 10.5v6" />
+                        <path d="M14 10.5v6" />
                       </svg>
                     </button>
                   </div>
@@ -237,8 +241,9 @@ export function PhoneListInput({
           disabled={list.length >= max}
           className="-ml-2 text-brand hover:text-brand"
           iconLeft={
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <path d="M8 3v10M3 8h10" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="M12 4v16" />
+              <path d="M4 12h16" />
             </svg>
           }
         >

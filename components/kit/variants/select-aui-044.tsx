@@ -182,8 +182,8 @@ export function PillSelect({ options = FREQ, value, defaultValue, onChange, labe
             </span>
           )}
         </span>
-        <svg viewBox="0 0 24 24" className={cx("h-[0.55em] w-[0.55em] shrink-0 self-center opacity-70 transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m6 9.5 6 6 6-6" />
+        <svg viewBox="0 0 24 24" className={cx("h-[0.55em] w-[0.55em] shrink-0 self-center opacity-70 transition-transform duration-300", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
       {name && <input type="hidden" name={name} value={current ?? ""} />}

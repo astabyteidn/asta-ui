@@ -59,7 +59,7 @@ const KIND: Record<ToolKind, ReactNode> = {
 };
 
 const RISK: Record<ToolRisk, { word: string; icon: ReactNode }> = {
-  read: { word: "Read only", icon: <path d="M2.5 12c3-5.5 16-5.5 19 0-3 5.5-16 5.5-19 0ZM9.25 12a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0-5.5 0" /> },
+  read: { word: "Read only", icon: <path d="M2.75 12C4.6 7.9 8 5.5 12 5.5s7.4 2.4 9.25 6.5C19.4 16.1 16 18.5 12 18.5S4.6 16.1 2.75 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0" /> },
   write: { word: "Changes data", icon: <path d="M4.5 19.5 5 16 15.5 5.5a2.1 2.1 0 0 1 3 3L8 19ZM13.5 7.5l3 3" /> },
   destructive: { word: "Can't be undone", icon: <path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01" /> },
 };

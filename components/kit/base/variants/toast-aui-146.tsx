@@ -225,8 +225,9 @@ function TaskToast({ item: t, onDismiss }: { item: Item; onDismiss: () => void }
             aria-label="Dismiss"
             className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-              <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="m5 5 14 14" />
+              <path d="M19 5 5 19" />
             </svg>
           </button>
         )}

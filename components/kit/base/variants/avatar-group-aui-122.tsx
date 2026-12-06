@@ -140,8 +140,9 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
         ) : (
           <>
             <span aria-hidden className="grid h-[26px] w-[26px] place-items-center rounded-full border-[1.5px] border-dashed border-[color-mix(in_srgb,var(--color-ink)_28%,transparent)] text-mute">
-              <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M8 3.5v9M3.5 8h9" />
+              <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
+                <path d="M12 4v16" />
+                <path d="M4 12h16" />
               </svg>
             </span>
             <span className="pr-1">Assign</span>
@@ -201,8 +202,8 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
                   </span>
                   <span aria-hidden className={cx("grid h-[18px] w-[18px] place-items-center rounded-[5px] transition-[background-color,box-shadow] duration-150", on ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
                     {on && (
-                      <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m3.5 8.5 3 3 6-7" />
+                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m4 12 5.5 5.5L20 7" />
                       </svg>
                     )}
                   </span>

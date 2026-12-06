@@ -86,8 +86,8 @@ export function PromptBox({ models, defaultModel, placeholder = "Ask anything…
           >
             <span className="h-2 w-2 rounded-full bg-brand" aria-hidden />
             {current?.label}
-            <svg viewBox="0 0 16 16" className="h-3 w-3 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[popup-open]/m:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-              <path d="m4 6 4 4 4-4" />
+            <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="h-3 w-3 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-data-[popup-open]/m:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden>
+              <path d="m6 9 6 6 6-6" />
             </svg>
           </Menu.Trigger>
           <Menu.Portal>
@@ -106,8 +106,8 @@ export function PromptBox({ models, defaultModel, placeholder = "Ask anything…
                       {m.detail && <span className="block text-[11.5px] text-mute">{m.detail}</span>}
                     </span>
                     <Menu.RadioItemIndicator>
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="m3.5 8.5 3 3 6-7" />
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="m4 12 5.5 5.5L20 7" />
                       </svg>
                     </Menu.RadioItemIndicator>
                   </Menu.RadioItem>
@@ -143,8 +143,9 @@ export function PromptBox({ models, defaultModel, placeholder = "Ask anything…
             ) : (
               <>
                 Generate
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M3 8h10M9 4l4 4-4 4" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M4 12h16" />
+                  <path d="m14 6 6 6-6 6" />
                 </svg>
               </>
             )}

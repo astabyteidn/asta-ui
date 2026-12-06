@@ -119,9 +119,10 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
       <p id={`${id}-s`} aria-live="polite" className={cx("min-h-5 text-[13px] tracking-[-0.005em]", invalid ? "font-medium text-ink" : "text-ink-2")}>
         {invalid ? (
           <span className="flex items-center gap-1.5">
-            <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-              <circle cx="8" cy="8" r="6" />
-              <path d="M8 5v3.5M8 11h.01" />
+            <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5" />
+              <path d="M12 16.25h.01" />
             </svg>
             Pick at least one day.
           </span>

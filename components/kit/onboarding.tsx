@@ -30,8 +30,8 @@ export interface OnboardingProps {
 }
 
 const Check = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m4 12 5.5 5.5L20 7" />
   </svg>
 );
 
@@ -180,11 +180,11 @@ export function Onboarding({ title = "Get set up", subtitle, steps, defaultCompl
                       className={cx("h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300", EASE, isOpen && "rotate-180")}
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2.55"
+                      strokeWidth="2"
                       strokeLinecap="round" strokeLinejoin="round"
                       aria-hidden
                     >
-                      <path d="m6 9.5 6 6 6-6" />
+                      <path d="m6 9 6 6 6-6" />
                     </svg>
                   </button>
                   <div id={panel} role="region" aria-label={s.title} className={cx("grid transition-[grid-template-rows] duration-500", EASE, isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>

@@ -249,9 +249,9 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
             <style href="asta-aui168" precedence="asta">{KEYFRAMES}</style>
             {heading && <p className="truncate px-3.5 pt-3 text-[12px] text-mute">{heading}</p>}
             <div className="flex items-center gap-2 border-b border-line px-3.5">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
-                <circle cx="11" cy="11" r="6.5" />
-                <path d="m16 16 4 4" />
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <circle cx="10.75" cy="10.75" r="6.75" />
+                <path d="m15.75 15.75 4.75 4.75" />
               </svg>
               <input
                 ref={input}
@@ -315,8 +315,8 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
                         {it.hint && <span className="text-[12px] tabular-nums text-mute">{it.hint}</span>}
                         {kind !== "action" && (
                           <span className={cx("grid h-4 w-4 place-items-center text-brand transition-[opacity,transform] duration-150", it.checked ? "opacity-100" : "scale-90 opacity-0")}>
-                            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                              <path d="m3.5 8.5 3 3 6-7" />
+                            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                              <path d="m4 12 5.5 5.5L20 7" />
                             </svg>
                           </span>
                         )}

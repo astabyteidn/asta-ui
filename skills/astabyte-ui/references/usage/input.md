@@ -35,15 +35,15 @@ import { useState } from "react";
 import { Input, PasswordInput } from "@/components/astabyte/input";
 
 const Search = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <circle cx="10.5" cy="10.5" r="6" />
-    <path d="m15 15 5 5" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="10.75" cy="10.75" r="6.75" />
+    <path d="m15.75 15.75 4.75 4.75" />
   </svg>
 );
 const Mail = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-    <path d="m4 7 8 6 8-6" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="m3.5 7.5 8.5 5.75 8.5-5.75" />
   </svg>
 );
 

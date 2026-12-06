@@ -151,9 +151,9 @@ export function CopyCommand({ tabs, pkg = "asta-ui", title = "Install", storageK
             state === "copied" ? "text-paper" : "text-[color-mix(in_srgb,var(--color-paper)_70%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper)_10%,transparent)] hover:text-paper",
           )}
         >
-          <svg viewBox="0 0 16 16" className={cx("absolute h-4 w-4 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", state === "copied" ? "rotate-[-20deg] scale-75 opacity-0" : "opacity-100")} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-            <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
-            <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
+          <svg strokeLinecap="round" viewBox="0 0 24 24" className={cx("absolute h-4 w-4 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", state === "copied" ? "rotate-[-20deg] scale-75 opacity-0" : "opacity-100")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
+            <rect x="9.5" y="9.5" width="11" height="11" rx="2" />
+            <path d="M14.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1" />
           </svg>
           <svg viewBox="0 0 16 16" className={cx("absolute h-4 w-4 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", state === "copied" ? "opacity-100" : "scale-75 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m3.5 8.5 3 3 6-7" />
@@ -186,8 +186,8 @@ export function CopyCommand({ tabs, pkg = "asta-ui", title = "Install", storageK
           >
             {state === "copied" ? (
               <>
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m3.5 8.5 3 3 6-7" />
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m4 12 5.5 5.5L20 7" />
                 </svg>
                 Copied {current.label} command
               </>

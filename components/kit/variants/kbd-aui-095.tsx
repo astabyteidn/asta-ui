@@ -152,9 +152,9 @@ export function ShortcutSheet({ groups = GROUPS, title = "Keyboard shortcuts", p
           <label htmlFor={`${id}-q`} className="sr-only">
             Filter shortcuts
           </label>
-          <svg viewBox="0 0 16 16" className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="m10.5 10.5 3 3" />
+          <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <circle cx="10.75" cy="10.75" r="6.75" />
+            <path d="m15.75 15.75 4.75 4.75" />
           </svg>
           <input
             id={`${id}-q`}

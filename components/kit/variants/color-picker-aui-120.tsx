@@ -135,8 +135,8 @@ export function LabelColorPicker({ label = "Design", value, defaultValue, onValu
         className="group inline-flex items-center gap-1 rounded-[8px] p-0.5 pr-1 outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-45 aria-expanded:bg-paper-2"
       >
         <LabelChip label={label} color={picked} />
-        <svg viewBox="0 0 16 16" className="size-3.5 text-mute transition-transform duration-200 group-aria-expanded:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-          <path d="m4 6 4 4 4-4" />
+        <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="size-3.5 text-mute transition-transform duration-200 group-aria-expanded:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
 
@@ -183,8 +183,8 @@ export function LabelColorPicker({ label = "Design", value, defaultValue, onValu
                   <span aria-hidden className={cx("size-3.5 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]", sel && "shadow-[0_0_0_2px_var(--color-paper),0_0_0_3.5px_currentColor]")} style={{ backgroundColor: c.value, color: c.value }} />
                   <span className="flex-1 truncate">{c.name}</span>
                   {sel && (
-                    <svg viewBox="0 0 16 16" className="size-3.5 text-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="m3.5 8.5 3 3 6-7" />
+                    <svg viewBox="0 0 24 24" className="size-3.5 text-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m4 12 5.5 5.5L20 7" />
                     </svg>
                   )}
                 </li>

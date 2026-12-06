@@ -477,8 +477,7 @@ svg[data-icon] > * { transform-box: fill-box; transform-origin: center; }
 .icon-hover:is(:hover, :focus-visible) [data-icon="bell"] { transform-origin: 50% 15%; animation-name: ic-ring; animation-duration: .9s; }
 .icon-hover:is(:hover, :focus-visible) [data-icon="eye"] { animation-name: ic-blink; }
 .icon-hover:is(:hover, :focus-visible) [data-icon="lock"] > :nth-child(2) { --d: -2px; animation-name: ic-y; }
-.icon-hover:is(:hover, :focus-visible) [data-icon="settings"] > :nth-child(3) { --d: -3px; animation-name: ic-x; }
-.icon-hover:is(:hover, :focus-visible) [data-icon="settings"] > :nth-child(6) { --d: 3px; animation-name: ic-x; }
+.icon-hover:is(:hover, :focus-visible) [data-icon="settings"] { animation-name: ic-spin90; }
 .icon-hover:is(:hover, :focus-visible) [data-icon="sun"] { animation-name: ic-sun; }
 .icon-hover:is(:hover, :focus-visible) [data-icon="moon"] { --r: -25deg; animation-name: ic-tilt; }
 svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }

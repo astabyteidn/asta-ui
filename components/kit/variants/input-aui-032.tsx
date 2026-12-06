@@ -123,10 +123,10 @@ export function ValidatedInput({
   const message = (s: ValidatedInputStatus, live: boolean) => (
     <span className="flex min-w-0 items-center gap-1.5">
       {s.kind === "invalid" && (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <circle cx="12" cy="12" r="8.5" />
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="12" cy="12" r="9" />
           <path d="M12 7.5v5" />
-          <path d="M12 16h.01" />
+          <path d="M12 16.25h.01" />
         </svg>
       )}
       <span className="truncate">{s.text}</span>
@@ -141,9 +141,9 @@ export function ValidatedInput({
           className="group/s inline-flex min-w-0 items-center gap-1 rounded-[6px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-px font-medium text-brand outline-none transition-transform duration-200 hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <span className="truncate">{s.suggestion}</span>
-          <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover/s:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M4 12h15" />
-            <path d="m13 6 6 6-6 6" />
+          <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover/s:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 12h16" />
+            <path d="m14 6 6 6-6 6" />
           </svg>
         </button>
       )}

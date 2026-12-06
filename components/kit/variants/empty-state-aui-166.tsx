@@ -38,8 +38,9 @@ export interface FilteredEmptyStateProps {
 }
 
 const X = () => (
-  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-    <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" />
+  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
+    <path d="m5 5 14 14" />
+    <path d="M19 5 5 19" />
   </svg>
 );
 

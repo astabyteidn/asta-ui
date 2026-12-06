@@ -202,8 +202,8 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
             >
               <span aria-hidden className="grid h-[22px] w-4 shrink-0 place-items-center text-mute">
                 {r.branch && (
-                  <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 transition-transform duration-200" style={{ transform: `rotate(${isOpen ? 90 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m4.5 2.5 3.5 3.5-3.5 3.5" />
+                  <svg viewBox="0 0 24 24" className="h-2.5 w-2.5 transition-transform duration-200" style={{ transform: `rotate(${isOpen ? 90 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m9 6 6 6-6 6" />
                   </svg>
                 )}
               </span>

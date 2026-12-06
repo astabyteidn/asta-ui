@@ -32,8 +32,8 @@ export interface FileCardProps {
 
 function Star({ on }: { on: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={cx("h-4 w-4", on && "asta-file-star animate-[asta-file-star_.42s_cubic-bezier(.16,1,.3,1)]")} fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z" />
+    <svg viewBox="0 0 24 24" className={cx("h-4 w-4", on && "asta-file-star animate-[asta-file-star_.42s_cubic-bezier(.16,1,.3,1)]")} fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M12 3.2L14.49 9.18L20.94 9.7L16.02 13.91L17.53 20.2L12 16.83L6.47 20.2L7.98 13.91L3.06 9.7L9.51 9.18Z" />
     </svg>
   );
 }

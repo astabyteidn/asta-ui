@@ -150,8 +150,8 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                     {c.source && v !== "unsupported" && ` · ${c.source}`}
                   </span>
                 </span>
-                <svg viewBox="0 0 16 16" className={cx("mt-1 h-4 w-4 shrink-0 text-mute transition-[transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", isOpen && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m4 6 4 4 4-4" />
+                <svg viewBox="0 0 24 24" className={cx("mt-1 h-4 w-4 shrink-0 text-mute transition-[transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)]", isOpen && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
               {isOpen && (

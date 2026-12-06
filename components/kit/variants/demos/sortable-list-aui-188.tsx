@@ -71,8 +71,9 @@ export default function Demo() {
                 className="group flex h-full w-full flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_18%,transparent)] text-[12px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <span aria-hidden className="grid h-8 w-8 place-items-center rounded-[8px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-transform duration-200 group-active:scale-[0.94]">
-                  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                    <path d="M8 3v10M3 8h10" />
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    <path d="M12 4v16" />
+                    <path d="M4 12h16" />
                   </svg>
                 </span>
                 Add photo

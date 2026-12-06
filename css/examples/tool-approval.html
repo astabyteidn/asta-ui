@@ -1,7 +1,7 @@
 <!-- Needs asta.js: Deny / Allow once / Always allow (or Enter / Esc on the focused card) turn the card into a receipt and fire "asta:tool-decision" with { id, tool, decision }. Queued cards wait behind the first. -->
 <div class="asta-tool-approval" data-asta-tool-approval style="max-width:520px">
   <ul class="asta-tool-approval-receipts" aria-label="Tool calls">
-    <li class="asta-tool-approval-receipt" data-decision="once"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg><b>Allowed</b><span class="asta-tool-approval-receipt-sep" aria-hidden="true">·</span><code>read_file</code><span class="asta-tool-approval-receipt-summary">Read src/plans.ts</span><span class="asta-tool-approval-receipt-time">0.2s</span></li>
+    <li class="asta-tool-approval-receipt" data-decision="once"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5.5 5.5L20 7"/></svg><b>Allowed</b><span class="asta-tool-approval-receipt-sep" aria-hidden="true">·</span><code>read_file</code><span class="asta-tool-approval-receipt-summary">Read src/plans.ts</span><span class="asta-tool-approval-receipt-time">0.2s</span></li>
   </ul>
   <div class="asta-tool-approval-queue">
     <div class="asta-tool-approval-card" role="group" tabindex="0" aria-label="Approve run_sql" data-tool="run_sql" data-id="c1">
@@ -21,7 +21,7 @@ group by plan_id;</pre>
           <button type="button" class="asta-tool-approval-deny" data-asta-decide="deny" aria-keyshortcuts="Escape">Deny<kbd aria-hidden="true">Esc</kbd></button>
           <div class="asta-dropdown asta-tool-approval-split" data-asta-dropdown data-align="end">
             <button type="button" class="asta-tool-approval-allow" data-asta-decide="once" aria-keyshortcuts="Enter">Allow once<kbd aria-hidden="true">↵</kbd></button>
-            <button type="button" class="asta-tool-approval-more" data-asta-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="ex-ta-menu-1" aria-label="More ways to allow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+            <button type="button" class="asta-tool-approval-more" data-asta-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="ex-ta-menu-1" aria-label="More ways to allow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div role="menu" popover="manual" tabindex="-1" data-asta-mpanel id="ex-ta-menu-1" aria-label="Allow run_sql" class="asta-float asta-dropdown-panel">
               <button type="button" role="menuitem" tabindex="-1" class="asta-menu-item" data-asta-decide="once"><span class="asta-menu-item-text">Allow once</span></button>
               <button type="button" role="menuitem" tabindex="-1" class="asta-menu-item" data-asta-decide="always"><span class="asta-menu-item-text">Always allow run_sql</span></button>
@@ -48,7 +48,7 @@ group by plan_id;</pre>
           <button type="button" class="asta-tool-approval-deny" data-asta-decide="deny" aria-keyshortcuts="Escape">Deny<kbd aria-hidden="true">Esc</kbd></button>
           <div class="asta-dropdown asta-tool-approval-split" data-asta-dropdown data-align="end">
             <button type="button" class="asta-tool-approval-allow" data-asta-decide="once" aria-keyshortcuts="Enter">Allow once<kbd aria-hidden="true">↵</kbd></button>
-            <button type="button" class="asta-tool-approval-more" data-asta-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="ex-ta-menu-2" aria-label="More ways to allow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+            <button type="button" class="asta-tool-approval-more" data-asta-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="ex-ta-menu-2" aria-label="More ways to allow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div role="menu" popover="manual" tabindex="-1" data-asta-mpanel id="ex-ta-menu-2" aria-label="Allow edit_file" class="asta-float asta-dropdown-panel">
               <button type="button" role="menuitem" tabindex="-1" class="asta-menu-item" data-asta-decide="once"><span class="asta-menu-item-text">Allow once</span></button>
               <button type="button" role="menuitem" tabindex="-1" class="asta-menu-item" data-asta-decide="always"><span class="asta-menu-item-text">Always allow edit_file</span></button>
@@ -67,12 +67,12 @@ group by plan_id;</pre>
       <p class="asta-tool-approval-summary">Tell Team admins about the new pricing.</p>
       <dl class="asta-tool-approval-args"><dt>to</dt><dd>Team plan admins (214)</dd><dt>subject</dt><dd>Your plan moves to usage pricing on Jan 1</dd><dt>template</dt><dd>pricing-change-v2</dd></dl>
       <div class="asta-tool-approval-foot">
-        <p class="asta-tool-approval-risk" data-risk="destructive"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5 14 13H2zM8 6.5v3M8 11.2h.01"/></svg>Sends to 214 people</p>
+        <p class="asta-tool-approval-risk" data-risk="destructive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 4.5A2 2 0 0 1 13.73 4.5L21.24 17.5A2 2 0 0 1 19.51 20.5L4.49 20.5A2 2 0 0 1 2.76 17.5Z"/><path d="M12 9.5v4"/><path d="M12 16.75h.01"/></svg>Sends to 214 people</p>
         <div class="asta-tool-approval-actions">
           <button type="button" class="asta-tool-approval-deny" data-asta-decide="deny" aria-keyshortcuts="Escape">Deny<kbd aria-hidden="true">Esc</kbd></button>
           <div class="asta-dropdown asta-tool-approval-split" data-asta-dropdown data-align="end">
             <button type="button" class="asta-tool-approval-allow" data-asta-decide="once" aria-keyshortcuts="Enter">Allow once<kbd aria-hidden="true">↵</kbd></button>
-            <button type="button" class="asta-tool-approval-more" data-asta-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="ex-ta-menu-3" aria-label="More ways to allow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+            <button type="button" class="asta-tool-approval-more" data-asta-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="ex-ta-menu-3" aria-label="More ways to allow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div role="menu" popover="manual" tabindex="-1" data-asta-mpanel id="ex-ta-menu-3" aria-label="Allow send_email" class="asta-float asta-dropdown-panel">
               <button type="button" role="menuitem" tabindex="-1" class="asta-menu-item" data-asta-decide="once"><span class="asta-menu-item-text">Allow once</span></button>
               <button type="button" role="menuitem" tabindex="-1" class="asta-menu-item" data-asta-decide="always"><span class="asta-menu-item-text">Always allow send_email</span></button>

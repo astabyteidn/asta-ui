@@ -190,9 +190,9 @@ export function FolderPickerTree({
           Search folders
         </label>
         <div className="relative mt-4">
-          <svg viewBox="0 0 16 16" className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="m10.5 10.5 3 3" />
+          <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <circle cx="10.75" cy="10.75" r="6.75" />
+            <path d="m15.75 15.75 4.75 4.75" />
           </svg>
           <input
             id={`${uid}-q`}
@@ -258,8 +258,8 @@ export function FolderPickerTree({
                 }}
                 className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-[6px] text-mute hover:text-ink", !kids && "invisible")}
               >
-                <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 transition-transform duration-200" style={{ transform: `rotate(${opened ? 90 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m4.5 2.5 3.5 3.5-3.5 3.5" />
+                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5 transition-transform duration-200" style={{ transform: `rotate(${opened ? 90 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m9 6 6 6-6 6" />
                 </svg>
               </button>
               <svg viewBox="0 0 16 16" className={cx("h-4 w-4 shrink-0", sel ? "text-brand" : "text-mute")} fill={sel ? "currentColor" : "none"} fillOpacity={0.15} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
@@ -271,9 +271,10 @@ export function FolderPickerTree({
               {current && <span className="shrink-0 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11px] font-medium text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Current</span>}
               {f.locked && (
                 <span className="flex shrink-0 items-center gap-1 text-[11.5px] text-mute">
-                  <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
-                    <rect x="2.5" y="5.5" width="7" height="5" rx="1" />
-                    <path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" />
+                  <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden>
+                    <rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" />
+                    <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+                    <path d="M12 14.75v2" />
                   </svg>
                   View only
                 </span>

@@ -136,8 +136,9 @@ export function CookieBar({
         <style href="asta-cookie-bar" precedence="asta">
           {CSS}
         </style>
-        <svg viewBox="0 0 16 16" className="h-4 w-4 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M8 1.75 2.75 3.75v4c0 3.1 2.2 5.5 5.25 6.5 3.05-1 5.25-3.4 5.25-6.5v-4L8 1.75Z" />
+        <svg viewBox="0 0 24 24" className="h-4 w-4 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M12 3 19 5.75V11c0 4.7-2.9 8.3-7 10-4.1-1.7-7-5.3-7-10V5.75Z" />
+          <path d="m8.75 12 2.25 2.25 4.25-4.5" />
         </svg>
         Privacy
         <span className="sr-only">, change cookie choices</span>
@@ -171,8 +172,9 @@ export function CookieBar({
       <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
         <p id={`${uid}-m`} className="flex min-w-0 flex-1 items-start gap-2.5 text-pretty text-[13px] leading-snug text-ink-2">
           <span aria-hidden className="mt-px hidden h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:grid">
-            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M8 1.75 2.75 3.75v4c0 3.1 2.2 5.5 5.25 6.5 3.05-1 5.25-3.4 5.25-6.5v-4L8 1.75Z" />
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3 19 5.75V11c0 4.7-2.9 8.3-7 10-4.1-1.7-7-5.3-7-10V5.75Z" />
+              <path d="m8.75 12 2.25 2.25 4.25-4.5" />
             </svg>
           </span>
           <span className="min-w-0 self-center">
