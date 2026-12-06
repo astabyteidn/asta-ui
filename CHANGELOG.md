@@ -2,6 +2,11 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.11.3 — 2026-12-06
+
+- **A sidebar on phones.** The panel bar starts with a sidebar button that opens the component list as a sheet from the left, with the current page in view. It stays one tap away while you scroll.
+- **Browse components opens a component.** The hero button goes straight to the Button page instead of scrolling down to the list.
+
 ## 0.11.2 — 2026-12-06
 
 - **Redrawn icons.** All 532 icons in the set are drawn again on one 24 grid with a 1.75 stroke, computed curves and even gaps. Related icons share one shape, and the ones that read wrong at small sizes are fixed. Names and the API don't change.
