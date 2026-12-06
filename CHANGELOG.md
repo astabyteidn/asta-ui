@@ -2,6 +2,11 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.11.2 — 2026-12-06
+
+- **Redrawn icons.** All 532 icons in the set are drawn again on one 24 grid with a 1.75 stroke, computed curves and even gaps. Related icons share one shape, and the ones that read wrong at small sizes are fixed. Names and the API don't change.
+- **The kit uses them too.** About 380 inline icons in the components and 584 in the HTML examples now use the new drawings, with a stroke that follows the rendered size.
+
 ## 0.11.1 — 2026-12-05
 
 - **A sign-in that looks like the kit.** The card and its six variants are built from Field, Input, PasswordInput, Checkbox, Badge, Avatar, OtpInput, PasswordField and Button, with one product mark on a brand tile, a soft brand wash and a brand primary button. Serif headlines, dark cards, mono kickers and made-up logos are gone. Social first no longer clips on phones.
