@@ -82,7 +82,7 @@ export default function SwapWord({ words, className = "" }: { words: string[]; c
         <span className={`${handle} -right-[0.07em] -top-[0.07em]`} />
         <span className={`${handle} -bottom-[0.07em] -left-[0.07em]`} />
         <span className={`${handle} -bottom-[0.07em] -right-[0.07em]`} />
-        <span className="absolute -top-[0.26em] left-[-1.5px] -translate-y-full whitespace-nowrap bg-accent px-1.5 py-0.5 font-mono text-[max(10px,0.13em)] font-normal leading-none tracking-normal text-white">
+        <span className="absolute -top-[0.26em] left-[-1.5px] -translate-y-full whitespace-nowrap bg-accent px-1.5 py-0.5 font-mono text-[max(10px,0.13em)] font-normal leading-none tracking-normal text-on-brand">
           word {String(i + 1).padStart(2, "0")}/{String(words.length).padStart(2, "0")}
         </span>
       </span>
