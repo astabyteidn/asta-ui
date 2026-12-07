@@ -25,7 +25,7 @@ export default function UiHome() {
       <section className="px-shell relative isolate overflow-hidden pb-12 pt-10 sm:pb-16 sm:pt-14">
         <div aria-hidden className="ui-streaks -z-10 max-sm:hidden" />
         <Link href="/css" className="ui-rise btn btn-quiet btn-sm max-w-full !pl-1 font-normal text-ink-2">
-          <span className="shrink-0 rounded-[5px] bg-accent px-1.5 text-[12px] font-medium leading-5 text-white">New</span>
+          <span className="shrink-0 rounded-[5px] bg-accent px-1.5 text-[12px] font-medium leading-5 text-on-brand">New</span>
           <span className="truncate">The whole kit as plain HTML + CSS, for any stack</span>
           <span className="btn-arrow" />
         </Link>

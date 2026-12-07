@@ -76,7 +76,7 @@ export default function ChangelogPage() {
             <time dateTime={r.date} className="font-mono text-[12px] text-mute">
               {when(r.date)}
             </time>
-            {n === 0 && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium leading-[1.4] text-white">Latest</span>}
+            {n === 0 && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium leading-[1.4] text-on-brand">Latest</span>}
           </div>
           {r.intro.map((p) => (
             <p key={p}>

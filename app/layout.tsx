@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#0c0c0d" };
 
 /** ui.astabyte.com. Links inside are host-relative: "/" is the UI home. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
