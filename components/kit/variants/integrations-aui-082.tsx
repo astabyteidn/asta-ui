@@ -67,7 +67,7 @@ const WARN = "M12 8v5M12 16.5h.01M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 
 const CHEV = "m7 10 5 5 5-5";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 const WELL = "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 
 /** The product side of the link: a plain monogram on ink. */
@@ -185,7 +185,7 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
               value={workspace}
               disabled={pending}
               onChange={(e) => setWorkspace(e.target.value)}
-              className="h-10 w-full cursor-pointer appearance-none rounded-[8px] bg-paper pl-3 pr-9 text-[16px] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[box-shadow] duration-150 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60 sm:text-[14px]"
+              className="h-10 w-full cursor-pointer appearance-none rounded-[8px] bg-paper pl-3 pr-9 text-[16px] text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[box-shadow] duration-150 hover:shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-60 sm:text-[14px]"
             >
               {workspaces.map((w) => (
                 <option key={w}>{w}</option>
@@ -201,7 +201,7 @@ export function IntegrationConsent({ app = APP, scopes = SCOPES, workspaces = ["
             <ul className={cx("mt-1.5 rounded-[10px] p-1", WELL)}>
               {scopes.map((s) => (
                 <li key={s.id}>
-                  <label className={cx("flex gap-3 rounded-[7px] px-2.5 py-2.5 transition-[background-color,box-shadow] duration-150", s.required ? "cursor-default" : "cursor-pointer hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]")}>
+                  <label className={cx("flex gap-3 rounded-[7px] px-2.5 py-2.5 transition-[background-color,box-shadow] duration-150", s.required ? "cursor-default" : "cursor-pointer hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]")}>
                     <input
                       type="checkbox"
                       name="scope"

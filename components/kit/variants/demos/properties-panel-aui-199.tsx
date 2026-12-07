@@ -16,7 +16,7 @@ export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="grid w-full max-w-[760px] grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[minmax(0,1fr)_300px]">
-        <article className="min-w-0 rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <article className="min-w-0 rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
           <p className="flex items-center gap-2 text-[12px] text-mute">
             <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 font-mono text-[11.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">AST-482</span>
             Web · opened by Rani Putri, 2 Dec

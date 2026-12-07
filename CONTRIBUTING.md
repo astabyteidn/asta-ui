@@ -49,7 +49,7 @@ bun run dev    # http://localhost:3792
 
 These keep the kit consistent. A PR that breaks them will get a change request.
 
-**Colour.** Use tokens only: `paper`, `ink`, `mute`, `signal`, `brand`. No hard-coded colours. One accent, blue, and it must show: the primary action is `Button variant="accent"`, selected states are brand, and each component has one brand moment. Pure black and white reads as a wireframe.
+**Colour.** Use tokens only: `paper`, `ink`, `mute`, `signal`, `brand`. No hard-coded colours. One accent, blue, and it must show: the primary action is `Button variant="accent"`, selected states are brand, and each component has one brand moment. Pure black and white reads as a wireframe. Components must work light and under `.dark`: write the lit top edge of a surface as `var(--color-highlight)`, not `#fff`.
 
 **Compose.** Organisms and variants are built from kit pieces: `Field` + `Input`, `Button`, `Checkbox`, `Switch`, `Badge`, `Avatar`. Don't hand-style raw inputs, buttons or checkboxes.
 

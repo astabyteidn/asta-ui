@@ -21,7 +21,7 @@ export default function Demo() {
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="flex w-full max-w-[480px] flex-col gap-3">
         {hidden ? (
-          <div className="rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] px-6 py-8 text-center">
+          <div className="rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] px-6 py-8 text-center">
             <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Checklist hidden</p>
             <p className="mt-1 text-[13px] text-mute">Find it again under Help, Getting started.</p>
             <Button variant="outline" size="sm" className="mt-4" onClick={() => (setHidden(false), setDone(["site"]))}>

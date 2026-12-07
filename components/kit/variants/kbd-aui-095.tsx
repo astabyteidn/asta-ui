@@ -110,7 +110,7 @@ export function ShortcutSheet({ groups = GROUPS, title = "Keyboard shortcuts", p
     .filter((g) => g.items.length);
 
   return (
-    <section aria-labelledby={`${id}-t`} className={cx("aui095 w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${id}-t`} className={cx("aui095 w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui095" precedence="asta">
         {CSS}
       </style>
@@ -140,7 +140,7 @@ export function ShortcutSheet({ groups = GROUPS, title = "Keyboard shortcuts", p
               }}
               data-os={p}
               className={cx(
-                "h-7 rounded-[7px] px-3 text-[12.5px] font-medium text-mute transition-[background-color,color,box-shadow] duration-150 hover:text-ink aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
+                "h-7 rounded-[7px] px-3 text-[12.5px] font-medium text-mute transition-[background-color,color,box-shadow] duration-150 hover:text-ink aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
                 FOCUS,
               )}
             >

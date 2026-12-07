@@ -6,7 +6,7 @@ import { Button } from "@/components/kit/base/button";
 import { StatusDotBadge, type ServiceStatus } from "@/components/kit/variants/badge-aui-091";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 
 const SERVICES: { name: string; region: string; status: ServiceStatus; detail: string; bars: number[] }[] = [
   { name: "Dashboard", region: "Jakarta · ap-southeast-3", status: "operational", detail: "99.99%", bars: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },

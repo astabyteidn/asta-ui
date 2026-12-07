@@ -11,7 +11,7 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 const EASE = "cubic-bezier(.16,1,.3,1)";
 // The house surface: a lit top edge, a hairline ring and a short two-layer drop.
 const SURFACE =
-  "bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_24px_56px_-24px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]";
+  "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_24px_56px_-24px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]";
 const TINT = "color-mix(in_srgb,var(--color-brand)_13%,var(--color-paper))";
 
 const CSS = `

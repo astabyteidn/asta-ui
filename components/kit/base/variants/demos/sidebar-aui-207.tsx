@@ -58,7 +58,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[600px] w-full items-center justify-center p-3 sm:p-8">
-      <div className="flex w-full max-w-[860px] flex-col gap-4 overflow-hidden rounded-[14px] bg-paper-2 p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:flex-row sm:gap-6 sm:p-5">
+      <div className="flex w-full max-w-[860px] flex-col gap-4 overflow-hidden rounded-[14px] bg-paper-2 p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:flex-row sm:gap-6 sm:p-5">
         <SettingsSidebar
           className="sm:w-[228px] sm:shrink-0"
           groups={GROUPS}
@@ -72,7 +72,7 @@ export default function Demo() {
             </button>
           }
         />
-        <section aria-labelledby="ss-demo-title" className="flex min-w-0 flex-1 flex-col rounded-[12px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_8px_24px_-14px_color-mix(in_srgb,var(--color-ink)_18%,transparent)] sm:p-6">
+        <section aria-labelledby="ss-demo-title" className="flex min-w-0 flex-1 flex-col rounded-[12px] bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_8px_24px_-14px_color-mix(in_srgb,var(--color-ink)_18%,transparent)] sm:p-6">
           {left && (
             <p role="status" className="mb-4 rounded-[10px] bg-paper-2 px-3 py-2 text-[12.5px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               This is where Back would leave settings.

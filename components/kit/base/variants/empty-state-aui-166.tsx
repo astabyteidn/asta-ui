@@ -82,7 +82,7 @@ export function FilteredEmptyState({
   return (
     <div role="status" className={cx("aui166 flex flex-col items-center px-5 py-12 text-center sm:px-6", className)}>
       <style href="asta-aui166" precedence="asta">{CSS}</style>
-      <span aria-hidden className="relative grid h-12 w-12 place-items-center rounded-[12px] bg-paper text-ink-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_25%,transparent)] before:absolute before:-inset-2 before:-z-[1] before:rounded-[16px] before:bg-paper-2 before:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]" style={{ animation: `aui166-in .5s ${EASE} both` }}>
+      <span aria-hidden className="relative grid h-12 w-12 place-items-center rounded-[12px] bg-paper text-ink-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_25%,transparent)] before:absolute before:-inset-2 before:-z-[1] before:rounded-[16px] before:bg-paper-2 before:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]" style={{ animation: `aui166-in .5s ${EASE} both` }}>
         <svg viewBox="0 0 16 16" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M2.5 3.5h11l-4.2 5v4l-2.6 1.2V8.5Z" />
         </svg>
@@ -97,7 +97,7 @@ export function FilteredEmptyState({
       {count > 0 && (
         <div ref={chips} role="list" aria-label="Active filters" className="mt-5 flex max-w-[520px] flex-wrap justify-center gap-1.5">
           {query && (
-            <span role="listitem" className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-paper pl-2.5 pr-1 text-[12.5px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" style={{ animation: `aui166-chip .35s ${EASE} both` }}>
+            <span role="listitem" className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-paper pl-2.5 pr-1 text-[12.5px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" style={{ animation: `aui166-chip .35s ${EASE} both` }}>
               <span className="text-mute">Search</span>
               <span className="max-w-[16ch] truncate font-medium text-ink">“{query}”</span>
               <button
@@ -115,7 +115,7 @@ export function FilteredEmptyState({
             <span
               key={f.id}
               role="listitem"
-              className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-paper pl-2.5 pr-1 text-[12.5px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+              className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-paper pl-2.5 pr-1 text-[12.5px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
               style={{ animation: `aui166-chip .35s ${EASE} ${(i + 1) * 40}ms both` }}
             >
               <span className="text-mute">{f.label}</span>

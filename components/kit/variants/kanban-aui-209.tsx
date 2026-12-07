@@ -160,7 +160,7 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
   const grid = { gridTemplateColumns: `repeat(${columns.length}, minmax(180px, 1fr))` };
 
   return (
-    <div ref={root} className={cx("asta-lanes relative w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <div ref={root} className={cx("asta-lanes relative w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 left-0 z-[2] w-8 bg-gradient-to-r from-paper to-transparent transition-opacity duration-200", edge.l ? "opacity-100" : "opacity-0")} />
       <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[2] w-12 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
       <style href="asta-swimlanes" precedence="asta">
@@ -241,7 +241,7 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
                               onKeyDown={(e) => onCardKey(e, k)}
                               className={cx(
                                 "cursor-grab select-none rounded-[8px] bg-paper p-3 outline-none transition-[opacity,transform,box-shadow] duration-150 hover:-translate-y-px active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-brand/50 motion-reduce:hover:translate-y-0",
-                                "shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_8px_16px_-8px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+                                "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_8px_16px_-8px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
                                 dragging === k.id && "opacity-40",
                                 moved === k.id && "animate-[asta-lane-drop_.3s_cubic-bezier(.16,1,.3,1)]",
                               )}

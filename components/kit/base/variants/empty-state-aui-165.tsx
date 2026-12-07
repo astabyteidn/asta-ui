@@ -126,12 +126,12 @@ export function StarterEmptyState({
               "flex flex-col rounded-[12px] p-4 transition-[background-color,box-shadow] duration-300 sm:p-5",
               t.done
                 ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
-                : "bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_8px_20px_-12px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]",
+                : "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_8px_20px_-12px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]",
             )}
             style={rise(4 + i)}
           >
             <div className="flex items-center justify-between gap-2">
-              <span aria-hidden className={cx("grid h-8 w-8 place-items-center rounded-[8px]", t.done ? "bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]")}>
+              <span aria-hidden className={cx("grid h-8 w-8 place-items-center rounded-[8px]", t.done ? "bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]")}>
                 {typeof t.icon === "string" ? (
                   <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d={t.icon} />

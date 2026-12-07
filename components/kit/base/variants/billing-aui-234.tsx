@@ -148,7 +148,7 @@ export function UpgradeSummary({
 
   if (state === "done")
     return (
-      <div className={cx("aui234 w-full rounded-[14px] bg-paper p-6 text-center text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-8", className)} role="status" style={{ animation: "aui234-done .4s cubic-bezier(.16,1,.3,1) both" }}>
+      <div className={cx("aui234 w-full rounded-[14px] bg-paper p-6 text-center text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-8", className)} role="status" style={{ animation: "aui234-done .4s cubic-bezier(.16,1,.3,1) both" }}>
         <style href="asta-aui234" precedence="asta">{CSS}</style>
         <span aria-hidden className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-on-brand shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-brand)_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.25)]">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -163,7 +163,7 @@ export function UpgradeSummary({
     );
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui234 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui234 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui234" precedence="asta">{CSS}</style>
       <div className="grid gap-5 p-5 sm:p-6">
         <div>
@@ -183,7 +183,7 @@ export function UpgradeSummary({
                   key={c}
                   className={cx(
                     "relative cursor-pointer rounded-[8px] px-3 py-2.5 transition-[box-shadow,background-color] duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                    on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/50",
+                    on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/50",
                   )}
                 >
                   <input type="radio" name={`${uid}-cycle`} value={c} checked={on} onChange={() => setCycle(c)} className="sr-only" />
@@ -204,7 +204,7 @@ export function UpgradeSummary({
             <span className="block text-[12px] font-normal text-mute">{minSeats > 1 ? `At least ${minSeats}, one per member` : "One per member"}</span>
           </label>
           <div className="flex items-center rounded-[10px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-            <button type="button" aria-label="Remove a seat" disabled={seats <= minSeats} onClick={() => setSeatCount(seats - 1)} className="grid h-8 w-8 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35">
+            <button type="button" aria-label="Remove a seat" disabled={seats <= minSeats} onClick={() => setSeatCount(seats - 1)} className="grid h-8 w-8 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35">
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 <path d="M4 12h16" />
               </svg>
@@ -227,7 +227,7 @@ export function UpgradeSummary({
               }}
               className="h-8 w-11 rounded-[6px] bg-transparent text-center text-[16px] font-medium tabular-nums text-ink outline-none focus-visible:bg-paper sm:text-[14px]"
             />
-            <button type="button" aria-label="Add a seat" disabled={seats >= maxSeats} onClick={() => setSeatCount(seats + 1)} className="grid h-8 w-8 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35">
+            <button type="button" aria-label="Add a seat" disabled={seats >= maxSeats} onClick={() => setSeatCount(seats + 1)} className="grid h-8 w-8 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-35">
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 <path d="M12 4v16" />
                 <path d="M4 12h16" />
@@ -247,7 +247,7 @@ export function UpgradeSummary({
         {promo && (
           <div className={row} style={{ animation: "aui234-in .3s cubic-bezier(.16,1,.3,1) both" }}>
             <span className="flex items-center gap-1.5 text-ink-2">
-              Promo <span className="rounded-[6px] px-1.5 py-0.5 font-mono text-[11.5px] text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{promo.code}</span> {promo.percent}% off
+              Promo <span className="rounded-[6px] px-1.5 py-0.5 font-mono text-[11.5px] text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">{promo.code}</span> {promo.percent}% off
               <button type="button" onClick={() => setPromo(null)} aria-label={`Remove promo ${promo.code}`} className="grid h-6 w-6 place-items-center rounded-[5px] text-mute outline-none hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
                 <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
                   <path d="m5 5 14 14" />

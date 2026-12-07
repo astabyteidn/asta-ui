@@ -93,7 +93,7 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
       aria-labelledby={`${id}-t`}
       className={cx(
         "aui132 w-full max-w-[560px] rounded-[14px] bg-paper p-5 sm:p-6",
-        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -119,7 +119,7 @@ export function ContextTurns({ turns = TURNS, max = 200_000, onDrop, defaultSort
               onClick={() => setSort(s)}
               className={cx(
                 "h-7 rounded-[6px] px-2.5 text-[12px] font-medium tracking-[-0.01em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-                sort === s ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink",
+                sort === s ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink",
               )}
             >
               {s === "size" ? "Largest first" : "In order"}

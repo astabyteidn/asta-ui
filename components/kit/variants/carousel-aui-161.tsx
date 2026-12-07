@@ -88,7 +88,7 @@ export function ThumbGallery({ images, label = "Photos", index, defaultIndex = 0
   if (!n) return <p className="text-[13px] text-mute">No photos yet.</p>;
   const img = images[cur];
   const navBtn =
-    "absolute top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-paper/95 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_6px_16px_-6px_color-mix(in_srgb,var(--color-ink)_30%,transparent),inset_0_1px_0_#fff] outline-none transition-[opacity,transform,background-color] duration-200 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.94] sm:opacity-0 sm:group-hover/stage:opacity-100 sm:focus-visible:opacity-100";
+    "absolute top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-paper/95 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_6px_16px_-6px_color-mix(in_srgb,var(--color-ink)_30%,transparent),inset_0_1px_0_var(--color-highlight)] outline-none transition-[opacity,transform,background-color] duration-200 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.94] sm:opacity-0 sm:group-hover/stage:opacity-100 sm:focus-visible:opacity-100";
 
   return (
     <section aria-roledescription="carousel" aria-label={label} className={cx("aui161 w-full", className)}>

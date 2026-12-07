@@ -43,7 +43,7 @@ export interface PaymentMethodsProps {
 const BRAND: Record<CardBrand, { label: string; name: string; tile: string }> = {
   visa: { label: "VISA", name: "Visa", tile: "bg-brand bg-[image:linear-gradient(135deg,rgb(255_255_255/0.18),transparent_60%)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.18),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]" },
   mastercard: { label: "MC", name: "Mastercard", tile: "bg-ink bg-[image:linear-gradient(135deg,rgb(255_255_255/0.16),transparent_60%)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.18),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]" },
-  amex: { label: "AMEX", name: "American Express", tile: "bg-paper text-ink shadow-[inset_0_1px_0_#fff,inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" },
+  amex: { label: "AMEX", name: "American Express", tile: "bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" },
   jcb: { label: "JCB", name: "JCB", tile: "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" },
   card: { label: "CARD", name: "Card", tile: "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" },
 };
@@ -172,7 +172,7 @@ export function PaymentMethods({ defaultCards = [], defaultCardId, today, onAdd,
   return (
     <section
       aria-labelledby={`${uid}-t`}
-      className={cx("aui233 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}
+      className={cx("aui233 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}
     >
       <style href="asta-aui233" precedence="asta">{CSS}</style>
       <header className="flex items-start justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">

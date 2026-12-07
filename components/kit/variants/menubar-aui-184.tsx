@@ -246,7 +246,7 @@ export function BulkActionMenubar({
                 role="menu"
                 aria-labelledby={`${uid}-t${m}`}
                 className={cx(
-                  "min-w-[212px] rounded-[12px] bg-paper p-1.5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_40px_-14px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]",
+                  "min-w-[212px] rounded-[12px] bg-paper p-1.5 text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_40px_-14px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]",
                   m === 0 ? "origin-bottom-left" : m === menus.length - 1 ? "origin-bottom-right" : "origin-bottom",
                 )}
                 style={{ animation: `aui184-menu .2s ${EASE} both` }}

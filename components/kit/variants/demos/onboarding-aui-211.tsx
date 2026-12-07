@@ -20,7 +20,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="relative w-full max-w-[680px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative w-full max-w-[680px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[12px] font-semibold text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">A</span>
           <span className="text-[14px] font-medium tracking-[-0.01em] text-ink max-[420px]:hidden">Astabyte</span>
@@ -30,7 +30,7 @@ export default function Demo() {
               <path d="m15.75 15.75 4.75 4.75" />
             </svg>
             Search
-            <kbd className="ml-auto grid h-5 min-w-5 place-items-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">/</kbd>
+            <kbd className="ml-auto grid h-5 min-w-5 place-items-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">/</kbd>
           </div>
           <span data-tour="me" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
             NP
@@ -40,7 +40,7 @@ export default function Demo() {
           <nav data-tour="nav" aria-label="Projects" className="hidden w-[176px] shrink-0 bg-paper-2/50 p-3 shadow-[inset_-1px_0_0_var(--color-line)] sm:block">
             <p className="mb-1.5 px-2 text-[12px] text-mute">Projects</p>
             {PROJECTS.map((p, i) => (
-              <p key={p} className={`rounded-[7px] px-2 py-1.5 text-[13px] ${i === 0 ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2"}`}>
+              <p key={p} className={`rounded-[7px] px-2 py-1.5 text-[13px] ${i === 0 ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-ink-2"}`}>
                 {p}
               </p>
             ))}

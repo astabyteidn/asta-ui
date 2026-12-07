@@ -182,7 +182,7 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                 {here.map((d) => (
                   <li
                     key={d.id}
-                    className={cx("rounded-[9px] bg-paper p-3 shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]", fresh === d.id && "animate-[asta-deal-in_.32s_cubic-bezier(.16,1,.3,1)]")}
+                    className={cx("rounded-[9px] bg-paper p-3 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]", fresh === d.id && "animate-[asta-deal-in_.32s_cubic-bezier(.16,1,.3,1)]")}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <p className="min-w-0 truncate text-[13.5px] font-medium tracking-[-0.01em] text-ink">{d.company}</p>
@@ -247,7 +247,7 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
               </ul>
 
               {si === 0 && (
-                <form onSubmit={add} noValidate className="mt-2 space-y-1.5 rounded-[9px] bg-paper p-2.5 shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                <form onSubmit={add} noValidate className="mt-2 space-y-1.5 rounded-[9px] bg-paper p-2.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
                   <label htmlFor={`${uid}-co`} className="block text-[12px] font-medium text-ink">
                     Company
                   </label>

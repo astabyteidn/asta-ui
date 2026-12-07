@@ -64,7 +64,7 @@ export function StatStrip({ metrics = METRICS, periods = PERIODS, period, defaul
   };
 
   return (
-    <section aria-labelledby={`${uid}-h`} aria-busy={loading} className={cx("aui164 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} aria-busy={loading} className={cx("aui164 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-stat-card-aui-164" precedence="asta">
         {CSS}
       </style>
@@ -97,7 +97,7 @@ export function StatStrip({ metrics = METRICS, periods = PERIODS, period, defaul
                 }}
                 className={cx(
                   "h-7 rounded-[8px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 sm:px-3",
-                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink",
+                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink",
                 )}
               >
                 {x.label}
@@ -138,7 +138,7 @@ export function StatStrip({ metrics = METRICS, periods = PERIODS, period, defaul
                 <dd key={active} className="flex flex-col gap-2" style={{ animation: `aui164-in .4s ${EASE} ${i * 40}ms both` }}>
                   <span className="whitespace-nowrap text-[28px] font-medium leading-none tracking-[-0.035em] tabular-nums text-ink">{fmt.format(d.value)}</span>
                   <span className="flex flex-wrap items-center gap-x-1.5 text-[12px]">
-                    <span className={cx("inline-flex items-center gap-0.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums", good ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : good === false ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute")}>
+                    <span className={cx("inline-flex items-center gap-0.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums", good ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : good === false ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute")}>
                       {!flat && (
                         <svg viewBox="0 0 24 24" className={cx("h-3 w-3", !up && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                           <path d="M12 20V5M6 11l6-6 6 6" />

@@ -107,7 +107,7 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
     }
   };
 
-  const shell = cx("aui196 w-full max-w-[460px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
+  const shell = cx("aui196 w-full max-w-[460px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
   const style = (
     <style href="asta-aui196" precedence="asta">
       {CSS}
@@ -175,7 +175,7 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
               .map((s) => {
                 const checked = on.has(s.id);
                 return (
-                  <div key={s.id} className="flex min-h-[52px] items-center gap-3 rounded-[8px] bg-paper px-3 py-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] mt-1 first-of-type:mt-0">
+                  <div key={s.id} className="flex min-h-[52px] items-center gap-3 rounded-[8px] bg-paper px-3 py-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] mt-1 first-of-type:mt-0">
                     <div className="min-w-0 flex-1">
                       <label htmlFor={`${id}-${s.id}`} className={cx("block text-[13.5px] text-ink", !s.required && "cursor-pointer")}>
                         {s.label}
@@ -227,7 +227,7 @@ export function ToolScopeRequest({ scopes = SCOPES, agent = "Astabyte Assistant"
               className={cx(
                 "relative flex min-h-8 cursor-pointer items-center justify-center whitespace-nowrap rounded-[7px] px-2 py-1.5 text-center text-[12.5px] transition-[box-shadow,background-color,color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
                 duration === d.id
-                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
                   : "text-mute hover:text-ink",
               )}
             >

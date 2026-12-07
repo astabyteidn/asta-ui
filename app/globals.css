@@ -16,6 +16,8 @@
   --color-on-brand: #0a0b0a;
   --color-line: rgb(233 233 228 / 0.12);
   --color-line-inv: rgb(10 11 10 / 0.14);
+  /* The lit top edge of a raised surface: white on light, a faint lift on dark. */
+  --color-highlight: rgb(255 255 255 / 0.06);
 
   --font-display: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
@@ -715,6 +717,7 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
   --color-on-brand: #ffffff;
   --color-signal: #0a0a0a;
   --color-on-signal: #ffffff;
+  --color-highlight: #ffffff;
   color-scheme: light;
   color: var(--color-ink);
   background: var(--color-paper);
@@ -734,6 +737,7 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
   --color-on-brand: #0b0b0c;
   --color-signal: #f2f2f0;
   --color-on-signal: #0b0b0c;
+  --color-highlight: rgb(255 255 255 / 0.06);
   color-scheme: dark;
   color: var(--color-ink);
 }

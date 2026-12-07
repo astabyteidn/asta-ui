@@ -1179,8 +1179,8 @@ details[open] > .asta-nav-sec { animation: asta-nav-rise 0.3s cubic-bezier(0.16,
   @apply bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--ink)_86%,var(--paper))];
 }
 .asta-btn-outline {
-  @apply bg-paper bg-none text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--ink)_9%,transparent)];
-  @apply hover:bg-[color-mix(in_srgb,var(--ink)_3%,var(--paper))] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_8%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--ink)_12%,transparent)];
+  @apply bg-paper bg-none text-ink shadow-[inset_0_1px_0_var(--highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--ink)_9%,transparent)];
+  @apply hover:bg-[color-mix(in_srgb,var(--ink)_3%,var(--paper))] hover:shadow-[inset_0_1px_0_var(--highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_8%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--ink)_12%,transparent)];
 }
 .asta-btn-soft {
   @apply bg-paper-2 bg-none text-ink shadow-none hover:bg-[color-mix(in_srgb,var(--ink)_8%,var(--paper-2))];
@@ -2958,7 +2958,7 @@ details[open] > .asta-nav-sec { animation: asta-nav-rise 0.3s cubic-bezier(0.16,
  * A field with an error: wrap its asta-input in <div class="asta-sign-in-shake">. */
 .asta-sign-in {
   @apply relative w-full max-w-[400px] overflow-hidden rounded-[14px] bg-paper px-6 pt-7 text-ink sm:px-7;
-  @apply shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--ink)_24%,transparent)];
   /* One brand moment: a soft brand wash behind the mark. */
   @apply bg-[linear-gradient(color-mix(in_srgb,var(--brand)_13%,var(--paper)),var(--paper)_176px)];
 }

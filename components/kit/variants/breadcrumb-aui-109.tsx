@@ -130,7 +130,7 @@ function Level({ crumb, index, last, searchAfter, onSwitch }: { crumb: SwitcherC
         }}
         className={cx(
           "group/sw flex h-8 min-w-0 items-center gap-1.5 rounded-[7px] pl-1.5 pr-1 text-[13.5px] tracking-[-0.005em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-          open ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper-2/70",
+          open ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper-2/70",
           last ? "font-medium text-ink" : "text-ink-2 hover:text-ink",
         )}
       >
@@ -143,7 +143,7 @@ function Level({ crumb, index, last, searchAfter, onSwitch }: { crumb: SwitcherC
 
       {open && (
         <div
-          className={cx("asta-switch-crumb-menu absolute top-[calc(100%+6px)] z-30 w-[240px] max-w-[calc(100vw-32px)] rounded-[12px]", flip ? "right-0 origin-top-right" : "left-0 origin-top-left", "bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[asta-switch-crumb-in_.18s_cubic-bezier(.16,1,.3,1)]")}
+          className={cx("asta-switch-crumb-menu absolute top-[calc(100%+6px)] z-30 w-[240px] max-w-[calc(100vw-32px)] rounded-[12px]", flip ? "right-0 origin-top-right" : "left-0 origin-top-left", "bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[asta-switch-crumb-in_.18s_cubic-bezier(.16,1,.3,1)]")}
           onKeyDown={onKey}
         >
           <p className="px-2 pb-1.5 pt-1 text-[11.5px] text-mute">Switch {crumb.kind.toLowerCase()}</p>

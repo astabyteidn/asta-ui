@@ -143,8 +143,8 @@ export function ModelCompareCards({
                 "aui192-rise relative flex min-w-0 cursor-pointer flex-col rounded-[12px] bg-paper p-4 transition-[box-shadow,transform] duration-200 active:scale-[0.99] sm:p-[18px]",
                 "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
                 on
-                  ? "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1.5px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_14px_32px_-16px_color-mix(in_srgb,var(--color-brand)_45%,transparent)]"
-                  : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-18px_color-mix(in_srgb,var(--color-ink)_18%,transparent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_12px_32px_-16px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+                  ? "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1.5px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_14px_32px_-16px_color-mix(in_srgb,var(--color-brand)_45%,transparent)]"
+                  : "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-18px_color-mix(in_srgb,var(--color-ink)_18%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_12px_32px_-16px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
               )}
               style={{ animationDelay: `${k * 60}ms` }}
             >

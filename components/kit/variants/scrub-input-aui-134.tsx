@@ -167,7 +167,7 @@ export function RulerScrub({ label, value, defaultValue, onChange, min = 0, max 
                 onClick={() => set(p)}
                 className={cx(
                   "h-7 flex-1 whitespace-nowrap rounded-[6px] px-2.5 text-[12px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.97] sm:flex-none",
-                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink",
+                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink",
                 )}
               >
                 {show(p)}

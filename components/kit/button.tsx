@@ -22,8 +22,8 @@ const VARIANT: Record<ButtonVariant, string> = {
   accent: `bg-brand text-on-brand ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]`,
   danger: `bg-ink text-paper ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-ink)_86%,var(--color-paper))]`,
   outline:
-    "bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] " +
-    "hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
+    "bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] " +
+    "hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
   soft: "bg-paper-2 text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))]",
   ghost: "text-ink-2 hover:bg-paper-2 hover:text-ink",
   // Underline grows from the left on hover.

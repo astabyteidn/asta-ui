@@ -45,7 +45,7 @@ export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="grid w-full max-w-[740px] grid-cols-[minmax(0,1fr)] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="min-w-0 rounded-[14px] bg-paper p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+        <div className="min-w-0 rounded-[14px] bg-paper p-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
           <div className="flex items-center justify-between gap-3 px-3 pb-3 pt-3">
             <div className="min-w-0">
               <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Uploads</p>
@@ -60,7 +60,7 @@ export default function Demo() {
                   type="button"
                   aria-pressed={i === sel}
                   onClick={() => setSel(i)}
-                  className="flex min-h-[52px] w-full items-center gap-3 rounded-[8px] px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper/60 focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                  className="flex min-h-[52px] w-full items-center gap-3 rounded-[8px] px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper/60 focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
                 >
                   <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-paper text-[10px] font-semibold uppercase text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">{x.name.split(".").pop()}</span>
                   <span className="min-w-0 flex-1">

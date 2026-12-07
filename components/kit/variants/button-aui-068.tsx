@@ -94,7 +94,7 @@ export function IconToolbar({ label, groups, pressed: pressedProp, defaultPresse
         setWarm(false);
       }}
       className={cx(
-        "aui068 inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-[10px] bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-paper-2)_70%,var(--color-paper))_100%)] p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_10px_-6px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]",
+        "aui068 inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-[10px] bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-paper-2)_70%,var(--color-paper))_100%)] p-1 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_10px_-6px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]",
         className,
       )}
     >

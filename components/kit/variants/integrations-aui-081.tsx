@@ -55,7 +55,7 @@ const DEMO: SyncApp[] = [
 ];
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 const WELL = "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 
 const Icon = ({ d, className = "h-4 w-4" }: { d: string; className?: string }) => (
@@ -204,7 +204,7 @@ export function IntegrationSyncList({ apps = DEMO, onSync, onToggle, onReconnect
         </ul>
       ) : rows.length === 0 ? (
         <div className={cx("mx-5 mb-5 rounded-[10px] px-5 py-10 text-center sm:mx-6 sm:mb-6", WELL)}>
-          <span className="mx-auto mb-3 flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
+          <span className="mx-auto mb-3 flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
             <Icon d={SYNC} />
           </span>
           <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">No apps connected yet</p>

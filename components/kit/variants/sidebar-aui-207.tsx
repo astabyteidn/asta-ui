@@ -114,7 +114,7 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
             id={`${uid}-select`}
             value={current}
             onChange={(e) => pick(e.target.value)}
-            className="h-11 w-full appearance-none rounded-[9px] bg-paper pl-3 pr-9 text-[16px] text-ink outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
+            className="h-11 w-full appearance-none rounded-[9px] bg-paper pl-3 pr-9 text-[16px] text-ink outline-none shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
           >
             {groups.map((g) => (
               <optgroup key={g.label} label={g.label}>
@@ -199,7 +199,7 @@ export function SettingsSidebar({ groups, value, defaultValue, onChange, title =
                         onClick={() => pick(it.id)}
                         className={cx(
                           "flex h-9 w-full items-center gap-2.5 rounded-[8px] pl-3 pr-2 text-left text-[13.5px] tracking-[-0.005em] outline-none transition-[background-color,color,box-shadow] duration-150 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:text-mute [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
-                          on ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
+                          on ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
                         )}
                       >
                         {it.icon && <span className={cx("flex", on ? "text-ink" : "text-mute")}>{it.icon}</span>}

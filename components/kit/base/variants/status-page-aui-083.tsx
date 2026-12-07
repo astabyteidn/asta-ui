@@ -168,7 +168,7 @@ export function StatusWidget({ services = SERVICES, checkedAt, onRefresh, href =
           if (at === null) setAt(t);
           setOpen(!open);
         }}
-        className="inline-flex h-9 items-center gap-2.5 rounded-[8px] bg-paper pl-2.5 pr-2.5 text-[13px] font-medium tracking-[-0.005em] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2"
+        className="inline-flex h-9 items-center gap-2.5 rounded-[8px] bg-paper pl-2.5 pr-2.5 text-[13px] font-medium tracking-[-0.005em] text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2"
       >
         <Mark status={worst} />
         {META[worst].banner}
@@ -184,7 +184,7 @@ export function StatusWidget({ services = SERVICES, checkedAt, onRefresh, href =
           aria-label="Service status"
           style={{ animation: "aui083-in .22s cubic-bezier(.16,1,.3,1) both", ["--aui083-y" as string]: side === "top" ? "4px" : "-4px" }}
           className={cx(
-            "absolute left-0 z-20 w-[min(340px,calc(100vw-32px))] overflow-hidden overscroll-contain rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
+            "absolute left-0 z-20 w-[min(340px,calc(100vw-32px))] overflow-hidden overscroll-contain rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
             side === "top" ? "bottom-[calc(100%+8px)] origin-bottom-left" : "top-[calc(100%+8px)] origin-top-left",
           )}
         >
@@ -201,7 +201,7 @@ export function StatusWidget({ services = SERVICES, checkedAt, onRefresh, href =
 
           <ul className={cx("mx-2 my-2 rounded-[10px] p-1 transition-opacity duration-200", "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]", busy && "opacity-50")} aria-busy={busy}>
             {list.map((s) => (
-              <li key={s.name} className={cx("flex items-start gap-2.5 rounded-[7px] px-2.5 py-2.5", s.status !== "operational" && "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]")}>
+              <li key={s.name} className={cx("flex items-start gap-2.5 rounded-[7px] px-2.5 py-2.5", s.status !== "operational" && "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]")}>
                 <span className="mt-0.5">
                   <Mark status={s.status} />
                 </span>

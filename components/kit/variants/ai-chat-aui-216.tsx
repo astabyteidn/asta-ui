@@ -159,7 +159,7 @@ export function SupportChatWidget({
           }}
           className={cx(
             pos,
-            "bottom-[84px] right-4 z-50 flex h-[min(520px,calc(100%-100px))] w-[min(360px,calc(100%-32px))] origin-bottom-right flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_28px_60px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
+            "bottom-[84px] right-4 z-50 flex h-[min(520px,calc(100%-100px))] w-[min(360px,calc(100%-32px))] origin-bottom-right flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_28px_60px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
             position === "fixed" && "h-[min(520px,calc(100dvh-110px))] w-[min(360px,calc(100vw-32px))]",
           )}
           style={{ animation: `aui216-open .28s ${EASE} both` }}
@@ -208,7 +208,7 @@ export function SupportChatWidget({
                     key={q}
                     type="button"
                     onClick={() => send(q)}
-                    className={cx("h-8 rounded-[8px] bg-paper px-3 text-[12.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[box-shadow,color] duration-150 hover:text-brand hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-brand)_45%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]", FOCUS)}
+                    className={cx("h-8 rounded-[8px] bg-paper px-3 text-[12.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-[box-shadow,color] duration-150 hover:text-brand hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-brand)_45%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]", FOCUS)}
                     style={{ animation: `aui216-msg .35s ${EASE} ${120 + i * 50}ms both` }}
                   >
                     {q}

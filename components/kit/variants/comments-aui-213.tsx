@@ -100,7 +100,7 @@ export function MarginComments({ paragraphs, defaultThreads = [], currentUser, t
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui213 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui213 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -183,8 +183,8 @@ export function MarginComments({ paragraphs, defaultThreads = [], currentUser, t
                       className={cx(
                         "rounded-[12px] bg-paper p-3.5 transition-[box-shadow,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]",
                         on
-                          ? "shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_12px_28px_-14px_color-mix(in_srgb,var(--color-ink)_30%,transparent)] sm:-translate-x-1"
-                          : "shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_4px_12px_-6px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
+                          ? "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_12px_28px_-14px_color-mix(in_srgb,var(--color-ink)_30%,transparent)] sm:-translate-x-1"
+                          : "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_4px_12px_-6px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
                       )}
                       style={{ animation: "aui213-in .35s cubic-bezier(.16,1,.3,1) both" }}
                     >

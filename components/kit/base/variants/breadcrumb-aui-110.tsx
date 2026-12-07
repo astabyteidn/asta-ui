@@ -114,7 +114,7 @@ export function EditablePath({ path = "/projects/asta-ui/components", onNavigate
             : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
         )}
       >
-        <span aria-hidden className="ml-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
+        <span aria-hidden className="ml-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
           <svg strokeLinecap="round" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
             <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.4a2 2 0 0 1 1.6.8l1.2 1.6a2 2 0 0 0 1.6.8h5.2A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z" />
           </svg>

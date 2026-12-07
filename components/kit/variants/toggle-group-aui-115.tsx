@@ -146,7 +146,7 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
                 }}
                 className={cx(
                   "h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-150",
-                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink" : "text-mute hover:text-ink",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] text-ink" : "text-mute hover:text-ink",
                   FOCUS,
                 )}
               >

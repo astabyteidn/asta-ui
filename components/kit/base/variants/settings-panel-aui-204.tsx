@@ -124,7 +124,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
   };
 
   const card =
-    "w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+    "w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 
   if (deleted) {
     return (
@@ -217,7 +217,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
               )}
 
               {on && (
-                <form id={`${uid}-${r.id}`} onSubmit={(e) => run(e, r.id)} onKeyDown={(e) => e.key === "Escape" && !busy && cancel()} noValidate className="mt-4 rounded-[10px] bg-paper p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]" style={{ animation: `aui204-in .3s ${EASE} both` }}>
+                <form id={`${uid}-${r.id}`} onSubmit={(e) => run(e, r.id)} onKeyDown={(e) => e.key === "Escape" && !busy && cancel()} noValidate className="mt-4 rounded-[10px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]" style={{ animation: `aui204-in .3s ${EASE} both` }}>
                   {r.id === "transfer" && (
                     <>
                       <label htmlFor={`${uid}-owner`} className="text-[13px] font-medium text-ink">

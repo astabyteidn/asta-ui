@@ -217,7 +217,7 @@ export function ProductTour({
             <button
               type="button"
               onClick={() => (last ? onFinish?.() : go(current + 1))}
-              className="inline-flex h-8 items-center gap-1 rounded-[7px] bg-paper px-3 text-[12.5px] font-medium tracking-[-0.01em] text-ink outline-none shadow-[inset_0_1px_0_#fff,inset_0_-1px_0_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.3)] transition-[transform,opacity] duration-150 hover:opacity-95 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/60"
+              className="inline-flex h-8 items-center gap-1 rounded-[7px] bg-paper px-3 text-[12.5px] font-medium tracking-[-0.01em] text-ink outline-none shadow-[inset_0_1px_0_var(--color-highlight),inset_0_-1px_0_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.3)] transition-[transform,opacity] duration-150 hover:opacity-95 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/60"
             >
               {last ? finishLabel : "Next"}
               {!last && (

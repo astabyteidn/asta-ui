@@ -38,7 +38,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="relative flex min-h-[420px] w-full max-w-[560px] flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative flex min-h-[420px] w-full max-w-[560px] flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
         <div className="flex items-center gap-3 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
           <input type="checkbox" aria-label="Select all files" checked={all} onChange={() => setSel(all ? [] : inbox.map((f) => f.id))} className="h-4 w-4 rounded-[4px] accent-[var(--color-brand)]" />
           <div className="min-w-0 flex-1">

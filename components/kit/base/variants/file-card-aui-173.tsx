@@ -83,7 +83,7 @@ export function AttachmentFile({ name, size, kind, detail, onDownload, onOpen, c
         "aui173 flex min-h-[60px] w-full min-w-0 items-center gap-3 rounded-[12px] bg-paper py-2.5 pl-2.5 pr-2 transition-[box-shadow,background-color] duration-150",
         state === "error"
           ? "shadow-[inset_0_0_0_1.5px_var(--color-ink),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
-          : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper-2)_40%,var(--color-paper))]",
+          : "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-paper-2)_40%,var(--color-paper))]",
         className,
       )}
     >

@@ -162,7 +162,7 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
     }
   };
 
-  const shell = cx("aui078 w-full max-w-[500px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
+  const shell = cx("aui078 w-full max-w-[500px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
 
   if (secret) {
     const ok = typeof test === "object" && test.status !== null && test.status < 300;

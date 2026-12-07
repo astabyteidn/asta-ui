@@ -171,7 +171,7 @@ export function AssigneeAvatar({ people = PEOPLE, value, defaultValue = null, on
       {open && (
         <div
           className={cx(
-            "absolute top-[calc(100%+6px)] z-30 w-[248px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[12px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
+            "absolute top-[calc(100%+6px)] z-30 w-[248px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[12px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
             align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
           )}
           style={{ animation: "aui094-pop .2s cubic-bezier(.16,1,.3,1) both" }}

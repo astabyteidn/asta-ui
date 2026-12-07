@@ -107,7 +107,7 @@ export function TierMeter({ label, value, tiers, forecast, format = (n) => n.toL
               aria-current={now ? "step" : undefined}
               className={cx(
                 "flex min-w-0 flex-col gap-0.5 rounded-[8px] px-2.5 py-2 transition-[background-color,box-shadow] duration-300",
-                now ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "",
+                now ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "",
               )}
             >
               <p className="flex items-center gap-1.5 truncate text-[12.5px] font-medium tracking-[-0.01em] text-ink">

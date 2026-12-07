@@ -52,7 +52,7 @@ export default function Demo() {
                 role="radio"
                 aria-checked={k === i}
                 onClick={() => setI(k)}
-                className={`min-w-0 flex-1 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${k === i ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/60"}`}
+                className={`min-w-0 flex-1 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${k === i ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60"}`}
               >
                 <span className="block truncate font-mono text-[12px] text-ink">{ev.type}</span>
                 <span className="mt-1 flex items-center gap-1.5 text-[11.5px] text-mute">

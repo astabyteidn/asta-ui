@@ -146,7 +146,7 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
   return (
     <div
       className={cx(
-        "aui171 w-full min-w-0 overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui171 w-full min-w-0 overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -166,7 +166,7 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
               key={b.t}
               type="button"
               onClick={b.f}
-              className="h-6 rounded-[7px] px-2 text-[12px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="h-6 rounded-[7px] px-2 text-[12px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               {b.t}
             </button>
@@ -238,7 +238,7 @@ export function JsonTree({ data = SAMPLE, label = "JSON", defaultDepth = 2, onCo
                   void copy(r.path);
                 }}
                 className={cx(
-                  "mt-[1px] h-6 shrink-0 rounded-[6px] px-1.5 font-sans text-[11px] text-mute opacity-0 outline-none transition-[opacity,color,background-color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] group-hover/row:opacity-100 group-focus-visible/row:opacity-100 max-sm:opacity-100",
+                  "mt-[1px] h-6 shrink-0 rounded-[6px] px-1.5 font-sans text-[11px] text-mute opacity-0 outline-none transition-[opacity,color,background-color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] group-hover/row:opacity-100 group-focus-visible/row:opacity-100 max-sm:opacity-100",
                   copied === r.path && "text-brand opacity-100",
                 )}
               >

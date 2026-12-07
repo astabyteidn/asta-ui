@@ -83,7 +83,7 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
     <section
       aria-labelledby={`${id}-t`}
       className={cx(
-        "w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] text-ink",
+        "w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] text-ink",
         className,
       )}
     >
@@ -130,7 +130,7 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
                     "relative grid size-5 place-items-center rounded-full transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none",
                     x.state === "done" && "bg-brand text-on-brand",
                     x.state === "current" && "bg-paper shadow-[inset_0_0_0_2px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
-                    x.state === "upcoming" && "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
+                    x.state === "upcoming" && "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
                     on && "scale-110 shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
                   )}
                   style={{ transitionTimingFunction: EASE }}
@@ -158,7 +158,7 @@ export function MilestoneTimeline({ milestones = MILESTONES, selected, onSelect,
               <span
                 className={cx(
                   "inline-flex items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium",
-                  m.state === "upcoming" ? "bg-paper text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand",
+                  m.state === "upcoming" ? "bg-paper text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand",
                 )}
               >
                 {m.state === "current" && <span aria-hidden className="size-1.5 rounded-full bg-brand" />}

@@ -101,7 +101,7 @@ export function VerticalTabs({ tabs, value, defaultValue, onChange, label, title
                 onClick={() => pick(t.value)}
                 className={cx(
                   "group/vt relative flex shrink-0 items-center gap-2.5 rounded-[9px] px-3 py-2 text-left outline-none transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-45 sm:items-start sm:py-2.5",
-                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2 hover:bg-paper/60 hover:text-ink",
+                  on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-ink-2 hover:bg-paper/60 hover:text-ink",
                 )}
               >
                 {on && <span aria-hidden className="absolute -left-[5px] top-2.5 bottom-2.5 hidden w-[3px] origin-center rounded-full bg-brand animate-[aui137-bar_.35s_cubic-bezier(.16,1,.3,1)_both] sm:block" />}
