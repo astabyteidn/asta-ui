@@ -149,7 +149,7 @@ export function WipeCompare({
             aria-valuetext={`${Math.round(pos)}% ${topLabel.toLowerCase()}`}
             onKeyDown={onKey}
             className={cx(
-              "pointer-events-auto absolute right-4 top-0 grid h-8 w-11 cursor-grab touch-none -translate-y-1/2 place-items-center rounded-[9px] bg-paper text-ink shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_rgb(0_0_0/0.16),0_1px_2px_rgb(0_0_0/0.12),0_8px_20px_-6px_rgb(0_0_0/0.45)] outline-none transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:transition-none",
+              "pointer-events-auto absolute right-4 top-0 grid h-8 w-11 cursor-grab touch-none -translate-y-1/2 place-items-center rounded-[9px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_rgb(0_0_0/0.16),0_1px_2px_rgb(0_0_0/0.12),0_8px_20px_-6px_rgb(0_0_0/0.45)] outline-none transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:transition-none",
               drag && "scale-[1.06] cursor-grabbing",
             )}
           >
@@ -169,7 +169,7 @@ export function WipeCompare({
               type="button"
               aria-pressed={Math.round(pos) === s}
               onClick={() => set(s)}
-              className="h-7 whitespace-nowrap rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+              className="h-7 whitespace-nowrap rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
             >
               {s === 0 ? "All after" : s === 100 ? "All before" : `${s}%`}
             </button>

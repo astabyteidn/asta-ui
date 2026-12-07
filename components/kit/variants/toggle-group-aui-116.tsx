@@ -64,7 +64,7 @@ export function FilterChipGroup({ options, value, defaultValue = [], onChange, l
       on
         ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
         : cx(
-            "bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:text-ink",
+            "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:text-ink",
             empty ? "text-mute" : "text-ink-2",
           ),
       FOCUS,

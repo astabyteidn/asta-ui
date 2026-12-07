@@ -84,7 +84,7 @@ export function BreakdownDonutCard({
   const active = arcs.find((s) => s.id === hover);
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui226 flex min-w-0 flex-col gap-5 rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui226 flex min-w-0 flex-col gap-5 rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6", className)}>
       <style href="asta-aui226" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">

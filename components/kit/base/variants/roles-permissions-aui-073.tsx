@@ -146,7 +146,7 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui073 relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui073 relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -233,8 +233,8 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
                         className={cx(
                           "h-9 w-full cursor-pointer appearance-none rounded-[8px] bg-paper pl-3 pr-8 text-[16px] font-medium text-ink outline-none transition-[box-shadow] duration-150 sm:w-[136px] sm:text-[13px] focus-visible:ring-2 focus-visible:ring-brand/50",
                           changed
-                            ? "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1.5px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
-                            : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+                            ? "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1.5px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
+                            : "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
                         )}
                       >
                         {roles.map((r) => (

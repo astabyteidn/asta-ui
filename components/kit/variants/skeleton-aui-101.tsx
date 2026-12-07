@@ -84,7 +84,7 @@ export function TableSkeleton<T>({ columns, rows, rowKey, loading, skeletonRows 
   const span = columns.length;
 
   return (
-    <div className={cx("aui101 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <div className={cx("aui101 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-skeleton-aui-101" precedence="asta">{CSS}</style>
       <table className="w-full table-fixed border-collapse" aria-label={label} aria-busy={loading || undefined}>
         <colgroup>

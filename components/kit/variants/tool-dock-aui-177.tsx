@@ -143,7 +143,7 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
       aria-orientation="vertical"
       onKeyDown={onRailKey}
       className={cx(
-        "aui177 relative inline-flex w-12 flex-col items-center gap-0.5 p-1.5 rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui177 relative inline-flex w-12 flex-col items-center gap-0.5 p-1.5 rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -206,7 +206,7 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
                 role="menu"
                 aria-label={`${t.label} tools`}
                 onKeyDown={onMenuKey(t)}
-                className="absolute left-full top-0 z-30 ml-2.5 w-56 origin-left rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] animate-[aui177-fly_.2s_cubic-bezier(.16,1,.3,1)_both]"
+                className="absolute left-full top-0 z-30 ml-2.5 w-56 origin-left rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] animate-[aui177-fly_.2s_cubic-bezier(.16,1,.3,1)_both]"
               >
                 {t.options!.map((o, j) => {
                   const sel = choice[t.id] === o.id;
@@ -235,7 +235,7 @@ export function ToolRail({ tools, value, defaultValue, onChange, hotkeys = true,
                       </span>
                       <span className="flex text-mute">{o.icon}</span>
                       <span className="flex-1">{o.label}</span>
-                      {o.shortcut && <kbd className="min-w-5 rounded-[5px] bg-paper px-1.5 text-center font-sans text-[11px] leading-[18px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">{o.shortcut}</kbd>}
+                      {o.shortcut && <kbd className="min-w-5 rounded-[5px] bg-paper px-1.5 text-center font-sans text-[11px] leading-[18px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">{o.shortcut}</kbd>}
                     </button>
                   );
                 })}

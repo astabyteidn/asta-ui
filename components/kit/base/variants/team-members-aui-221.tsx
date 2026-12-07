@@ -157,7 +157,7 @@ export function TeamSeats({
   };
 
   return (
-    <section aria-labelledby={`${id}-t`} className={cx("aui221 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${id}-t`} className={cx("aui221 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-team-members-aui-221" precedence="asta">{CSS}</style>
       <div className="p-5 sm:p-6">
         <div className="flex items-end justify-between gap-3">
@@ -198,7 +198,7 @@ export function TeamSeats({
 
         <ul aria-label="Members" className="mt-5 flex flex-wrap gap-1.5">
           {members.map((m) => (
-            <li key={m.name} title={`${m.name}${m.role ? `, ${m.role}` : ""}`} className="inline-flex h-7 items-center gap-1.5 rounded-full bg-paper pl-0.5 pr-2.5 text-[12px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">
+            <li key={m.name} title={`${m.name}${m.role ? `, ${m.role}` : ""}`} className="inline-flex h-7 items-center gap-1.5 rounded-full bg-paper pl-0.5 pr-2.5 text-[12px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
               <span aria-hidden className={cx("grid h-6 w-6 place-items-center rounded-full text-[10px] font-medium", avatarFill(m.name))}>
                 {initials(m.name)}
               </span>
@@ -276,7 +276,7 @@ export function TeamSeats({
               </p>
             )}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center rounded-[8px] bg-paper text-ink shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" role="group" aria-label="Seats">
+              <div className="flex items-center rounded-[8px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" role="group" aria-label="Seats">
                 <button type="button" aria-label="Remove a seat" disabled={draft <= minSeats || saving} onClick={() => setDraft((d) => d - 1)} className="grid h-8 w-8 place-items-center rounded-l-[8px] text-[16px] outline-none hover:bg-[color-mix(in_srgb,currentColor_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35">
                   −
                 </button>

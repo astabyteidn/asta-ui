@@ -143,7 +143,7 @@ function Menu({ label, options, value, multiple, onPick, render, children, disab
       </button>
       {open && (
         <div
-          className="aui199-pop absolute right-0 top-[calc(100%+4px)] z-30 w-[224px] origin-top-right rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
+          className="aui199-pop absolute right-0 top-[calc(100%+4px)] z-30 w-[224px] origin-top-right rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
           style={{ animation: "aui199-in .16s cubic-bezier(.16,1,.3,1) both" }}
         >
           <style href="asta-properties-panel-aui-199" precedence="asta">
@@ -226,7 +226,7 @@ export function IssueProperties({
     <aside
       aria-label="Issue properties"
       className={cx(
-        "w-full max-w-[340px] rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "w-full max-w-[340px] rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >

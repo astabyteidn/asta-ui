@@ -106,7 +106,7 @@ export function PaySheet({
     <section
       aria-label={`Pay ${merchant}`}
       className={cx(
-        "aui219 w-full max-w-[400px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui219 w-full max-w-[400px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -213,7 +213,7 @@ export function PaySheet({
                   className={cx(
                     "flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[box-shadow,background-color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
                     method === x.id
-                      ? "bg-paper shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+                      ? "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
                       : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] hover:bg-paper-2/70",
                   )}
                 >

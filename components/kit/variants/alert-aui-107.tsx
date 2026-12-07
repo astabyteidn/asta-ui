@@ -66,7 +66,7 @@ export function ErrorSummaryAlert({ errors, title, description, focusKey, onJump
       aria-labelledby={titleId}
       className={cx(
         "aui107 relative overflow-hidden rounded-[12px] bg-paper outline-none",
-        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_10px_28px_-16px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_10px_28px_-16px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
         "animate-[aui107-in_.42s_cubic-bezier(.16,1,.3,1)_both] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
         className,
       )}

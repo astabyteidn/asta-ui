@@ -77,7 +77,7 @@ export function SatisfactionRating({
   };
 
   const card =
-    "w-full max-w-[440px] rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+    "w-full max-w-[440px] rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
 
   if (state === "sent") {
     return (
@@ -128,7 +128,7 @@ export function SatisfactionRating({
                 key={label}
                 className={cx(
                   "group relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[9px] px-1 py-2.5 transition-[background-color,box-shadow] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/60",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60",
                 )}
               >
                 <input type="radio" name={`${uid}-score`} value={s} checked={on} onChange={() => pick(s)} className="sr-only" />

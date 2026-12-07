@@ -94,7 +94,7 @@ export function NotificationInbox({ notifications = NOTES, onOpen, title = "Noti
       aria-labelledby={`${uid}-t`}
       className={cx(
         "asta-notif flex w-full max-w-[420px] flex-col overflow-hidden rounded-[14px] bg-paper",
-        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -127,7 +127,7 @@ export function NotificationInbox({ notifications = NOTES, onOpen, title = "Noti
               tabIndex={on ? 0 : -1}
               onClick={() => setTab(t.id)}
               onKeyDown={(e) => onTabKey(e, i)}
-              className={cx("flex h-8 items-center justify-center gap-1.5 rounded-[7px] px-2 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", on ? "text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink")}
+              className={cx("flex h-8 items-center justify-center gap-1.5 rounded-[7px] px-2 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", on ? "text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink")}
             >
               {t.label}
               {t.count > 0 && <span className={cx("min-w-[18px] rounded-[5px] px-1 text-center text-[11px] tabular-nums", on && t.id === "unread" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "text-mute")}>{t.count}</span>}

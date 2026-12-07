@@ -27,7 +27,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-start justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[640px] overflow-visible rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="w-full max-w-[640px] overflow-visible rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
         <header className="flex items-center justify-between gap-3 border-b border-line px-3 py-2 sm:px-4">
           <div className="flex items-center gap-2.5">
             <span aria-hidden className="grid h-7 w-7 place-items-center rounded-[8px] bg-ink text-[13px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]">

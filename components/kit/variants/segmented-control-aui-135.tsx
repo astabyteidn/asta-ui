@@ -88,7 +88,7 @@ export function RangeSegmented({ options = OPTIONS, value, defaultValue, onChang
           className="absolute bottom-0 left-0 flex h-full justify-center transition-[transform] duration-300 motion-reduce:transition-none"
           style={{ width: `${100 / options.length}%`, transform: `translateX(${index * 100}%)`, transitionTimingFunction: EASE }}
         >
-          <span className="absolute inset-0 rounded-[6px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" />
+          <span className="absolute inset-0 rounded-[6px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" />
           <span className="absolute bottom-[3px] h-[2px] w-[36%] rounded-full bg-brand" />
         </span>
       </span>

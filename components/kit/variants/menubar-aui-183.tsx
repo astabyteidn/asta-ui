@@ -262,7 +262,7 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
           id={`${uid}-p${open}`}
           role="menu"
           aria-labelledby={`${uid}-t${open}`}
-          className={cx("absolute top-[calc(100%+8px)] z-30 origin-top-left rounded-[12px]", anchor === "bar" ? "left-0 w-[min(680px,calc(100vw-32px))]" : "inset-x-2 sm:right-auto sm:w-[min(680px,calc(100%-16px))]", "bg-paper p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_24px_48px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]")}
+          className={cx("absolute top-[calc(100%+8px)] z-30 origin-top-left rounded-[12px]", anchor === "bar" ? "left-0 w-[min(680px,calc(100vw-32px))]" : "inset-x-2 sm:right-auto sm:w-[min(680px,calc(100%-16px))]", "bg-paper p-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_24px_48px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]")}
           style={{ animation: "aui183-in .24s cubic-bezier(.16,1,.3,1) both" }}
         >
           <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[minmax(0,1fr)_220px]">
@@ -291,7 +291,7 @@ export function MegaMenubar({ menus = MENUS, label = "Main", onNavigate, anchor 
                         }}
                         className="group flex items-start gap-3 rounded-[9px] px-2.5 py-2.5 outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
-                        {l.icon && <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] transition-[color] duration-150 [&_svg]:h-4 [&_svg]:w-4 group-hover:text-brand group-focus:text-brand">{l.icon}</span>}
+                        {l.icon && <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-[color] duration-150 [&_svg]:h-4 [&_svg]:w-4 group-hover:text-brand group-focus:text-brand">{l.icon}</span>}
                         <span className="min-w-0">
                           <span className="flex items-center gap-1.5 text-[13.5px] font-medium tracking-[-0.005em] text-ink">
                             {l.label}

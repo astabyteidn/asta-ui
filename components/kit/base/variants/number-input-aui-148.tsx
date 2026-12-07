@@ -115,7 +115,7 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
           className={cx(
             h,
             "inline-flex origin-center animate-[aui148-open_.32s_cubic-bezier(.16,1,.3,1)_both] items-center justify-between rounded-lg bg-paper p-0.5",
-            "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]",
+            "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]",
             disabled && "pointer-events-none opacity-50",
           )}
         >

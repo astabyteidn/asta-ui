@@ -103,7 +103,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
     <section
       aria-labelledby={`${id}-t`}
       className={cx(
-        "aui240 w-full max-w-[640px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui240 w-full max-w-[640px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -122,7 +122,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                className="rounded-[7px] px-2.5 py-1 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                className="rounded-[7px] px-2.5 py-1 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
               >
                 {f} <span className="ml-0.5 tabular-nums text-mute">{counts[f]}</span>
               </button>
@@ -132,7 +132,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
             type="button"
             aria-pressed={byDuration}
             onClick={() => setByDuration((b) => !b)}
-            className="h-7 rounded-[7px] bg-paper px-2.5 text-[12px] font-medium text-ink-2 outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,transform] duration-150 hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_24%,transparent)]"
+            className="h-7 rounded-[7px] bg-paper px-2.5 text-[12px] font-medium text-ink-2 outline-none shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,transform] duration-150 hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_24%,transparent)]"
           >
             {byDuration ? "↓ Slowest first" : "Sort by duration"}
           </button>

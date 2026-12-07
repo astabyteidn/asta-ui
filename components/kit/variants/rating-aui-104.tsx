@@ -76,7 +76,7 @@ export function RatingBreakdown({
   const positive = total ? Math.round(((counts[3] + counts[4]) / total) * 100) : 0;
 
   return (
-    <section aria-labelledby={`${uid}-h`} aria-busy={loading} className={cx("aui104 w-full rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} aria-busy={loading} className={cx("aui104 w-full rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-rating-aui-104" precedence="asta">
         {CSS}
       </style>
@@ -118,7 +118,7 @@ export function RatingBreakdown({
                     aria-label={`${stars} star${stars > 1 ? "s" : ""}: ${nf.format(n)} reviews, ${pct}%. ${on ? "Showing only these. Press to show all." : "Show only these."}`}
                     className={cx(
                       "group grid min-h-9 w-full grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-3 rounded-[8px] px-2 py-1.5 text-left outline-none transition-[background-color,box-shadow,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-default",
-                      on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper-2/70",
+                      on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper-2/70",
                       dim && "opacity-55 hover:opacity-100",
                     )}
                   >

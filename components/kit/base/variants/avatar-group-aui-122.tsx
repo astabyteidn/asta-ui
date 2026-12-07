@@ -152,7 +152,7 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
 
       {open && (
         <div
-          className={cx("absolute top-full z-30 mt-1.5 w-[min(280px,calc(100vw-40px))] rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]", align === "end" ? "right-0" : "left-0")}
+          className={cx("absolute top-full z-30 mt-1.5 w-[min(280px,calc(100vw-40px))] rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]", align === "end" ? "right-0" : "left-0")}
           style={{ animation: "aui122-pop .2s cubic-bezier(.16,1,.3,1) both", transformOrigin: align === "end" ? "top right" : "top left" }}
           onKeyDown={(e) => e.key === "Escape" && e.target !== input.current && close()}
         >

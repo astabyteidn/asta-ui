@@ -89,7 +89,7 @@ export function SearchableFaq({ items = ITEMS, title = "Frequently asked questio
   const chip = (on: boolean) =>
     cx(
       "h-7 shrink-0 rounded-[6px] px-2.5 text-[13px] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-      on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] font-medium text-ink" : "text-mute hover:text-ink",
+      on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] font-medium text-ink" : "text-mute hover:text-ink",
     );
 
   return (
@@ -119,7 +119,7 @@ export function SearchableFaq({ items = ITEMS, title = "Frequently asked questio
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Escape" && query && (e.preventDefault(), setQuery(""))}
           placeholder="e.g. invoice, domain, seats"
-          className="h-11 w-full rounded-[10px] bg-paper pl-9 pr-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:h-10 sm:text-[14px] shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-[10px] bg-paper pl-9 pr-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:h-10 sm:text-[14px] shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] [&::-webkit-search-cancel-button]:hidden"
         />
       </div>
 

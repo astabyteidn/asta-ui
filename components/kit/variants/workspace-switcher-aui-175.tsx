@@ -47,8 +47,8 @@ const initials = (n: string) =>
 const FILLS = [
   "bg-ink text-paper bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18),inset_0_0_0_1px_rgb(0_0_0/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
   "bg-brand text-on-brand bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.14),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
-  "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_#fff]",
-  "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_18%,transparent),inset_0_1px_0_rgb(255_255_255/0.7)]",
+  "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_var(--color-highlight)]",
+  "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_18%,transparent),inset_0_1px_0_var(--color-highlight)]",
 ];
 const fill = (n: string) => FILLS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % FILLS.length];
 
@@ -138,7 +138,7 @@ export function WorkspaceRail({ workspaces = WORKSPACES, value, defaultValue, on
             onClick={onCreate}
             aria-label="Create workspace"
             title="Create workspace"
-            className="grid size-11 place-items-center rounded-[14px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_22%,transparent)] text-mute outline-none transition-[border-radius,background-color,color,transform,border-color] duration-200 hover:rounded-[12px] hover:border-transparent hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] active:scale-[.95] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2"
+            className="grid size-11 place-items-center rounded-[14px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_22%,transparent)] text-mute outline-none transition-[border-radius,background-color,color,transform,border-color] duration-200 hover:rounded-[12px] hover:border-transparent hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] active:scale-[.95] focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2"
           >
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M12 4v16" />

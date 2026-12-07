@@ -86,7 +86,7 @@ export function SeatUsage({
       aria-labelledby={`${uid}-t`}
       className={cx(
         "w-full max-w-[480px] rounded-[14px] bg-paper p-5 sm:p-6",
-        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -177,7 +177,7 @@ export function SeatUsage({
               aria-label="One seat fewer"
               disabled={add <= 1 || state === "busy"}
               onClick={() => setAdd((a) => a - 1)}
-              className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 <path d="M4 12h16" />
@@ -191,7 +191,7 @@ export function SeatUsage({
               aria-label="One seat more"
               disabled={add >= maxAdd || state === "busy"}
               onClick={() => setAdd((a) => a + 1)}
-              className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] text-ink outline-none transition-[transform,opacity] duration-150 active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 <path d="M12 4v16" />

@@ -139,7 +139,7 @@ export function InlineTitleEditor({
   };
 
   return (
-    <header className={cx("aui124 w-full rounded-[14px] bg-paper px-5 py-5 sm:px-7 sm:py-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <header className={cx("aui124 w-full rounded-[14px] bg-paper px-5 py-5 sm:px-7 sm:py-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-inline-edit-aui-124" precedence="asta">
         {CSS}
       </style>

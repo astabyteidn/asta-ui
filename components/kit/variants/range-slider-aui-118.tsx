@@ -150,7 +150,7 @@ export function TimeWindowSlider({
       aria-valuetext={`${hhmm(part === "start" ? a : b)} ${zone}`}
       onKeyDown={onKey(part)}
       className={cx(
-        "absolute top-1/2 z-20 flex h-10 w-5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-[7px] bg-paper outline-none shadow-[inset_0_1px_0_#fff,0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_10px_-2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] transition-[transform,box-shadow] duration-150 [touch-action:none] focus-visible:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_25%,transparent)]",
+        "absolute top-1/2 z-20 flex h-10 w-5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-[7px] bg-paper outline-none shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_10px_-2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] transition-[transform,box-shadow] duration-150 [touch-action:none] focus-visible:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_25%,transparent)]",
         active === part && "scale-105",
       )}
       style={{ left: pct(part === "start" ? a : b) }}
@@ -209,7 +209,7 @@ export function TimeWindowSlider({
           aria-valuetext={`${hhmm(a)} to ${hhmm(b)} ${zone}`}
           onKeyDown={onKey("band")}
           className={cx(
-            "absolute inset-y-1 z-10 rounded-[7px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] shadow-[inset_0_0_0_1.5px_var(--color-brand),inset_0_1px_0_rgb(255_255_255/0.5)] outline-none [touch-action:none] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+            "absolute inset-y-1 z-10 rounded-[7px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] shadow-[inset_0_0_0_1.5px_var(--color-brand),inset_0_1px_0_var(--color-highlight)] outline-none [touch-action:none] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
             active === "band" ? "cursor-grabbing" : "cursor-grab",
           )}
           style={{ left: pct(a), width: pct(b - a) }}
@@ -258,7 +258,7 @@ export function TimeWindowSlider({
                   set(p.value);
                   onCommit?.(p.value);
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] px-2.5 text-[12.5px] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] aria-pressed:text-ink"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] px-2.5 text-[12.5px] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] aria-pressed:text-ink"
               >
                 <span className="font-medium">{p.label}</span>
                 <span className="tabular-nums text-mute">

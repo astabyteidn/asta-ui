@@ -9,7 +9,7 @@
  * A field with an error: wrap its asta-input in <div class="asta-sign-in-shake">. */
 .asta-sign-in {
   @apply relative w-full max-w-[400px] overflow-hidden rounded-[14px] bg-paper px-6 pt-7 text-ink sm:px-7;
-  @apply shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--ink)_24%,transparent)];
   /* One brand moment: a soft brand wash behind the mark. */
   @apply bg-[linear-gradient(color-mix(in_srgb,var(--brand)_13%,var(--paper)),var(--paper)_176px)];
 }

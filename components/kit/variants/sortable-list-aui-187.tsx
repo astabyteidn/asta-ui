@@ -109,7 +109,7 @@ export function RankedList<T extends { id: string }>({ items, onReorder, renderI
                 }}
                 onKeyDown={(e) => onRowKey(e, i)}
                 className={cx(
-                  "relative flex min-h-[56px] items-center gap-3 rounded-[10px] bg-paper py-2 pl-2.5 pr-1.5 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-within:ring-2 focus-within:ring-brand/30",
+                  "relative flex min-h-[56px] items-center gap-3 rounded-[10px] bg-paper py-2 pl-2.5 pr-1.5 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-within:ring-2 focus-within:ring-brand/30",
                   disabled && "opacity-60",
                 )}
               >

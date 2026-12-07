@@ -240,7 +240,7 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
             }}
             className={cx(
               "aui168 fixed z-[80] flex w-[272px] flex-col overflow-hidden rounded-[12px] bg-paper text-ink",
-              "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
+              "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
               !place && "invisible",
               place && (closing ? "animate-[aui168-out_.12s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[aui168-in_.18s_cubic-bezier(.16,1,.3,1)_both]"),
             )}
@@ -273,7 +273,7 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
                 onKeyDown={onKey}
                 className="h-11 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px]"
               />
-              {query && <kbd className="shrink-0 rounded-[5px] bg-paper px-1.5 font-sans text-[11px] leading-[18px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Esc</kbd>}
+              {query && <kbd className="shrink-0 rounded-[5px] bg-paper px-1.5 font-sans text-[11px] leading-[18px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">Esc</kbd>}
             </div>
             <div ref={listEl} id={`${uid}-list`} role="listbox" aria-label={label} className="max-h-[288px] overflow-y-auto overscroll-contain p-1.5">
               {flat.length === 0 && (
@@ -328,8 +328,8 @@ export function SearchContextMenu({ groups, children, heading, placeholder = "Ty
             </div>
             <p className="flex items-center justify-between gap-2 border-t border-line bg-[color-mix(in_srgb,var(--color-paper-2)_50%,var(--color-paper))] px-3.5 py-2 text-[11.5px] text-mute">
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded-[4px] bg-paper px-1 font-sans leading-[16px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">↑↓</kbd> move
-                <kbd className="ml-1.5 rounded-[4px] bg-paper px-1 font-sans leading-[16px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">↵</kbd> pick
+                <kbd className="rounded-[4px] bg-paper px-1 font-sans leading-[16px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">↑↓</kbd> move
+                <kbd className="ml-1.5 rounded-[4px] bg-paper px-1 font-sans leading-[16px] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">↵</kbd> pick
               </span>
               <span className="tabular-nums">{flat.length} shown</span>
             </p>

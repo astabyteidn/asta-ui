@@ -5,7 +5,7 @@ import { Button } from "@/components/kit/button";
 import { ReleaseSpotlight, type SpotlightSlide } from "@/components/kit/variants/whats-new-aui-085";
 
 const card =
-  "rounded-[10px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]";
+  "rounded-[10px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]";
 
 const Views = () => (
   <div className="flex h-full items-center justify-center p-6">

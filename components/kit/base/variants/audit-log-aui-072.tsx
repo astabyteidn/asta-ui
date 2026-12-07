@@ -97,7 +97,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
 
   if (!v)
     return (
-      <div className={cx("w-full rounded-[14px] bg-paper p-8 text-center text-[13.5px] text-mute shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+      <div className={cx("w-full rounded-[14px] bg-paper p-8 text-center text-[13.5px] text-mute shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
         No history yet. Changes show up here after the first save.
       </div>
     );
@@ -107,7 +107,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
       aria-labelledby={`${uid}-t`}
       className={cx(
         "w-full overflow-hidden rounded-[14px] bg-paper",
-        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -145,7 +145,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
                 onClick={() => choose(i)}
                 className={cx(
                   "relative shrink-0 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:w-[176px]",
-                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper-2/70",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper-2/70",
                 )}
               >
                 <span className="flex items-center gap-1.5 text-[13px] font-medium text-ink">

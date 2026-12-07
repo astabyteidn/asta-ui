@@ -35,7 +35,7 @@ export default function Demo() {
               type="button"
               aria-pressed={metric === m}
               onClick={() => setMetric(m)}
-              className={`h-7 rounded-[7px] px-3 text-[12.5px] font-medium capitalize outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${metric === m ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-mute hover:text-ink"}`}
+              className={`h-7 rounded-[7px] px-3 text-[12.5px] font-medium capitalize outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${metric === m ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink"}`}
             >
               {m}
             </button>

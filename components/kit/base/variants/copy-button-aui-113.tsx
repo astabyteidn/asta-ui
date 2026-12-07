@@ -146,7 +146,7 @@ export function CopyField({ label, value, secret, keepEnd = 4, hint, timeout = 1
           onClick={copy}
           className={cx(
             "relative flex shrink-0 items-center gap-1.5 rounded-[7px] px-3 text-[13px] font-medium tracking-[-0.01em] outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]",
-            "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]",
+            "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
             done ? "text-brand" : "text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))]",
           )}
         >

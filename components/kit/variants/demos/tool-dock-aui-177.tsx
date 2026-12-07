@@ -57,7 +57,7 @@ export default function Demo() {
           <span className="mt-1.5 block text-[11.5px] leading-snug text-mute">Astabyte Billing untuk UMKM. Mulai Rp 99.000 / bulan.</span>
           <span className="absolute bottom-5 left-5 rounded-[6px] bg-brand px-2.5 py-1 text-[11.5px] font-medium text-on-brand">Coba gratis</span>
         </div>
-        <p className="absolute bottom-3 right-3 z-10 max-w-[calc(100%-88px)] truncate rounded-[8px] bg-paper px-2.5 py-1 text-[12px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" aria-live="polite">
+        <p className="absolute bottom-3 right-3 z-10 max-w-[calc(100%-88px)] truncate rounded-[8px] bg-paper px-2.5 py-1 text-[12px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" aria-live="polite">
           Tool: <span className="font-medium text-ink">{NAMES[tool]}</span> · press R, O, L or A
         </p>
       </div>

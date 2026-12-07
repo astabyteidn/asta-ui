@@ -110,7 +110,7 @@ export function WhatsNewStackCard({ updates = SAMPLE, onOpen, onDismiss, onDismi
               key={u.id}
               aria-hidden={!top || undefined}
               inert={!top || undefined}
-              className="relative col-start-1 row-start-1 origin-top rounded-[12px] bg-paper p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_10px_24px_-12px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] transition-[transform,opacity] duration-300"
+              className="relative col-start-1 row-start-1 origin-top rounded-[12px] bg-paper p-3.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_10px_24px_-12px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] transition-[transform,opacity] duration-300"
               style={{
                 zIndex: 10 - Math.max(depth, 0) + (out ? 10 : 0),
                 transform: out ? "translateX(36px) rotate(2deg)" : `translateY(${-depth * 6}px) scale(${1 - depth * 0.05})`,

@@ -141,7 +141,7 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
         aria-controls={open ? `${uid}-m` : undefined}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onTriggerKey}
-        className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-paper px-2.5 text-[13px] font-medium tracking-[-0.01em] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,transform,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97] aria-expanded:bg-paper-2 aria-expanded:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]"
+        className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-paper px-2.5 text-[13px] font-medium tracking-[-0.01em] text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,transform,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97] aria-expanded:bg-paper-2 aria-expanded:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]"
       >
         <Icon d={SLIDERS} className="h-4 w-4 text-mute" />
         {label}
@@ -161,7 +161,7 @@ export function ViewOptionsMenu({ sorts = SORTS, columns = COLUMNS, value, defau
           aria-label={`${label} options`}
           onKeyDown={onMenuKey}
           className={cx(
-            "absolute top-full z-30 mt-2 w-[256px] max-w-[calc(100vw-40px)] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
+            "absolute top-full z-30 mt-2 w-[256px] max-w-[calc(100vw-40px)] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
             align === "end" ? "right-0" : "left-0",
           )}
           style={{ animation: "aui141-in .18s cubic-bezier(.16,1,.3,1) both", transformOrigin: align === "end" ? "top right" : "top left" }}

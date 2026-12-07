@@ -161,7 +161,7 @@ function TaskToast({ item: t, onDismiss }: { item: Item; onDismiss: () => void }
   return (
     <li
       role={t.phase === "error" ? "alert" : "status"}
-      className="relative overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] transition-[transform,opacity] duration-200"
+      className="relative overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] transition-[transform,opacity] duration-200"
       style={{
         animation: `aui146-in .4s ${EASE} both`,
         opacity: t.leaving ? 0 : 1,

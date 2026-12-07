@@ -175,7 +175,7 @@ export function FolderPickerTree({
         }
       }}
       className={cx(
-        "aui172 flex w-full max-w-[440px] flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui172 flex w-full max-w-[440px] flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -244,7 +244,7 @@ export function FolderPickerTree({
               }}
               className={cx(
                 "aui172-in group/row relative flex h-9 cursor-pointer items-center gap-1.5 rounded-[8px] pr-2 text-[13.5px] outline-none transition-[background-color] duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50",
-                sel ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "hover:bg-paper/60",
+                sel ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60",
                 !pickable(f) && "cursor-not-allowed",
               )}
               style={{ paddingLeft: 4 + r.depth * 18 }}
@@ -269,7 +269,7 @@ export function FolderPickerTree({
               <span className={cx("min-w-0 flex-1 truncate", pickable(f) ? "text-ink" : "text-mute", sel && "font-medium")}>
                 <Highlight text={f.name} q={q.trim()} />
               </span>
-              {current && <span className="shrink-0 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11px] font-medium text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Current</span>}
+              {current && <span className="shrink-0 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11px] font-medium text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">Current</span>}
               {f.locked && (
                 <span className="flex shrink-0 items-center gap-1 text-[11.5px] text-mute">
                   <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden>

@@ -205,7 +205,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
   return (
     <div className={cx("aui205 flex w-full min-w-0 flex-col gap-3", className)}>
       <style href="asta-aui205" precedence="asta">{CSS}</style>
-      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
         <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[3] w-10 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
         <div ref={scroller} className="overflow-x-auto overscroll-x-contain">
           <table role="grid" aria-label={label} aria-rowcount={data.length + 1} onKeyDown={onGridKey} className="w-full min-w-[520px] border-collapse text-[13.5px]">

@@ -94,7 +94,7 @@ export function PipelineStepper({ stages, title = "Deploy", meta, onRetry, defau
       aria-labelledby={`${uid}-t`}
       className={cx(
         "aui152 w-full rounded-[14px] bg-paper p-5 sm:p-6",
-        "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
         className,
       )}
     >
@@ -149,7 +149,7 @@ export function PipelineStepper({ stages, title = "Deploy", meta, onRetry, defau
                 aria-controls={`${uid}-log`}
                 className={cx(
                   "group/st relative flex w-full items-center gap-3 rounded-[10px] py-1.5 pl-0 pr-2 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:mb-2 sm:w-auto sm:flex-col sm:gap-2 sm:px-2.5 sm:pb-2 sm:text-center",
-                  isOpen ? "sm:bg-paper sm:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "sm:hover:bg-paper-2/70",
+                  isOpen ? "sm:bg-paper sm:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "sm:hover:bg-paper-2/70",
                 )}
               >
                 <Mark status={s.status} />

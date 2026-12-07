@@ -118,7 +118,7 @@ export function ThinkingBubble({
                   type="button"
                   onClick={onStop}
                   aria-label="Stop generating"
-                  className="ml-1 flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] bg-paper px-2 text-[12px] font-medium tracking-[-0.01em] text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] outline-none transition-[transform,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="ml-1 flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] bg-paper px-2 text-[12px] font-medium tracking-[-0.01em] text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   <span aria-hidden className="h-2 w-2 rounded-[2px] bg-ink" />
                   Stop

@@ -169,7 +169,7 @@ export function PresenceAvatars({ people, max = 4, following = null, onFollow, h
         <span className="inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] pl-2.5 pr-1 text-[12px] font-medium text-brand">
           <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" />
           Following {followed.name.split(" ")[0]}
-          <button type="button" onClick={() => onFollow?.(null)} className="h-5 rounded-[5px] bg-paper px-1.5 text-[11.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] outline-none transition-[transform] duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50">
+          <button type="button" onClick={() => onFollow?.(null)} className="h-5 rounded-[5px] bg-paper px-1.5 text-[11.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform] duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50">
             Stop
           </button>
         </span>
@@ -178,7 +178,7 @@ export function PresenceAvatars({ people, max = 4, following = null, onFollow, h
       {open && (
         <div
           id={`${uid}-list`}
-          className="absolute left-0 top-full z-20 mt-2 w-[min(288px,calc(100vw-40px))] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
+          className="absolute left-0 top-full z-20 mt-2 w-[min(288px,calc(100vw-40px))] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
           style={{ animation: "aui121-pop .2s cubic-bezier(.16,1,.3,1) both", transformOrigin: "top left" }}
         >
           <p className="px-2 pb-1.5 pt-1.5 text-[12px] font-medium tabular-nums text-mute">{people.length} in this document</p>

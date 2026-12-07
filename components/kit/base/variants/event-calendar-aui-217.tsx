@@ -120,10 +120,10 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
     dayBtns.current[n]?.focus();
   };
 
-  const navBtn = "flex size-7 items-center justify-center rounded-[6px] text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:ring-2 focus-visible:ring-brand/50";
+  const navBtn = "flex size-7 items-center justify-center rounded-[6px] text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50";
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui217 flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui217 flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui217" precedence="asta">{CSS}</style>
       <header className="flex items-center gap-2 px-5 pb-3 pt-5">
         <div className="min-w-0 flex-1">
@@ -184,7 +184,7 @@ export function WeekAgenda({ events, today: todayProp, weekStartsOn = 1, locale 
               onClick={() => jump(d)}
               className={cx(
                 "flex min-w-0 flex-col items-center gap-0.5 rounded-[8px] py-1.5 outline-none transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/50",
-                sel ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]" : "text-ink-2 hover:text-ink",
+                sel ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-ink-2 hover:text-ink",
               )}
             >
               <span className="text-[11px] text-mute">{fmt({ weekday: "short" }, d).slice(0, 2)}</span>

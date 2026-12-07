@@ -105,7 +105,7 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
   const count = (e: "live" | "test") => keys.filter((k) => k.env === e).length;
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui242 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui242 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-api-keys-aui-242" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
         <div>
@@ -133,7 +133,7 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
                   setEnv(e);
                   setOpen(null);
                 }}
-                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-selected:bg-paper aria-selected:text-ink aria-selected:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-selected:bg-paper aria-selected:text-ink aria-selected:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
               >
                 {e === "live" ? "Live" : "Test"} <span className="ml-0.5 tabular-nums text-mute">{count(e)}</span>
               </button>

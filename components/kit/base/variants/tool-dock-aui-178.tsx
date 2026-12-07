@@ -56,7 +56,7 @@ const toUrl = (v: string) => {
 };
 
 const BTN =
-  "relative flex h-8 min-w-8 items-center justify-center rounded-[8px] px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color,transform,box-shadow] duration-150 hover:bg-paper-2/70 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]";
+  "relative flex h-8 min-w-8 items-center justify-center rounded-[8px] px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color,transform,box-shadow] duration-150 hover:bg-paper-2/70 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]";
 
 /**
  * aui-178 · The small toolbar that floats over selected text. Switch the block type, toggle marks, add a link
@@ -144,7 +144,7 @@ export function SelectionToolbar({ marks: marksProp, onToggleMark, block: blockP
       aria-label={label}
       onKeyDown={onKey}
       className={cx(
-        "aui178 inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[12px] bg-paper p-1 [scrollbar-width:none] shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] animate-[aui178-in_.25s_cubic-bezier(.16,1,.3,1)_both]",
+        "aui178 inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[12px] bg-paper p-1 [scrollbar-width:none] shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] animate-[aui178-in_.25s_cubic-bezier(.16,1,.3,1)_both]",
         className,
       )}
     >

@@ -164,7 +164,7 @@ export function ProfileHoverCard({ children, person, load, openDelay = 450, clos
         >
           {/* The pt-2 above is a bridge, so moving the pointer down into the card doesn't close it. */}
           <span
-            className="block origin-top rounded-[12px] bg-paper p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] sm:p-5"
+            className="block origin-top rounded-[12px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] sm:p-5"
             style={{ animation: `aui156-in .2s ${EASE} both` }}
           >
             {error ? (

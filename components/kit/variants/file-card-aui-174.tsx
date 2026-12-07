@@ -91,7 +91,7 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
         "aui174 group/fold relative overflow-hidden rounded-[14px] bg-paper transition-[box-shadow] duration-200",
         over
           ? "shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
-          : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--color-brand)]",
+          : "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--color-brand)]",
         className,
       )}
     >
@@ -138,14 +138,14 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
 
           {/* The pocket. It tips forward as the folder opens. */}
           <div
-            className={cx("absolute inset-x-0 bottom-0 h-[58%] origin-bottom rounded-[10px] bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-ink)_5%,var(--color-paper))_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_-1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_-6px_16px_-10px_rgb(0_0_0/0.25)] transition-[transform] duration-500 [transform:perspective(500px)_rotateX(0deg)] group-hover/fold:[transform:perspective(500px)_rotateX(-16deg)] group-has-[:focus-visible]/fold:[transform:perspective(500px)_rotateX(-16deg)] group-data-[over=true]/fold:[transform:perspective(500px)_rotateX(-16deg)]", EASE)}
+            className={cx("absolute inset-x-0 bottom-0 h-[58%] origin-bottom rounded-[10px] bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-ink)_5%,var(--color-paper))_100%)] shadow-[inset_0_1px_0_var(--color-highlight),0_-1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_-6px_16px_-10px_rgb(0_0_0/0.25)] transition-[transform] duration-500 [transform:perspective(500px)_rotateX(0deg)] group-hover/fold:[transform:perspective(500px)_rotateX(-16deg)] group-has-[:focus-visible]/fold:[transform:perspective(500px)_rotateX(-16deg)] group-data-[over=true]/fold:[transform:perspective(500px)_rotateX(-16deg)]", EASE)}
           >
             <span className="absolute bottom-2.5 left-3 rounded-[5px] bg-paper/80 px-1.5 text-[11px] font-medium leading-[18px] tabular-nums text-ink-2">{count ? `${count} items` : "Empty"}</span>
           </div>
         </div>
         {over && (
           <span className="absolute inset-x-0 top-2 z-[2] flex justify-center">
-            <span className="truncate rounded-[7px] bg-paper px-2 py-0.5 text-[12px] font-medium text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]">Drop to move into {name}</span>
+            <span className="truncate rounded-[7px] bg-paper px-2 py-0.5 text-[12px] font-medium text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">Drop to move into {name}</span>
           </span>
         )}
       </div>

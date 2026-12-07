@@ -151,7 +151,7 @@ export function ApiKeyRotate({
   const fresh = step === "fresh";
 
   return (
-    <section aria-labelledby={`${id}-t`} className={cx("aui241 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${id}-t`} className={cx("aui241 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-api-keys-aui-241" precedence="asta">{CSS}</style>
       <div className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
@@ -210,7 +210,7 @@ export function ApiKeyRotate({
               {graceOptions.map((h) => (
                 <label key={h} className="relative">
                   <input type="radio" name={`${id}-grace`} value={h} checked={grace === h} onChange={() => setGrace(h)} className="peer sr-only" />
-                  <span className="flex h-9 cursor-pointer items-center justify-center rounded-[8px] px-2 text-center text-[12.5px] text-mute transition-[background-color,box-shadow,color] duration-150 hover:text-ink peer-checked:bg-paper peer-checked:font-medium peer-checked:text-ink peer-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50 peer-disabled:opacity-60">
+                  <span className="flex h-9 cursor-pointer items-center justify-center rounded-[8px] px-2 text-center text-[12.5px] text-mute transition-[background-color,box-shadow,color] duration-150 hover:text-ink peer-checked:bg-paper peer-checked:font-medium peer-checked:text-ink peer-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50 peer-disabled:opacity-60">
                     {graceLabel(h)}
                   </span>
                 </label>

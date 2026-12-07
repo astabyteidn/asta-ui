@@ -225,7 +225,7 @@ export function IconRowContextMenu({ quick, items, children, heading, label = "A
             }}
             className={cx(
               "aui167 fixed z-[80] w-[248px] rounded-[12px] bg-paper p-1.5 text-ink",
-              "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
+              "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
               !place && "invisible",
               place && (closing ? "animate-[aui167-out_.12s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[aui167-in_.2s_cubic-bezier(.16,1,.3,1)_both]"),
             )}
@@ -253,7 +253,7 @@ export function IconRowContextMenu({ quick, items, children, heading, label = "A
                   onBlur={() => setHint(null)}
                   className={cx(
                     "grid h-10 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 active:scale-95 [&_svg]:h-[17px] [&_svg]:w-[17px]",
-                    "hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] focus-visible:bg-paper focus-visible:text-ink focus-visible:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff] disabled:opacity-35",
+                    "hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-visible:bg-paper focus-visible:text-ink focus-visible:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] disabled:opacity-35",
                     a.pressed && "text-brand hover:text-brand focus-visible:text-brand",
                   )}
                 >

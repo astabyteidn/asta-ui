@@ -128,7 +128,7 @@ export function CookieBar({
         }}
         className={cx(
           "asta-cbar z-40 inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-paper pl-2.5 pr-3 text-[12.5px] font-medium text-ink outline-none animate-[asta-cbar-pop_.3s_cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/50",
-          "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_10px_24px_-10px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] transition-[transform,background-color] duration-150 hover:bg-paper-2 active:scale-[0.97]",
+          "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_10px_24px_-10px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] transition-[transform,background-color] duration-150 hover:bg-paper-2 active:scale-[0.97]",
           layer,
           position === "top" ? "left-3 top-3" : "bottom-3 left-3",
         )}
@@ -201,7 +201,7 @@ export function CookieBar({
                   className={cx(
                     "inline-flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,box-shadow,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
                     on
-                      ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                      ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
                       : "text-mute hover:text-ink",
                     c.required && "cursor-default",
                   )}

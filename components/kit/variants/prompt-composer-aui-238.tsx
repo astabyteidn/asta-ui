@@ -130,7 +130,7 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
   };
 
   return (
-    <div ref={root} className={cx("aui238 relative w-full rounded-[14px] bg-paper transition-[box-shadow] duration-200 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] focus-within:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <div ref={root} className={cx("aui238 relative w-full rounded-[14px] bg-paper transition-[box-shadow] duration-200 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] focus-within:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
       <style href="asta-aui238" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-center gap-1.5 px-3.5 pt-3.5">
         <ul className="contents" aria-label="Attached context">
@@ -164,7 +164,7 @@ export function ContextPromptComposer({ defaultContext, available = AVAILABLE, o
       </div>
 
       {picker && (
-        <div className="absolute left-3 top-12 z-30 w-[min(300px,calc(100%-24px))] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[aui238-pop_.2s_cubic-bezier(.16,1,.3,1)_both]">
+        <div className="absolute left-3 top-12 z-30 w-[min(300px,calc(100%-24px))] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[aui238-pop_.2s_cubic-bezier(.16,1,.3,1)_both]">
           <label htmlFor={`${uid}-s`} className="sr-only">
             Search files, docs and pages
           </label>

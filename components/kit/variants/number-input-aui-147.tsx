@@ -182,7 +182,7 @@ export function TopUpAmountInput({
               className={cx(
                 "h-9 whitespace-nowrap rounded-[7px] text-[13px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50",
                 amount === p
-                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_#fff]"
+                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
                   : "text-ink-2 hover:bg-paper/60 hover:text-ink",
               )}
             >
