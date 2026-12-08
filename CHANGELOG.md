@@ -2,6 +2,11 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.12.0 — 2026-12-08
+
+- **A dark site.** ui.astabyte.com is dark only, with no toggle. The ground is near-black, panels sit one step lighter, and the brand blue is lighter with dark text on it.
+- **A highlight token.** The lit top edge of kit surfaces uses the new `--highlight` token. It is white on light and a faint lift under `.dark`, so buttons, cards and inputs no longer get a bright white line on dark. Light looks the same. Installs still default to light.
+
 ## 0.11.3 — 2026-12-06
 
 - **A sidebar on phones.** The panel bar starts with a sidebar button that opens the component list as a sheet from the left, with the current page in view. It stays one tap away while you scroll.
