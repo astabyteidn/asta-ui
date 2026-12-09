@@ -2,6 +2,12 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.13.0 — 2026-12-09
+
+- **Isometric scenes.** A new page, `/isometric`, has 16 animated line-art scenes on an isometric grid. Ten are about money: cash, coins, a wallet, a card payment, a transfer, a cash machine, a receipt, a savings jar, gold bars and a bank.
+- **One SVG each, free to use.** Click a scene to copy it. The animation is inside the SVG, so it moves wherever you paste it. Use the scenes in personal and commercial work. No credit needed.
+- **Theme them with CSS.** Lines take the text colour. Set `--iso-paper` and `--iso-accent` to match your ground and your brand. The motion stops when Reduce motion is on.
+
 ## 0.12.0 — 2026-12-08
 
 - **A dark site.** ui.astabyte.com is dark only, with no toggle. The ground is near-black, panels sit one step lighter, and the brand blue is lighter with dark text on it.
