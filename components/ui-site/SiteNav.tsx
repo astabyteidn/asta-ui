@@ -31,6 +31,7 @@ export function activeKey(path: string) {
   if (path.startsWith("/showcase")) return "showcase";
   if (path.startsWith("/icons")) return "icons";
   if (path.startsWith("/logos")) return "logos";
+  if (path.startsWith("/isometric")) return "motion";
   if (path.startsWith("/blog")) return "blog";
   return null;
 }
@@ -67,10 +68,19 @@ const MENUS: Record<string, Menu> = {
     feature: { stat: String(kitItems.length), title: "components", description: "From the smallest atom to whole sections. Every demo is live.", href: "/#kit", cta: "Browse the kit" },
   },
   motion: {
-    width: 600,
+    width: 760,
     columns: [
       { heading: "Commerce", links: pick(["add-to-cart", "cart-drawer", "card-checkout", "seat-picker"]) },
       { heading: "Feedback", links: pick(["payment-status", "hold-to-confirm", "now-playing", "shipment-tracker"]) },
+      {
+        heading: "Isometric",
+        links: [
+          { title: "All scenes", href: "/isometric" },
+          { title: "Cash stack", href: "/isometric#cash" },
+          { title: "Money transfer", href: "/isometric#transfer" },
+          { title: "Savings jar", href: "/isometric#jar" },
+        ],
+      },
     ],
     feature: { stat: String(labBlocks.length), title: "motion experiments", description: "Physics, springs and real resistance, in finished product UI.", href: "/#components", cta: "Open the lab" },
   },

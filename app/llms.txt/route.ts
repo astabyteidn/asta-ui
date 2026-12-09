@@ -1,4 +1,5 @@
 import { showcase } from "@/lib/showcase";
+import { ISO_SCENES } from "@/components/isometric/scenes";
 import { LOGOS } from "@/components/logos/logos";
 import { BASE_SLUGS } from "@/lib/base-slugs";
 import { GROUPS, postsIn } from "@/lib/blog";
@@ -35,6 +36,7 @@ Also an npm component library: \`pnpm add asta-ui radix-ui\` then \`import { Dia
 - [Icons](${SITE}/icons): Astabyte Icons, a small hand-drawn set with a hover motion each. Click to copy the SVG.
 - [Blog](${SITE}/blog): motion and web techniques (easing, springs, FLIP, scroll-driven animation, View Transitions, @starting-style, container queries, :has()), each with live demos.
 - [Logos](${SITE}/logos): ${LOGOS.length} logos of well-known tools, frameworks and brands as 24×24 SVG (Simple Icons data, CC0). Copy as SVG or a React component, mono or brand colour.
+- [Isometric](${SITE}/isometric): ${ISO_SCENES.length} animated isometric line-art scenes, each one SVG with its animation inside. Free to use, no credit needed. Click to copy. Theme with \`color\`, \`--iso-paper\` and \`--iso-accent\`.
 - [Showcase](${SITE}/showcase): ${showcase.length} whole apps built from the kit (agent workspace, landing page, dashboard, project board, mail, checkout, developer console, calendar), each with the kit parts it uses.
 - [Agent skill (SKILL.md)](${SITE}/skill.md): rules and the full catalogue in one file.
 - [MCP server](${SITE}/mcp): Streamable HTTP, no auth, read-only. Tools: search_components, get_component, get_setup, get_design_guide, get_use_cases, get_skills. Claude Code: \`claude mcp add --transport http astabyte-ui ${SITE}/mcp\`.
