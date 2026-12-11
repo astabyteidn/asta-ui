@@ -6,7 +6,7 @@ import { Button } from "@/components/kit/base/button";
 import { SwitcherBreadcrumb, type SwitcherCrumb } from "@/components/kit/variants/breadcrumb-aui-109";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 const LOGO = (
   <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-[6px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[10px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.16)]">
@@ -82,7 +82,7 @@ export default function Demo() {
           </div>
           <ul className="-mx-2 mt-4">
             {DEPLOYS.map((d) => (
-              <li key={d.sha} className="flex min-h-[52px] items-center gap-3 rounded-[10px] px-2 transition-[background-color] duration-150 hover:bg-paper-2/70">
+              <li key={d.sha} className="flex min-h-[52px] items-center gap-3 rounded-[10px] px-2 transition-[background-color] duration-150 hover:bg-ink/4">
                 <span className="w-[62px] shrink-0 font-mono text-[12px] text-mute">{d.sha}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] text-ink">{d.msg}</span>

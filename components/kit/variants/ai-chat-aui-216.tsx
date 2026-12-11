@@ -159,7 +159,7 @@ export function SupportChatWidget({
           }}
           className={cx(
             pos,
-            "bottom-[84px] right-4 z-50 flex h-[min(520px,calc(100%-100px))] w-[min(360px,calc(100%-32px))] origin-bottom-right flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_28px_60px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
+            "bottom-[84px] right-4 z-50 flex h-[min(520px,calc(100%-100px))] w-[min(360px,calc(100%-32px))] origin-bottom-right flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.05),0_28px_60px_-20px_rgb(0_0_0/0.36)]",
             position === "fixed" && "h-[min(520px,calc(100dvh-110px))] w-[min(360px,calc(100vw-32px))]",
           )}
           style={{ animation: `aui216-open .28s ${EASE} both` }}
@@ -173,7 +173,7 @@ export function SupportChatWidget({
               <p className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{human ? `${human} · ${team}` : team}</p>
               <p className="truncate text-[12px] text-mute">{human ? "Online now" : status}</p>
             </div>
-            <button type="button" onClick={close} aria-label="Close chat" className="grid size-9 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+            <button type="button" onClick={close} aria-label="Close chat" className="grid size-9 place-items-center rounded-[8px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
               <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 <path d="m6 9 6 6 6-6" />
               </svg>
@@ -208,7 +208,7 @@ export function SupportChatWidget({
                     key={q}
                     type="button"
                     onClick={() => send(q)}
-                    className={cx("h-8 rounded-[8px] bg-paper px-3 text-[12.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-[box-shadow,color] duration-150 hover:text-brand hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-brand)_45%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]", FOCUS)}
+                    className={cx("h-8 rounded-[8px] bg-paper px-3 text-[12.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] transition-[box-shadow,color] duration-150 hover:text-brand hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-brand)_45%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]", FOCUS)}
                     style={{ animation: `aui216-msg .35s ${EASE} ${120 + i * 50}ms both` }}
                   >
                     {q}

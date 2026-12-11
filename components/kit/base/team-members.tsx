@@ -3,11 +3,14 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { Avatar } from "@/components/kit/base/avatar";
+import { Badge } from "@/components/kit/badge";
 import { Button } from "@/components/kit/base/button";
 import { Select } from "@/components/kit/base/select";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
+const LIST =
+  "overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] [&>li+li]:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]";
 
 export interface TeamMember {
   id: string;
@@ -62,6 +65,7 @@ const DEFAULT_ROLES: TeamMemberRoleOption[] = [
 const KEYFRAMES = `@keyframes kit-tm-in { from { opacity: 0; transform: translateY(6px) } }
 @keyframes kit-tm-chip { from { opacity: 0; transform: scale(.85) } }
 @keyframes kit-tm-swap { from { opacity: 0; transform: translateX(-6px) } }
+@keyframes kit-tm-glow { 0%, 25% { opacity: .16 } }
 @keyframes kit-tm-count { from { transform: scaleX(1) } to { transform: scaleX(0) } }
 @media (prefers-reduced-motion: reduce) { .kit-tm, .kit-tm * { animation: none !important; transition-duration: 0s !important; } }`;
 
@@ -243,7 +247,7 @@ function EmailChips({
 /* ---------- the list ---------- */
 
 const iconBtn =
-  "grid h-8 w-8 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-30";
+  "grid h-8 w-8 shrink-0 place-items-center rounded-md text-mute pointer-coarse:h-11 pointer-coarse:w-9 outline-none transition-colors duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-30";
 
 /**
  * A team list: avatar, name, email and a role picker per person. Invite several people at once by typing
@@ -441,7 +445,7 @@ export function TeamMembers({
 
       {/* invite */}
       <form
-        className="mt-5 rounded-[12px] bg-paper-2 p-3"
+        className="mt-4 rounded-[12px] bg-paper-2 p-2.5 pb-3"
         onSubmit={(e) => {
           e.preventDefault();
           send();
@@ -465,7 +469,9 @@ export function TeamMembers({
             />
           </div>
           <div className="flex gap-2">
-            <Select label="Role for new invites" name="role" size="md" options={roles} value={inviteRole} onChange={setInviteRole} disabled={sending} className="w-[124px] bg-paper" />
+            <div className="min-w-0 flex-1 sm:w-[124px] sm:flex-none">
+              <Select label="Role for new invites" name="role" size="md" options={roles} value={inviteRole} onChange={setInviteRole} disabled={sending} />
+            </div>
             <Button type="submit" variant="accent" loading={sending}>
               Invite
             </Button>
@@ -477,16 +483,16 @@ export function TeamMembers({
       </form>
 
       {/* members */}
-      <h4 ref={listHead} tabIndex={-1} className="mt-7 mb-1 px-1 text-[12px] font-medium text-mute outline-none">
+      <h4 ref={listHead} tabIndex={-1} className="mt-7 mb-2 text-[13px] font-medium text-ink outline-none">
         Members
       </h4>
-      <ul>
+      <ul className={LIST}>
         {members.map((m) => {
           const gone = removing.includes(m.id);
           return (
             <li key={m.id} ref={memberFlip.reg(m.id)} data-tm-row={m.id} className="relative">
               {gone ? (
-                <div className="relative flex h-[60px] items-center gap-3 overflow-hidden rounded-[10px] bg-paper-2 px-3" style={{ animation: `kit-tm-swap .35s ${CURVE}` }}>
+                <div className="relative flex h-[64px] items-center gap-3 overflow-hidden bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] px-4" style={{ animation: `kit-tm-swap .35s ${CURVE}` }}>
                   <p className="min-w-0 flex-1 truncate text-[13px] text-ink-2">
                     Removed <span className="text-ink">{m.name}</span>
                   </p>
@@ -495,29 +501,28 @@ export function TeamMembers({
                   </Button>
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand/40"
+                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand"
                     style={{ animation: `kit-tm-count ${undoMs}ms linear forwards` }}
                   />
                 </div>
               ) : (
-                <div className="flex h-[60px] items-center gap-3 rounded-[10px] px-1 transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-paper-2)_55%,transparent)] sm:px-3">
-                  <Avatar name={m.name} src={m.src} size="sm" />
+                <div className="flex h-[64px] items-center gap-2 pl-3 pr-2 transition-colors sm:gap-3 duration-150 hover:bg-ink/4 sm:pl-4 sm:pr-3">
+                  <Avatar name={m.name} src={m.src} size="md" />
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 truncate text-[13.5px] text-ink">
+                    <p className="flex items-center gap-2 text-[14px] font-medium tracking-[-0.01em] text-ink">
                       <span className="truncate">{m.name}</span>
-                      {m.you && <span className="shrink-0 rounded-md bg-paper-2 px-1.5 text-[11px] leading-5 text-mute">You</span>}
+                      {m.you && (
+                        <Badge size="sm" tone="accent">
+                          You
+                        </Badge>
+                      )}
                     </p>
                     <p className="truncate text-[12.5px] text-mute">{m.email}</p>
                   </div>
-                  <Select
-                    label={`Role for ${m.name}`}
-                    size="sm"
-                    options={roles}
-                    value={m.role}
-                    onChange={(v) => changeRole(m, v)}
-                    disabled={m.you}
-                    className="w-[112px]"
-                  />
+                  {/* The picker fills its box, so the box sets the width and the name keeps the rest. */}
+                  <div className="w-[102px] shrink-0 sm:w-[112px]">
+                    <Select label={`Role for ${m.name}`} size="sm" options={roles} value={m.role} onChange={(v) => changeRole(m, v)} disabled={m.you} />
+                  </div>
                   <button
                     type="button"
                     data-tm-focus={`remove-${m.id}`}
@@ -525,7 +530,7 @@ export function TeamMembers({
                     title={m.you ? "You can't remove yourself" : `Remove ${m.name}`}
                     disabled={m.you}
                     onClick={() => remove(m)}
-                    className={iconBtn}
+                    className={cx(iconBtn, m.you && "max-sm:hidden")}
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="m5 5 14 14" />
@@ -542,21 +547,23 @@ export function TeamMembers({
       {/* pending invites */}
       {invites.length > 0 && (
         <>
-          <h4 className="mt-7 mb-1 px-1 text-[12px] font-medium text-mute">Pending invites</h4>
-          <ul>
+          <h4 className="mt-6 mb-2 text-[13px] font-medium text-ink">Pending invites</h4>
+          <ul className={LIST}>
             {invites.map((inv) => {
               const again = resent.includes(inv.id);
               return (
-                <li key={inv.id} ref={inviteFlip.reg(inv.id)} className="flex h-[52px] items-center gap-3 px-1 sm:px-3" style={{ animation: `kit-tm-in .4s ${CURVE}` }}>
-                  <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] text-mute">
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <li key={inv.id} ref={inviteFlip.reg(inv.id)} className="relative flex h-[60px] items-center gap-3 pl-3 pr-1 sm:pl-4 sm:pr-2" style={{ animation: `kit-tm-in .4s ${CURVE}` }}>
+                  {/* A fresh invite lights up once, so you see where it landed. */}
+                  {inv.sent === "just now" && <span aria-hidden className="pointer-events-none absolute inset-0 bg-brand opacity-0" style={{ animation: `kit-tm-glow 1.8s ${CURVE}` }} />}
+                  <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-dashed border-[color-mix(in_srgb,var(--color-brand)_55%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <rect x="3" y="5" width="18" height="14" rx="2.5" />
                       <path d="m3.5 7.5 8.5 5.75 8.5-5.75" />
                     </svg>
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13.5px] text-ink">{inv.email}</p>
-                    <p className="truncate text-[12px] text-mute">
+                    <p className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{inv.email}</p>
+                    <p className="truncate text-[12.5px] text-mute">
                       {roleLabel(inv.role)}
                       {inv.sent && ` · Sent ${inv.sent}`}
                     </p>

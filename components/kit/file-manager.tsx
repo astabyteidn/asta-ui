@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Breadcrumb } from "@/components/kit/breadcrumb";
 import { Button } from "@/components/kit/button";
 import { FileCard } from "@/components/kit/file-card";
+import { Input } from "@/components/kit/input";
 import { Meter } from "@/components/kit/meter";
 import { SegmentedControl } from "@/components/kit/segmented-control";
 import { TreeView, type TreeViewNode } from "@/components/kit/tree-view";
@@ -11,7 +12,7 @@ import { TreeView, type TreeViewNode } from "@/components/kit/tree-view";
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const KEYFRAMES = `@keyframes asta-fm-in { from { opacity: 0; transform: translateY(6px) } }
-@keyframes asta-fm-bar { from { opacity: 0; transform: translateY(8px) } }
+@keyframes asta-fm-bar { from { opacity: 0; transform: translateY(28px) scale(.97) } }
 @media (prefers-reduced-motion: reduce) { .asta-fm-a { animation: none !important } }`;
 
 export interface FileItem {
@@ -45,6 +46,7 @@ export interface FileManagerProps {
 }
 
 const ROOT = "__root";
+const GRID = "grid @min-[640px]:grid-cols-[repeat(auto-fill,minmax(180px,1fr))]";
 
 export function formatBytes(n: number) {
   if (n < 1024) return `${n} B`;
@@ -66,7 +68,7 @@ const PATHS: Record<FileItem["kind"], string> = {
   archive: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M9.5 5.5h2M11.5 8h2M9.5 10.5h2M10.5 13h2a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1Z",
 };
 export const FileKindIcon = ({ kind, className = "h-4 w-4" }: { kind: FileItem["kind"]; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={PATHS[kind]} />
   </svg>
 );
@@ -74,7 +76,7 @@ export const FileKindIcon = ({ kind, className = "h-4 w-4" }: { kind: FileItem["
 /**
  * A file browser: folders in a tree on the left, the open folder as a grid or a list, a breadcrumb, search and a
  * storage meter. Folders open on click; files select on click, and the selection bar can star or delete them,
- * which the storage meter follows. Under 640px of container width the tree folds away and the breadcrumb leads.
+ * which the storage meter follows. The bar rises from the bottom edge. Under 640px of container width the tree folds away and the breadcrumb leads.
  */
 export function FileManager({ items: initial, rootLabel = "My files", quota, defaultView = "grid", onDelete, onOpenFile, actions, className }: FileManagerProps) {
   const [items, setItems] = useState(initial);
@@ -148,17 +150,19 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
   const allStarred = sel.length > 0 && sel.every((id) => byId.get(id)?.starred);
   const star = () => setItems((l) => l.map((i) => (sel.includes(i.id) ? { ...i, starred: !allStarred } : i)));
 
-  const meta = (i: FileItem) => (i.kind === "folder" ? `${items.filter((c) => c.parent === i.id).length} items · ${formatBytes(sizeOf(i.id))}` : [i.modified, i.size ? formatBytes(i.size) : null].filter(Boolean).join(" · "));
+  const count = (id: string) => items.filter((c) => c.parent === id).length;
+  const folders = shown.filter((i) => i.kind === "folder");
+  const meta = (i: FileItem) => (i.kind === "folder" ? `${count(i.id)} items, ${formatBytes(sizeOf(i.id))}` : [i.modified, i.size ? formatBytes(i.size) : null].filter(Boolean).join(", "));
 
   return (
-    <div className={cx("@container w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]", className)}>
+    <div className={cx("@container w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-file-manager" precedence="asta">{KEYFRAMES}</style>
       <div className="flex min-h-[520px] @min-[640px]:grid @min-[640px]:grid-cols-[220px_1fr]">
         {/* Sidebar */}
-        <aside className="hidden flex-col gap-4 bg-paper-2/60 p-3 @min-[640px]:flex">
+        <aside className="hidden flex-col gap-4 border-r border-ink/8 bg-[color-mix(in_srgb,var(--color-paper-2)_60%,var(--color-paper))] p-3 @min-[640px]:flex">
           <TreeView nodes={tree} label="Folders" selected={folder} onSelect={(id) => go(id)} expanded={expanded} onExpandedChange={setExpanded} />
           {quota && (
-            <div className="mt-auto rounded-[10px] bg-paper p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+            <div className="mt-auto rounded-[10px] bg-paper p-3 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)]">
               <Meter label="Storage" value={used} max={quota} format={formatBytes} size="sm" />
             </div>
           )}
@@ -180,25 +184,27 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
               {actions}
             </div>
             <div className="flex items-center gap-2">
-              <label className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-paper-2 px-2.5 text-mute focus-within:shadow-[inset_0_0_0_1px_var(--color-brand)]">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <circle cx="10.75" cy="10.75" r="6.75" />
-                  <path d="m15.75 15.75 4.75 4.75" />
-                </svg>
-                <input
-                  type="search"
-                  name="q"
-                  autoComplete="off"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setSel([]);
-                  }}
-                  placeholder="Search all files…"
-                  aria-label="Search all files"
-                  className="h-full min-w-0 flex-1 bg-transparent text-[16px] sm:text-[13px] text-ink outline-none placeholder:text-mute [&::-webkit-search-cancel-button]:hidden"
-                />
-              </label>
+              <Input
+                size="sm"
+                type="search"
+                name="q"
+                autoComplete="off"
+                clearable
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSel([]);
+                }}
+                placeholder="Search all files…"
+                aria-label="Search all files"
+                className="min-w-0 flex-1 !text-[16px] sm:!text-[13.5px]"
+                iconLeft={
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <circle cx="10.75" cy="10.75" r="6.75" />
+                    <path d="m15.75 15.75 4.75 4.75" />
+                  </svg>
+                }
+              />
               <SegmentedControl
                 size="sm"
                 label="View"
@@ -243,15 +249,39 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
                 <p className="text-[12.5px] text-mute">{q ? "Try another name." : "Drop files here or use Upload."}</p>
               </div>
             ) : (
-              <ul className={cx(view === "grid" ? "grid grid-cols-2 gap-3 @min-[520px]:grid-cols-3 @min-[860px]:grid-cols-4" : "flex flex-col gap-0.5")}>
-                {shown.map((i) => (
+              <>
+              {view === "grid" && folders.length > 0 && (
+                <ul className={cx(GRID, "mb-4 gap-2.5")}>
+                  {folders.map((i) => (
+                    <li key={i.id}>
+                      <button
+                        type="button"
+                        onClick={() => go(i.id)}
+                        className="group/fold flex h-14 w-full items-center gap-3 rounded-xl bg-paper px-2.5 text-left outline-none shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-[background-color,scale] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper))] active:scale-[.98] focus-visible:ring-2 focus-visible:ring-brand/50"
+                      >
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--color-brand)_13%,transparent)] text-brand">
+                          <FileKindIcon kind="folder" className="h-5 w-5 fill-current/25 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover/fold:-translate-y-0.5" />
+                        </span>
+                        <span className="min-w-0">
+                          <span title={i.name} className="block truncate text-[14px] font-medium tracking-[-0.01em]">
+                            {i.name}
+                          </span>
+                          <span className="block truncate text-[12.5px] tabular-nums text-mute">{count(i.id)} items</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <ul className={cx(view === "grid" ? cx(GRID, "grid-cols-2 gap-3") : "flex flex-col gap-0.5")}>
+                {(view === "grid" ? shown.filter((i) => i.kind !== "folder") : shown).map((i) => (
                   <li key={i.id}>
                     <FileCard
                       view={view}
                       title={i.name}
                       meta={meta(i)}
                       icon={<FileKindIcon kind={i.kind} />}
-                      thumbnail={i.kind === "folder" ? <FolderThumb count={items.filter((c) => c.parent === i.id).length} /> : (i.thumbnail ?? <KindThumb kind={i.kind} />)}
+                      thumbnail={i.kind === "folder" ? <FolderThumb /> : (i.thumbnail ?? <KindThumb kind={i.kind} />)}
                       selected={sel.includes(i.id)}
                       starred={!!i.starred}
                       onStarChange={(on) => setItems((l) => l.map((x) => (x.id === i.id ? { ...x, starred: on } : x)))}
@@ -264,26 +294,28 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
                   </li>
                 ))}
               </ul>
+              </>
             )}
           </div>
 
           {sel.length > 0 && (
-            <div role="toolbar" aria-label="Selection" className="asta-fm-a absolute inset-x-3 bottom-3 flex animate-[asta-fm-bar_.35s_cubic-bezier(.16,1,.3,1)_both] items-center gap-2 rounded-[10px] bg-ink py-1.5 pl-3.5 pr-1.5 text-[12.5px] text-paper shadow-[0_12px_28px_-12px_rgb(0_0_0/0.5)] @min-[640px]:inset-x-4">
-              <span className="mr-auto truncate tabular-nums">
-                {sel.length} selected · {formatBytes(sel.reduce((a, id) => a + sizeOf(id), 0))}
+            <div role="toolbar" aria-label="Selection" className="asta-fm-a absolute inset-x-3 bottom-3 flex animate-[asta-fm-bar_.35s_cubic-bezier(.16,1,.3,1)_both] items-center gap-1 rounded-xl bg-paper py-1.5 pl-3 pr-1.5 text-[13px] shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_36px_-12px_rgb(0_0_0/0.45)] @min-[640px]:inset-x-4">
+              <span className="flex h-6 min-w-6 items-center justify-center rounded-md bg-brand px-1.5 text-[12.5px] font-medium tabular-nums text-on-brand">{sel.length}</span>
+              <span className="ml-1.5 mr-auto truncate tabular-nums">
+                selected<span className="text-mute">, {formatBytes(sel.reduce((a, id) => a + sizeOf(id), 0))}</span>
               </span>
-              <button type="button" onClick={star} className="h-7 rounded-md px-2.5 font-medium outline-none transition-colors hover:bg-paper/15 focus-visible:ring-2 focus-visible:ring-paper/60">
+              <Button size="sm" variant="ghost" onClick={star}>
                 {allStarred ? "Unstar" : "Star"}
-              </button>
-              <Button size="xs" variant="soft" onClick={remove} className="!bg-paper !text-ink">
+              </Button>
+              <Button size="sm" variant="outline" onClick={remove}>
                 Delete
               </Button>
-              <button type="button" aria-label="Clear selection" onClick={() => setSel([])} className="grid h-7 w-7 place-items-center rounded-md outline-none transition-colors hover:bg-paper/15 focus-visible:ring-2 focus-visible:ring-paper/60">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="m5 5 14 14" />
-                  <path d="M19 5 5 19" />
+              <Button size="sm" variant="ghost" iconOnly aria-label="Clear selection" onClick={() => setSel([])}>
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 6 12 12" />
+                  <path d="M18 6 6 18" />
                 </svg>
-              </button>
+              </Button>
             </div>
           )}
           {quota && (
@@ -297,11 +329,10 @@ export function FileManager({ items: initial, rootLabel = "My files", quota, def
   );
 }
 
-function FolderThumb({ count }: { count: number }) {
+function FolderThumb() {
   return (
-    <span className="absolute inset-0 grid place-items-center bg-[color-mix(in_srgb,var(--color-brand)_7%,var(--color-paper-2))] text-brand">
-      <FileKindIcon kind="folder" className="h-9 w-9" />
-      <span className="absolute bottom-2 right-2.5 font-mono text-[10.5px] text-mute">{count}</span>
+    <span className="absolute inset-0 grid place-items-center bg-[color-mix(in_srgb,var(--color-brand)_10%,var(--color-paper-2))] text-brand">
+      <FileKindIcon kind="folder" className="h-[45%] w-[45%] fill-current/25" />
     </span>
   );
 }
@@ -309,7 +340,7 @@ function FolderThumb({ count }: { count: number }) {
 function KindThumb({ kind }: { kind: FileItem["kind"] }) {
   return (
     <span className="absolute inset-0 grid place-items-center text-mute">
-      <FileKindIcon kind={kind} className="h-8 w-8" />
+      <FileKindIcon kind={kind} className="h-[34%] w-[34%]" />
     </span>
   );
 }

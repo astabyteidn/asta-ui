@@ -8,6 +8,8 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 
 const KEYFRAMES = `@keyframes asta-invoice-in { from { opacity: 0; transform: translateY(4px) } }
 @keyframes asta-invoice-draw { from { stroke-dashoffset: 1 } }
+@keyframes asta-invoice-stamp { 0% { opacity: 0; transform: scale(1.7) rotate(12deg) } 45% { opacity: 1; transform: scale(.95) rotate(-1deg) } 70% { transform: scale(1.03) rotate(1deg) } 100% { transform: none } }
+@keyframes asta-invoice-hit { 0%, 45% { transform: none } 58% { transform: translateY(2px) scale(.998) } 100% { transform: none } }
 @keyframes asta-invoice-pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.08) } 100% { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .asta-invoice-a { animation: none !important } }`;
 
@@ -54,14 +56,14 @@ export interface InvoiceProps {
 
 const STATUS: Record<InvoiceStatus, { label: string; cls: string }> = {
   draft: { label: "Draft", cls: "text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]" },
-  due: { label: "Due", cls: "bg-paper-2 text-ink" },
-  overdue: { label: "Overdue", cls: "bg-ink text-paper" },
+  due: { label: "Due", cls: "bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] text-ink" },
+  overdue: { label: "Overdue", cls: "text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)]" },
   paid: { label: "Paid", cls: "bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand" },
 };
 
 /**
  * An invoice: who it's from and to, line items, tax and the total. Pay shows a pending state, then the status
- * turns to Paid, the amount due drops to zero and a check draws itself in. Wrap it in nothing: it sets its own
+ * turns to Paid, the amount due drops to zero and a stamp lands on the page. Wrap it in nothing: it sets its own
  * container, so line items stack when the card is narrow, not the window.
  */
 export function Invoice({ number, issued, due, from, to, items, taxRate = 0, discount = 0, currency = "USD", locale = "en-US", status = "due", notes, brand, onPay, onDownload, className }: InvoiceProps) {
@@ -106,7 +108,7 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
   return (
     <article
       aria-label={`Invoice ${number}`}
-      className={cx("@container w-full rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_44px_-28px_rgb(0_0_0/0.3)]", className)}
+      className={cx("@container w-full rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_18px_44px_-20px_rgb(0_0_0/0.28)]", paidOn && "asta-invoice-a animate-[asta-invoice-hit_.55s_cubic-bezier(.16,1,.3,1)]", className)}
     >
       <style href="asta-invoice" precedence="asta">{KEYFRAMES}</style>
       <div className="flex flex-col gap-7 p-5 @min-[560px]:p-8">
@@ -130,7 +132,7 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
                 {s.label}
               </span>
             </div>
-            <p className="font-mono text-[12px] text-mute">{number}</p>
+            <p className="text-[13px] tabular-nums text-mute">{number}</p>
           </div>
         </header>
 
@@ -143,8 +145,8 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
             const party = p as InvoiceParty;
             return (
               <div key={title as string} className="min-w-0">
-                <p className="font-mono text-[10.5px] uppercase tracking-wider text-mute">{title as string}</p>
-                <p className="mt-1.5 font-medium">{party.name}</p>
+                <p className="text-[12.5px] text-mute">{title as string}</p>
+                <p className="mt-1 text-[14px] font-medium">{party.name}</p>
                 {party.lines.map((l) => (
                   <p key={l} className="text-mute">
                     {l}
@@ -155,12 +157,12 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
           })}
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5 @min-[560px]:grid-cols-1 @min-[560px]:text-right">
             <div>
-              <dt className="font-mono text-[10.5px] uppercase tracking-wider text-mute">Issued</dt>
-              <dd className="mt-1">{issued}</dd>
+              <dt className="text-[12.5px] text-mute">Issued</dt>
+              <dd className="mt-0.5">{issued}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10.5px] uppercase tracking-wider text-mute">{paid ? "Paid" : "Due"}</dt>
-              <dd key={paid ? "p" : "d"} className={cx("mt-1", paid && "asta-invoice-a animate-[asta-invoice-in_.4s_cubic-bezier(.16,1,.3,1)_both] text-brand")}>
+              <dt className="text-[12.5px] text-mute">{paid ? "Paid" : "Due"}</dt>
+              <dd key={paid ? "p" : "d"} className={cx("mt-0.5", paid && "asta-invoice-a animate-[asta-invoice-in_.4s_cubic-bezier(.16,1,.3,1)_both] text-brand")}>
                 {paid ? (paidOn ?? due) : due}
               </dd>
             </div>
@@ -169,7 +171,7 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
 
         {/* Line items */}
         <div>
-          <div className="hidden grid-cols-[1fr_56px_96px_104px] gap-4 px-1 pb-2 font-mono text-[10.5px] uppercase tracking-wider text-mute @min-[560px]:grid" aria-hidden>
+          <div className="hidden grid-cols-[1fr_56px_96px_104px] gap-4 pb-2.5 text-[12.5px] text-mute @min-[560px]:grid" aria-hidden>
             <span>Item</span>
             <span className="text-right">Qty</span>
             <span className="text-right">Price</span>
@@ -179,11 +181,11 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
             {items.map((it, i) => (
               <li
                 key={it.description + i}
-                className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 rounded-lg px-1 py-2.5 text-[13.5px] odd:bg-paper-2 @min-[560px]:grid-cols-[1fr_56px_96px_104px] @min-[560px]:items-center @min-[560px]:px-3"
+                className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 py-3 text-[14px] shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] @min-[560px]:grid-cols-[1fr_56px_96px_104px] @min-[560px]:items-center"
               >
                 <div className="min-w-0">
                   <p className="font-medium">{it.description}</p>
-                  {it.detail && <p className="text-[12px] text-mute">{it.detail}</p>}
+                  {it.detail && <p className="text-[12.5px] text-mute">{it.detail}</p>}
                   <p className="text-[12px] tabular-nums text-mute @min-[560px]:hidden">
                     {it.quantity} × {money(it.unitPrice)}
                   </p>
@@ -196,35 +198,45 @@ export function Invoice({ number, issued, due, from, to, items, taxRate = 0, dis
           </ul>
         </div>
 
-        {/* Totals */}
-        <dl className="ml-auto flex w-full max-w-[300px] flex-col gap-1.5 text-[13px]">
-          <div className="flex justify-between gap-4">
-            <dt className="text-mute">Subtotal</dt>
-            <dd className="tabular-nums">{money(subtotal)}</dd>
-          </div>
-          {discount > 0 && (
-            <div className="flex justify-between gap-4">
-              <dt className="text-mute">Discount</dt>
-              <dd className="tabular-nums">−{money(discount)}</dd>
+        {/* Totals, with room on the left for the stamp */}
+        <div className="flex flex-col items-center gap-6 @min-[560px]:flex-row @min-[560px]:justify-between">
+          {paid ? (
+            <div aria-hidden className="asta-invoice-a ml-2 shrink-0 -rotate-[8deg] animate-[asta-invoice-stamp_.55s_cubic-bezier(.16,1,.3,1)_both] rounded-[14px] px-6 py-3 text-center text-brand shadow-[inset_0_0_0_2.5px_var(--color-brand),inset_0_0_0_4.5px_var(--color-paper),inset_0_0_0_5.5px_color-mix(in_srgb,var(--color-brand)_55%,transparent)] @min-[560px]:ml-8">
+              <span className="block text-[30px] font-semibold leading-none tracking-[-0.04em]">Paid</span>
+              <span className="mt-1.5 block text-[12.5px] font-medium tabular-nums">{paidOn ?? due}</span>
             </div>
+          ) : (
+            <span />
           )}
-          {taxRate > 0 && (
+          <dl className="flex w-full max-w-[300px] flex-col gap-1.5 text-[13.5px]">
             <div className="flex justify-between gap-4">
-              <dt className="text-mute">Tax ({Math.round(taxRate * 1000) / 10}%)</dt>
-              <dd className="tabular-nums">{money(tax)}</dd>
+              <dt className="text-mute">Subtotal</dt>
+              <dd className="tabular-nums">{money(subtotal)}</dd>
             </div>
-          )}
-          <div className="mt-1.5 flex items-baseline justify-between gap-4 pt-1.5">
-            <dt className="font-medium">Total</dt>
-            <dd className="text-[22px] font-medium tracking-[-0.03em] tabular-nums">{money(total)}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-mute">Amount due</dt>
-            <dd key={paid ? "p" : "d"} className={cx("font-medium tabular-nums", paid && "asta-invoice-a animate-[asta-invoice-in_.4s_cubic-bezier(.16,1,.3,1)_both] text-brand")}>
-              {money(paid ? 0 : total)}
-            </dd>
-          </div>
-        </dl>
+            {discount > 0 && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-mute">Discount</dt>
+                <dd className="tabular-nums">−{money(discount)}</dd>
+              </div>
+            )}
+            {taxRate > 0 && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-mute">Tax ({Math.round(taxRate * 1000) / 10}%)</dt>
+                <dd className="tabular-nums">{money(tax)}</dd>
+              </div>
+            )}
+            <div className="flex justify-between gap-4">
+              <dt className="text-mute">Total</dt>
+              <dd className="tabular-nums">{money(total)}</dd>
+            </div>
+            <div className="mt-2 flex items-baseline justify-between gap-4 pt-3 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+              <dt className="font-medium">Amount due</dt>
+              <dd key={paid ? "p" : "d"} className={cx("text-[24px] font-medium leading-none tracking-[-0.03em] tabular-nums", paid && "asta-invoice-a animate-[asta-invoice-in_.4s_cubic-bezier(.16,1,.3,1)_both] text-brand")}>
+                {money(paid ? 0 : total)}
+              </dd>
+            </div>
+          </dl>
+        </div>
 
         {/* Footer */}
         {(notes || onPay || onDownload) && (

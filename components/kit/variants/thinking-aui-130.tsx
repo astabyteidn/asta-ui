@@ -88,7 +88,7 @@ export function ThinkingBubble({
       <style href="asta-thinking-bubble" precedence="asta">
         {CSS}
       </style>
-      <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-[11px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.16),transparent)] text-[11px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">
         {avatar ?? name.charAt(0)}
       </span>
       <div className="flex min-w-0 flex-col items-start gap-1.5">
@@ -118,7 +118,7 @@ export function ThinkingBubble({
                   type="button"
                   onClick={onStop}
                   aria-label="Stop generating"
-                  className="ml-1 flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] bg-paper px-2 text-[12px] font-medium tracking-[-0.01em] text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="ml-1 flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] bg-paper px-2 text-[12px] font-medium tracking-[-0.01em] text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   <span aria-hidden className="h-2 w-2 rounded-[2px] bg-ink" />
                   Stop

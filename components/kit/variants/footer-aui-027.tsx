@@ -174,7 +174,7 @@ export function CtaFooter({
             {secondary && (
               <a
                 href={secondary.href}
-                className={cx("inline-flex h-10 items-center rounded-[8px] px-4 text-[13.5px] font-medium text-ink transition-colors duration-300 hover:bg-paper-2", ring)}
+                className={cx("inline-flex h-10 items-center rounded-[8px] px-4 text-[13.5px] font-medium text-ink transition-colors duration-300 hover:bg-ink/6", ring)}
               >
                 {secondary.label}
               </a>

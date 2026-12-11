@@ -138,7 +138,7 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
   };
 
   const field = "h-9 w-full rounded-[7px] bg-paper-2 px-2.5 text-[16px] text-ink outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-mute focus-visible:bg-paper focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[13px]";
-  const iconBtn = "flex h-7 w-7 items-center justify-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50";
+  const iconBtn = "flex h-7 w-7 items-center justify-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50";
 
   return (
     <div ref={root} className={cx("asta-pipe w-full", className)}>
@@ -183,7 +183,7 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
                 {here.map((d) => (
                   <li
                     key={d.id}
-                    className={cx("rounded-[9px] bg-paper p-3 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]", fresh === d.id && "animate-[asta-deal-in_.32s_cubic-bezier(.16,1,.3,1)]")}
+                    className={cx("rounded-[9px] bg-paper p-3 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)]", fresh === d.id && "animate-[asta-deal-in_.32s_cubic-bezier(.16,1,.3,1)]")}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <p className="min-w-0 truncate text-[13.5px] font-medium tracking-[-0.01em] text-ink">{d.company}</p>
@@ -248,7 +248,7 @@ export function PipelineBoard({ stages = STAGES, defaultDeals = DEALS, onChange,
               </ul>
 
               {si === 0 && (
-                <form onSubmit={add} noValidate className="mt-2 space-y-1.5 rounded-[9px] bg-paper p-2.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                <form onSubmit={add} noValidate className="mt-2 space-y-1.5 rounded-[9px] bg-paper p-2.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)]">
                   <label htmlFor={`${uid}-co`} className="block text-[12px] font-medium text-ink">
                     Company
                   </label>

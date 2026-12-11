@@ -2,10 +2,16 @@
 
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/kit/button";
+import { Field, fieldInputClass } from "@/components/kit/field";
+import { Input } from "@/components/kit/input";
+import { Switch } from "@/components/kit/switch";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]";
 const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
+const SPRING = "linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938,1.077 20.4%,1.121 22.5%,1.149 25.5%,1.163,1.154 34.6%,1.017 52.2%,.993 62.5%,.998 85%,1)";
+const KEYFRAMES = `@keyframes asta-settings-tick { from { stroke-dashoffset: 1 } }
+@media (prefers-reduced-motion: reduce) { .asta-settings-a { animation: none !important; transition: none !important } }`;
 
 export interface Settings {
   name: string;
@@ -17,43 +23,25 @@ export interface Settings {
 
 /* ---------- small private pieces ---------- */
 
-function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) {
-  const id = useId();
+const THEMES: { value: Settings["theme"]; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
+/** A tiny window in the given theme. These colours are the preview itself, so they don't follow the page theme. */
+function MiniUI({ dark, className }: { dark?: boolean; className?: string }) {
+  const bar = dark ? "bg-white/22" : "bg-black/14";
   return (
-    <div className="flex items-center justify-between gap-4 py-2.5">
-      <label htmlFor={id} className="min-w-0 cursor-pointer">
-        <span className="block text-[14px] text-ink">{label}</span>
-        {hint && <span className="mt-0.5 block text-[12.5px] leading-snug text-mute">{hint}</span>}
-      </label>
-      <button
-        id={id}
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        onClick={() => onChange(!checked)}
-        className={cx(
-          "group relative h-6 w-10 shrink-0 rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
-          checked ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
-        )}
-      >
-        <span
-          className={cx(
-            // perf-ok: the thumb stretches a few px on press, a tiny element that only moves on interaction.
-            "absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-[transform,width] duration-300 group-active:w-6",
-            EASE,
-            checked ? "translate-x-4 group-active:translate-x-3" : "translate-x-0",
-          )}
-        />
-      </button>
-    </div>
+    <span className={cx("absolute inset-0 flex flex-col p-2 pb-0", dark ? "bg-[#101113]" : "bg-[#ececea]", className)}>
+      <span className={cx("flex flex-1 flex-col gap-1 rounded-t-md p-1.5", dark ? "bg-[#1d1e21]" : "bg-white")}>
+        <span className={cx("h-1 w-2/5 rounded-full", bar)} />
+        <span className={cx("h-1 w-3/4 rounded-full", bar)} />
+        <span className="mt-0.5 h-2 w-1/3 rounded-[3px] bg-brand" />
+      </span>
+    </span>
   );
 }
-
-const THEMES: { value: Settings["theme"]; label: string; swatch: string }[] = [
-  { value: "light", label: "Light", swatch: "bg-[#fcfcfb]" },
-  { value: "dark", label: "Dark", swatch: "bg-[#151516]" },
-  { value: "system", label: "System", swatch: "bg-[linear-gradient(135deg,#fcfcfb_50%,#151516_50%)]" },
-];
 
 function ThemePicker({ value, onChange }: { value: Settings["theme"]; onChange: (v: Settings["theme"]) => void }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -63,7 +51,7 @@ function ThemePicker({ value, onChange }: { value: Settings["theme"]; onChange: 
     refs.current[i]?.focus();
   };
   return (
-    <div role="radiogroup" aria-label="Theme" className="grid grid-cols-3 gap-2">
+    <div role="radiogroup" aria-label="Theme" className="grid grid-cols-3 gap-2.5">
       {THEMES.map((t, i) => {
         const on = t.value === value;
         return (
@@ -84,14 +72,19 @@ function ThemePicker({ value, onChange }: { value: Settings["theme"]; onChange: 
               e.preventDefault();
             }}
             className={cx(
-              "flex flex-col items-start gap-2 rounded-[10px] p-2 text-left outline-none transition-shadow duration-300 focus-visible:ring-2 focus-visible:ring-brand/50",
-              on ? "shadow-[inset_0_0_0_2px_var(--color-brand)]" : `${RING} hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]`,
+              "flex flex-col items-start gap-2 rounded-[12px] p-1.5 pb-2.5 text-left outline-none transition-[box-shadow,background-color] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50",
+              on ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : `${RING} hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]`,
             )}
           >
-            <span className={cx("h-10 w-full rounded-lg shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]", t.swatch)} />
-            <span className="flex w-full items-center justify-between px-0.5 text-[13px] text-ink">
+            <span aria-hidden className="relative h-14 w-full overflow-hidden rounded-[7px] shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
+              <MiniUI dark={t.value === "dark"} />
+              {t.value === "system" && <MiniUI dark className="[clip-path:polygon(62%_0,100%_0,100%_100%,38%_100%)]" />}
+            </span>
+            <span className="flex w-full items-center justify-between px-1 text-[13px] font-medium text-ink">
               {t.label}
-              <span className={cx("h-3.5 w-3.5 rounded-full transition-[background-color,box-shadow] duration-300", on ? "bg-brand shadow-[inset_0_0_0_3.5px_var(--color-brand),inset_0_0_0_6px_white]" : RING)} />
+              <span className={cx("grid h-4 w-4 place-items-center rounded-full transition-[background-color,box-shadow] duration-200", on ? "bg-brand" : RING)}>
+                <span className={cx("h-1.5 w-1.5 rounded-full bg-on-brand transition-[transform,opacity] duration-200", EASE, on ? "scale-100 opacity-100" : "scale-50 opacity-0")} />
+              </span>
             </span>
           </button>
         );
@@ -102,14 +95,18 @@ function ThemePicker({ value, onChange }: { value: Settings["theme"]; onChange: 
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="py-5 first:pt-0">
-      <h4 className="mb-3 text-[12px] font-medium uppercase tracking-[0.06em] text-mute">{title}</h4>
+    <section className="py-6 first:pt-0">
+      <h4 className="mb-4 text-[15px] font-medium tracking-[-0.01em] text-ink">{title}</h4>
       {children}
     </section>
   );
 }
 
-const inputCls = cx("h-10 w-full rounded-lg bg-paper px-3 text-[16px] sm:text-[14px] text-ink outline-none transition-shadow placeholder:text-mute focus-visible:ring-2 focus-visible:ring-brand/50", RING);
+const NOTIFY = [
+  ["product", "Product updates", "New features, once a month."],
+  ["mentions", "Mentions", "When someone tags you in a comment."],
+  ["digest", "Weekly digest", "A summary every Monday morning."],
+] as const;
 
 /* ---------- the panel ---------- */
 
@@ -139,8 +136,6 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
   const [draft, setDraft] = useState(initial);
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
   const bar = useRef<HTMLDivElement>(null);
-  const nameId = useId();
-  const emailId = useId();
   const langId = useId();
 
   const dirty = JSON.stringify(saved) !== JSON.stringify(draft);
@@ -185,53 +180,39 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
   return (
     <div
       className={cx(
-        "relative w-full max-w-[520px] overflow-hidden rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)]",
+        "relative w-full max-w-[520px] overflow-hidden rounded-xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
+      <style href="asta-settings" precedence="asta">{KEYFRAMES}</style>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (dirty) save();
         }}
       >
-        <div className="max-h-[440px] overflow-y-auto px-5 pb-24 pt-5 sm:px-6 [&>section+section]:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
+        <div className="max-h-[640px] overflow-y-auto overscroll-contain px-5 pb-20 pt-5 sm:px-6 [&>section+section]:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
           <Section title="Profile">
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor={nameId} className="text-[13px] font-medium text-ink">
-                  Display name
-                </label>
-                <input id={nameId} name="name" value={draft.name} onChange={(e) => set("name", e.target.value)} className={inputCls} autoComplete="name" />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor={emailId} className="text-[13px] font-medium text-ink">
-                  Email
-                </label>
-                <input
-                  id={emailId}
-                  name="email"
-                  type="email"
-                  value={draft.email}
-                  onChange={(e) => set("email", e.target.value)}
-                  className={inputCls}
-                  autoComplete="email"
-                  inputMode="email"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                />
-              </div>
+              <Field label="Display name">
+                <Input name="name" value={draft.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" />
+              </Field>
+              <Field label="Email">
+                <Input name="email" type="email" value={draft.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} />
+              </Field>
             </div>
           </Section>
           <Section title="Notifications">
-            <Toggle label="Product updates" hint="New features, once a month." checked={draft.notify.product} onChange={(v) => set("notify", { ...draft.notify, product: v })} />
-            <Toggle label="Mentions" hint="When someone tags you in a comment." checked={draft.notify.mentions} onChange={(v) => set("notify", { ...draft.notify, mentions: v })} />
-            <Toggle label="Weekly digest" checked={draft.notify.digest} onChange={(v) => set("notify", { ...draft.notify, digest: v })} />
+            <div className="flex flex-col gap-4">
+              {NOTIFY.map(([key, label, hint]) => (
+                <Switch key={key} label={label} description={hint} checked={draft.notify[key]} onCheckedChange={(v) => set("notify", { ...draft.notify, [key]: v })} />
+              ))}
+            </div>
           </Section>
           <Section title="Appearance">
             <ThemePicker value={draft.theme} onChange={(v) => set("theme", v)} />
             <div className="mt-4 flex items-center justify-between gap-4">
-              <label htmlFor={langId} className="text-[14px] text-ink">
+              <label htmlFor={langId} className="text-[14px] font-medium text-ink">
                 Language
               </label>
               <div className="relative">
@@ -240,7 +221,7 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
                   name="language"
                   value={draft.language}
                   onChange={(e) => set("language", e.target.value)}
-                  className={cx(inputCls, "w-auto cursor-pointer appearance-none pr-9")}
+                  className={cx(fieldInputClass, "cursor-pointer appearance-none pr-9")}
                 >
                   {languages.map((l) => (
                     <option key={l}>{l}</option>
@@ -254,27 +235,33 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
           </Section>
         </div>
 
-        {/* Save bar: slides up while there are changes. */}
+        {/* Save bar: springs up while there are changes, and drops away quicker. */}
         <div
-          className={cx(
-            "pointer-events-none absolute inset-x-3 bottom-3 transition-[transform,opacity] duration-500",
-            EASE,
-            showBar ? "translate-y-0 opacity-100" : "translate-y-[calc(100%+16px)] opacity-0",
-          )}
+          className="asta-settings-a pointer-events-none absolute inset-x-3 bottom-3"
+          style={{
+            transform: showBar ? "none" : "translateY(calc(100% + 20px))",
+            opacity: showBar ? 1 : 0,
+            transition: showBar ? `transform .6s ${SPRING}, opacity .12s` : "transform .22s cubic-bezier(.16,1,.3,1), opacity .16s",
+          }}
           aria-hidden={!showBar}
         >
           <div
             ref={bar}
             role="region"
             aria-label="Unsaved changes"
-            className="pointer-events-auto flex items-center gap-2 rounded-[10px] bg-ink py-2 pl-4 pr-2 text-paper shadow-[0_12px_30px_-10px_rgb(0_0_0/0.5)]"
+            className={cx(
+              "flex h-13 items-center gap-2 rounded-[12px] bg-[color-mix(in_srgb,var(--color-ink)_5%,var(--color-paper))] pl-4 pr-2.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_2px_6px_rgb(0_0_0/0.08),0_18px_40px_-14px_rgb(0_0_0/0.35)]",
+              showBar && "pointer-events-auto",
+            )}
           >
-            <span className="flex min-w-0 flex-1 items-center gap-2 text-[13.5px]" aria-live="polite">
+            <span className="flex min-w-0 flex-1 items-center gap-2 text-[13.5px] font-medium" aria-live="polite">
               {status === "saved" ? (
                 <>
-                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-paper" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
-                  </svg>
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-on-brand">
+                    <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray={1} className="asta-settings-a animate-[asta-settings-tick_.4s_cubic-bezier(.16,1,.3,1)_.08s_both]" />
+                    </svg>
+                  </span>
                   Saved
                 </>
               ) : (
@@ -292,7 +279,6 @@ export const SettingsPanel = forwardRef<SettingsPanelHandle, SettingsPanelProps>
                   tabIndex={showBar ? 0 : -1}
                   disabled={status === "saving"}
                   onClick={() => setDraft(saved)}
-                  className="text-paper/70 hover:bg-paper/10 hover:text-paper"
                 >
                   Reset
                 </Button>

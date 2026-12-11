@@ -28,10 +28,10 @@ export default function EmptyStateDemo() {
           { value: "error", label: "Error" },
         ]}
       />
-      <div className="w-full max-w-[480px] rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
+      <div className="w-full max-w-[480px] rounded-[14px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         {/* The key replays the drawing when the variant changes. */}
         {variant === "no-data" && (
-          <EmptyState key="no-data" title="No projects yet" description="Projects keep your files and people in one place." primary={{ label: "New project", icon: plus }} secondary={{ label: "Import" }} />
+          <EmptyState key="no-data" title="No projects yet" description="Projects keep your files and people in one place." primary={{ label: "New project", icon: plus }} secondary={{ label: "Import files" }} />
         )}
         {variant === "no-results" && <EmptyState key="no-results" variant="no-results" query="quarterly report" primary={{ label: "Clear search" }} />}
         {variant === "error" && <EmptyState key="error" variant="error" primary={{ label: "Try again" }} secondary={{ label: "Status page", href: "#" }} />}

@@ -18,7 +18,7 @@ import { createPortal } from "react-dom";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const KEYFRAMES = `@keyframes asta-hovercard-in { from { opacity: 0; transform: translateY(var(--asta-hc-y, 6px)) scale(.98) } }
+const KEYFRAMES = `@keyframes asta-hovercard-in { from { opacity: 0; transform: translateY(var(--asta-hc-y, 6px)) scale(.96) } }
 @keyframes asta-hovercard-out { to { opacity: 0; transform: translateY(calc(var(--asta-hc-y, 6px) / 2)) } }`;
 
 export type HoverCardSide = "top" | "bottom";
@@ -47,6 +47,11 @@ export interface HoverCardProps {
 }
 
 const PAD = 8;
+// Shared by every card on the page: once one has opened, the next opens at once for a moment.
+const GRACE = 300;
+let warmUntil = 0;
+// Closes the card that is open now, so there is never more than one.
+let shut: (() => void) | null = null;
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 function assignRef(r: Ref<HTMLElement> | undefined, el: HTMLElement | null) {
@@ -54,11 +59,11 @@ function assignRef(r: Ref<HTMLElement> | undefined, el: HTMLElement | null) {
   else if (r) (r as { current: HTMLElement | null }).current = el;
 }
 
-
 /**
  * A preview card for a link, like a profile peek. It opens after a short hover or on keyboard focus, and
  * stays open while the pointer travels into it, so you can use what's inside. It fades and lifts in, flips
- * when there's no room, and closes on leave, blur or Escape. Touch taps just follow the link.
+ * when there's no room, and closes on leave, blur or Escape. After one card has shown, the next opens at once.
+ * Touch taps just follow the link.
  */
 export function HoverCard({ trigger, children, open, defaultOpen = false, onOpenChange, openDelay = 500, closeDelay = 220, side = "bottom", align = "center", offset = 8, label, className }: HoverCardProps) {
   const id = useId();
@@ -66,6 +71,8 @@ export function HoverCard({ trigger, children, open, defaultOpen = false, onOpen
   const isOpen = open ?? inner;
   const [present, setPresent] = useState(isOpen);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  // Opened while warm: no entrance, so moving between people doesn't flicker.
+  const [instant, setInstant] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -89,7 +96,10 @@ export function HoverCard({ trigger, children, open, defaultOpen = false, onOpen
   const later = (next: boolean) => {
     clearTimeout(timer.current);
     if (next === cur.current) return;
-    timer.current = setTimeout(() => setOpen(next), next ? openDelay : closeDelay);
+    const warm = next && (shut !== null || Date.now() < warmUntil);
+    if (next) setInstant(warm);
+    // The short pause when warm lets the pointer pass over a name without opening it.
+    timer.current = setTimeout(() => setOpen(next), next ? (warm ? 60 : openDelay) : closeDelay);
   };
   const hold = () => clearTimeout(timer.current);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -143,6 +153,7 @@ export function HoverCard({ trigger, children, open, defaultOpen = false, onOpen
   // Trigger listeners go on the DOM node, so they always see the latest state and the trigger's own
   // handlers stay untouched.
   const handlers = {
+    close: () => setOpen(false),
     enter: (e: globalThis.PointerEvent) => e.pointerType === "mouse" && later(true),
     leave: (e: globalThis.PointerEvent) => e.pointerType === "mouse" && later(false),
     // Keyboard focus only: a mouse click shouldn't pop the card a second time.
@@ -168,6 +179,18 @@ export function HoverCard({ trigger, children, open, defaultOpen = false, onOpen
   useLayoutEffect(() => {
     latest.current = handlers;
   });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    shut?.();
+    const mine = () => latest.current.close();
+    shut = mine;
+    return () => {
+      if (shut === mine) shut = null;
+      warmUntil = Date.now() + GRACE;
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     if (!anchor) return;
     const on: [string, (e: never) => void][] = [
@@ -247,10 +270,11 @@ export function HoverCard({ trigger, children, open, defaultOpen = false, onOpen
             }}
             className={cx(
               "fixed left-0 top-0 z-50 w-[300px] max-w-[calc(100vw-16px)] rounded-xl bg-paper p-4 text-ink outline-none",
-              "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_44px_-16px_rgb(0_0_0/0.32),0_4px_10px_-6px_rgb(0_0_0/0.12)]",
+              "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_18px_44px_-16px_rgb(0_0_0/0.38),0_4px_10px_-6px_rgb(0_0_0/0.15)]",
               // An invisible bridge over the gap, so the pointer can cross from the link without the card closing.
               "before:absolute before:inset-x-0 before:h-[var(--asta-hc-gap,10px)] before:content-[''] data-[side=bottom]:before:bottom-full data-[side=top]:before:top-full",
-              "animate-[asta-hovercard-in_.28s_cubic-bezier(.16,1,.3,1)_both] data-[state=closed]:animate-[asta-hovercard-out_.14s_cubic-bezier(.16,1,.3,1)_both]",
+              instant ? "data-[state=open]:animate-[asta-hovercard-in_1ms_both]" : "data-[state=open]:animate-[asta-hovercard-in_.26s_cubic-bezier(.16,1,.3,1)_both]",
+              "data-[state=closed]:animate-[asta-hovercard-out_.12s_cubic-bezier(.16,1,.3,1)_both]",
               "data-[state=closed]:pointer-events-none motion-reduce:![animation-duration:1ms]",
               className,
             )}

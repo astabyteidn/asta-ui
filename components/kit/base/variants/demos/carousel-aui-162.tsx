@@ -20,7 +20,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[860px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-5 sm:p-6">
+      <div className="w-full max-w-[860px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] p-5 sm:p-6">
         <SnapRail
           title="Workshops this month"
           description="Astabyte Studio, Bandung"
@@ -41,7 +41,7 @@ export default function Demo() {
                     aria-pressed={on}
                     aria-label={`${on ? "Remove" : "Save"} ${it.title}`}
                     onClick={() => setSaved((s) => (on ? s.filter((x) => x !== it.title) : [...s, it.title]))}
-                    className="absolute right-2 top-2 z-[1] grid h-8 w-8 place-items-center rounded-full bg-paper/95 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform,background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.92]"
+                    className="absolute right-2 top-2 z-[1] grid h-8 w-8 place-items-center rounded-full bg-paper/95 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform,background-color] duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.92]"
                   >
                     <svg viewBox="0 0 16 16" className="h-4 w-4" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
                       <path d="M4 2.5h8v11L8 10.5l-4 3z" />

@@ -109,7 +109,7 @@ export function ChatComposer({ placeholder = "Write a message…", onSend, accep
           type="button"
           disabled={disabled}
           onClick={() => picker.current?.click()}
-          className="grid h-8 w-8 place-items-center rounded-lg text-mute transition-colors hover:bg-paper-2 hover:text-ink"
+          className="grid h-8 w-8 place-items-center rounded-lg text-mute transition-colors hover:bg-ink/6 hover:text-ink"
           aria-label="Attach files"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

@@ -15,7 +15,7 @@
   @apply relative w-full;
 }
 .asta-combobox-box {
-  @apply flex min-h-10 w-full flex-wrap items-center gap-1 rounded-lg bg-paper py-1 pl-1.5 pr-1 transition-shadow duration-200;
+  @apply flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg bg-paper py-1.5 pl-1.5 pr-1 transition-shadow duration-200;
   @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_24%,transparent)];
   @apply focus-within:!shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)];
   &:has(:disabled) {
@@ -23,10 +23,10 @@
   }
 }
 .asta-combobox-input {
-  @apply h-8 min-w-[6rem] flex-1 bg-transparent px-1.5 text-[16px] sm:text-[14px] text-ink outline-none placeholder:text-mute disabled:cursor-not-allowed;
+  @apply h-7 min-w-14 flex-1 bg-transparent px-1.5 text-[16px] sm:text-[14px] text-ink outline-none placeholder:text-mute disabled:cursor-not-allowed;
 }
 .asta-combobox-toggle {
-  @apply ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink;
+  @apply ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink;
   & > svg {
     @apply h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
   }
@@ -39,8 +39,8 @@
   @apply shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_12px_32px_-8px_rgb(0_0_0/0.22),0_4px_8px_-4px_rgb(0_0_0/0.08)];
 }
 .asta-combobox-option {
-  @apply flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 py-2 text-[14px] text-ink-2 transition-colors duration-150;
-  @apply data-[active]:bg-paper-2 data-[active]:text-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-40;
+  @apply flex cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] text-ink-2;
+  @apply data-[active]:bg-ink/6 data-[active]:text-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-40;
 }
 .asta-combobox-icon {
   @apply inline-flex shrink-0 [&_svg]:h-4 [&_svg]:w-4;
@@ -67,7 +67,7 @@
   @apply text-[12px] text-mute;
 }
 .asta-combobox-chip {
-  @apply inline-flex h-7 items-center gap-1 rounded-md bg-paper-2 pl-2 pr-0.5 text-[13px] text-ink;
+  @apply inline-flex h-7 items-center gap-1 rounded-md bg-ink/6 pl-2 pr-0.5 text-[13px] text-ink shadow-[inset_0_1px_0_var(--highlight)];
 }
 .asta-combobox-chip-icon {
   @apply inline-flex shrink-0 [&_svg]:h-3.5 [&_svg]:w-3.5;
@@ -186,24 +186,26 @@
  * A digit: <span class="asta-number-input-digit" data-asta-digit><span class="asta-number-input-reel" style="transform:translateY(-5em)">
  * <span>0</span>…<span>9</span></span></span>. Small: asta-number-input-sm on the root. */
 .asta-number-input {
-  @apply inline-flex h-12 items-center gap-1 rounded-[10px] bg-paper px-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  @apply inline-flex h-12 items-center gap-1 rounded-xl bg-paper-2 p-1 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)];
 }
 .asta-number-input-step {
-  @apply flex h-8 w-8 shrink-0 select-none items-center justify-center rounded-md text-ink-2 outline-none [touch-action:manipulation];
-  @apply transition-[background-color,transform,opacity] duration-150 hover:bg-paper-2 hover:text-ink active:scale-90 disabled:opacity-30 disabled:hover:bg-transparent;
+  @apply relative flex h-10 w-10 shrink-0 select-none items-center justify-center rounded-lg bg-paper text-ink-2 outline-none [touch-action:manipulation] pointer-coarse:after:absolute pointer-coarse:after:-inset-2;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_3px_rgb(0_0_0/0.14)] transition-[background-color,color,box-shadow,scale,opacity] duration-150 hover:text-brand motion-reduce:transition-none;
+  @apply active:scale-[.93] active:bg-[color-mix(in_srgb,var(--brand)_12%,var(--paper))] active:text-brand active:shadow-[0_0_0_1px_color-mix(in_srgb,var(--brand)_30%,transparent)];
+  @apply disabled:bg-transparent disabled:text-mute disabled:opacity-40 disabled:shadow-none disabled:active:scale-100;
   & > svg {
     @apply h-3.5 w-3.5;
   }
 }
 .asta-number-input-view {
-  @apply flex min-w-[3.5em] items-center justify-center gap-1.5 rounded-lg px-1 text-[20px] font-medium tabular-nums tracking-[-0.02em] text-ink outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply flex h-full min-w-[3.25em] items-center justify-center gap-1.5 rounded-md px-1 text-[20px] font-medium tabular-nums tracking-[-0.02em] text-ink outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-brand/50;
   @apply data-[bump=max]:-translate-y-0.5 data-[bump=min]:translate-y-0.5;
 }
 .asta-number-input-digits {
   @apply inline-flex;
 }
 .asta-number-input-digit {
-  @apply relative inline-block h-[1.25em] w-[0.62em] overflow-hidden;
+  @apply relative inline-block h-[1.25em] w-[0.62em] overflow-hidden [mask-image:linear-gradient(transparent,black_22%,black_78%,transparent)];
 }
 .asta-number-input-reel {
   @apply absolute inset-x-0 top-0 flex flex-col transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
@@ -215,9 +217,9 @@
   @apply text-[13px] font-normal text-mute;
 }
 .asta-number-input-sm {
-  @apply h-8 rounded-full px-1;
+  @apply h-8 rounded-lg p-[3px];
   & .asta-number-input-step {
-    @apply h-6 w-6;
+    @apply h-[26px] w-[26px] rounded-[5px];
   }
   & .asta-number-input-view {
     @apply text-[14px];
@@ -248,10 +250,10 @@
   @apply block;
 }
 .asta-otp-input-box {
-  @apply grid h-12 w-10 place-items-center rounded-[10px] bg-paper text-[22px] font-medium tabular-nums tracking-[-0.02em] text-ink transition-shadow duration-200 sm:h-14 sm:w-12 sm:text-[24px];
+  @apply grid h-12 w-10 place-items-center rounded-[10px] bg-paper text-[22px] font-medium tabular-nums tracking-[-0.02em] text-ink transition-[background-color,box-shadow] duration-200 sm:h-14 sm:w-12 sm:text-[24px];
   @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
   @apply data-[state=filled]:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_26%,transparent)];
-  @apply data-[state=full]:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--brand)_55%,transparent)];
+  @apply data-[state=full]:bg-[color-mix(in_srgb,var(--brand)_10%,var(--paper))] data-[state=full]:shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--brand)_60%,transparent)];
   @apply data-[state=active]:shadow-[inset_0_0_0_1.5px_var(--brand),0_0_0_4px_color-mix(in_srgb,var(--brand)_16%,transparent)];
   @apply data-[state=error]:shadow-[inset_0_0_0_1.5px_var(--ink)];
 }
@@ -376,13 +378,13 @@
 .asta-copy-button {
   @apply inline-flex h-9 w-9 shrink-0 select-none items-center justify-center gap-1.5 rounded-lg text-[13px] font-medium outline-none;
   @apply transition-[color,background-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[.96] disabled:pointer-events-none disabled:opacity-40;
-  @apply text-mute hover:bg-paper-2 hover:text-ink;
+  @apply text-mute hover:bg-ink/6 hover:text-ink;
 }
 .asta-copy-button-outline {
   @apply bg-transparent text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] hover:bg-transparent hover:text-ink hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_26%,transparent)];
 }
 .asta-copy-button-soft {
-  @apply bg-paper-2 text-ink-2 hover:bg-paper-2 hover:text-ink;
+  @apply bg-paper-2 text-ink-2 hover:bg-ink/6 hover:text-ink;
 }
 .asta-copy-button-text {
   @apply w-auto px-3;
@@ -498,7 +500,16 @@
   @apply relative h-1 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)];
 }
 .asta-password-seg {
-  @apply absolute inset-0 origin-left scale-x-0 rounded-full bg-ink transition-[transform,background-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] data-[on]:scale-x-100 motion-reduce:transition-none;
+  @apply absolute inset-0 origin-left scale-x-0 rounded-full bg-[color-mix(in_srgb,var(--brand)_55%,var(--paper))] transition-[transform,background-color,scale] duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] data-[on]:scale-x-100 motion-reduce:transition-none;
+  .asta-password-bar:nth-child(2) > & {
+    @apply delay-[90ms];
+  }
+  .asta-password-bar:nth-child(3) > & {
+    @apply delay-[180ms];
+  }
+  .asta-password-bar:nth-child(4) > & {
+    @apply delay-[270ms];
+  }
   .asta-password[data-strong] & {
     @apply bg-brand;
   }
@@ -516,9 +527,9 @@
   @apply flex items-center gap-2 text-[12.5px] text-mute transition-colors duration-300 data-[on]:text-ink;
 }
 .asta-password-tick {
-  @apply relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_20%,transparent)] transition-[background-color,box-shadow] duration-300;
+  @apply relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_20%,transparent)] scale-[.85] transition-[background-color,box-shadow,scale] duration-500 motion-reduce:transition-none;
   [data-on] > & {
-    @apply bg-brand text-on-brand shadow-none;
+    @apply scale-100 bg-brand text-on-brand shadow-none ease-[linear(0,.009,.035_2.1%,.141_4.4%,.723_12.9%,.938,1.077_20.4%,1.121_22.5%,1.149_25.5%,1.163,1.154_34.6%,1.017_52.2%,.993_62.5%,.998_85%,1)];
   }
   & > svg {
     @apply h-2.5 w-2.5;
@@ -545,7 +556,7 @@
   @apply text-[13px] font-medium text-ink;
 }
 .asta-tag-input-count {
-  @apply font-mono text-[11px] tabular-nums text-mute transition-colors;
+  @apply text-[12px] tabular-nums text-mute transition-colors;
 }
 .asta-tag-input-box {
   @apply flex min-h-11 w-full cursor-text flex-wrap items-center gap-1.5 rounded-[9px] bg-paper p-1.5 transition-shadow duration-200;
@@ -556,7 +567,8 @@
   @apply contents;
 }
 .asta-tag-input-tag {
-  @apply flex h-8 items-center gap-1 rounded-md bg-paper-2 pl-3 pr-1 text-[13px] text-ink transition-colors duration-200 data-[armed]:bg-ink data-[armed]:text-paper;
+  @apply flex h-8 items-center gap-0.5 rounded-md bg-ink/6 pl-2.5 pr-1 text-[13px] text-ink shadow-[inset_0_1px_0_var(--highlight)] transition-[background-color,box-shadow] duration-200;
+  @apply data-[armed]:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] data-[armed]:shadow-[inset_0_0_0_1.5px_var(--brand)];
 }
 .asta-tag-input-remove {
   @apply flex h-6 w-6 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
@@ -564,7 +576,7 @@
     @apply h-3 w-3;
   }
   [data-armed] > & {
-    @apply text-paper hover:bg-paper/20;
+    @apply text-ink;
   }
 }
 .asta-tag-input-field {
@@ -706,25 +718,45 @@
   @apply flex w-full flex-col;
 }
 .asta-file-upload-zone {
-  @apply relative flex cursor-pointer select-none flex-col items-center justify-center gap-3 rounded-xl px-6 py-9 text-center outline-none;
-  @apply transition-[transform,box-shadow,background-color] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50;
-  @apply bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent)];
-  @apply data-[over]:-translate-y-1 data-[over]:bg-[color-mix(in_srgb,var(--brand)_6%,var(--paper))] data-[over]:shadow-[inset_0_0_0_1.5px_var(--brand),0_14px_30px_-14px_color-mix(in_srgb,var(--brand)_55%,transparent)];
+  @apply relative isolate flex cursor-pointer select-none flex-col items-center justify-center gap-4 rounded-xl border border-dashed px-6 py-9 text-center outline-none;
+  @apply transition-[transform,translate,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50;
+  @apply border-[color-mix(in_srgb,var(--ink)_18%,transparent)] bg-paper-2 hover:border-[color-mix(in_srgb,var(--ink)_34%,transparent)];
+  @apply data-[over]:-translate-y-1 data-[over]:border-brand data-[over]:bg-[color-mix(in_srgb,var(--brand)_9%,var(--paper))] data-[over]:shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_14%,transparent),0_18px_36px_-16px_rgb(0_0_0/0.35)];
   &:has(input:disabled) {
     @apply pointer-events-none opacity-45;
   }
 }
 .asta-file-upload-icon {
-  @apply flex h-11 w-11 items-center justify-center rounded-[10px] bg-paper text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_2px_6px_-2px_rgb(0_0_0/0.12)];
-  @apply transition-[transform,color,box-shadow] duration-300 ease-[cubic-bezier(.16,1,.3,1)];
+  @apply relative flex h-[52px] w-[42px] items-center justify-center rounded-[7px] bg-[color-mix(in_srgb,var(--ink)_9%,var(--paper))] text-ink-2 transition-[background-color,color] duration-300;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_20%,transparent),0_2px_6px_-1px_rgb(0_0_0/0.14)];
+  /* Two more sheets behind it. */
+  &::before,
+  &::after {
+    @apply absolute inset-0 -z-10 origin-bottom rounded-[inherit] bg-[color-mix(in_srgb,var(--ink)_9%,var(--paper))] shadow-[inherit] content-[''] transition-[translate,rotate] duration-[600ms] ease-[linear(0,.009,.035_2.1%,.141_4.4%,.723_12.9%,.938,1.077_20.4%,1.121_22.5%,1.149_25.5%,1.163,1.154_34.6%,1.017_52.2%,.993_62.5%,.998_85%,1)] motion-reduce:transition-none;
+  }
+  &::before {
+    @apply -translate-x-1.5 -rotate-[9deg];
+  }
+  &::after {
+    @apply translate-x-1.5 rotate-[9deg];
+  }
   & > svg {
     @apply h-5 w-5;
   }
-  .asta-file-upload-zone:hover > & {
-    @apply -translate-y-0.5;
+  .asta-file-upload-zone:hover > &::before {
+    @apply -translate-x-2.5 -rotate-[13deg];
+  }
+  .asta-file-upload-zone:hover > &::after {
+    @apply translate-x-2.5 rotate-[13deg];
   }
   .asta-file-upload-zone[data-over] > & {
-    @apply -translate-y-0.5 scale-105 text-brand;
+    @apply bg-brand text-on-brand;
+  }
+  .asta-file-upload-zone[data-over] > &::before {
+    @apply -translate-x-5 -rotate-[20deg];
+  }
+  .asta-file-upload-zone[data-over] > &::after {
+    @apply translate-x-5 rotate-[20deg];
   }
 }
 .asta-file-upload-text {
@@ -760,10 +792,10 @@
   @apply mt-3 flex flex-col gap-1.5 empty:hidden;
 }
 .asta-file-upload-row {
-  @apply flex items-center gap-3 rounded-[10px] bg-paper p-2.5 pr-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent)];
+  @apply flex items-center gap-3 rounded-xl bg-paper p-2.5 pr-2 shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)];
 }
 .asta-file-upload-ext {
-  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-paper-2 text-[9.5px] font-semibold tracking-[0.02em] text-ink-2 transition-colors duration-300;
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink/6 text-[9.5px] font-semibold tracking-[0.02em] text-ink-2 transition-colors duration-300;
   [data-status="done"] > & {
     @apply bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] text-brand;
   }
@@ -793,7 +825,7 @@
   }
 }
 .asta-file-upload-remove {
-  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90;
+  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90;
   & > svg {
     @apply h-3.5 w-3.5;
   }
@@ -820,7 +852,7 @@
   @apply text-[20px] font-medium tracking-[-0.02em];
 }
 .asta-inline-edit-view {
-  @apply -mx-2 inline-flex min-w-0 max-w-full items-center gap-2 rounded-[7px] px-2 py-1 text-left text-ink outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none;
+  @apply -mx-2 inline-flex min-w-0 max-w-full items-center gap-2 rounded-[7px] px-2 py-1 text-left text-ink outline-none transition-colors duration-200 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none;
   .asta-inline-edit[data-editing] > & {
     @apply hidden;
   }

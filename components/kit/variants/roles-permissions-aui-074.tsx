@@ -96,7 +96,7 @@ export function RoleAccessPreview({ permissions = PERMS, roles = ROLES, defaultR
       noValidate
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui074 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui074 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -127,7 +127,7 @@ export function RoleAccessPreview({ permissions = PERMS, roles = ROLES, defaultR
           placeholder="rani@astabyte.com"
           className={cx(
             "mt-1.5 h-10 w-full rounded-[9px] bg-paper px-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[14px]",
-            "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]",
+            "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]",
             bad && "shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
           )}
         />
@@ -152,7 +152,7 @@ export function RoleAccessPreview({ permissions = PERMS, roles = ROLES, defaultR
                   key={r.id}
                   className={cx(
                     "relative flex cursor-pointer items-start gap-3 rounded-[9px] p-3 transition-[background-color,box-shadow] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                    on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60",
+                    on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60",
                   )}
                 >
                   <input type="radio" name="role" value={r.id} checked={on} onChange={() => setRole(r.id)} className="peer sr-only" />

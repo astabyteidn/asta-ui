@@ -63,7 +63,7 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui194 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui194 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -103,7 +103,7 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                 className={cx(
                   "h-7 whitespace-nowrap rounded-[7px] px-2.5 text-[12.5px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
                   filter === f
-                    ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                    ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
                     : "text-mute hover:text-ink",
                 )}
               >
@@ -136,7 +136,7 @@ export function ClaimCheck({ claims, title = "Fact check", onResolve, onRemove, 
                 aria-expanded={isOpen}
                 aria-controls={`${uid}-${c.id}`}
                 onClick={() => setOpen(isOpen ? null : c.id)}
-                className="flex w-full items-start gap-3 px-5 py-3.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-brand)_50%,transparent)] sm:px-6"
+                className="flex w-full items-start gap-3 px-5 py-3.5 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-brand)_50%,transparent)] sm:px-6"
               >
                 <span aria-hidden className={cx("mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full", V[v].dot)}>
                   <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

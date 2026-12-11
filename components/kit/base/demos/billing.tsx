@@ -28,7 +28,7 @@ export default function BillingDemo() {
           usage={[
             { label: "Storage", value: 82, max: 100, format: GB },
             { label: "Seats", value: 8, max: 10 },
-            { label: "API requests", value: 412_000, max: 1_000_000, format: (n) => `${Math.round(n / 1000)}k` },
+            { label: "API requests", value: 412_000, max: 1_000_000, format: (n) => (n < 1e6 ? `${Math.round(n / 1000)}k` : `${n / 1e6}M`) },
             { label: "Exports", value: 37, max: 200 },
           ]}
           card={{ last4: "4821", expires: "08/28", holder: "Astabyte Studio" }}

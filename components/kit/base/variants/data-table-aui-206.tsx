@@ -96,7 +96,7 @@ export function GroupedDataTable({
 }: GroupedDataTableProps) {
   const keys = Object.keys(groupOptions);
   const [scroller, edge] = useEdgeFade<HTMLDivElement>();
-  const STICK = cx("sticky left-0 z-[1]", edge.l && "shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]");
+  const STICK = cx("sticky left-0 z-[1]", edge.l && "shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_rgb(0_0_0/0.25)]");
   const [innerBy, setInnerBy] = useState(keys[0]);
   const by = groupBy ?? innerBy;
   // Folded groups per grouping. `defaultOpen` only shapes the first grouping; others start open.
@@ -144,7 +144,7 @@ export function GroupedDataTable({
                 role="radio"
                 aria-checked={by === k}
                 onClick={() => change(k)}
-                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
               >
                 {groupOptions[k]}
               </button>
@@ -156,7 +156,7 @@ export function GroupedDataTable({
         </Button>
       </div>
 
-      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[3] w-10 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
         <div ref={scroller} className="overflow-x-auto overscroll-x-contain">
           <table className="w-full min-w-[440px] border-collapse text-[13.5px]">
@@ -193,7 +193,7 @@ export function GroupedDataTable({
                         type="button"
                         aria-expanded={open}
                         onClick={() => toggle(g)}
-                        className="flex h-12 w-full items-center px-4 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2 focus-visible:shadow-[inset_2px_0_0_var(--color-brand)]"
+                        className="flex h-12 w-full items-center px-4 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-ink/4 focus-visible:bg-ink/6 focus-visible:shadow-[inset_2px_0_0_var(--color-brand)]"
                       >
                         <span className="sticky left-4 flex items-center gap-2.5">
                           <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">

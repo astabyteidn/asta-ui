@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { Button } from "@/components/kit/button";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -182,7 +182,7 @@ export function SeatUpgrade({
               key={c}
               className={cx(
                 "relative min-w-0 cursor-pointer rounded-[9px] px-3 py-2.5 transition-[box-shadow,background-color] duration-200 ease-[cubic-bezier(.16,1,.3,1)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                cycle === c ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/50",
+                cycle === c ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/50",
               )}
             >
               <input type="radio" name={`${id}-cycle`} value={c} checked={cycle === c} onChange={() => setCycle(c)} className="sr-only" />
@@ -202,13 +202,13 @@ export function SeatUpgrade({
             Seats
           </label>
           <div className="mt-1.5 flex items-center gap-3">
-            <div className="flex h-10 items-center rounded-[9px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 focus-within:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]">
+            <div className="flex h-10 items-center rounded-[9px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.06)] transition-[box-shadow] duration-150 focus-within:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]">
               <button
                 type="button"
                 aria-label="Remove a seat"
                 disabled={seats <= currentSeats}
                 onClick={() => commit(seats - 1)}
-                className="grid h-full w-10 place-items-center rounded-l-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 disabled:opacity-35"
+                className="grid h-full w-10 place-items-center rounded-l-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:bg-ink/6 disabled:opacity-35"
               >
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                   <path d="M4 12h16" />
@@ -243,7 +243,7 @@ export function SeatUpgrade({
                 aria-label="Add a seat"
                 disabled={seats >= maxSeats}
                 onClick={() => commit(seats + 1)}
-                className="grid h-full w-10 place-items-center rounded-r-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 disabled:opacity-35"
+                className="grid h-full w-10 place-items-center rounded-r-[9px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:bg-ink/6 disabled:opacity-35"
               >
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                   <path d="M12 4v16" />

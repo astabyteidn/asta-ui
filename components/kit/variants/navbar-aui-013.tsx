@@ -257,7 +257,7 @@ function VersionMenu({ versions, dates, value, onChange, align = "right" }: { ve
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className={cx("group/v flex h-8 items-center gap-1 rounded-lg pl-2.5 pr-1.5 font-mono text-[12px] text-ink transition-colors hover:bg-paper-2 aria-expanded:bg-paper-2", RING, FOCUS)}
+        className={cx("group/v flex h-8 items-center gap-1 rounded-lg pl-2.5 pr-1.5 font-mono text-[12px] text-ink transition-colors hover:bg-ink/6 aria-expanded:bg-ink/6", RING, FOCUS)}
       >
         <Rolling value={value} dir={dir} />
         <Chevron className={cx("rotate-90 text-mute transition-transform duration-300 group-aria-expanded/v:-rotate-90", TW_EASE)} />
@@ -277,7 +277,7 @@ function VersionMenu({ versions, dates, value, onChange, align = "right" }: { ve
                   choose(v);
                 }
               }}
-              className="flex cursor-pointer items-center gap-2 rounded-[6px] px-2.5 py-2 text-[13px] text-ink outline-none transition-colors hover:bg-paper-2 focus-visible:bg-paper-2"
+              className="flex cursor-pointer items-center gap-2 rounded-[6px] px-2.5 py-2 text-[13px] text-ink outline-none transition-colors hover:bg-ink/6 focus-visible:bg-ink/6"
             >
               <span className={cx("h-1.5 w-1.5 rounded-full", v === value ? "bg-brand" : "bg-transparent")} />
               <span className="font-mono text-[12.5px]">{v}</span>
@@ -333,7 +333,7 @@ function Panel({ menu }: { menu: DocsNavbarMenu }) {
                 href={it.href}
                 style={at(ci * 3 + n)}
                 className={cx(
-                  "aui-013-t flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 transition-[background-color,opacity] duration-200 hover:bg-paper-2 group-has-[a:hover]/m:opacity-65 hover:!opacity-100",
+                  "aui-013-t flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 transition-[background-color,opacity] duration-200 hover:bg-ink/6 group-has-[a:hover]/m:opacity-65 hover:!opacity-100",
                   FOCUS,
                 )}
               >
@@ -613,7 +613,7 @@ export function DocsNavbar({
   };
   const pill = (on: boolean) =>
     cx(
-      "group/p flex h-8 items-center gap-1 rounded-lg px-2.5 text-[14px] font-medium transition-colors duration-200 hover:bg-paper-2 hover:text-ink aria-expanded:bg-paper-2 aria-expanded:text-ink",
+      "group/p flex h-8 items-center gap-1 rounded-lg px-2.5 text-[14px] font-medium transition-colors duration-200 hover:bg-ink/6 hover:text-ink aria-expanded:bg-ink/6 aria-expanded:text-ink",
       FOCUS,
       on ? "text-ink" : "text-ink/70",
     );
@@ -687,7 +687,7 @@ export function DocsNavbar({
             aria-label="Search docs"
             style={at(sections.length + 1)}
             className={cx(
-              "aui-013-in group/s flex h-8 items-center gap-2 rounded-lg text-mute transition-colors duration-200 hover:bg-paper-2 hover:text-ink",
+              "aui-013-in group/s flex h-8 items-center gap-2 rounded-lg text-mute transition-colors duration-200 hover:bg-ink/6 hover:text-ink",
               "w-8 justify-center @min-[920px]:w-44 @min-[920px]:justify-start @min-[920px]:bg-paper-2 @min-[920px]:px-2.5",
               FOCUS,
             )}
@@ -705,7 +705,7 @@ export function DocsNavbar({
             href={repoHref}
             aria-label={repoLabel ? `Source repository, ${repoLabel} stars` : "Source repository"}
             style={at(sections.length + 3)}
-            className={cx("aui-013-in hidden h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-ink/70 transition-colors hover:bg-paper-2 hover:text-ink @min-[780px]:flex", FOCUS)}
+            className={cx("aui-013-in hidden h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-ink/70 transition-colors hover:bg-ink/6 hover:text-ink @min-[780px]:flex", FOCUS)}
           >
             <RepoIcon />
             {repoLabel && <span className="tabular-nums">{repoLabel}</span>}
@@ -717,7 +717,7 @@ export function DocsNavbar({
             aria-expanded={sheet}
             aria-controls={`${ids}-sheet`}
             onClick={() => setSheet((v) => !v)}
-            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-paper-2 @min-[640px]:hidden", FOCUS)}
+            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-ink/6 @min-[640px]:hidden", FOCUS)}
           >
             <span className={cx("absolute h-[1.5px] w-4 rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "rotate-45" : "-translate-y-[3.5px]")} />
             <span className={cx("absolute h-[1.5px] w-4 rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "-rotate-45" : "translate-y-[3.5px]")} />
@@ -745,7 +745,7 @@ export function DocsNavbar({
                   <ul className="overflow-hidden px-2" inert={section !== s.label || undefined}>
                     {flat(s.menu).map((t) => (
                       <li key={t.title}>
-                        <a href={t.href} onClick={() => close(false)} className={cx("flex items-center gap-3 rounded-[8px] px-2 py-2 hover:bg-paper-2", FOCUS)}>
+                        <a href={t.href} onClick={() => close(false)} className={cx("flex items-center gap-3 rounded-[8px] px-2 py-2 hover:bg-ink/6", FOCUS)}>
                           {t.icon && <Badge icon={t.icon} />}
                           <span className="flex flex-col">
                             <span className="text-[14px] font-medium text-ink">{t.title}</span>

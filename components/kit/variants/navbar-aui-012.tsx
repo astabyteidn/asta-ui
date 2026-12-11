@@ -56,7 +56,7 @@ const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-brand/50";
 const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
 const ELEVATED =
   "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-20px_rgb(0_0_0/0.3)]";
-const ITEM = "flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] text-ink outline-none transition-colors hover:bg-paper-2 focus-visible:bg-paper-2";
+const ITEM = "flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] text-ink outline-none transition-colors hover:bg-ink/6 focus-visible:bg-ink/6";
 
 const CSS = `
 @keyframes aui-012-rise { from { opacity: 0; transform: translateY(6px); } }
@@ -382,7 +382,7 @@ export function AppNavbar({
           label="Switch workspace"
           className="aui-012-in min-w-0"
           style={at(0)}
-          buttonClass={cx("flex h-8 min-w-0 items-center gap-2 rounded-lg pl-1 pr-2 transition-colors hover:bg-paper-2 aria-expanded:bg-paper-2", FOCUS)}
+          buttonClass={cx("flex h-8 min-w-0 items-center gap-2 rounded-lg pl-1 pr-2 transition-colors hover:bg-ink/6 aria-expanded:bg-ink/6", FOCUS)}
           button={
             <>
               {current && <Mark name={current.name} />}
@@ -479,7 +479,7 @@ export function AppNavbar({
             aria-label={bellLabel}
             onClick={onNotifications}
             style={at(2)}
-            className={cx("aui-012-in group/bell relative hidden h-8 w-8 place-items-center rounded-lg text-ink/70 transition-colors hover:bg-paper-2 hover:text-ink @min-[640px]:grid", FOCUS)}
+            className={cx("aui-012-in group/bell relative hidden h-8 w-8 place-items-center rounded-lg text-ink/70 transition-colors hover:bg-ink/6 hover:text-ink @min-[640px]:grid", FOCUS)}
           >
             <span className={cx("transition-transform duration-500 group-hover/bell:-rotate-12", TW_EASE)}>
               <Bell />
@@ -535,7 +535,7 @@ export function AppNavbar({
             aria-expanded={sheet}
             aria-controls={`${ids}-sheet`}
             onClick={() => setSheet((v) => !v)}
-            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-paper-2 @min-[640px]:hidden", FOCUS)}
+            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-ink/6 @min-[640px]:hidden", FOCUS)}
           >
             <span className={cx("absolute h-[1.5px] w-[18px] rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "rotate-45" : "-translate-y-1")} />
             <span className={cx("absolute h-[1.5px] w-[18px] rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "-rotate-45" : "translate-y-1")} />

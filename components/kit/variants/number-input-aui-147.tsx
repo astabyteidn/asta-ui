@@ -101,7 +101,7 @@ export function TopUpAmountInput({
         className={cx(
           "flex h-[68px] cursor-text items-center gap-2.5 rounded-[12px] bg-paper-2 px-4 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(.16,1,.3,1)]",
           "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
-          "focus-within:bg-paper focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+          "focus-within:bg-paper focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent),0_1px_2px_rgb(0_0_0/0.06)]",
           shownError && "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
           disabled && "opacity-50",
         )}
@@ -182,7 +182,7 @@ export function TopUpAmountInput({
               className={cx(
                 "h-9 whitespace-nowrap rounded-[7px] text-[13px] font-medium tabular-nums outline-none transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50",
                 amount === p
-                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                  ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
                   : "text-ink-2 hover:bg-paper/60 hover:text-ink",
               )}
             >

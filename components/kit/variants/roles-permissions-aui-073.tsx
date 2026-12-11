@@ -145,7 +145,7 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
     <section
       aria-labelledby={`${uid}-t`}
       className={cx(
-        "aui073 relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui073 relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -192,7 +192,7 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
           const current = roleOf(m);
           const desc = roles.find((r) => r.id === current)?.description;
           return (
-            <li key={m.id} className="rounded-[10px] px-3 py-3 transition-[background-color] duration-150 hover:bg-paper-2/70" style={{ animation: `aui073-in .5s cubic-bezier(.16,1,.3,1) ${i * 40}ms both` }}>
+            <li key={m.id} className="rounded-[10px] px-3 py-3 transition-[background-color] duration-150 hover:bg-ink/4" style={{ animation: `aui073-in .5s cubic-bezier(.16,1,.3,1) ${i * 40}ms both` }}>
               <div className="flex flex-wrap items-center gap-3">
                 <span
                   aria-hidden
@@ -232,8 +232,8 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
                         className={cx(
                           "h-9 w-full cursor-pointer appearance-none rounded-[8px] bg-paper pl-3 pr-8 text-[16px] font-medium text-ink outline-none transition-[box-shadow] duration-150 sm:w-[136px] sm:text-[13px] focus-visible:ring-2 focus-visible:ring-brand/50",
                           changed
-                            ? "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1.5px_var(--color-brand),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
-                            : "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+                            ? "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1.5px_var(--color-brand),0_1px_2px_rgb(0_0_0/0.06)]"
+                            : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.08)]",
                         )}
                       >
                         {roles.map((r) => (
@@ -293,7 +293,7 @@ export function MemberRoleList({ members = MEMBERS, roles = ROLES, ownerRole = "
         <div
           role="region"
           aria-label="Unsaved changes"
-          className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[12px] bg-ink py-2 pl-4 pr-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(0_0_0/0.2),0_2px_4px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_50%,transparent)]"
+          className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[12px] bg-ink py-2 pl-4 pr-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(0_0_0/0.2),0_2px_4px_rgb(0_0_0/0.12),0_18px_40px_-14px_rgb(0_0_0/0.5)]"
           style={{ animation: "aui073-bar .4s cubic-bezier(.16,1,.3,1) both" }}
         >
           <p className="min-w-0 text-[13px] tabular-nums" aria-live="polite">

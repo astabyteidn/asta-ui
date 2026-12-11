@@ -128,10 +128,10 @@ function List({ links }: { links: NavTile[] }) {
           key={l.title}
           href={l.href}
           data-kit-nav-link
-          className="group/item flex items-start gap-3 rounded-lg px-2.5 py-2 outline-none transition-colors duration-150 hover:bg-paper-2 focus-visible:bg-paper-2"
+          className="group/item flex items-start gap-3 rounded-lg px-2.5 py-2 outline-none transition-colors duration-150 hover:bg-ink/6 focus-visible:bg-ink/6"
         >
           {l.icon && (
-            <span className={cx("mt-px flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-paper text-mute transition-colors duration-150 group-hover/item:text-ink [&_svg]:h-3.5 [&_svg]:w-3.5", RING)}>
+            <span className={cx("mt-px flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-paper text-mute transition-colors duration-150 group-hover/item:text-brand [&_svg]:h-3.5 [&_svg]:w-3.5", RING)}>
               {l.icon}
             </span>
           )}
@@ -168,7 +168,7 @@ function Panel({ menu }: { menu: NavMenu }) {
                   key={l.title}
                   href={l.href}
                   data-kit-nav-link
-                  className="group/link flex flex-col rounded-lg px-2 py-1.5 outline-none transition-[background-color,opacity] duration-200 hover:bg-paper-2 focus-visible:bg-paper-2 group-has-[a:hover]/menu:opacity-60 hover:!opacity-100"
+                  className="group/link flex flex-col rounded-lg px-2 py-1.5 outline-none transition-[background-color,opacity] duration-200 hover:bg-ink/6 focus-visible:bg-ink/6 group-has-[a:hover]/menu:opacity-60 hover:!opacity-100"
                 >
                   <span className="flex items-center gap-1 text-[13.5px] font-medium text-ink">
                     {l.title}
@@ -213,7 +213,7 @@ const flat = (m: NavMenu): NavTile[] => [
  * Site header with a mega menu. One shared panel sits under the bar and morphs its size between
  * sections while the new content slides in from the side you moved toward. A menu with `list` is a
  * plain dropdown: the same panel glides over to sit right under its trigger. Hovering a tile dims the
- * rest. Below 560px of container width it collapses to a burger and a sheet of accordion sections.
+ * rest. Below 620px of container width it collapses to a burger and a sheet of accordion sections.
  * One highlight glides between links on hover, `#anchor` links mark the section on screen, and once the page
  * scrolls the bar becomes a floating island.
  * Wrap it in an element with `@container` (the demo does) or it falls back to the viewport width.
@@ -399,7 +399,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
         {/* Desktop nav */}
         <nav
           aria-label="Main"
-          className="hidden @min-[560px]:block"
+          className="hidden @min-[620px]:block"
           onPointerLeave={() => {
             leave();
             setPill((p) => ({ ...p, on: false }));
@@ -410,7 +410,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
             <li aria-hidden className="pointer-events-none absolute left-0 top-0">
               <span
                 className={cx(
-                  "block h-8 rounded-md bg-paper-2",
+                  "block h-8 rounded-md bg-ink/6",
                   // perf-ok: width follows the hovered link. An absolute 32px box, so nothing else lays out.
                   pill.glide ? "transition-[transform,width,opacity] duration-300" : "transition-opacity duration-200",
                   EASE,
@@ -484,18 +484,18 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
           {docs && (
             <div
               className={cx(
-                "hidden overflow-hidden transition-[max-width,opacity] duration-500 @min-[680px]:block",
+                "hidden overflow-hidden transition-[max-width,opacity] duration-500 @min-[740px]:block",
                 EASE,
                 scrolled ? "max-w-0 opacity-0" : "max-w-[120px] opacity-100",
               )}
               aria-hidden={scrolled || undefined}
             >
-              <Button href={docs.href} variant="ghost" size="sm" shape="pill" tabIndex={scrolled ? -1 : undefined}>
+              <Button href={docs.href} variant="ghost" size="sm" tabIndex={scrolled ? -1 : undefined}>
                 {docs.label}
               </Button>
             </div>
           )}
-          <Button href={cta.href} size="sm" shape="pill" iconRight={<Chevron />} nudge>
+          <Button href={cta.href} variant="accent" size="sm" className="shrink-0">
             {cta.label}
           </Button>
           <button
@@ -504,7 +504,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
             aria-expanded={sheet}
             aria-controls={sheetId}
             onClick={() => setSheet((v) => !v)}
-            className="relative flex h-8 w-8 items-center justify-center rounded-md outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 @min-[560px]:hidden"
+            className="relative flex h-8 w-8 items-center justify-center rounded-md outline-none transition-colors hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50 @min-[620px]:hidden"
           >
             <span className={cx("absolute h-[1.5px] w-4 rounded-full bg-ink transition-transform duration-500", EASE, sheet ? "rotate-45" : "-translate-y-[3.5px]")} />
             <span className={cx("absolute h-[1.5px] w-4 rounded-full bg-ink transition-transform duration-500", EASE, sheet ? "-rotate-45" : "translate-y-[3.5px]")} />
@@ -518,7 +518,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
           onPointerEnter={stay}
           onPointerLeave={leave}
           className={cx(
-            "absolute left-0 top-[calc(100%-2px)] hidden @min-[560px]:block",
+            "absolute left-0 top-[calc(100%-2px)] hidden @min-[620px]:block",
             size.w > 0 && "transition-transform duration-300",
             EASE,
             open === null && "pointer-events-none",
@@ -527,9 +527,9 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
         >
           <div
             className={cx(
-              "overflow-hidden rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_16px_40px_-12px_rgb(0_0_0/0.22)] transition-[width,height,opacity,transform] duration-300",
+              "origin-top overflow-hidden rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.4)] transition-[width,height,opacity,transform]",
               EASE,
-              open === null ? "-translate-y-1 scale-[.98] opacity-0" : "opacity-100",
+              open === null ? "-translate-y-1 scale-[.97] opacity-0 duration-150" : "opacity-100 duration-300",
             )}
             style={{ width: size.w || undefined, height: size.h || undefined }}
           >
@@ -557,7 +557,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
       <div
         id={sheetId}
         hidden={!sheet}
-        className="kit-nav-motion absolute inset-x-0 top-full max-h-[calc(100svh-3.5rem)] overflow-y-auto overscroll-contain bg-paper px-3 pb-6 pt-2 @min-[560px]:hidden"
+        className="kit-nav-motion absolute inset-x-0 top-full max-h-[calc(100svh-3.5rem)] overflow-y-auto overscroll-contain bg-paper px-3 pb-6 pt-2 @min-[620px]:hidden"
         style={{ animation: sheet ? "kit-nav-pop .4s cubic-bezier(.16,1,.3,1) both" : undefined }}
       >
         <ul className="flex flex-col">
@@ -569,7 +569,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
                     type="button"
                     aria-expanded={section === i}
                     onClick={() => setSection(section === i ? null : i)}
-                    className="flex h-12 w-full items-center justify-between rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-paper-2"
+                    className="flex h-12 w-full items-center justify-between rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-ink/6"
                   >
                     {it.label}
                     <Chevron className={cx("text-mute transition-transform duration-300", EASE, section === i ? "-rotate-90" : "rotate-90")} />
@@ -578,7 +578,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
                     <div className="overflow-hidden">
                       <div className="flex flex-col gap-0.5 pb-2 pl-2">
                         {flat(it.menu).map((l) => (
-                          <a key={l.title} href={l.href} tabIndex={section === i ? undefined : -1} className="flex items-center gap-3 rounded-lg px-3 py-2 outline-none hover:bg-paper-2 focus-visible:bg-paper-2">
+                          <a key={l.title} href={l.href} tabIndex={section === i ? undefined : -1} className="flex items-center gap-3 rounded-lg px-3 py-2 outline-none hover:bg-ink/6 focus-visible:bg-ink/6">
                             {l.icon && <span className={cx("flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-paper-2 text-ink [&_svg]:h-3.5 [&_svg]:w-3.5")}>{l.icon}</span>}
                             <span className="flex flex-col">
                               <span className="text-[14px] text-ink">{l.title}</span>
@@ -591,7 +591,7 @@ export function Navbar({ brand, brandHref = "/", items, docs, cta, scrollRoot, c
                   </div>
                 </>
               ) : (
-                <a href={it.href} className="flex h-12 items-center rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-paper-2">
+                <a href={it.href} className="flex h-12 items-center rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-ink/6">
                   {it.label}
                 </a>
               )}

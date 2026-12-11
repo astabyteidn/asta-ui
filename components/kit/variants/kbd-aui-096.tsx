@@ -143,7 +143,7 @@ export function ShortcutRecorder({ commands = COMMANDS, title = "Customise short
   };
 
   return (
-    <section aria-label={title} className={cx("aui096 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-label={title} className={cx("aui096 w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui096" precedence="asta">
         {CSS}
       </style>
@@ -157,7 +157,7 @@ export function ShortcutRecorder({ commands = COMMANDS, title = "Customise short
           const changed = !!c.defaultKeys && !same(c.keys, c.defaultKeys);
           const caps = on ? held : c.keys;
           return (
-            <li key={c.id} className={cx("rounded-[10px] px-3 py-1.5 transition-[background-color] duration-150", on ? "bg-paper-2/70" : "hover:bg-paper-2/70")}>
+            <li key={c.id} className={cx("rounded-[10px] px-3 py-1.5 transition-[background-color] duration-150", on ? "bg-paper-2/70" : "hover:bg-ink/4")}>
               <div className="flex min-h-11 items-center gap-3">
                 <span className="min-w-0 flex-1 truncate text-[14px] tracking-[-0.01em] text-ink">{c.label}</span>
                 {changed && !on && (
@@ -189,7 +189,7 @@ export function ShortcutRecorder({ commands = COMMANDS, title = "Customise short
                     "inline-flex h-9 min-w-[120px] items-center justify-end gap-1 rounded-[8px] px-2 transition-[box-shadow,background-color] duration-150",
                     on
                       ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]"
-                      : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
+                      : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]",
                     FOCUS,
                   )}
                 >
@@ -208,7 +208,7 @@ export function ShortcutRecorder({ commands = COMMANDS, title = "Customise short
                 </button>
               </div>
               {clash?.id === c.id && (
-                <div role="alertdialog" aria-label="Shortcut already in use" className="mb-1.5 mt-2 flex flex-wrap items-center gap-2 rounded-[10px] bg-paper p-3 text-[13px] text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" style={{ animation: `aui096-in .3s ${EASE} both` }}>
+                <div role="alertdialog" aria-label="Shortcut already in use" className="mb-1.5 mt-2 flex flex-wrap items-center gap-2 rounded-[10px] bg-paper p-3 text-[13px] text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.06)]" style={{ animation: `aui096-in .3s ${EASE} both` }}>
                   <span className="min-w-0 flex-1">
                     <span className="font-medium text-ink">{clash.keys.join(" ")}</span> already opens “{label(clash.with)}”.
                   </span>

@@ -137,7 +137,7 @@ export function GlossaryTerm({ children, term, definition, href, hrefLabel = "Re
           id={id}
           role="note"
           aria-label={label ? `Definition of ${label}` : "Definition"}
-          className="aui099-pop absolute left-1/2 top-[calc(100%+8px)] z-30 block w-[min(300px,calc(100vw-24px))] rounded-[12px] bg-paper p-4 text-left shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
+          className="aui099-pop absolute left-1/2 top-[calc(100%+8px)] z-30 block w-[min(300px,calc(100vw-24px))] rounded-[12px] bg-paper p-4 text-left shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_18px_40px_-14px_rgb(0_0_0/0.26)]"
           style={{ ["--aui099-x" as string]: `calc(-50% + ${shift}px)`, transform: `translate(calc(-50% + ${shift}px), 0)`, animation: "aui099-in .22s cubic-bezier(.16,1,.3,1) both" }}
         >
           <style href="asta-tooltip-aui-099" precedence="asta">

@@ -83,7 +83,7 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
     <section
       aria-label={title}
       className={cx(
-        "w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] text-ink",
+        "w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] text-ink",
         className,
       )}
     >
@@ -125,7 +125,7 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
                     <Avatar name={it.actor} src={it.avatar} size="sm" />
                   ) : (
                     <span className="grid size-8 shrink-0 place-items-center">
-                      <span className="grid size-6 place-items-center rounded-full bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
+                      <span className="grid size-6 place-items-center rounded-full bg-paper text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">
                         <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                           <path d={ICON[it.kind]} />
                         </svg>
@@ -183,7 +183,7 @@ export function ActivityFeed({ items = ITEMS, title = "Activity", initialCount =
                 }
               }}
               placeholder="Looks good, shipping Friday"
-              className="min-h-10 min-w-0 flex-1 resize-none rounded-[9px] bg-paper px-3 py-2 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-shadow duration-200 [field-sizing:content] placeholder:text-mute focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:text-[14px]"
+              className="min-h-10 min-w-0 flex-1 resize-none rounded-[9px] bg-paper px-3 py-2 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-shadow duration-200 [field-sizing:content] placeholder:text-mute focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:text-[14px]"
             />
             <Button type="submit" variant="solid" disabled={!text.trim()} loading={sending}>
               Post comment

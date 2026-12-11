@@ -64,7 +64,7 @@ const P = {
 };
 
 const iconBtn =
-  "grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50";
+  "grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50";
 
 function statusText(f: UploadItem) {
   if (f.status === "done") return `${mb(f.size)} · Uploaded`;
@@ -110,7 +110,7 @@ export function UploadQueueProgress({
     <section
       aria-label={title}
       className={cx(
-        "aui105 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
+        "aui105 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.05),0_18px_40px_-14px_rgb(0_0_0/0.24)]",
         className,
       )}
     >
@@ -149,7 +149,7 @@ export function UploadQueueProgress({
             const ext = f.name.split(".").pop()?.slice(0, 4).toUpperCase() ?? "FILE";
             const fill = f.status === "done" ? 100 : f.progress;
             return (
-              <li key={f.id} className="flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70" style={{ animation: `aui105-in .45s ${EASE} ${i * 40}ms both` }}>
+              <li key={f.id} className="flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-ink/4" style={{ animation: `aui105-in .45s ${EASE} ${i * 40}ms both` }}>
                 <span
                   className={cx(
                     "grid h-9 w-9 shrink-0 place-items-center rounded-[9px] font-mono text-[9.5px] font-medium tracking-wide",

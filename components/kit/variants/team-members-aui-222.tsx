@@ -75,7 +75,7 @@ function Box({ checked, mixed, label, onChange, disabled }: { checked: boolean; 
         aria-hidden
         className={cx(
           "grid h-4 w-4 place-items-center rounded-[4px] transition-[background-color,box-shadow] duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50 peer-disabled:opacity-35",
-          checked || mixed ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-brand)_40%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+          checked || mixed ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-brand)_40%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent),0_1px_1px_rgb(0_0_0/0.06)]",
         )}
       >
         {(checked || mixed) && (
@@ -183,7 +183,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
   const count = (r: string | null) => members.filter((m) => !r || m.role === r).length;
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui222 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui222 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-team-members-aui-222" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-6">
         <h3 id={`${uid}-t`} className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.015em] text-ink">
@@ -215,7 +215,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
             type="button"
             aria-pressed={role === r}
             onClick={() => setRole(r)}
-            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
           >
             {r ?? "Everyone"}
             <span className="tabular-nums text-mute">{count(r)}</span>
@@ -256,7 +256,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
             {rows.map((m) => {
               const on = picked.has(m.id);
               return (
-                <tr key={m.id} className={cx("h-[52px] border-b border-line transition-[background-color] duration-150 last:border-0", on ? "bg-[color-mix(in_srgb,var(--color-brand)_5%,transparent)]" : "hover:bg-paper-2/70")}>
+                <tr key={m.id} className={cx("h-[52px] border-b border-line transition-[background-color] duration-150 last:border-0", on ? "bg-[color-mix(in_srgb,var(--color-brand)_5%,transparent)]" : "hover:bg-ink/4")}>
                   <td className="pl-3 sm:pl-4">
                     <Box checked={on} label={`Select ${m.name}`} onChange={() => toggle(m.id)} disabled={m.owner} />
                   </td>
@@ -304,7 +304,7 @@ export function MemberBulkTable({ defaultMembers = MEMBERS, roles = ["Admin", "M
               <button type="button" className={cx(BTN, "h-7 px-2.5 text-[12.5px] hover:bg-paper/10 focus-visible:ring-paper/60")} onClick={() => setConfirm(false)} disabled={busy}>
                 Keep them
               </button>
-              <button type="button" className={cx(BTN, "h-7 bg-paper px-2.5 text-[12.5px] text-ink hover:bg-paper-2 focus-visible:ring-paper/60")} onClick={remove} disabled={busy} autoFocus>
+              <button type="button" className={cx(BTN, "h-7 bg-paper px-2.5 text-[12.5px] text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper))] focus-visible:ring-paper/60")} onClick={remove} disabled={busy} autoFocus>
                 {busy && (
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden style={{ animation: "aui222-spin .8s linear infinite" }}>
                     <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity=".3" strokeWidth="2" />

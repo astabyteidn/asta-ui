@@ -115,7 +115,7 @@ export function AgentProgressPill({ title = "Agent run", steps, startedAt, finis
   const headline = failed ? `Stopped at: ${failed.label}` : finished ? `Finished: ${title}` : running ? running.label : "Starting…";
 
   return (
-    <div ref={root} className={cx("aui197 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <div ref={root} className={cx("aui197 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui197" precedence="asta">{CSS}</style>
       <div className="flex items-center gap-2 p-2 pr-2.5">
         <button
@@ -123,7 +123,7 @@ export function AgentProgressPill({ title = "Agent run", steps, startedAt, finis
           aria-expanded={open}
           aria-controls={`${uid}-list`}
           onClick={() => setOpen((o) => !o)}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2.5 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2.5 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <StepIcon status={failed ? "failed" : finished ? "done" : "running"} />
           <span className="min-w-0 flex-1">

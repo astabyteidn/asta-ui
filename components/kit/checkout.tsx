@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type ComponentProps, type ReactNode } from "react";
 import { Button } from "@/components/kit/button";
+import { Field, fieldInputClass } from "@/components/kit/field";
 import { Input } from "@/components/kit/input";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -66,6 +67,7 @@ export interface CheckoutProps {
 }
 
 const KEYFRAMES = `@keyframes kit-co-roll { from { opacity: 0; transform: translateY(calc(var(--kit-co-d, 1) * 70%)) } }
+@keyframes kit-co-draw { from { stroke-dashoffset: 1 } }
 @keyframes kit-co-up { from { opacity: 0; transform: translateY(8px) } }
 @keyframes kit-co-pop { 0% { opacity: 0; transform: scale(.4) } 60% { opacity: 1; transform: scale(1.08) } 100% { transform: scale(1) } }
 @media (prefers-reduced-motion: reduce) { .kit-co, .kit-co * { animation: none !important; transition-duration: 0s !important; } }`;
@@ -97,10 +99,10 @@ const fmtExpiry = (d: string) => {
   return v.length > 2 ? `${v.slice(0, 2)} / ${v.slice(2)}` : v;
 };
 
-type Field = "email" | "name" | "address" | "city" | "postal" | "cardNumber" | "cardExpiry" | "cardCvc";
-const ORDER: Field[] = ["email", "name", "address", "city", "postal", "cardNumber", "cardExpiry", "cardCvc"];
+type FieldName = "email" | "name" | "address" | "city" | "postal" | "cardNumber" | "cardExpiry" | "cardCvc";
+const ORDER: FieldName[] = ["email", "name", "address", "city", "postal", "cardNumber", "cardExpiry", "cardCvc"];
 
-function check(f: Field, d: CheckoutDetails): string | null {
+function check(f: FieldName, d: CheckoutDetails): string | null {
   const v = d[f].trim();
   switch (f) {
     case "email":
@@ -125,7 +127,7 @@ function check(f: Field, d: CheckoutDetails): string | null {
   }
 }
 
-const REQUIRED: Partial<Record<Field, string>> = {
+const REQUIRED: Partial<Record<FieldName, string>> = {
   name: "Enter your full name.",
   address: "Enter your street address.",
   city: "Enter your city.",
@@ -181,28 +183,15 @@ function Section({ n, title, children }: { n: number; title: string; children: R
   );
 }
 
-function Labeled({ id, label, error, children, className }: { id: string; label: string; error?: string | null; children: ReactNode; className?: string }) {
-  return (
-    <div className={cx("min-w-0", className)}>
-      <label htmlFor={id} className="mb-1.5 block text-[12.5px] text-ink-2">
-        {label}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-err`} className="mt-1.5 flex items-center gap-1.5 text-[12px] text-ink-2" style={{ animation: `kit-co-up .3s ${CURVE}` }}>
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7.5v5" />
-            <path d="M12 16.25h.01" />
-          </svg>
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
+/** A tick that draws itself. */
+const Tick = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} strokeDasharray={1} style={{ animation: `kit-co-draw .5s ${CURVE} .1s both` }} />
+  </svg>
+);
 
-const INVALID = "!shadow-[inset_0_0_0_1.5px_var(--color-ink)]";
+/** The card network, from the first digits. */
+const networkOf = (d: string) => (isAmex(d) ? "Amex" : /^4/.test(d) ? "Visa" : /^(5[1-5]|2[2-7])/.test(d) ? "Mastercard" : "");
 
 function CardGlyph() {
   return (
@@ -279,12 +268,12 @@ export function Checkout({
     cardCvc: "",
     ...defaultDetails,
   }));
-  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+  const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [promoOpen, setPromoOpen] = useState(false);
   const [promoText, setPromoText] = useState("");
   const [promo, setPromo] = useState<{ code: string; off: number } | null>(null);
   const [promoMsg, setPromoMsg] = useState("");
-  const [state, setState] = useState<"idle" | "pending" | "done">("idle");
+  const [state, setState] = useState<"idle" | "pending" | "ok" | "done">("idle");
   const [payError, setPayError] = useState("");
   const alive = useRef(true);
   useEffect(() => {
@@ -305,18 +294,19 @@ export function Checkout({
   const tax = Math.round((subtotal - discount) * taxRate * 100) / 100;
   const total = Math.max(0, subtotal - discount + (ship?.price ?? 0) + tax);
 
-  const errors = Object.fromEntries(ORDER.map((f) => [f, check(f, d)])) as Record<Field, string | null>;
-  const shown = (f: Field) => (touched[f] ? errors[f] : null);
+  const errors = Object.fromEntries(ORDER.map((f) => [f, check(f, d)])) as Record<FieldName, string | null>;
+  const shown = (f: FieldName) => (touched[f] ? errors[f] : null);
   const locked = state !== "idle";
+  const network = networkOf(d.cardNumber);
 
   // Errors show on blur or Pay. Typing never adds one: a field that becomes valid clears its error and stays
   // quiet until the next blur.
   const set = (f: keyof CheckoutDetails, v: string) => {
     setD((p) => ({ ...p, [f]: v }));
-    const k = f as Field;
+    const k = f as FieldName;
     if (ORDER.includes(k) && touched[k] && !check(k, { ...d, [f]: v })) setTouched((t) => ({ ...t, [k]: false }));
   };
-  const blur = (f: Field) => setTouched((t) => ({ ...t, [f]: true }));
+  const blur = (f: FieldName) => setTouched((t) => ({ ...t, [f]: true }));
 
   // Formatted fields keep the caret after the same number of digits.
   const formatted = (f: "cardNumber" | "cardExpiry" | "cardCvc", fmt: (d: string) => string, max: number) => (e: ChangeEvent<HTMLInputElement>) => {
@@ -363,6 +353,9 @@ export function Checkout({
     setState("pending");
     try {
       await onPay({ details: d, items, total });
+      // The button draws its tick first, then the receipt comes in.
+      setState("ok");
+      await new Promise((r) => setTimeout(r, 750));
       if (alive.current) setState("done");
     } catch (err) {
       if (!alive.current) return;
@@ -371,7 +364,7 @@ export function Checkout({
     }
   };
 
-  const input = (f: Field, extra: Partial<ComponentProps<typeof Input>> = {}) => (
+  const input = (f: FieldName, extra: Partial<ComponentProps<typeof Input>> = {}) => (
     <Input
       id={id(f)}
       name={f}
@@ -379,9 +372,7 @@ export function Checkout({
       onChange={(e) => set(f, e.target.value)}
       onBlur={() => blur(f)}
       disabled={locked}
-      aria-invalid={!!shown(f) || undefined}
-      aria-describedby={shown(f) ? `${id(f)}-err` : undefined}
-      className={cx(shown(f) && INVALID)}
+      state={shown(f) ? "error" : "default"}
       {...extra}
     />
   );
@@ -397,9 +388,7 @@ export function Checkout({
         {state === "done" ? (
           <div className="flex h-full min-h-[420px] flex-col items-start justify-center" role="status" style={{ animation: `kit-co-up .5s ${CURVE}` }}>
             <span className="grid h-12 w-12 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `kit-co-pop .55s ${CURVE} .1s both` }}>
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m5 12.5 4.5 4.5L19 7.5" />
-              </svg>
+              <Tick className="h-6 w-6" />
             </span>
             <h3 className="mt-6 text-[24px] font-medium tracking-[-0.03em] text-ink">Payment received</h3>
             <p className="mt-2 max-w-[360px] text-[14px] leading-relaxed text-mute">
@@ -419,30 +408,30 @@ export function Checkout({
             }}
           >
             <Section n={1} title="Contact">
-              <Labeled id={id("email")} label="Email" error={shown("email")}>
+              <Field label="Email" error={shown("email")}>
                 {input("email", { type: "email", autoComplete: "email", inputMode: "email", autoCapitalize: "none", spellCheck: false, placeholder: "you@example.com" })}
-              </Labeled>
+              </Field>
             </Section>
 
             <Section n={2} title="Shipping">
-              <Labeled id={id("name")} label="Full name" error={shown("name")}>
+              <Field label="Full name" error={shown("name")}>
                 {input("name", { autoComplete: "name" })}
-              </Labeled>
-              <Labeled id={id("address")} label="Address" error={shown("address")}>
+              </Field>
+              <Field label="Address" error={shown("address")}>
                 {input("address", { autoComplete: "address-line1" })}
-              </Labeled>
+              </Field>
               <div className="grid grid-cols-2 gap-3">
-                <Labeled id={id("city")} label="City" error={shown("city")}>
+                <Field label="City" error={shown("city")}>
                   {input("city", { autoComplete: "address-level2" })}
-                </Labeled>
-                <Labeled id={id("postal")} label="Postal code" error={shown("postal")}>
+                </Field>
+                <Field label="Postal code" error={shown("postal")}>
                   {input("postal", { autoComplete: "postal-code", autoCapitalize: "characters" })}
-                </Labeled>
+                </Field>
               </div>
               {/* A native select: browsers autofill it from autocomplete="country", phones open their own picker,
                   and it saves the ~25 KB of popup code a custom select would bring into every checkout. */}
-              <Labeled id={id("country")} label="Country">
-                <div className={cx("relative", locked && "pointer-events-none opacity-50")}>
+              <div className="relative">
+                <Field label="Country">
                   <select
                     id={id("country")}
                     name="country"
@@ -450,7 +439,7 @@ export function Checkout({
                     value={d.country}
                     onChange={(e) => set("country", e.target.value)}
                     disabled={locked}
-                    className="h-10 w-full appearance-none rounded-lg bg-paper pl-3 pr-9 text-[16px] text-ink outline-none transition-shadow duration-200 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] focus-visible:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[14px]"
+                    className={cx(fieldInputClass, "appearance-none pr-9 disabled:opacity-50")}
                   >
                     {countries.map((c) => (
                       <option key={c.value} value={c.value}>
@@ -458,11 +447,11 @@ export function Checkout({
                       </option>
                     ))}
                   </select>
-                  <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </div>
-              </Labeled>
+                </Field>
+                <svg viewBox="0 0 24 24" className="pointer-events-none absolute bottom-[18px] right-3 h-4 w-4 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
               <div role="radiogroup" aria-label="Shipping speed" className="mt-1 grid gap-2 sm:grid-cols-2">
                 {shippingOptions.map((s) => {
                   const on = s.id === d.shipping;
@@ -471,7 +460,7 @@ export function Checkout({
                       key={s.id}
                       className={cx(
                         "relative flex cursor-pointer items-start justify-between gap-3 rounded-[10px] p-3 transition-shadow duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                        on ? "shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
+                        on ? "bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] shadow-[inset_0_0_0_1.5px_var(--color-brand)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
                         locked && "pointer-events-none opacity-60",
                       )}
                     >
@@ -488,30 +477,44 @@ export function Checkout({
             </Section>
 
             <Section n={3} title="Payment">
-              <Labeled id={id("cardNumber")} label="Card number" error={shown("cardNumber")}>
+              <Field label="Card number" error={shown("cardNumber")}>
                 {input("cardNumber", {
                   inputMode: "numeric",
                   autoComplete: "cc-number",
                   placeholder: "1234 1234 1234 1234",
                   onChange: formatted("cardNumber", fmtCard, 19),
-                  iconRight: <CardGlyph />,
+                  iconRight: network ? (
+                    <span key={network} className="rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand" style={{ animation: `kit-co-pop .4s ${CURVE} both` }}>
+                      {network}
+                    </span>
+                  ) : (
+                    <CardGlyph />
+                  ),
                 })}
-              </Labeled>
+              </Field>
               <div className="grid grid-cols-2 gap-3">
-                <Labeled id={id("cardExpiry")} label="Expiry" error={shown("cardExpiry")}>
+                <Field label="Expiry" error={shown("cardExpiry")}>
                   {input("cardExpiry", { inputMode: "numeric", autoComplete: "cc-exp", placeholder: "MM / YY", onChange: formatted("cardExpiry", fmtExpiry, 4) })}
-                </Labeled>
-                <Labeled id={id("cardCvc")} label="CVC" error={shown("cardCvc")}>
+                </Field>
+                <Field label="CVC" error={shown("cardCvc")}>
                   {input("cardCvc", { inputMode: "numeric", autoComplete: "cc-csc", placeholder: "123", onChange: formatted("cardCvc", (x) => x, 4) })}
-                </Labeled>
+                </Field>
               </div>
             </Section>
 
             <div>
-              <Button type="submit" variant="accent" size="lg" className="w-full" loading={state === "pending"}>
-                Pay {money(total)}
+              <Button type="submit" variant="accent" size="lg" className="w-full !gap-1.5" loading={state === "pending"}>
+                {state === "ok" ? (
+                  <>
+                    <Tick /> Paid
+                  </>
+                ) : (
+                  <>
+                    Pay <Money value={total} format={money} />
+                  </>
+                )}
               </Button>
-              <p className="mt-3 h-4 text-center text-[12px] text-mute" aria-live="polite">
+              <p className={cx("mt-3 min-h-4 text-center text-[12.5px]", payError ? "font-medium text-ink" : "text-mute")} aria-live="polite">
                 {state === "pending" ? "Processing your payment…" : payError || "Payments are encrypted. You won't be charged twice."}
               </p>
             </div>
@@ -526,7 +529,7 @@ export function Checkout({
           {items.map((i) => (
             <li key={i.id} className="flex gap-3">
               {i.image ? (
-                <img src={i.image} alt="" className="h-14 w-14 shrink-0 rounded-[10px] bg-paper object-cover" />
+                <img src={i.image} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 shrink-0 rounded-[10px] bg-paper object-cover" />
               ) : (
                 <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-[10px] bg-paper text-[15px] font-medium text-mute">
                   {i.name[0]}

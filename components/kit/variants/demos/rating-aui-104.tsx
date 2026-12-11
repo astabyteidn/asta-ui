@@ -26,7 +26,7 @@ export default function Demo() {
         <ul className="flex flex-col gap-2" aria-live="polite">
           {shown.length ? (
             shown.map((r) => (
-              <li key={r.name} className="rounded-[12px] bg-paper px-4 py-3.5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]">
+              <li key={r.name} className="rounded-[12px] bg-paper px-4 py-3.5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent),0_1px_2px_rgb(0_0_0/0.05)]">
                 <div className="flex items-center justify-between gap-3">
                   <p className="flex min-w-0 items-center gap-2 text-[13px]">
                     <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper-2 text-[10px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">

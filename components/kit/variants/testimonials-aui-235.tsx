@@ -116,7 +116,7 @@ export function FeaturedTestimonial({ stories = STORIES, label = "Customer stori
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${i}`}
-        className="grid overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
+        className="grid overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
       >
         <figure key={`q-${i}`} className="flex min-w-0 flex-col justify-between gap-8 p-6 sm:p-8">
           <div>
@@ -176,7 +176,7 @@ export function FeaturedTestimonial({ stories = STORIES, label = "Customer stori
                 onClick={() => go(n)}
                 className={cx(
                   "flex shrink-0 items-center gap-2.5 rounded-[9px] py-1.5 pl-1.5 pr-3 text-left transition-[background-color,box-shadow,opacity] duration-200 max-sm:pr-1.5",
-                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] opacity-100" : "opacity-70 hover:bg-paper/60 hover:opacity-100",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] opacity-100" : "opacity-70 hover:bg-paper/60 hover:opacity-100",
                   FOCUS,
                 )}
               >

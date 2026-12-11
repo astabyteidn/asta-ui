@@ -182,7 +182,7 @@ export function ScopedSearch({ items, scopes = SCOPES, onSelect, defaultRecent =
           className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[13.5px] [&::-webkit-search-cancel-button]:hidden"
         />
         {!open && slashToFocus && (
-          <kbd aria-hidden className="grid h-5 min-w-5 shrink-0 place-items-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] max-sm:hidden">
+          <kbd aria-hidden className="grid h-5 min-w-5 shrink-0 place-items-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] max-sm:hidden">
             /
           </kbd>
         )}
@@ -190,16 +190,16 @@ export function ScopedSearch({ items, scopes = SCOPES, onSelect, defaultRecent =
 
       {open && (
         <div
-          className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]"
+          className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_20px_44px_-16px_rgb(0_0_0/0.28)]"
           style={{ animation: "aui201-in .18s cubic-bezier(.16,1,.3,1) both", transformOrigin: "top" }}
         >
           <div className="px-2 pt-2">
           <div className="flex flex-wrap gap-0.5 rounded-[9px] bg-paper-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" role="group" aria-label="Search in">
-            <button type="button" aria-pressed={!scope} onClick={() => setScope(null)} onPointerDown={(e) => e.preventDefault()} className="h-7 flex-1 rounded-[7px] px-2.5 text-[12px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] sm:flex-none">
+            <button type="button" aria-pressed={!scope} onClick={() => setScope(null)} onPointerDown={(e) => e.preventDefault()} className="h-7 flex-1 rounded-[7px] px-2.5 text-[12px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] sm:flex-none">
               All
             </button>
             {scopes.map((s) => (
-              <button key={s.id} type="button" aria-pressed={scope?.id === s.id} onClick={() => setScope(s)} onPointerDown={(e) => e.preventDefault()} className="inline-flex h-7 flex-1 items-center justify-center gap-1 rounded-[7px] px-2.5 text-[12px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] sm:flex-none">
+              <button key={s.id} type="button" aria-pressed={scope?.id === s.id} onClick={() => setScope(s)} onPointerDown={(e) => e.preventDefault()} className="inline-flex h-7 flex-1 items-center justify-center gap-1 rounded-[7px] px-2.5 text-[12px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] sm:flex-none">
                 <span className="font-mono text-[11px] opacity-60">{s.prefix}</span>
                 {s.label}
               </button>
@@ -254,7 +254,7 @@ export function ScopedSearch({ items, scopes = SCOPES, onSelect, defaultRecent =
           <p className="flex items-center gap-4 border-t border-line bg-paper-2/60 px-3 py-2 text-[11.5px] text-mute max-sm:hidden">
             {[["↑↓", "Move"], ["↵", "Open"], ["Esc", "Clear"]].map(([k, l]) => (
               <span key={l} className="inline-flex items-center gap-1.5">
-                <kbd className="grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">{k}</kbd>
+                <kbd className="grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">{k}</kbd>
                 {l}
               </span>
             ))}

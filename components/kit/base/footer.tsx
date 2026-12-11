@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/kit/base/button";
+import { Input } from "@/components/kit/input";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
@@ -29,13 +30,13 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
-  const field = useRef<HTMLInputElement>(null);
+  const form = useRef<HTMLFormElement>(null);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setMsg(email.trim() ? "Enter an email like name@company.com." : "Enter your email to subscribe.");
       setState("error");
-      field.current?.focus();
+      form.current?.querySelector("input")?.focus();
       return;
     }
     setState("busy");
@@ -50,22 +51,23 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
   return (
     <div className="relative">
       <form
+        ref={form}
         onSubmit={submit}
         noValidate
         aria-hidden={state === "done" || undefined}
         className={cx(
-          "flex h-11 items-center gap-1 rounded-[10px] bg-paper/10 p-1 pl-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-paper)_14%,transparent)] transition-[opacity,transform,box-shadow] duration-500 focus-within:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-paper)_45%,transparent)]",
+          "flex gap-2 transition-[opacity,transform] duration-300",
           EASE,
           state === "done" && "pointer-events-none -translate-y-2 opacity-0",
-          state === "error" && "shadow-[inset_0_0_0_1.5px_var(--color-paper)]",
         )}
       >
         <label htmlFor="kit-footer-email" className="sr-only">
           Email address
         </label>
-        <input
-          ref={field}
+        <Input
+          className="min-w-0 flex-1"
           id="kit-footer-email"
+          state={state === "error" ? "error" : "default"}
           name="email"
           type="email"
           autoComplete="email"
@@ -78,18 +80,16 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
             if (state === "error") setState("idle");
           }}
           placeholder="you@company.com"
-          aria-invalid={state === "error" || undefined}
           aria-describedby="kit-footer-msg"
           tabIndex={state === "done" ? -1 : undefined}
-          className="min-w-0 flex-1 bg-transparent text-[16px] sm:text-[14px] text-paper outline-none placeholder:text-paper/40"
         />
-        <Button type="submit" variant="accent" size="sm" shape="pill" loading={state === "busy"} className="shadow-none" tabIndex={state === "done" ? -1 : undefined}>
+        <Button type="submit" variant="accent" loading={state === "busy"} className="shrink-0" tabIndex={state === "done" ? -1 : undefined}>
           Subscribe
         </Button>
       </form>
       <p
         className={cx(
-          "absolute inset-0 flex items-center gap-2 pl-1 text-[14px] text-paper transition-[opacity,transform] duration-500",
+          "absolute inset-0 flex items-center gap-2 pl-1 text-[14px] text-ink transition-[opacity,transform] duration-500",
           EASE,
           state === "done" ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0",
         )}
@@ -102,7 +102,7 @@ export function Newsletter({ onSubscribe }: { onSubscribe?: (email: string) => P
         </span>
         You&apos;re in. First letter lands next week.
       </p>
-      <p id="kit-footer-msg" role="status" className="mt-2 h-4 text-[12px] text-paper">
+      <p id="kit-footer-msg" role="status" className="mt-2 min-h-4 text-[12.5px] text-ink">
         {state === "error" ? msg : ""}
       </p>
     </div>
@@ -124,8 +124,9 @@ function lowerBound(a: number[], v: number) {
 type Letters = { els: HTMLSpanElement[]; c: number[]; w: number[]; reach: number; left: number; still: boolean };
 
 /**
- * Letters near the pointer lift a little and brighten; the rest stay put. Letter centres are measured
- * once on enter (and again after a resize), so a pointer move is a binary search plus a few writes in one frame.
+ * Letters near the pointer lift a little and fill with brand; the rest stay a faint ink. A sweep runs once when
+ * the word first scrolls into view. Letter centres are measured once on enter (and again after a resize), so a
+ * pointer move is a binary search plus a few writes in one frame.
  */
 function Wordmark({ text }: { text: string }) {
   const box = useRef<HTMLDivElement>(null);
@@ -133,6 +134,7 @@ function Wordmark({ text }: { text: string }) {
   const live = useRef<[number, number]>([0, 0]);
   const px = useRef<number | null>(null);
   const raf = useRef(0);
+  const over = useRef(false);
 
   const measure = () => {
     const el = box.current;
@@ -166,12 +168,12 @@ function Wordmark({ text }: { text: string }) {
     for (let i = a0; i < b0; i++) {
       if (i >= a && i < b) continue;
       d.els[i].style.transform = "";
-      d.els[i].style.opacity = "";
+      d.els[i].style.removeProperty("--k");
     }
     for (let i = a; i < b; i++) {
       const k = Math.max(0, 1 - Math.abs(x! - d.c[i]) / (d.w[i] * 2.5));
-      d.els[i].style.transform = `translateY(${-k * 14}%)`;
-      d.els[i].style.opacity = String(0.22 + k * 0.78);
+      d.els[i].style.transform = `translateY(${-k * 7}%)`;
+      d.els[i].style.setProperty("--k", k.toFixed(3));
     }
     live.current = [a, b];
   };
@@ -191,11 +193,36 @@ function Wordmark({ text }: { text: string }) {
       cache.current = null;
     });
     ro.observe(el);
+    // One sweep from left to right, the first time the word is on screen. The pointer takes over at any point.
+    let sweep = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const d = measure();
+        if (!d || d.still) return;
+        const { left, width } = e.boundingClientRect;
+        let t0 = 0;
+        const step = (t: number) => {
+          t0 ||= t;
+          const k = Math.min(1, (t - t0) / 1500);
+          if (over.current) return;
+          move(k < 1 ? left - 0.2 * width + k * 1.4 * width : null);
+          if (k < 1) sweep = requestAnimationFrame(step);
+        };
+        sweep = requestAnimationFrame(step);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
     return () => {
       ro.disconnect();
+      io.disconnect();
+      cancelAnimationFrame(sweep);
       cancelAnimationFrame(raf.current);
       raf.current = 0;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- move and measure only touch refs
   }, [text]);
 
   return (
@@ -203,15 +230,28 @@ function Wordmark({ text }: { text: string }) {
       ref={box}
       aria-hidden
       onPointerEnter={(e) => {
+        over.current = true;
         measure();
         move(e.clientX);
       }}
       onPointerMove={(e) => move(e.clientX)}
-      onPointerLeave={() => move(null)}
-      className="-mb-[0.18em] mt-6 flex select-none justify-center overflow-hidden pt-[0.1em] text-[clamp(3rem,19.5cqw,13rem)] font-semibold leading-[0.9] tracking-[-0.06em]"
+      onPointerLeave={() => {
+        over.current = false;
+        move(null);
+      }}
+      className="-mb-[0.3em] mt-4 flex select-none justify-center pt-[0.1em] text-[clamp(3rem,21cqw,13rem)] font-semibold leading-none tracking-[-0.06em] [mask-image:linear-gradient(#000_45%,transparent_78%)]"
     >
       {text.split("").map((c, i) => (
-        <span key={i} data-l className={cx("inline-block opacity-[0.22] transition-[transform,opacity] duration-500", EASE)}>
+        <span
+          key={i}
+          data-l
+          data-c={c}
+          className={cx(
+            "relative inline-block whitespace-pre text-[color-mix(in_srgb,var(--color-ink)_11%,var(--color-paper-2))] transition-transform duration-500",
+            "after:absolute after:inset-0 after:text-brand after:opacity-[var(--k,0)] after:transition-opacity after:duration-500 after:content-[attr(data-c)]",
+            EASE,
+          )}
+        >
           {c}
         </span>
       ))}
@@ -220,28 +260,28 @@ function Wordmark({ text }: { text: string }) {
 }
 
 /**
- * Footer on an inverted panel: brand and newsletter, link columns, legal line and a big wordmark that
- * reacts to the pointer. Columns go 2-up below 620px of container width (wrap it in `@container`).
+ * Footer in a soft well: brand and newsletter, link columns, a legal line, and a big wordmark that sinks into the
+ * bottom edge and lights up under the pointer. Columns go 2-up below 620px of container width (wrap it in `@container`).
  */
 export function Footer({ brand, wordmark, columns, tagline, onSubscribe, legal, className }: FooterProps) {
   return (
-    <footer className={cx("@container overflow-hidden rounded-2xl bg-ink px-6 pt-8 text-paper sm:px-8", className)}>
-      <div className="grid gap-8 @min-[620px]:grid-cols-[1.3fr_2fr]">
+    <footer className={cx("@container overflow-hidden rounded-2xl bg-paper-2 px-6 pt-8 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] sm:px-8", className)}>
+      <div className="grid gap-8 @min-[620px]:grid-cols-[1.25fr_2fr] @min-[620px]:gap-12">
         <div className="flex min-w-0 flex-col gap-4">
           <div className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.02em]">{brand}</div>
-          {tagline && <p className="max-w-[30ch] text-[13.5px] leading-relaxed text-paper/60">{tagline}</p>}
+          {tagline && <p className="max-w-[30ch] text-[14px] leading-relaxed text-mute">{tagline}</p>}
           <Newsletter onSubscribe={onSubscribe} />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-6 @min-[420px]:grid-cols-3">
           {columns.map((c) => (
             <div key={c.heading}>
-              <p className="text-[12px] text-paper/45">{c.heading}</p>
+              <p className="text-[13px] font-medium text-ink">{c.heading}</p>
               <ul className="mt-3 flex flex-col gap-2">
                 {c.links.map((l) => (
                   <li key={l.label}>
                     <a
                       href={l.href}
-                      className="group/fl inline-flex items-center gap-1 rounded text-[13.5px] text-paper/80 outline-none transition-colors hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60"
+                      className="group/fl inline-flex items-center gap-1 rounded text-[14px] text-mute outline-none transition-colors hover:text-ink [@media(pointer:coarse)]:min-h-9 focus-visible:ring-2 focus-visible:ring-brand/60"
                     >
                       {l.label}
                       <span aria-hidden className={cx("-translate-x-1 text-[11px] opacity-0 transition-[translate,opacity] duration-300 group-hover/fl:translate-x-0 group-hover/fl:opacity-60", EASE)}>
@@ -255,7 +295,7 @@ export function Footer({ brand, wordmark, columns, tagline, onSubscribe, legal, 
           ))}
         </nav>
       </div>
-      {legal && <div className="mt-8 flex flex-wrap justify-between gap-2 text-[12px] text-paper/45">{legal}</div>}
+      {legal && <div className="mt-8 flex flex-wrap justify-between gap-2 border-t border-ink/8 pt-4 text-[12.5px] text-mute">{legal}</div>}
       <Wordmark text={wordmark} />
     </footer>
   );

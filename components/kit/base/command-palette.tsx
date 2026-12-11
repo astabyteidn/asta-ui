@@ -10,7 +10,9 @@ export interface Command {
   label: string;
   group: string;
   icon?: ReactNode;
-  /** Shortcut hint shown on the right, e.g. "⌘N". */
+  /** Muted text on the right, e.g. a role or when it was last open. */
+  hint?: string;
+  /** Shortcut shown as key chips on the right, e.g. "⌘N" or "G D". */
   shortcut?: string;
   /** Extra words that match as a plain substring, e.g. synonyms or a description. */
   keywords?: string;
@@ -47,7 +49,7 @@ function Highlight({ text, hits }: { text: string; hits: number[] }) {
     <>
       {[...text].map((c, i) =>
         set.has(i) ? (
-          <mark key={i} className="bg-transparent font-semibold text-ink">
+          <mark key={i} className="bg-transparent font-medium text-brand">
             {c}
           </mark>
         ) : (
@@ -57,6 +59,17 @@ function Highlight({ text, hits }: { text: string; hits: number[] }) {
     </>
   );
 }
+
+/** "⌘⇧C", "G D" or "Ctrl+K" as one chip per key. */
+const Keys = ({ keys }: { keys: string }) => (
+  <kbd aria-label={keys} className="flex shrink-0 gap-1 font-sans text-[11.5px] leading-5 text-mute">
+    {(keys.match(/[A-Za-z0-9]+|[^\sA-Za-z0-9+]/g) ?? [keys]).map((k, i) => (
+      <span key={i} aria-hidden className="min-w-5 rounded-[5px] bg-ink/6 px-1 text-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+        {k}
+      </span>
+    ))}
+  </kbd>
+);
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -121,7 +134,7 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
     <D.Backdrop
       className={cx(
         pos,
-        "inset-0 z-50 bg-[color-mix(in_srgb,var(--color-ink)_24%,transparent)] will-change-[opacity]",
+        "inset-0 z-50 bg-black/40 will-change-[opacity]",
         "transition-opacity duration-[120ms] ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-100 motion-reduce:!transition-none",
         contained && "rounded-[inherit]",
       )}
@@ -138,8 +151,8 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
       finalFocus={() => (back.current?.isConnected ? back.current : true)}
       className={cx(
         pos,
-        "left-1/2 top-[10%] z-50 flex will-change-[opacity] max-h-[min(440px,calc(100%-2rem))] w-[calc(100%-1.5rem)] max-w-[560px] -translate-x-1/2 flex-col overflow-hidden rounded-xl bg-paper outline-none",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_24px_60px_-20px_rgb(0_0_0/0.4)]",
+        "left-1/2 top-[10%] z-50 flex will-change-[opacity] max-h-[min(440px,calc(100%-2rem))] w-[calc(100%-1.5rem)] max-w-[560px] -translate-x-1/2 flex-col overflow-hidden rounded-2xl bg-paper outline-none",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_32px_64px_-24px_rgb(0_0_0/0.55),0_4px_10px_-6px_rgb(0_0_0/0.15)]",
         // Opened from the keyboard many times a day, so it appears at once: a 120ms fade, no movement.
         "transition-opacity duration-[120ms] ease-out data-[starting-style]:opacity-0",
         "data-[ending-style]:opacity-0 data-[ending-style]:duration-100 motion-reduce:!transition-none",
@@ -180,15 +193,15 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
           aria-controls={listId}
           aria-activedescendant={flat[active] ? `${listId}-${flat[active].c.id}` : undefined}
           aria-autocomplete="list"
-          className="h-12 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[15px]"
+          className="h-14 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute"
         />
-        <kbd className="rounded-md bg-paper-2 px-1.5 font-sans text-[11px] leading-5 text-mute">Esc</kbd>
+        <Keys keys="Esc" />
       </div>
 
       <div ref={list} id={listId} role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5">
         {sections.map((s) => (
           <div key={s.group} role="group" aria-label={s.group} className="mb-1 last:mb-0">
-            <p className="px-2.5 pb-1 pt-2 text-[11.5px] font-medium text-mute">{s.group}</p>
+            <p className="px-2.5 pb-1 pt-2 text-[12px] font-medium text-mute">{s.group}</p>
             {s.items.map(({ c, hits }) => {
               n += 1;
               const i = n;
@@ -203,16 +216,15 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
                   onPointerMove={() => at !== i && setAt(i)}
                   onClick={() => run(c)}
                   className={cx(
-                    "relative flex h-10 cursor-pointer items-center gap-3 rounded-[10px] px-2.5 text-[14px] transition-colors duration-150",
-                    on ? "bg-paper-2 text-ink" : "text-ink-2",
+                    "flex h-11 cursor-pointer items-center gap-3 rounded-[10px] px-2 text-[14.5px] text-ink",
+                    on && "bg-ink/8",
                   )}
                 >
-                  {on && <span aria-hidden className="absolute inset-y-2.5 left-0 w-0.5 rounded-full bg-brand" />}
                   {c.icon && (
                     <span
                       className={cx(
-                        "flex h-6 w-6 shrink-0 items-center justify-center rounded-md [&_svg]:h-3.5 [&_svg]:w-3.5",
-                        on ? "bg-paper text-ink" : "bg-paper-2 text-mute",
+                        "flex h-7 w-7 shrink-0 items-center justify-center rounded-md [&_svg]:h-4 [&_svg]:w-4",
+                        on ? "bg-brand text-on-brand" : "bg-ink/6 text-mute",
                       )}
                     >
                       {c.icon}
@@ -221,11 +233,12 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
                   <span className="min-w-0 flex-1 truncate">
                     <Highlight text={c.label} hits={hits} />
                   </span>
-                  {c.shortcut && <kbd className="font-sans text-[11.5px] text-mute">{c.shortcut}</kbd>}
+                  {c.hint && <span className="shrink-0 text-[12.5px] text-mute">{c.hint}</span>}
+                  {c.shortcut && <Keys keys={c.shortcut} />}
                   {on && (
                     <svg
                       viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5 text-mute"
+                      className="h-3.5 w-3.5 shrink-0 text-mute"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -244,7 +257,7 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
         ))}
         {flat.length === 0 && (
           <div className="flex flex-col items-center px-4 py-10 text-center" role="status">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper-2 text-mute">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink/6 text-mute">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <circle cx="10.75" cy="10.75" r="6.75" />
                 <path d="m15.75 15.75 4.75 4.75" />
@@ -264,7 +277,7 @@ export function CommandPalette({ open, onOpenChange, commands, groups, placehold
           ["Esc", "Close"],
         ].map(([k, l]) => (
           <span key={l} className="flex items-center gap-1.5">
-            <kbd className="min-w-5 rounded-md bg-paper-2 px-1 text-center font-sans text-[11px] leading-5 text-ink-2">{k}</kbd>
+            <Keys keys={k} />
             {l}
           </span>
         ))}

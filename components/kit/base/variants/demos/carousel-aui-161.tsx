@@ -25,7 +25,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="grid w-full max-w-[860px] grid-cols-[minmax(0,1fr)] gap-6 rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-4 sm:p-5 md:gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid w-full max-w-[860px] grid-cols-[minmax(0,1fr)] gap-6 rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] p-4 sm:p-5 md:gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <ThumbGallery images={PHOTOS} label="Print photos" index={i} onIndexChange={setI} />
         <div className="flex flex-col md:py-1">
           <p className="text-[12px] text-mute">Astabyte Prints · Gallery series</p>
@@ -37,7 +37,7 @@ export default function Demo() {
               {SIZES.map((s) => (
                 <label key={s} className="relative">
                   <input type="radio" name="print-size" value={s} checked={size === s} onChange={() => setSize(s)} className="peer sr-only" />
-                  <span className="grid h-8 min-w-14 cursor-pointer place-items-center rounded-[8px] px-3 text-[13px] font-medium text-mute transition-[background-color,box-shadow,color] duration-150 hover:text-ink peer-checked:bg-paper peer-checked:text-ink peer-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50">
+                  <span className="grid h-8 min-w-14 cursor-pointer place-items-center rounded-[8px] px-3 text-[13px] font-medium text-mute transition-[background-color,box-shadow,color] duration-150 hover:text-ink peer-checked:bg-paper peer-checked:text-ink peer-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50">
                     {s}
                   </span>
                 </label>

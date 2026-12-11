@@ -45,7 +45,7 @@ const Svg = ({ d, className = "size-3.5" }: { d: string; className?: string }) =
   </svg>
 );
 
-const ICON = "flex size-7 items-center justify-center rounded-[6px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-30";
+const ICON = "flex size-7 items-center justify-center rounded-[6px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-30";
 
 /**
  * aui-198 · Review an agent’s plan before it runs. Switch steps off, reword them, move them up or down, add your
@@ -129,7 +129,7 @@ export function PlanReview({ title = "Add usage-based billing to plans", default
     }
   };
 
-  const card = cx("aui198 w-full max-w-[580px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
+  const card = cx("aui198 w-full max-w-[580px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className);
 
   if (done)
     return (
@@ -169,7 +169,7 @@ export function PlanReview({ title = "Add usage-based billing to plans", default
       </header>
       <ol className="px-2.5 pb-2 sm:px-3.5">
         {steps.map((s, i) => (
-          <li key={s.id} className={cx("group/st flex min-h-[48px] items-start gap-3 rounded-[10px] px-2.5 py-3 transition-[background-color] duration-150 hover:bg-paper-2/70", s.off && "opacity-60")}>
+          <li key={s.id} className={cx("group/st flex min-h-[48px] items-start gap-3 rounded-[10px] px-2.5 py-3 transition-[background-color] duration-150 hover:bg-ink/4", s.off && "opacity-60")}>
             <label className="mt-[3px] flex shrink-0 cursor-pointer items-center">
               <input type="checkbox" checked={!s.off} onChange={(e) => update(s.id, { off: !e.target.checked })} className="peer sr-only" />
               <span className="sr-only">Include step {i + 1}</span>

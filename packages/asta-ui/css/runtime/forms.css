@@ -1,7 +1,7 @@
 /* Forms group: keyframes and the few states Tailwind classes can't express. Transform and opacity only,
  * with the kit's easing. */
 
-@keyframes asta-otp-drop { from { opacity: 0; transform: translateY(-7px) scale(0.9) } }
+@keyframes asta-otp-drop { from { opacity: 0; transform: translateY(-10px) scale(0.6) } }
 @keyframes asta-otp-caret { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
 @keyframes asta-otp-wave { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-7px) } }
 @keyframes asta-otp-shake { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-7px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(2px) } }
@@ -47,13 +47,13 @@
 /* OTP */
 .asta-otp-shake { animation: asta-otp-shake 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
 [data-asta-otp-boxes][data-wave] [data-asta-otp-wave] { animation: asta-otp-wave 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--asta-otp-i, 0ms) both; }
-.asta-otp-ch { animation: asta-otp-drop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.asta-otp-ch { animation: asta-otp-drop 0.5s linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938,1.077 20.4%,1.121 22.5%,1.149 25.5%,1.163,1.154 34.6%,1.017 52.2%,.993 62.5%,.998 85%,1) both; }
 .asta-otp-caret {
   display: block;
   width: 1.5px;
   height: 1.5rem;
   border-radius: 9999px;
-  background: var(--ink);
+  background: var(--brand);
   animation: asta-otp-caret 1.05s steps(1) infinite;
 }
 

@@ -2,39 +2,68 @@
 "use client";
 
 import { useState } from "react";
+import { Badge } from "@/components/kit/badge";
 import { Button } from "@/components/kit/base/button";
-import { CookieConsent, type Consent } from "@/components/kit/base/cookie-consent";
+import { CookieConsent, DEFAULT_CONSENT_CATEGORIES, type Consent } from "@/components/kit/base/cookie-consent";
+
+const ROOMS = [
+  ["wheat", "Field print", "$48"],
+  ["parasol", "Parasol print", "$52"],
+  ["hoarfrost", "Frost print", "$48"],
+];
 
 export default function CookieConsentDemo() {
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<Consent | null>(null);
-  const on = result ? Object.entries(result).filter(([, v]) => v).map(([k]) => k) : [];
+  const allowed = DEFAULT_CONSENT_CATEGORIES.filter((c) => result?.[c.id]);
 
   return (
-    <div className="relative flex min-h-[520px] w-full overflow-hidden p-6 sm:p-10">
-      {/* A page behind the banner */}
-      <div className="mx-auto flex w-full max-w-[620px] flex-col gap-3 pt-2 sm:items-end sm:text-right">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-mute">astabyte.com</p>
-        <p className="text-[26px] font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-[32px]">Studio tools for small teams</p>
-        <p className="max-w-[420px] text-[13.5px] leading-relaxed text-mute">Plan, design and ship from one place. Your choice below is only kept in this preview.</p>
-        <div className="mt-2 flex flex-col gap-2 rounded-xl bg-paper-2 px-4 py-3 text-left text-[12.5px] sm:w-[280px]">
-          <p className="font-medium text-ink">Saved choice</p>
-          <p className="text-mute">{result ? (on.length ? on.join(", ") : "none") : "Waiting for a choice…"}</p>
+    <div className="relative flex min-h-[560px] w-full flex-col overflow-hidden px-5 pb-5 sm:px-10">
+      <header className="flex h-16 items-center gap-6 text-[14px]">
+        <span className="text-[16px] font-medium tracking-[-0.02em] text-ink">Astabyte Prints</span>
+        <nav className="ml-auto hidden gap-5 text-ink-2 sm:flex">
+          <span>Shop</span>
+          <span>Framing</span>
+          <span>About</span>
+        </nav>
+        <span className="text-ink-2 max-sm:ml-auto">Cart</span>
+      </header>
+
+      <p className="mt-4 max-w-md text-[30px] font-medium leading-[1.05] tracking-[-0.04em] text-ink sm:text-[36px]">Old paintings for new walls</p>
+      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {ROOMS.map(([art, name, price], i) => (
+          <div key={name} className={i === 2 ? "max-sm:hidden" : ""}>
+            <img src={`/lab/art/${art}.webp`} alt="" width={320} height={320} loading="lazy" className="aspect-[4/5] w-full rounded-xl object-cover" />
+            <p className="mt-2 flex justify-between gap-2 text-[14px] text-ink">
+              <span className="truncate">{name}</span>
+              <span className="tabular-nums text-mute">{price}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {result && (
+        <footer className="mt-auto flex flex-wrap items-center gap-2 pt-6 transition-opacity duration-300 starting:opacity-0">
+          <span className="text-[13.5px] text-mute">Cookies you allow</span>
+          {allowed.map((c) => (
+            <Badge key={c.id} tone="accent">
+              {c.label}
+            </Badge>
+          ))}
           <Button
-            size="xs"
+            size="sm"
             variant="outline"
-            className="self-start"
-            disabled={!result}
+            className="ml-auto"
             onClick={() => {
               setResult(null);
               setRound((r) => r + 1);
             }}
           >
-            Show the banner again
+            Change
           </Button>
-        </div>
-      </div>
-      <CookieConsent key={round} contained policyHref="#cookie-consent" onConsent={setResult} />
+        </footer>
+      )}
+      <CookieConsent key={round} contained position="bottom-right" policyHref="#cookie-consent" onConsent={setResult} />
     </div>
   );
 }

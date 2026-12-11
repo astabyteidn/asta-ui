@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AssigneeAvatar } from "@/components/kit/variants/avatar-aui-094";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 const PEOPLE = [
   { id: "nadia", name: "Nadia Rahma", detail: "Design" },
@@ -49,7 +49,7 @@ export default function Demo() {
         </div>
         <ul className="px-2 pb-2 sm:px-3 sm:pb-3">
           {ISSUES.map((i) => (
-            <li key={i.id} className="flex min-h-[52px] items-center gap-3 rounded-[10px] px-3 py-2 transition-[background-color] duration-150 hover:bg-paper-2/70">
+            <li key={i.id} className="flex min-h-[52px] items-center gap-3 rounded-[10px] px-3 py-2 transition-[background-color] duration-150 hover:bg-ink/4">
               <StateIcon state={i.state} />
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 text-[13.5px] leading-snug text-ink">{i.title}</span>

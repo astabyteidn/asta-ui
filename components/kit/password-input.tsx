@@ -66,16 +66,16 @@ function Tick({ on }: { on: boolean }) {
   return (
     <span
       className={cx(
-        "relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-[background-color,box-shadow] duration-300",
-        on ? "bg-brand text-on-brand" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-[background-color,box-shadow,scale] duration-500 motion-reduce:transition-none",
+        on ? "bg-brand text-on-brand ease-[linear(0,.009,.035_2.1%,.141_4.4%,.723_12.9%,.938,1.077_20.4%,1.121_22.5%,1.149_25.5%,1.163,1.154_34.6%,1.017_52.2%,.993_62.5%,.998_85%,1)]" : "scale-[.85] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
       )}
     >
-      <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path
           d="m5 12.5 4.5 4.5L19 7.5"
           pathLength={1}
-          strokeDasharray={1}
-          strokeDashoffset={on ? 0 : 1}
+          strokeDasharray="1 2"
+          strokeDashoffset={on ? 0 : 1.1}
           className="transition-[stroke-dashoffset] delay-100 duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
         />
       </svg>
@@ -84,8 +84,8 @@ function Tick({ on }: { on: boolean }) {
 }
 
 /**
- * A new-password field. The eye morphs when you reveal the text, the meter segments fill as more rules pass
- * (they turn blue once every rule passes) and each rule ticks itself off. Rules are plain `{ label, test }`.
+ * A new-password field. The eye morphs when you reveal the text, the meter segments fill one after the other as more rules
+ * pass (full blue once every rule passes) and each rule ticks itself off. Rules are plain `{ label, test }`.
  */
 export function PasswordField({
   value,
@@ -143,7 +143,7 @@ export function PasswordField({
           aria-controls={inputId}
           onPointerDown={(e) => e.preventDefault()}
           onClick={() => setShown((v) => !v)}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-colors duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <Eye hidden={!shown} />
         </button>
@@ -158,10 +158,10 @@ export function PasswordField({
                   <span key={r.label} className="relative h-1 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
                     <span
                       className={cx(
-                        "absolute inset-0 origin-left rounded-full transition-[transform,background-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none",
-                        s.strong ? "bg-brand" : "bg-ink",
+                        "absolute inset-0 origin-left rounded-full transition-[transform,background-color] duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none",
+                        s.strong ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-brand)_55%,var(--color-paper))]",
                       )}
-                      style={{ transform: `scaleX(${i < s.score ? 1 : 0})`, transitionDelay: `${i * 40}ms` }}
+                      style={{ transform: `scaleX(${i < s.score ? 1 : 0})`, transitionDelay: `${i * 90}ms` }}
                     />
                   </span>
                 ))}

@@ -19,11 +19,14 @@ const CARDS: KanbanCard[] = [
 
 export default function KanbanDemo() {
   return (
-    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-3 p-4 sm:p-8">
+    <div className="flex min-h-[420px] w-full flex-col items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-[860px]">
+        <div className="mb-4 px-1">
+          <h3 className="text-[17px] font-medium tracking-[-0.02em] text-ink">Website relaunch</h3>
+          <p className="mt-0.5 text-[12.5px] text-mute">Drag a card. Or focus one, press Space and use the arrow keys.</p>
+        </div>
         <Kanban columns={COLUMNS} defaultCards={CARDS} />
       </div>
-      <p className="text-[12.5px] text-mute">Drag a card, or focus one and press Space, then the arrow keys.</p>
     </div>
   );
 }

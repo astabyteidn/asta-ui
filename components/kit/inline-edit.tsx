@@ -179,7 +179,7 @@ export function InlineEdit({ value, defaultValue = "", onSave, onCancel, placeho
           disabled={disabled}
           aria-label={`${label}: ${current || placeholder}. Edit`}
           className={cx(
-            "group/ie inline-flex min-w-0 max-w-full items-center gap-2 text-left outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none",
+            "group/ie inline-flex min-w-0 max-w-full items-center gap-2 text-left outline-none transition-colors duration-200 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none",
             current ? "text-ink" : "text-mute",
             box,
           )}

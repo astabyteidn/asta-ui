@@ -42,7 +42,9 @@ export interface RangeDatePickerProps extends CommonProps {
 
 export type DatePickerProps = SingleDatePickerProps | RangeDatePickerProps;
 
-const KEYFRAMES = `@keyframes kit-dp-in { from { opacity: 0; transform: translateY(-4px) scale(.97) } }
+const KEYFRAMES = `@keyframes kit-dp-in { from { opacity: 0; transform: translateY(-6px) scale(.95) } }
+@keyframes kit-dp-out { to { opacity: 0; transform: scale(.98) } }
+@keyframes kit-dp-band { from { transform: scaleX(0) } }
 @keyframes kit-dp-next { from { opacity: 0; transform: translateX(28px) } }
 @keyframes kit-dp-prev { from { opacity: 0; transform: translateX(-28px) } }
 @keyframes kit-dp-pop { 0% { opacity: 0; transform: scale(.55) } 60% { opacity: 1; transform: scale(1.06) } 100% { transform: scale(1) } }`;
@@ -95,6 +97,8 @@ export function DatePicker(props: DatePickerProps) {
   const span: DateRange = { start: rawSpan.start ? day0(rawSpan.start) : null, end: rawSpan.end ? day0(rawSpan.end) : null };
 
   const [open, setOpen] = useState(false);
+  // Stays true through the short exit animation.
+  const [mounted, setMounted] = useState(false);
   const [today, setToday] = useState<Date | null>(null);
   const [view, setView] = useState<Date | null>(null);
   const [focus, setFocus] = useState<Date | null>(null);
@@ -107,6 +111,7 @@ export function DatePicker(props: DatePickerProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   // Only pull DOM focus into the grid when the keyboard is driving (not after clicking the month arrows).
   const steer = useRef(true);
+  const shut = useRef<ReturnType<typeof setTimeout>>(undefined);
   const uid = useId();
 
   const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric" }), [locale]);
@@ -134,6 +139,7 @@ export function DatePicker(props: DatePickerProps) {
     setHover(null);
     setDir(0);
     steer.current = true;
+    setMounted(true);
     setOpen(true);
   };
   const close = (refocus = true) => {
@@ -148,7 +154,10 @@ export function DatePicker(props: DatePickerProps) {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
+    return () => {
+      clearTimeout(shut.current);
+      document.removeEventListener("pointerdown", onDown);
+    };
   }, [open]);
 
   // Keep DOM focus on the focused day (also after the grid re-mounts for a new month).
@@ -195,8 +204,12 @@ export function DatePicker(props: DatePickerProps) {
     else next = { start: span.start, end: d };
     if (p.value === undefined) setInnerRange(next);
     p.onChange?.(next);
-    if (next.end) close();
-    else moveTo(d);
+    clearTimeout(shut.current);
+    setDir(0);
+    if (!next.end) return moveTo(d);
+    // Leave it open just long enough to see the band reach the end.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) close();
+    else shut.current = setTimeout(close, 480);
   };
 
   const clear = () => {
@@ -242,6 +255,9 @@ export function DatePicker(props: DatePickerProps) {
   const previewEnd = range && span.start && !span.end ? (hover ?? focus) : null;
   const bandFrom = span.start;
   const bandTo = span.end ?? (previewEnd && span.start && previewEnd > span.start ? previewEnd : null);
+  const apart = (a: Date, b: Date) => Math.round((day0(b).getTime() - day0(a).getTime()) / 864e5);
+  // The band draws day by day when the end is picked, about a third of a second however long the stay.
+  const drawing = !!span.start && !!span.end && dir === 0;
 
   const shown = range
     ? span.start && span.end
@@ -284,15 +300,18 @@ export function DatePicker(props: DatePickerProps) {
       </button>
       {name && <input type="hidden" name={name} value={hidden} />}
 
-      {open && view && (
+      {mounted && view && (
         <div
+          inert={!open}
+          onAnimationEnd={(e) => e.target === e.currentTarget && !open && setMounted(false)}
           id={`${uid}-cal`}
           role="dialog"
           aria-label={label ?? "Choose a date"}
           className={cx(
             "absolute left-0 top-full z-50 mt-2 w-[296px] origin-top-left rounded-xl bg-paper p-3 outline-none",
-            "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-8px_rgb(0_0_0/0.22),0_4px_8px_-4px_rgb(0_0_0/0.08)]",
-            "animate-[kit-dp-in_.24s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none",
+            "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-8px_rgb(0_0_0/0.22),0_4px_8px_-4px_rgb(0_0_0/0.08)]",
+            open ? "animate-[kit-dp-in_.2s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[kit-dp-out_.1s_cubic-bezier(.16,1,.3,1)_both]",
+            "motion-reduce:[animation-duration:1ms]",
           )}
           onKeyDown={(e) => {
             if (e.key === "Escape") {
@@ -305,7 +324,16 @@ export function DatePicker(props: DatePickerProps) {
 
           <div className="mb-2 flex items-center justify-between gap-2 pl-2">
             <p aria-live="polite" className="text-[14px] font-medium tracking-[-0.01em] text-ink">
-              {title.format(view)}
+              <span
+                key={key(view)}
+                className={cx(
+                  "inline-block motion-reduce:!animate-none",
+                  dir === 1 && "animate-[kit-dp-next_.34s_cubic-bezier(.16,1,.3,1)_both]",
+                  dir === -1 && "animate-[kit-dp-prev_.34s_cubic-bezier(.16,1,.3,1)_both]",
+                )}
+              >
+                {title.format(view)}
+              </span>
             </p>
             <div className="flex gap-0.5">
               {([-1, 1] as const).map((d) => (
@@ -318,7 +346,7 @@ export function DatePicker(props: DatePickerProps) {
                     steer.current = false;
                     flip(d);
                   }}
-                  className="flex h-8 w-8 items-center justify-center rounded-md text-ink-2 outline-none transition-[background-color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90 disabled:pointer-events-none disabled:opacity-35"
+                  className="flex h-8 w-8 items-center justify-center rounded-md text-ink-2 outline-none transition-[background-color,transform] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90 disabled:pointer-events-none disabled:opacity-35"
                 >
                   <Arrow dir={d} />
                 </button>
@@ -348,7 +376,7 @@ export function DatePicker(props: DatePickerProps) {
                 dir === -1 && "animate-[kit-dp-prev_.34s_cubic-bezier(.16,1,.3,1)_both]",
               )}
             >
-              {cells.map((d) => {
+              {cells.map((d, i) => {
                 const inMonth = d.getMonth() === view.getMonth();
                 const off = isOff(d);
                 const isStart = range ? sameDay(d, span.start) : sameDay(d, single);
@@ -365,10 +393,14 @@ export function DatePicker(props: DatePickerProps) {
                       <span
                         aria-hidden
                         className={cx(
-                          "absolute inset-y-0 bg-[color-mix(in_srgb,var(--color-brand)_11%,transparent)]",
+                          "absolute inset-y-0 origin-left bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
+                          i % 7 === 0 && "rounded-l-lg",
+                          i % 7 === 6 && "rounded-r-lg",
+                          drawing && "animate-[kit-dp-band_.14s_linear_both] motion-reduce:!animate-none",
                           bandStart ? "left-1/2 right-0" : bandEnd ? "left-0 right-1/2" : "inset-x-0",
                           !span.end && "opacity-70",
                         )}
+                        style={drawing ? { animationDelay: `${apart(span.start!, d) * Math.min(45, 320 / apart(span.start!, span.end!))}ms` } : undefined}
                       />
                     )}
                     <button
@@ -384,7 +416,7 @@ export function DatePicker(props: DatePickerProps) {
                       className={cx(
                         "relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg text-[13px] tabular-nums outline-none transition-colors duration-150",
                         "focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-30",
-                        picked ? "font-medium text-on-brand" : inMonth ? "text-ink hover:bg-paper-2" : "text-mute hover:bg-paper-2",
+                        picked ? "font-medium text-on-brand" : inMonth ? "text-ink hover:bg-ink/6" : "text-mute hover:bg-ink/6",
                       )}
                     >
                       {picked && (
@@ -405,13 +437,13 @@ export function DatePicker(props: DatePickerProps) {
 
           <div className="mt-2 flex items-center justify-between gap-2 pl-2">
             <p className="text-[12px] tabular-nums text-mute">
-              {range && span.start && !span.end ? "Pick an end date" : range && span.start && span.end ? `${Math.round((day0(span.end).getTime() - day0(span.start).getTime()) / 864e5) + 1} days` : ""}
+              {range && span.start && !span.end ? "Pick an end date" : range && span.start && span.end ? `${apart(span.start, span.end) + 1} days` : ""}
             </p>
             <div className="flex gap-1">
               <button
                 type="button"
                 onClick={clear}
-                className="h-7 rounded-md px-2.5 text-[12px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="h-7 rounded-md px-2.5 text-[12px] font-medium text-ink-2 outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 Clear
               </button>
@@ -419,7 +451,7 @@ export function DatePicker(props: DatePickerProps) {
                 <button
                   type="button"
                   onClick={() => moveTo(today)}
-                  className="h-7 rounded-md bg-paper-2 px-2.5 text-[12px] font-medium text-ink outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))] focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="h-7 rounded-md bg-ink/6 px-2.5 text-[12px] font-medium text-ink outline-none transition-colors hover:bg-ink/10 focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   Today
                 </button>

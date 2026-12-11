@@ -118,7 +118,7 @@ export function SupportQueue({ tickets = TICKETS, me = "Nadia Lestari", onOpen, 
       aria-labelledby={`${uid}-t`}
       className={cx(
         "asta-queue relative w-full max-w-[720px] overflow-hidden rounded-[14px] bg-paper",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -152,7 +152,7 @@ export function SupportQueue({ tickets = TICKETS, me = "Nadia Lestari", onOpen, 
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={cx("h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", view === v ? "text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink")}
+              className={cx("h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", view === v ? "text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink")}
             >
               {v === "unassigned" ? "Unassigned" : v === "mine" ? "Mine" : "All"} <span className="tabular-nums text-mute">{counts[v]}</span>
             </button>
@@ -172,7 +172,7 @@ export function SupportQueue({ tickets = TICKETS, me = "Nadia Lestari", onOpen, 
               tabIndex={0}
               aria-label={`${t.id}, ${t.subject}, ${p.word}, ${due(t.dueIn)}${on ? ", selected" : ""}`}
               onKeyDown={(e) => onRowKey(e, t)}
-              className={cx("flex items-start gap-3 border-b border-line px-5 py-3.5 outline-none transition-[background-color] duration-150 last:border-b-0 focus-visible:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50", on ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))]" : "hover:bg-paper-2/70")}
+              className={cx("flex items-start gap-3 border-b border-line px-5 py-3.5 outline-none transition-[background-color] duration-150 last:border-b-0 focus-visible:bg-ink/4 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50", on ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))]" : "hover:bg-ink/4")}
             >
               <input type="checkbox" tabIndex={-1} aria-label={`Select ${t.id}`} checked={on} onChange={() => toggle(t.id)} className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-brand)]" />
               <button type="button" tabIndex={-1} onClick={() => onOpen?.(t)} className="min-w-0 flex-1 text-left outline-none">
@@ -226,7 +226,7 @@ export function SupportQueue({ tickets = TICKETS, me = "Nadia Lestari", onOpen, 
       {/* Bulk bar: floats over the footer while something is selected. */}
       {(sel.length > 0 || undo) && (
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
-          <div role="toolbar" aria-label="Bulk actions" className="pointer-events-auto flex items-center gap-1 rounded-[12px] bg-ink p-1 pl-3.5 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_0_0_1px_rgb(0_0_0/0.2),0_16px_36px_-12px_color-mix(in_srgb,var(--color-ink)_45%,transparent)] animate-[asta-queue-bar_.28s_cubic-bezier(.16,1,.3,1)]">
+          <div role="toolbar" aria-label="Bulk actions" className="pointer-events-auto flex items-center gap-1 rounded-[12px] bg-ink p-1 pl-3.5 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_0_0_1px_rgb(0_0_0/0.2),0_16px_36px_-12px_rgb(0_0_0/0.45)] animate-[asta-queue-bar_.28s_cubic-bezier(.16,1,.3,1)]">
             {sel.length > 0 ? (
               <>
                 <span className="mr-1 text-[12.5px] tabular-nums">{sel.length} selected</span>

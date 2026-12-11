@@ -24,7 +24,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[440px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="flex h-[400px] w-full max-w-[640px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="flex h-[400px] w-full max-w-[640px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <WorkspaceRail
           className="rounded-l-[14px]"
           workspaces={list}

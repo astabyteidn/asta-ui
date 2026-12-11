@@ -53,7 +53,7 @@ const Arrow = ({ flip }: { flip?: boolean }) => (
 /** The frame shown when a slide has no visual. */
 const Placeholder = ({ n }: { n: number }) => (
   <div className="flex h-full w-full items-center justify-center">
-    <div className="w-[62%] rounded-[10px] bg-paper p-3 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+    <div className="w-[62%] rounded-[10px] bg-paper p-3 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
       <div className="h-2 w-1/3 rounded-full bg-brand" />
       {[0.9, 0.7, 0.8].slice(0, 2 + (n % 2)).map((w, i) => (
         <div key={i} className="mt-2 h-2 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" style={{ width: `${w * 100}%` }} />
@@ -127,7 +127,7 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
         aria-labelledby={`${uid}-t`}
         aria-describedby={`${uid}-b`}
         onKeyDown={onKey}
-        className="relative max-h-full w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[16px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_32px_64px_-24px_color-mix(in_srgb,var(--color-ink)_40%,transparent)]"
+        className="relative max-h-full w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[16px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_32px_64px_-24px_rgb(0_0_0/0.4)]"
         style={{ animation: `aui085-in .45s ${EASE} both` }}
       >
         <div className="relative aspect-[16/9] overflow-hidden rounded-[11px] bg-paper-2 bg-[image:radial-gradient(120%_80%_at_50%_0%,color-mix(in_srgb,var(--color-brand)_9%,transparent),transparent_70%)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
@@ -142,12 +142,12 @@ export function ReleaseSpotlight({ open, onClose, slides = SAMPLE, release = "Wh
               {x.visual ?? <Placeholder n={k} />}
             </div>
           ))}
-          <span className="absolute left-3 top-3 rounded-[6px] bg-paper px-2 text-[11.5px] font-medium leading-6 text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">{release}</span>
+          <span className="absolute left-3 top-3 rounded-[6px] bg-paper px-2 text-[11.5px] font-medium leading-6 text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">{release}</span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-[8px] bg-paper text-ink-2 outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
+            className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-[8px] bg-paper text-ink-2 outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
           >
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="m5 5 14 14" />

@@ -19,7 +19,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="relative h-[460px] w-full max-w-[400px] overflow-hidden rounded-[22px] bg-paper-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative h-[460px] w-full max-w-[400px] overflow-hidden rounded-[22px] bg-paper-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         {/* A stand-in map: a street grid and the courier’s route. */}
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(color-mix(in_srgb,var(--color-ink)_6%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--color-ink)_6%,transparent)_1px,transparent_1px)] bg-[size:36px_36px]" />
         <svg aria-hidden viewBox="0 0 400 460" className="absolute inset-0 size-full" fill="none">
@@ -28,7 +28,7 @@ export default function Demo() {
           <circle cx="214" cy="230" r="11" fill="var(--color-brand)" stroke="var(--color-paper)" strokeWidth="3" />
           <rect x="312" y="278" width="20" height="20" rx="5" fill="var(--color-ink)" />
         </svg>
-        <p className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-[9px] bg-paper px-2.5 py-1.5 text-[12px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_22%,transparent),inset_0_1px_0_var(--color-highlight)]">
+        <p className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-[9px] bg-paper px-2.5 py-1.5 text-[12px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_12px_-4px_rgb(0_0_0/0.22),inset_0_1px_0_var(--color-highlight)]">
           <span className="size-1.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]" aria-hidden />
           <span className="font-mono text-[11.5px]">#A-3184</span>
           <span className="text-mute">On the way</span>

@@ -187,7 +187,7 @@ export function Thinking({
           aria-expanded={isOpen}
           aria-controls={`${id}-panel`}
           onClick={() => setOpen(!isOpen)}
-          className="-mx-1.5 flex min-w-0 max-w-full items-center gap-1.5 self-start rounded-md px-1.5 py-1 font-medium outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="-mx-1.5 flex min-w-0 max-w-full items-center gap-1.5 self-start rounded-md px-1.5 py-1 font-medium outline-none transition-colors duration-200 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           {head}
         </button>

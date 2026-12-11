@@ -112,7 +112,7 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
       aria-labelledby={`${uid}-t`}
       className={cx(
         "w-full max-w-[640px] rounded-[14px] bg-paper",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -142,7 +142,7 @@ export function CookiePreferenceCenter({ categories = CATS, value = { preference
                     aria-expanded={expanded}
                     aria-controls={`${uid}-${c.id}-l`}
                     onClick={() => setOpen(expanded ? null : c.id)}
-                    className="-ml-1.5 mt-1.5 inline-flex h-7 items-center gap-1 rounded-[6px] px-1.5 text-[12px] font-medium tabular-nums text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="-ml-1.5 mt-1.5 inline-flex h-7 items-center gap-1 rounded-[6px] px-1.5 text-[12px] font-medium tabular-nums text-mute outline-none transition-[background-color,color] duration-150 hover:bg-ink/4 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     {expanded ? "Hide" : "Show"} {c.cookies.length} {c.cookies.length === 1 ? "cookie" : "cookies"}
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300" style={{ transform: expanded ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

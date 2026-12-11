@@ -98,8 +98,8 @@ export function InlinePromptBar({
         aria-busy={running || undefined}
         className={cx(
           "flex items-center gap-2.5 rounded-[12px] bg-paper py-1.5 pl-3.5 pr-1.5 transition-[box-shadow] duration-200",
-          "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
-          "focus-within:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
+          "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_16px_36px_-14px_rgb(0_0_0/0.24)]",
+          "focus-within:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_16px_36px_-14px_rgb(0_0_0/0.24)]",
         )}
       >
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className={cx("size-4 shrink-0 text-brand", running && "animate-[aui237-twinkle_1.2s_cubic-bezier(.16,1,.3,1)_infinite]")}>

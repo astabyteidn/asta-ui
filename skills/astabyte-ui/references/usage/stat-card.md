@@ -33,31 +33,47 @@ export function StatCard({ label, value, format, locale = "en-US", prefix = "", 
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/astabyte/button";
+import { SegmentedControl } from "@/components/astabyte/segmented-control";
 import { StatCard } from "@/components/astabyte/stat-card";
 
-const WEEKS = [
-  { revenue: 48250, orders: 1284, refunds: 1.8, trend: [31, 34, 33, 38, 36, 41, 44, 48] },
-  { revenue: 52910, orders: 1391, refunds: 1.6, trend: [34, 33, 38, 36, 41, 44, 48, 53] },
-];
+const USD = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
+const WEEKS = {
+  last: {
+    revenue: { value: 48250, delta: 12.4, data: [31, 34, 33, 38, 36, 41, 44, 48] },
+    orders: { value: 1284, delta: 4.1, data: [10.8, 11.6, 11, 12.1, 11.4, 12.6, 12.2, 12.8] },
+    refunds: { value: 1.8, delta: -0.4, data: [2.1, 2.3, 2, 2.2, 1.9, 2, 1.7, 1.8] },
+  },
+  this: {
+    revenue: { value: 52910, delta: 9.7, data: [44, 41, 45, 43, 48, 46, 51, 53] },
+    orders: { value: 1391, delta: 8.3, data: [12.2, 12.9, 12.4, 13.1, 12.8, 13.6, 13.4, 13.9] },
+    refunds: { value: 1.6, delta: -11.1, data: [1.9, 1.8, 2, 1.8, 1.7, 1.8, 1.7, 1.6] },
+  },
+};
 
 export default function StatCardDemo() {
-  const [w, setW] = useState(0);
+  const [w, setW] = useState<keyof typeof WEEKS>("this");
   const week = WEEKS[w];
 
   return (
-    <div className="flex min-h-[420px] w-full items-center justify-center p-6 sm:p-10">
-      <div className="flex w-full max-w-3xl flex-col gap-4">
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">{w ? "This week" : "Last week"}</p>
-          <Button size="sm" variant="outline" onClick={() => setW(w ? 0 : 1)}>
-            {w ? "Show last week" : "Show this week"}
-          </Button>
+    <div className="flex min-h-[420px] w-full items-center justify-center p-4 sm:p-10">
+      <div className="w-full max-w-3xl">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-[17px] font-medium tracking-[-0.02em] text-ink">Store overview</h2>
+          <SegmentedControl
+            label="Period"
+            size="sm"
+            value={w}
+            onChange={(v) => setW(v as keyof typeof WEEKS)}
+            segments={[
+              { value: "last", label: "Last week" },
+              { value: "this", label: "This week" },
+            ]}
+          />
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
-          <StatCard label="Revenue" value={week.revenue} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} delta={w ? 9.7 : 12.4} deltaLabel="vs prior week" data={week.trend} />
-          <StatCard label="Orders" value={week.orders} delta={w ? 8.3 : 4.1} deltaLabel="vs prior week" data={[9, 11, 10, 12, 11, 13, 12, w ? 14 : 13]} />
-          <StatCard label="Refund rate" value={week.refunds} suffix="%" format={{ maximumFractionDigits: 1, minimumFractionDigits: 1 }} delta={w ? -11.1 : -0.4} deltaLabel="vs prior week" data={[2.4, 2.2, 2.3, 2.0, 1.9, 2.0, 1.8, week.refunds]} />
+          <StatCard label="Revenue" format={USD} deltaLabel="vs prior week" {...week.revenue} />
+          <StatCard label="Orders" deltaLabel="vs prior week" {...week.orders} />
+          <StatCard label="Refund rate" suffix="%" format={{ maximumFractionDigits: 1, minimumFractionDigits: 1 }} deltaLabel="vs prior week" {...week.refunds} />
         </div>
       </div>
     </div>

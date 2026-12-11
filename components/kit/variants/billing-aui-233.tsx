@@ -41,9 +41,9 @@ export interface PaymentMethodsProps {
 }
 
 const BRAND: Record<CardBrand, { label: string; name: string; tile: string }> = {
-  visa: { label: "VISA", name: "Visa", tile: "bg-brand bg-[image:linear-gradient(135deg,rgb(255_255_255/0.18),transparent_60%)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.18),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]" },
-  mastercard: { label: "MC", name: "Mastercard", tile: "bg-ink bg-[image:linear-gradient(135deg,rgb(255_255_255/0.16),transparent_60%)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.18),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]" },
-  amex: { label: "AMEX", name: "American Express", tile: "bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" },
+  visa: { label: "VISA", name: "Visa", tile: "bg-brand bg-[image:linear-gradient(135deg,rgb(255_255_255/0.18),transparent_60%)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.18),0_1px_2px_rgb(0_0_0/0.14)]" },
+  mastercard: { label: "MC", name: "Mastercard", tile: "bg-ink bg-[image:linear-gradient(135deg,rgb(255_255_255/0.16),transparent_60%)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(0_0_0/0.18),0_1px_2px_rgb(0_0_0/0.14)]" },
+  amex: { label: "AMEX", name: "American Express", tile: "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.08)]" },
   jcb: { label: "JCB", name: "JCB", tile: "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" },
   card: { label: "CARD", name: "Card", tile: "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" },
 };
@@ -153,7 +153,7 @@ export function PaymentMethods({ defaultCards = [], defaultCardId, today, onAdd,
   const input = (f: Field) =>
     cx(
       "mt-1.5 h-10 w-full rounded-[8px] bg-paper px-3 text-[16px] font-normal tabular-nums text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[14px]",
-      show(f) ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
+      show(f) ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
     );
   const err = (f: Field) =>
     show(f) ? (
@@ -172,7 +172,7 @@ export function PaymentMethods({ defaultCards = [], defaultCardId, today, onAdd,
   return (
     <section
       aria-labelledby={`${uid}-t`}
-      className={cx("aui233 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}
+      className={cx("aui233 w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}
     >
       <style href="asta-aui233" precedence="asta">{CSS}</style>
       <header className="flex items-start justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
@@ -195,7 +195,7 @@ export function PaymentMethods({ defaultCards = [], defaultCardId, today, onAdd,
           const isDef = c.id === def;
           const left = today ? monthsLeft(c.exp, today) : 99;
           return (
-            <li key={c.id} className="px-5 py-3.5 transition-[background-color] duration-150 hover:bg-paper-2/40 sm:px-6" style={{ animation: `aui233-in .4s cubic-bezier(.16,1,.3,1) ${i * 40}ms both` }}>
+            <li key={c.id} className="px-5 py-3.5 transition-[background-color] duration-150 hover:bg-ink/4 sm:px-6" style={{ animation: `aui233-in .4s cubic-bezier(.16,1,.3,1) ${i * 40}ms both` }}>
               <div className="flex flex-wrap items-center gap-3">
                 <span aria-hidden className={cx("grid h-9 w-[52px] shrink-0 place-items-center rounded-[7px] text-[10px] font-semibold tracking-[0.06em]", BRAND[c.brand].tile)}>
                   {BRAND[c.brand].label}

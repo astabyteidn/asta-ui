@@ -271,7 +271,7 @@ export function FloatingNavbar({
                     <a
                       href={l.href}
                       onClick={() => close(false)}
-                      className={cx("group/s flex h-12 items-center justify-between rounded-[10px] px-3 text-[17px] font-medium tracking-[-0.02em] text-ink hover:bg-paper-2", FOCUS)}
+                      className={cx("group/s flex h-12 items-center justify-between rounded-[10px] px-3 text-[17px] font-medium tracking-[-0.02em] text-ink hover:bg-ink/6", FOCUS)}
                     >
                       {l.label}
                       <Arrow className="text-mute transition-transform duration-300 group-hover/s:translate-x-0.5" />

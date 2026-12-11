@@ -278,7 +278,7 @@ export function ContextMeter({ size = "md", side = "top", align = "end", ...prop
           type="button"
           aria-label={`Context window: ${pct}% used, ${formatTokens(used)} of ${formatTokens(max)} tokens${warn ? ", near the limit" : ""}`}
           className={cx(
-            "asta-ctx-a inline-flex shrink-0 items-center gap-1.5 rounded-md text-[12.5px] tabular-nums outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 data-[state=open]:bg-paper-2",
+            "asta-ctx-a inline-flex shrink-0 items-center gap-1.5 rounded-md text-[12.5px] tabular-nums outline-none transition-colors duration-200 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50 data-[state=open]:bg-ink/6",
             size === "sm" ? "h-7 px-1.5" : "h-8 px-2",
             warn ? "text-ink" : "text-mute hover:text-ink",
           )}

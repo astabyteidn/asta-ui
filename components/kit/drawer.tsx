@@ -22,10 +22,13 @@ export interface DrawerProps {
   footer?: ReactNode;
   /** Keep the overlay inside the nearest positioned parent instead of the whole viewport. */
   contained?: boolean;
-  /** Bottom sheets can be dragged down to close. Set false to turn that off. */
+  /** Drag the header toward the edge to close. Set false to turn that off. */
   draggable?: boolean;
   className?: string;
 }
+
+// The page behind steps back, away from the sheet.
+const BACK: Record<DrawerSide, number> = { right: -14, left: 14, bottom: 0 };
 
 const still = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -35,8 +38,9 @@ const offscreen = (side: DrawerSide) =>
 /**
  * A side sheet that slides in from the right, the left or the bottom over a fading overlay. Escape or a click
  * on the overlay closes it, Tab stays inside while it's open, and focus goes back to whatever opened it.
- * Bottom sheets have a handle you can drag down to dismiss. Put `data-autofocus` on the field that should
- * take focus first.
+ * Drag the header toward the edge to dismiss: it follows the finger and resists the other way. Mark the page
+ * behind with `data-drawer-page` and it steps back while the drawer is up. Put `data-autofocus` on the field
+ * that should take focus first.
  */
 export function Drawer({ open, onOpenChange, side = "right", title, description, children, footer, contained = false, draggable = true, className }: DrawerProps) {
   // Stays mounted through the exit animation, then unmounts itself.
@@ -47,7 +51,17 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
   const panel = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const drag = useRef<{ y: number; t: number; dy: number; v: number; h: number } | null>(null);
+  const layerEl = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLElement | null>(null);
+  const drag = useRef<{ at: number; t: number; d: number; v: number; size: number } | null>(null);
+
+  // 1: the page is fully back. 0: in place.
+  const push = (k: number, ms: number) => {
+    const el = page.current;
+    if (!el || still()) return;
+    el.style.transition = ms ? `transform ${ms}ms ${EASE}` : "none";
+    el.style.transform = k ? `translateX(${BACK[side] * k}px) scale(${1 - 0.04 * k})` : "";
+  };
 
   // Enter: slide in and take focus. Layout effect, so the active element is still the opener.
   useLayoutEffect(() => {
@@ -61,10 +75,22 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
       el?.getAnimations().forEach((a) => a.cancel());
       el?.style.removeProperty(el === p ? "transform" : "opacity");
     }
+    page.current = (contained ? layerEl.current?.parentElement : document.body)?.querySelector<HTMLElement>("[data-drawer-page]") ?? null;
     if (still()) return;
-    p.animate([{ transform: offscreen(side) }, { transform: "none" }], { duration: 560, easing: EASE });
-    overlay.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: EASE });
-  }, [open, side]);
+    push(1, 380);
+    p.animate([{ transform: offscreen(side) }, { transform: "none" }], { duration: 380, easing: EASE });
+    overlay.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: EASE });
+    // `push` only reads `side`, which is a dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, side, contained]);
+
+  // Unmounted while open: put the page back.
+  useEffect(
+    () => () => {
+      page.current?.style.removeProperty("transform");
+    },
+    [],
+  );
 
   // Exit: slide out from wherever the sheet is (a drag may have moved it), then unmount and return focus.
   useEffect(() => {
@@ -72,7 +98,8 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
     const p = panel.current;
     if (!p) return;
     const from = getComputedStyle(p).transform;
-    const ms = still() ? 0 : 340;
+    const ms = still() ? 0 : 220;
+    push(0, ms);
     overlay.current?.animate([{ opacity: getComputedStyle(overlay.current).opacity }, { opacity: 0 }], { duration: ms, easing: EASE, fill: "forwards" });
     const a = p.animate([{ transform: from === "none" ? "none" : from }, { transform: offscreen(side) }], { duration: ms, easing: EASE, fill: "forwards" });
     a.onfinish = () => {
@@ -83,6 +110,7 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
     return () => {
       a.onfinish = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mounted, side]);
 
   // Lock page scroll while a viewport drawer is up.
@@ -115,46 +143,60 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
     }
   };
 
-  // Drag to close (bottom sheet): the sheet and the overlay follow the pointer, no re-renders.
-  const canDrag = side === "bottom" && draggable;
+  // Drag the header to close: the sheet, the overlay and the page follow the pointer, no re-renders.
+  const bottom = side === "bottom";
+  const sign = side === "left" ? -1 : 1;
+  const shift = (d: number) => (bottom ? `translateY(${d}px)` : `translateX(${d * sign}px)`);
   const onDragStart = (e: PointerEvent<HTMLDivElement>) => {
-    if (!canDrag || e.button !== 0 || !open) return;
+    if (!draggable || e.button !== 0 || !open || (e.target as Element).closest("button, a, input")) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     // Measure the sheet once per drag; moves only write transform and opacity.
-    drag.current = { y: e.clientY, t: e.timeStamp, dy: 0, v: 0, h: panel.current?.offsetHeight || 1 };
-    panel.current?.getAnimations().forEach((a) => a.cancel());
+    const p = panel.current;
+    drag.current = { at: bottom ? e.clientY : e.clientX, t: e.timeStamp, d: 0, v: 0, size: (bottom ? p?.offsetHeight : p?.offsetWidth) || 1 };
+    p?.getAnimations().forEach((a) => a.cancel());
   };
   const onDragMove = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
+    const g = drag.current;
     const p = panel.current;
-    if (!d || !p) return;
-    const raw = e.clientY - d.y;
-    // Pulling up resists, pulling down follows 1:1.
-    const dy = raw < 0 ? -Math.sqrt(-raw) * 2 : raw;
-    d.v = (dy - d.dy) / Math.max(1, e.timeStamp - d.t);
-    d.t = e.timeStamp;
-    d.dy = dy;
-    p.style.transform = `translateY(${dy}px)`;
-    if (overlay.current) overlay.current.style.opacity = String(Math.max(0, 1 - Math.max(0, dy) / d.h));
+    if (!g || !p) return;
+    const raw = ((bottom ? e.clientY : e.clientX) - g.at) * sign;
+    // Toward the edge it follows 1:1. The other way it's a rubber band.
+    const d = raw < 0 ? -Math.sqrt(-raw) * 2 : raw;
+    g.v = (d - g.d) / Math.max(1, e.timeStamp - g.t);
+    g.t = e.timeStamp;
+    g.d = d;
+    const left = Math.max(0, 1 - Math.max(0, d) / g.size);
+    p.style.transform = shift(d);
+    if (overlay.current) overlay.current.style.opacity = String(left);
+    push(left, 0);
   };
   const onDragEnd = () => {
-    const d = drag.current;
+    const g = drag.current;
     const p = panel.current;
     drag.current = null;
-    if (!d || !p) return;
-    if (d.dy > d.h * 0.3 || d.v > 0.6) return onOpenChange(false);
+    if (!g || !p) return;
+    if (g.d > g.size * 0.3 || g.v > 0.6) return onOpenChange(false);
     const from = p.style.transform;
     p.style.transform = "";
     if (overlay.current) overlay.current.style.opacity = "";
-    if (!still()) p.animate([{ transform: from || "none" }, { transform: "none" }], { duration: 420, easing: EASE });
+    push(1, 420);
+    if (from && !still()) p.animate([{ transform: from }, { transform: "none" }], { duration: 420, easing: EASE });
   };
+  const grip = draggable
+    ? {
+        onPointerDown: onDragStart,
+        onPointerMove: onDragMove,
+        onPointerUp: onDragEnd,
+        onPointerCancel: onDragEnd,
+        className: cx("shrink-0 cursor-grab select-none active:cursor-grabbing", bottom ? "[touch-action:none]" : "[touch-action:pan-y]"),
+      }
+    : { className: "shrink-0" };
 
   if (!mounted || typeof document === "undefined") return null;
 
-  const bottom = side === "bottom";
   const layer = (
-    <div className={cx(contained ? "absolute" : "fixed", "inset-0 z-50 overflow-hidden", contained && "rounded-[inherit]")}>
-      <div ref={overlay} aria-hidden onClick={() => onOpenChange(false)} className="absolute inset-0 bg-[color-mix(in_srgb,var(--color-ink)_28%,transparent)] will-change-[opacity]" />
+    <div ref={layerEl} className={cx(contained ? "absolute" : "fixed", "inset-0 z-50 overflow-hidden", contained && "rounded-[inherit]")}>
+      <div ref={overlay} aria-hidden onClick={() => onOpenChange(false)} className="absolute inset-0 bg-black/40 will-change-[opacity]" />
       <div
         ref={panel}
         role="dialog"
@@ -165,47 +207,38 @@ export function Drawer({ open, onOpenChange, side = "right", title, description,
         onKeyDown={onKey}
         className={cx(
           "absolute flex flex-col overflow-hidden rounded-[14px] bg-paper outline-none will-change-transform",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_24px_64px_-24px_color-mix(in_srgb,var(--color-ink)_45%,transparent)]",
+          "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_24px_64px_-24px_rgb(0_0_0/0.6)]",
           side === "right" && "inset-y-2 right-2 w-[min(400px,calc(100%-48px))]",
           side === "left" && "inset-y-2 left-2 w-[min(400px,calc(100%-48px))]",
           bottom && "inset-x-2 bottom-2 mx-auto max-h-[calc(100%-56px)] max-w-[520px]",
           className,
         )}
       >
-        {bottom && (
-          <div
-            onPointerDown={onDragStart}
-            onPointerMove={onDragMove}
-            onPointerUp={onDragEnd}
-            onPointerCancel={onDragEnd}
-            aria-hidden
-            className={cx("flex shrink-0 justify-center pb-1 pt-2.5 [touch-action:none]", canDrag && "cursor-grab active:cursor-grabbing")}
-          >
-            <span className="h-1 w-9 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_16%,transparent)]" />
+        <div {...grip}>
+          {bottom && <span aria-hidden className="mx-auto mt-2.5 block h-1 w-9 rounded-full bg-ink/20" />}
+          <div className={cx("flex items-start justify-between gap-4 px-5", bottom ? "pt-3" : "pt-5")}>
+            <div className="min-w-0">
+              <h2 id={`${uid}-title`} className="text-[17px] font-medium tracking-[-0.02em] text-ink">
+                {title}
+              </h2>
+              {description && (
+                <p id={`${uid}-desc`} className="mt-1 text-[13.5px] leading-relaxed text-mute">
+                  {description}
+                </p>
+              )}
+            </div>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => onOpenChange(false)}
+              className="-mr-1.5 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-mute outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            >
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m5 5 14 14" />
+                <path d="M19 5 5 19" />
+              </svg>
+            </button>
           </div>
-        )}
-        <div className={cx("flex shrink-0 items-start justify-between gap-4 px-5", bottom ? "pt-2" : "pt-5")}>
-          <div className="min-w-0">
-            <h2 id={`${uid}-title`} className="text-[16px] font-medium tracking-[-0.02em] text-ink">
-              {title}
-            </h2>
-            {description && (
-              <p id={`${uid}-desc`} className="mt-1 text-[13.5px] leading-relaxed text-mute">
-                {description}
-              </p>
-            )}
-          </div>
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={() => onOpenChange(false)}
-            className="-mr-1.5 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-mute outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-          >
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m5 5 14 14" />
-              <path d="M19 5 5 19" />
-            </svg>
-          </button>
         </div>
         <div data-body className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">
           {children}

@@ -39,7 +39,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-start justify-center p-5 pt-8 sm:p-8">
-      <div className="w-full max-w-[660px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="w-full max-w-[660px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div className="flex items-start justify-between gap-3 px-5 pb-4 pt-5 sm:px-6">
           <div className="min-w-0">
             <h3 className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">Invoices</h3>
@@ -74,7 +74,7 @@ export default function Demo() {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.name} className="border-t border-line transition-[background-color] duration-150 hover:bg-paper-2/70">
+                <tr key={r.name} className="border-t border-line transition-[background-color] duration-150 hover:bg-ink/4">
                   {shown.map((c) => (
                     <td key={c.value} className={`h-12 whitespace-nowrap px-3 first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6 ${c.value === "name" ? "font-medium tracking-[-0.005em] text-ink" : "text-ink-2"} ${c.value === "amount" ? "text-right tabular-nums" : ""} ${c.value === "due" ? "tabular-nums" : ""}`}>
                       {c.value === "status" ? <Status s={r.status} /> : c.value === "owner" ? <Owner n={r.owner} /> : cell(r, c.value)}

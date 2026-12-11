@@ -52,7 +52,7 @@ export interface WelcomeSurveyProps {
 }
 
 const SURFACE =
-  "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 function Tick() {
   return (
@@ -197,7 +197,7 @@ export function WelcomeSurvey({ questions, title = "Welcome to Astabyte", onFini
                   "group/opt relative flex min-h-[52px] items-center gap-3 rounded-[11px] p-3 text-left outline-none transition-[box-shadow,background-color,transform] duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand/50",
                   on
                     ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_12%,transparent)]"
-                    : "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-ink)_2%,var(--color-paper))] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_2px_6px_-2px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
+                    : "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.07)] hover:bg-[color-mix(in_srgb,var(--color-ink)_2%,var(--color-paper))] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_2px_6px_-2px_rgb(0_0_0/0.12)]",
                 )}
               >
                 {o.icon && <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px] transition-[background-color,color] duration-200 [&_svg]:h-4 [&_svg]:w-4", on ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>{o.icon}</span>}

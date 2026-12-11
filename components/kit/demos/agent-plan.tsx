@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { Button } from "@/components/kit/button";
 import { AgentPlan, type PlanStep } from "@/components/kit/agent-plan";
 
 type Spec = { id: string; title: string; ms: number; logs?: string[]; result?: string; subs?: string[]; skip?: string; fail?: string };
@@ -134,15 +135,11 @@ export default function AgentPlanDemo() {
           steps={steps}
           footer={
             failed && (
-              <div className="flex items-center justify-between gap-3 rounded-lg bg-paper-2 px-3 py-2 text-[12.5px] text-ink-2 animate-[asta-plan-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
+              <div className="flex items-center justify-between gap-3 rounded-[10px] bg-paper-2 py-2 pl-3 pr-2 text-[13px] text-ink-2 animate-[asta-plan-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
                 <span>The agent stopped and is waiting for you.</span>
-                <button
-                  type="button"
-                  onClick={() => run.current?.retry()}
-                  className="h-7 shrink-0 rounded-md bg-ink px-2.5 text-[12px] font-medium text-paper outline-none transition-transform duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2"
-                >
+                <Button size="xs" variant="accent" onClick={() => run.current?.retry()}>
                   Retry step
-                </button>
+                </Button>
               </div>
             )
           }

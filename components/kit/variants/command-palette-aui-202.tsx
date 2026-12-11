@@ -39,7 +39,7 @@ export interface NestedPaletteProps {
 
 type Row = { cmd: NestedCommand; path: string[] };
 
-const KBD = "grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]";
+const KBD = "grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]";
 
 /** Every command under `list`, with the labels of the pages it sits in. Used to search all pages from the top. */
 function flatten(list: NestedCommand[], path: string[] = []): Row[] {
@@ -163,7 +163,7 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
         aria-modal="true"
         aria-label="Command palette"
         className={cx(
-          "relative mx-auto mt-[12vh] w-[calc(100%-32px)] max-w-[540px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_28px_64px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
+          "relative mx-auto mt-[12vh] w-[calc(100%-32px)] max-w-[540px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_28px_64px_-20px_rgb(0_0_0/0.36)]",
           contained && "mt-10",
           className,
         )}
@@ -175,7 +175,7 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
               setDir("back");
               setStack([]);
               setQ("");
-            }} className={cx("inline-flex h-6 items-center rounded-[6px] px-1.5 text-[12px] font-medium transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", stack.length ? "text-mute" : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
+            }} className={cx("inline-flex h-6 items-center rounded-[6px] px-1.5 text-[12px] font-medium transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink", stack.length ? "text-mute" : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
             Home
           </button>
           {stack.map((s, i) => (
@@ -189,7 +189,7 @@ export function NestedPalette({ open, onOpenChange, commands, placeholder = "Wha
                   setStack(stack.slice(0, i + 1));
                   setQ("");
                 }}
-                className={cx("h-6 rounded-[6px] px-1.5 text-[12px] font-medium transition-[background-color,color] duration-150 hover:bg-paper-2", i === stack.length - 1 ? "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" : "text-mute hover:text-ink")}
+                className={cx("h-6 rounded-[6px] px-1.5 text-[12px] font-medium transition-[background-color,color] duration-150 hover:bg-ink/6", i === stack.length - 1 ? "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" : "text-mute hover:text-ink")}
               >
                 {s.label}
               </button>

@@ -34,6 +34,8 @@ export interface FileUploadProps {
   className?: string;
 }
 
+const SPRING = "duration-[600ms] ease-[linear(0,.009,.035_2.1%,.141_4.4%,.723_12.9%,.938,1.077_20.4%,1.121_22.5%,1.149_25.5%,1.163,1.154_34.6%,1.017_52.2%,.993_62.5%,.998_85%,1)]";
+
 const KEYFRAMES = `@keyframes kit-upload-row { from { opacity: 0; transform: translateY(8px) } }
 @keyframes kit-upload-msg { from { opacity: 0; transform: translateY(-3px) } }`;
 
@@ -57,9 +59,83 @@ const ext = (name: string) => {
 
 let seq = 0;
 
+/** Three sheets of paper that fan out on hover, and further when files are over the zone. */
+function Sheets({ over }: { over: boolean }) {
+  const sheet = "absolute inset-0 rounded-[7px] bg-[color-mix(in_srgb,var(--color-ink)_9%,var(--color-paper))] shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_2px_6px_-1px_rgb(0_0_0/0.14)]";
+  return (
+    <span aria-hidden className="relative mb-1 block h-[52px] w-[42px] transition-[color] duration-300">
+      {([-1, 1] as const).map((side) => (
+        <span
+          key={side}
+          className={cx(
+            sheet,
+            SPRING,
+            "origin-bottom transition-[translate,rotate] motion-reduce:transition-none",
+            side < 0
+              ? over
+                ? "-translate-x-5 -rotate-[20deg]"
+                : "-translate-x-1.5 -rotate-[9deg] group-hover/drop:-translate-x-2.5 group-hover/drop:-rotate-[13deg]"
+              : over
+                ? "translate-x-5 rotate-[20deg]"
+                : "translate-x-1.5 rotate-[9deg] group-hover/drop:translate-x-2.5 group-hover/drop:rotate-[13deg]",
+          )}
+        />
+      ))}
+      <span className={cx(sheet, SPRING, "flex items-center justify-center transition-[translate,background-color,color] motion-reduce:transition-none", over ? "-translate-y-2 !bg-brand text-on-brand" : "text-ink-2 group-hover/drop:-translate-y-1")}>
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 19V5" />
+          <path d="m6 11 6-6 6 6" />
+        </svg>
+      </span>
+    </span>
+  );
+}
+
+/** Progress as a ring. When it closes, a disc springs in and the check draws. */
+function Ring({ item }: { item: UploadItem }) {
+  const done = item.status === "done";
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-[22px] w-[22px] shrink-0"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role="progressbar"
+      aria-label={`${item.file.name} upload`}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(item.progress * 100)}
+    >
+      <circle cx="12" cy="12" r="9.5" strokeWidth="2.5" className="stroke-ink/10" />
+      <circle
+        cx="12"
+        cy="12"
+        r="9.5"
+        strokeWidth="2.5"
+        pathLength={1}
+        strokeDasharray="1 2"
+        strokeDashoffset={item.progress ? 1 - item.progress : 1.1}
+        transform="rotate(-90 12 12)"
+        className={cx("transition-[stroke-dashoffset] duration-300 ease-out motion-reduce:transition-none", item.status === "error" ? "stroke-ink-2" : "stroke-brand")}
+      />
+      <circle cx="12" cy="12" r="10.75" className={cx("origin-center fill-brand transition-[scale,opacity] motion-reduce:transition-none", done ? cx(SPRING, "scale-100 opacity-100") : "scale-50 opacity-0")} />
+      <path
+        d="m7.5 12.4 3 3 6-6.6"
+        strokeWidth="2.25"
+        pathLength={1}
+        strokeDasharray="1 2"
+        strokeDashoffset={done ? 0 : 1.1}
+        className={cx("stroke-on-brand motion-reduce:transition-none", done && "transition-[stroke-dashoffset] delay-150 duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)]")}
+      />
+      {item.status === "error" && <path d="M12 7.5v5.2M12 16.2h.01" strokeWidth="2.25" className="stroke-ink" />}
+    </svg>
+  );
+}
+
 /**
- * A drop zone and a file list. Drag files over it (it lifts and turns blue), or click / press Enter to
- * browse. Each file gets a row with a progress bar and a remove button. `accept`, `maxSize` and `maxFiles`
+ * A drop zone and a file list. Drag files over it (it lifts and its sheets fan out), or click / press Enter to
+ * browse. Each file gets a row with a progress ring that closes into a check. `accept`, `maxSize` and `maxFiles`
  * reject what doesn't fit and say why.
  */
 export function FileUpload({ accept, maxSize, maxFiles, multiple = true, onUpload, onChange, label, hint, disabled, className }: FileUploadProps) {
@@ -199,26 +275,14 @@ export function FileUpload({ accept, maxSize, maxFiles, multiple = true, onUploa
         onDrop={(e) => onDrag(e, "drop")}
         className={cx(
           "group/drop relative flex cursor-pointer select-none flex-col items-center justify-center gap-3 rounded-xl px-6 py-9 text-center outline-none",
-          "transition-[transform,box-shadow,background-color] duration-300 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/50 motion-reduce:transition-none",
+          "border border-dashed transition-[transform,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-brand/50 motion-reduce:transition-none",
           over
-            ? "-translate-y-1 bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand),0_14px_30px_-14px_color-mix(in_srgb,var(--color-brand)_55%,transparent)]"
-            : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]",
+            ? "-translate-y-1 border-brand bg-[color-mix(in_srgb,var(--color-brand)_9%,var(--color-paper))] shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent),0_18px_36px_-16px_rgb(0_0_0/0.35)]"
+            : "border-[color-mix(in_srgb,var(--color-ink)_18%,transparent)] bg-paper-2 hover:border-[color-mix(in_srgb,var(--color-ink)_34%,transparent)]",
           disabled && "pointer-events-none opacity-45",
         )}
       >
-        <span
-          className={cx(
-            "flex h-11 w-11 items-center justify-center rounded-[10px] bg-paper transition-[transform,color,box-shadow] duration-300 ease-[cubic-bezier(.16,1,.3,1)]",
-            "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_6px_-2px_rgb(0_0_0/0.12)]",
-            over ? "-translate-y-0.5 scale-105 text-brand" : "text-ink-2 group-hover/drop:-translate-y-0.5",
-          )}
-        >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M12 15V3.5" />
-            <path d="m6.5 9 5.5-5.5 5.5 5.5" />
-            <path d="M5 20.5h14" />
-          </svg>
-        </span>
+        <Sheets over={over} />
         <div>
           <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">
             {over ? "Drop to upload" : (label ?? (
@@ -265,49 +329,29 @@ export function FileUpload({ accept, maxSize, maxFiles, multiple = true, onUploa
             return (
               <li
                 key={it.id}
-                className="flex items-center gap-3 rounded-[10px] bg-paper p-2.5 pr-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] animate-[kit-upload-row_.38s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none"
+                className="flex items-center gap-3 rounded-xl bg-paper p-2.5 pr-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)] animate-[kit-upload-row_.38s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none"
               >
                 <span
                   aria-hidden
                   className={cx(
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[9.5px] font-semibold tracking-[0.02em] transition-colors duration-300",
-                    it.status === "done" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-paper-2 text-ink-2",
+                    it.status === "done" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "bg-ink/6 text-ink-2",
                   )}
                 >
                   {ext(it.file.name)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <p className="truncate text-[13px] font-medium text-ink">{it.file.name}</p>
-                    <p className="shrink-0 text-[12px] tabular-nums text-mute" aria-live="polite">
-                      {it.status === "uploading" ? `${pct}%` : it.status === "error" ? "Failed" : formatBytes(it.file.size)}
-                    </p>
-                  </div>
-                  <div
-                    role="progressbar"
-                    aria-label={`${it.file.name} upload`}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={pct}
-                    className={cx(
-                      "relative mt-1.5 h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-opacity duration-500",
-                      it.status === "done" && "opacity-0",
-                    )}
-                  >
-                    <span
-                      className={cx(
-                        "absolute inset-0 origin-left rounded-full transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none",
-                        it.status === "error" ? "bg-ink-2" : "bg-brand",
-                      )}
-                      style={{ transform: `scaleX(${it.progress})` }}
-                    />
-                  </div>
+                  <p className="truncate text-[13px] font-medium text-ink">{it.file.name}</p>
+                  <p className="mt-0.5 text-[12px] tabular-nums text-mute" aria-live="polite">
+                    {it.status === "uploading" ? `${pct}% of ${formatBytes(it.file.size)}` : it.status === "error" ? "Upload failed" : formatBytes(it.file.size)}
+                  </p>
                 </div>
+                <Ring item={it} />
                 {it.status === "error" && (
                   <button
                     type="button"
                     onClick={() => retry(it)}
-                    className="h-7 shrink-0 rounded-md px-2 text-[12px] font-medium text-ink outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="h-7 shrink-0 rounded-md px-2 text-[12px] font-medium text-ink outline-none transition-colors hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     Retry
                   </button>
@@ -316,7 +360,7 @@ export function FileUpload({ accept, maxSize, maxFiles, multiple = true, onUploa
                   type="button"
                   onClick={() => remove(it.id)}
                   aria-label={`Remove ${it.file.name}`}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90"
                 >
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="m5 5 14 14" />

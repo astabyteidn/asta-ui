@@ -4,7 +4,7 @@ import { useState } from "react";
 import { EditablePath } from "@/components/kit/variants/breadcrumb-aui-110";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 const TREE: Record<string, string[]> = {
   "/": ["projects", "brand", "invoices"],
@@ -48,7 +48,7 @@ export default function Demo() {
               <button
                 type="button"
                 onClick={() => setPath(`${path === "/" ? "" : path}/${k}`)}
-                className="group flex min-h-[52px] w-full items-center gap-3 rounded-[10px] px-2 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="group flex min-h-[52px] w-full items-center gap-3 rounded-[10px] px-2 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                   <svg strokeLinecap="round" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">

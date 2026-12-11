@@ -166,7 +166,7 @@ export function AffixInput({
           type="button"
           onClick={doCopy}
           aria-label={copied ? "Copied" : "Copy"}
-          className="relative grid h-full w-9 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform] duration-200 hover:bg-paper-2 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="relative grid h-full w-9 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform] duration-200 hover:bg-ink/6 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <svg viewBox="0 0 24 24" className={cx("absolute h-4 w-4 transition-[transform,opacity] duration-300", copied ? "scale-50 opacity-0" : "opacity-100")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <rect x="9.5" y="9.5" width="11" height="11" rx="2" />

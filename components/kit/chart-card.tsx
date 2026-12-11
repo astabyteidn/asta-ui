@@ -7,7 +7,8 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 const KEYFRAMES = `@keyframes asta-chart-reveal { from { transform: scaleX(0) } }
 @keyframes asta-chart-bar { from { transform: translateY(100%) } }
 @keyframes asta-chart-fade { from { opacity: 0 } }
-@media (prefers-reduced-motion: reduce) { .asta-chart-a { animation: none !important; transition: none !important } }`;
+.asta-chart-glide { transition: transform .28s cubic-bezier(.16,1,.3,1) }
+@media (prefers-reduced-motion: reduce) { .asta-chart-a { animation: none !important; transition: none !important } .asta-chart-glide { transition: none } }`;
 
 export type ChartType = "area" | "line" | "bar";
 
@@ -80,7 +81,7 @@ function smooth(pts: [number, number][]) {
 /**
  * A chart drawn from data with plain SVG and CSS: area, line or bars. Lines sweep in from the left, bars rise and
  * glide to new values. Point at it, drag a finger across it, or focus it and use ← → for a crosshair and a
- * tooltip. A hidden table carries the numbers for screen readers.
+ * tooltip that glide from point to point. A hidden table carries the numbers for screen readers.
  */
 export function Chart({ type = "area", labels, series, format = (n) => n.toLocaleString("en-US"), height = 200, label, labelEvery, zero, className }: ChartProps) {
   const id = useId().replace(/:/g, "");
@@ -123,7 +124,7 @@ export function Chart({ type = "area", labels, series, format = (n) => n.toLocal
         {/* y axis */}
         <div aria-hidden className="relative mr-2 w-10 shrink-0" style={{ height }}>
           {ticks.map((t) => (
-            <span key={t} className="absolute right-0 -translate-y-1/2 text-[10.5px] tabular-nums text-mute" style={{ top: `${(1 - at(t)) * 100}%` }}>
+            <span key={t} className="absolute right-0 -translate-y-1/2 text-[11.5px] tabular-nums text-mute" style={{ top: `${(1 - at(t)) * 100}%` }}>
               {format(t)}
             </span>
           ))}
@@ -201,35 +202,38 @@ export function Chart({ type = "area", labels, series, format = (n) => n.toLocal
             </svg>
           )}
 
-          {/* Crosshair, dots and tooltip */}
+          {/* Crosshair, dots and tooltip. Each layer is the size of the plot, so a percentage moves it by transform. */}
           {active !== null && (
             <div aria-hidden className="pointer-events-none absolute inset-0">
-              {!bars && <span className="absolute inset-y-0 w-px bg-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]" style={{ left: `${tipLeft * 100}%` }} />}
+              {!bars && (
+                <div className="asta-chart-glide absolute inset-0" style={{ transform: `translateX(${tipLeft * 100}%)` }}>
+                  <span className="absolute inset-y-0 left-0 w-px bg-[linear-gradient(color-mix(in_srgb,var(--color-brand)_55%,transparent),color-mix(in_srgb,var(--color-ink)_14%,transparent))]" />
+                </div>
+              )}
               {!bars &&
                 series.map((s, si) => (
-                  <span
-                    key={s.label}
-                    className={cx("absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper", si === 0 ? "bg-brand" : "bg-mute")}
-                    style={{ left: `${tipLeft * 100}%`, top: `${(1 - at(s.data[active] ?? 0)) * 100}%` }}
-                  />
+                  <div key={s.label} className="asta-chart-glide absolute inset-0" style={{ transform: `translate(${tipLeft * 100}%, ${(1 - at(s.data[active] ?? 0)) * 100}%)` }}>
+                    <span className={cx("absolute left-0 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper", si === 0 ? "bg-brand" : "bg-mute")} />
+                  </div>
                 ))}
-              <div
-                className={cx(
-                  "asta-chart-a absolute top-0 z-10 min-w-[128px] animate-[asta-chart-fade_.15s_ease-out] rounded-[9px] bg-ink px-3 py-2 text-paper shadow-[0_10px_24px_-10px_rgb(0_0_0/0.45)]",
-                  tipLeft > 0.6 ? "-translate-x-[calc(100%+10px)]" : "translate-x-[10px]",
-                )}
-                style={{ left: `${tipLeft * 100}%` }}
-              >
-                <p className="text-[11px] text-paper/60">{labels[active]}</p>
-                {series.map((s, si) => (
-                  <p key={s.label} className="mt-0.5 flex items-center justify-between gap-3 text-[12.5px]">
-                    <span className="flex items-center gap-1.5 text-paper/75">
-                      <span className={cx("h-1.5 w-1.5 rounded-full", si === 0 ? "bg-brand" : "bg-paper/45")} />
-                      {s.label}
-                    </span>
-                    <span className="font-medium tabular-nums">{format(s.data[active] ?? 0)}</span>
-                  </p>
-                ))}
+              <div className="asta-chart-glide absolute inset-0 z-10" style={{ transform: `translateX(${tipLeft * 100}%)` }}>
+                <div
+                  className={cx(
+                    "asta-chart-a asta-chart-glide absolute left-0 top-0 min-w-[148px] animate-[asta-chart-fade_.15s_ease-out] rounded-[10px] bg-paper px-3 py-2.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_14px_30px_-12px_rgb(0_0_0/0.4)]",
+                    tipLeft > 0.6 ? "[transform:translateX(calc(-100%-12px))]" : "[transform:translateX(12px)]",
+                  )}
+                >
+                  <p className="text-[12.5px] text-mute">{labels[active]}</p>
+                  {series.map((s, si) => (
+                    <p key={s.label} className="mt-1 flex items-center justify-between gap-4 whitespace-nowrap text-[13px]">
+                      <span className="flex items-center gap-1.5 text-ink-2">
+                        <span className={cx("h-2 w-2 rounded-full", si === 0 ? "bg-brand" : "bg-ink/30")} />
+                        {s.label}
+                      </span>
+                      <span className="font-medium tabular-nums text-ink">{format(s.data[active] ?? 0)}</span>
+                    </p>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -239,7 +243,7 @@ export function Chart({ type = "area", labels, series, format = (n) => n.toLocal
       <div aria-hidden className="relative ml-12 mt-2 h-4">
         {labels.map((l, i) =>
           i % every === 0 ? (
-            <span key={l + i} className={cx("absolute top-0 whitespace-nowrap text-[10.5px] text-mute", i === 0 && !bars ? "" : i === n - 1 && !bars ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${xAt(i) * 100}%` }}>
+            <span key={l + i} className={cx("absolute top-0 whitespace-nowrap text-[11.5px] text-mute", i === 0 && !bars ? "" : i === n - 1 && !bars ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${xAt(i) * 100}%` }}>
               {l}
             </span>
           ) : null,
@@ -293,13 +297,13 @@ export interface ChartCardProps extends ChartProps {
 export function ChartCard({ title, value, delta, deltaLabel, actions, className, ...chart }: ChartCardProps) {
   const up = (delta ?? 0) > 0;
   return (
-    <div className={cx("flex min-w-0 flex-col gap-4 rounded-xl bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] sm:p-5", className)}>
+    <div className={cx("flex min-w-0 flex-col gap-4 rounded-2xl bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] sm:p-5", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[13px] text-mute">{title}</p>
+          <p className="text-[13.5px] text-mute">{title}</p>
           {value && (
             <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="text-[26px] font-medium leading-none tracking-[-0.04em] tabular-nums text-ink">{value}</span>
+              <span className="text-[28px] font-medium leading-none tracking-[-0.04em] tabular-nums text-ink">{value}</span>
               {delta !== undefined && (
                 <span className={cx("text-[12.5px] font-medium tabular-nums", up ? "text-brand" : "text-mute")}>
                   {delta !== 0 && <span aria-hidden>{delta > 0 ? "▲" : "▼"}</span>}
@@ -313,7 +317,7 @@ export function ChartCard({ title, value, delta, deltaLabel, actions, className,
         {actions}
       </div>
       {chart.series.length > 1 && (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-mute">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-mute">
           {chart.series.map((s, i) => (
             <li key={s.label} className="flex items-center gap-1.5">
               {/* Lines draw the other series dashed, so the key does too: it reads without the colour. */}

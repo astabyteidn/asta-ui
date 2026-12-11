@@ -135,7 +135,7 @@ export function PaymentReceipt({
       aria-label={`Receipt ${reference}`}
       aria-busy={loading || undefined}
       className={cx(
-        "relative w-full rounded-t-[14px] bg-paper pb-2 text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+        "relative w-full rounded-t-[14px] bg-paper pb-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
         // A torn bottom edge, cut with a repeating mask (alpha only).
         "[mask:linear-gradient(#000_0_0)_top/100%_calc(100%-8px)_no-repeat,radial-gradient(circle_at_50%_100%,transparent_5px,#000_5.5px)_bottom/14px_8px_repeat-x]",
       )}

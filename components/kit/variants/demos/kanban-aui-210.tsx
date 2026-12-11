@@ -20,7 +20,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[800px] rounded-[14px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-5">
+      <div className="w-full max-w-[800px] rounded-[14px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] sm:p-5">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 px-1">
           <div>
             <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Agency pipeline · Q4</h3>

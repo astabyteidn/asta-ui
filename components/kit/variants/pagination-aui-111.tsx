@@ -129,7 +129,7 @@ export function LoadMorePager({
           disabled={loading}
           aria-describedby={`${id}-count`}
           aria-busy={loading}
-          className="relative h-9 min-w-[160px] rounded-[8px] bg-paper px-4 text-[13.5px] font-medium tracking-[-0.01em] text-ink outline-none shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.97] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+          className="relative h-9 min-w-[160px] rounded-[8px] bg-paper px-4 text-[13.5px] font-medium tracking-[-0.01em] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.09)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.97] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         >
           <span className={cx("transition-opacity duration-150", loading && "opacity-0")}>
             Load {fmt(next)} more

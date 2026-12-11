@@ -84,7 +84,7 @@ export function TableSkeleton<T>({ columns, rows, rowKey, loading, skeletonRows 
   const span = columns.length;
 
   return (
-    <div className={cx("aui101 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <div className={cx("aui101 relative w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-skeleton-aui-101" precedence="asta">{CSS}</style>
       <table className="w-full table-fixed border-collapse" aria-label={label} aria-busy={loading || undefined}>
         <colgroup>
@@ -136,7 +136,7 @@ export function TableSkeleton<T>({ columns, rows, rowKey, loading, skeletonRows 
               <tr
                 key={rowKey(row)}
                 data-row
-                className="border-b border-line transition-[background-color] duration-150 last:border-0 hover:bg-paper-2/70"
+                className="border-b border-line transition-[background-color] duration-150 last:border-0 hover:bg-ink/4"
                 style={{ animation: `aui101-row .45s cubic-bezier(.16,1,.3,1) ${Math.min(i, 8) * 40}ms both` }}
               >
                 {columns.map((c) => (

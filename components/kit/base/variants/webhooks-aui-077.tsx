@@ -153,7 +153,7 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
       type="button"
       aria-pressed={filter === v}
       onClick={() => setFilter(v)}
-      className="inline-flex h-7 items-center gap-1.5 rounded-[7px] px-3 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+      className="inline-flex h-7 items-center gap-1.5 rounded-[7px] px-3 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
     >
       {label}
       <span className="tabular-nums text-mute">{count}</span>
@@ -161,7 +161,7 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
   );
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui077 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui077 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui077" precedence="asta">{CSS}</style>
       <header className="flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
         <div className="min-w-0">
@@ -240,7 +240,7 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
                     setOpen(isOpen ? null : e.id);
                     setView("request");
                   }}
-                  className="flex min-h-[52px] w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="flex min-h-[52px] w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   <Outcome e={e} />
                   <span className="min-w-0 flex-1">
@@ -264,7 +264,7 @@ export function WebhookDeliveryLog({ deliveries = SAMPLE, endpoint = "https://ap
                             type="button"
                             aria-pressed={view === v}
                             onClick={() => setView(v)}
-                            className="h-6 rounded-[6px] px-2.5 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                            className="h-6 rounded-[6px] px-2.5 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
                           >
                             {v}
                           </button>

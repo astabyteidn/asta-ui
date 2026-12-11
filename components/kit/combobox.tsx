@@ -41,8 +41,11 @@ export interface MultipleComboboxProps extends CommonProps {
 
 export type ComboboxProps = SingleComboboxProps | MultipleComboboxProps;
 
-const KEYFRAMES = `@keyframes kit-combo-in { from { opacity: 0; transform: translateY(-4px) scale(.97) } }
-@keyframes kit-combo-chip { from { opacity: 0; transform: scale(.8) } }`;
+const KEYFRAMES = `@keyframes kit-combo-in { from { opacity: 0; transform: translateY(-6px) scale(.97) } }
+@keyframes kit-combo-out { to { opacity: 0; transform: scale(.98) } }
+@keyframes kit-combo-chip { from { opacity: 0; transform: scale(.6) } }`;
+
+const POP = "animate-[kit-combo-chip_.6s_linear(0,.009,.035_2.1%,.141_4.4%,.723_12.9%,.938,1.077_20.4%,1.121_22.5%,1.149_25.5%,1.163,1.154_34.6%,1.017_52.2%,.993_62.5%,.998_85%,1)] motion-reduce:!animate-none";
 
 /** The label with the typed part in bold. */
 function Match({ text, query }: { text: string; query: string }) {
@@ -75,6 +78,8 @@ export function Combobox(props: ComboboxProps) {
   // `null` = not typing: a single combobox then shows the picked label and the full list.
   const [query, setQuery] = useState<string | null>(null);
   const [active, setActive] = useState(0);
+  // The rows as they were when the list closed, kept for its short exit.
+  const [leaving, setLeaving] = useState<{ rows: ComboboxOption[]; q: string } | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -89,6 +94,12 @@ export function Combobox(props: ComboboxProps) {
     if (open) list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
   }, [active, open]);
 
+  const hide = () => {
+    if (open) setLeaving({ rows: shown, q });
+    setOpen(false);
+    setQuery(null);
+  };
+
   // Leaving a single combobox with its text cleared clears the value.
   const dismiss = () => {
     if (!multi && query !== null && !query.trim() && one !== null) {
@@ -96,8 +107,7 @@ export function Combobox(props: ComboboxProps) {
       if (p.value === undefined) setInnerOne(null);
       p.onChange?.(null);
     }
-    setOpen(false);
-    setQuery(null);
+    hide();
   };
   const dismissRef = useRef(dismiss);
   useEffect(() => {
@@ -126,6 +136,7 @@ export function Combobox(props: ComboboxProps) {
     if (disabled || open) return;
     const at = options.findIndex((o) => isPicked(o.value) && !o.disabled);
     setActive(at >= 0 && !multi ? at : firstEnabled(-1, 1, options));
+    setLeaving(null);
     setOpen(true);
   };
 
@@ -146,8 +157,7 @@ export function Combobox(props: ComboboxProps) {
     const p = props as SingleComboboxProps;
     if (p.value === undefined) setInnerOne(o.value);
     p.onChange?.(o.value);
-    setQuery(null);
-    setOpen(false);
+    hide();
   };
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -162,16 +172,16 @@ export function Combobox(props: ComboboxProps) {
       pick(shown[active]);
     } else if (e.key === "Escape") {
       if (!open && query === null) return;
-      setOpen(false);
-      setQuery(null);
+      hide();
     } else if (e.key === "Backspace" && multi && !e.currentTarget.value && many.length) {
       setMany(many.slice(0, -1));
     } else return;
     e.preventDefault();
   };
 
-  const selectedLabel = one ? (byValue.get(one)?.label ?? "") : "";
-  const inputValue = query ?? (multi ? "" : selectedLabel);
+  const inputValue = query ?? (one ? (byValue.get(one)?.label ?? "") : "");
+  const picked = one ? byValue.get(one) : undefined;
+  const { rows, q: typed } = !open && leaving ? leaving : { rows: shown, q };
   const activeId = open && shown[active] ? `${uid}-o-${active}` : undefined;
 
   return (
@@ -186,7 +196,7 @@ export function Combobox(props: ComboboxProps) {
           }
         }}
         className={cx(
-          "flex min-h-10 w-full flex-wrap items-center gap-1 rounded-lg bg-paper py-1 pl-1.5 pr-1 transition-shadow duration-200",
+          "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg bg-paper py-1.5 pl-1.5 pr-1 transition-shadow duration-200",
           "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]",
           "focus-within:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
           disabled && "cursor-not-allowed opacity-45",
@@ -199,7 +209,7 @@ export function Combobox(props: ComboboxProps) {
             return (
               <span
                 key={v}
-                className="inline-flex h-7 items-center gap-1 rounded-md bg-paper-2 pl-2 pr-0.5 text-[13px] text-ink animate-[kit-combo-chip_.24s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none"
+                className={`inline-flex h-7 items-center gap-1 rounded-md bg-ink/6 pl-2 pr-0.5 text-[13px] text-ink shadow-[inset_0_1px_0_var(--color-highlight)] ${POP}`}
               >
                 {o.icon && <span className="inline-flex shrink-0 [&_svg]:h-3.5 [&_svg]:w-3.5">{o.icon}</span>}
                 {o.label}
@@ -210,7 +220,7 @@ export function Combobox(props: ComboboxProps) {
                   aria-label={`Remove ${o.label}`}
                   onPointerDown={(e) => e.preventDefault()}
                   onClick={() => setMany(many.filter((x) => x !== v))}
-                  className="flex h-6 w-6 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
+                  className="relative flex h-6 w-6 items-center justify-center rounded-[5px] text-mute outline-none transition-colors hover:bg-ink/8 hover:text-ink pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5"
                 >
                   <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="m5 5 14 14" />
@@ -220,6 +230,11 @@ export function Combobox(props: ComboboxProps) {
               </span>
             );
           })}
+        {picked?.icon && query === null && (
+          <span key={one} aria-hidden className={cx("ml-1.5 inline-flex shrink-0 [&_svg]:h-4 [&_svg]:w-4", POP)}>
+            {picked.icon}
+          </span>
+        )}
         <input
           ref={input}
           value={inputValue}
@@ -243,6 +258,7 @@ export function Combobox(props: ComboboxProps) {
             const v = e.target.value.trim().toLowerCase();
             const next = v ? options.filter((o) => o.label.toLowerCase().includes(v)) : options;
             setActive(firstEnabled(-1, 1, next));
+            setLeaving(null);
             if (!open) setOpen(true);
           }}
           onKeyDown={onKey}
@@ -250,7 +266,7 @@ export function Combobox(props: ComboboxProps) {
             if (root.current?.contains(e.relatedTarget as Node)) return;
             dismiss();
           }}
-          className="h-8 min-w-[6rem] flex-1 bg-transparent px-1.5 text-[16px] sm:text-[14px] text-ink outline-none placeholder:text-mute disabled:cursor-not-allowed"
+          className="h-7 min-w-14 flex-1 bg-transparent px-1.5 text-[16px] sm:text-[14px] text-ink outline-none placeholder:text-mute disabled:cursor-not-allowed"
         />
         <button
           type="button"
@@ -259,15 +275,13 @@ export function Combobox(props: ComboboxProps) {
           aria-label={open ? "Close list" : "Open list"}
           onPointerDown={(e) => e.preventDefault()}
           onClick={() => {
-            if (open) {
-              setOpen(false);
-              setQuery(null);
-            } else {
+            if (open) hide();
+            else {
               input.current?.focus();
               show();
             }
           }}
-          className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink"
+          className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink"
         >
           <svg
             viewBox="0 0 24 24"
@@ -286,9 +300,11 @@ export function Combobox(props: ComboboxProps) {
       {name &&
         (multi ? many.map((v) => <input key={v} type="hidden" name={name} value={v} />) : <input type="hidden" name={name} value={one ?? ""} />)}
 
-      {open && (
+      {(open || leaving) && (
         <ul
           ref={list}
+          inert={!open}
+          onAnimationEnd={(e) => e.target === e.currentTarget && setLeaving(null)}
           id={`${uid}-list`}
           role="listbox"
           aria-label={label}
@@ -296,11 +312,12 @@ export function Combobox(props: ComboboxProps) {
           onPointerDown={(e) => e.preventDefault()}
           className={cx(
             "absolute inset-x-0 top-full z-50 mt-1.5 max-h-64 origin-top overflow-y-auto overscroll-contain rounded-xl bg-paper p-1 outline-none [scrollbar-width:thin]",
-            "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-8px_rgb(0_0_0/0.22),0_4px_8px_-4px_rgb(0_0_0/0.08)]",
-            "animate-[kit-combo-in_.22s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none",
+            "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-8px_rgb(0_0_0/0.22),0_4px_8px_-4px_rgb(0_0_0/0.08)]",
+            open ? "animate-[kit-combo-in_.2s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[kit-combo-out_.1s_cubic-bezier(.16,1,.3,1)_both]",
+            "motion-reduce:[animation-duration:1ms]",
           )}
         >
-          {shown.map((o, i) => {
+          {rows.map((o, i) => {
             const on = isPicked(o.value);
             return (
               <li
@@ -313,35 +330,41 @@ export function Combobox(props: ComboboxProps) {
                 onPointerMove={() => !o.disabled && active !== i && setActive(i)}
                 onClick={() => pick(o)}
                 className={cx(
-                  "flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 py-2 text-[14px] text-ink-2 transition-colors duration-150",
-                  i === active && !o.disabled && "bg-paper-2 text-ink",
+                  "flex cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] text-ink-2",
+                  i === active && !o.disabled && "bg-ink/6 text-ink",
                   o.disabled && "cursor-not-allowed opacity-40",
                 )}
               >
                 {o.icon && <span className="inline-flex shrink-0 [&_svg]:h-4 [&_svg]:w-4">{o.icon}</span>}
                 <span className="min-w-0 flex-1 truncate">
-                  <Match text={o.label} query={q} />
+                  <Match text={o.label} query={typed} />
                 </span>
                 {o.hint && <span className="text-[12px] tabular-nums text-mute">{o.hint}</span>}
                 <svg
                   viewBox="0 0 24 24"
-                  className={cx("h-4 w-4 shrink-0 text-brand transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]", on ? "scale-100 opacity-100" : "scale-75 opacity-0")}
+                  className="h-4 w-4 shrink-0 text-brand"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="3"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
                 >
-                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                  <path
+                    d="m4 12.5 5.5 5.5L20 7"
+                    pathLength={1}
+                    strokeDasharray="1 2"
+                    strokeDashoffset={on ? 0 : 1.1}
+                    className={cx("transition-[stroke-dashoffset] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", on ? "duration-[400ms]" : "duration-100")}
+                  />
                 </svg>
               </li>
             );
           })}
-          {shown.length === 0 && (
+          {rows.length === 0 && (
             <li role="presentation" className="flex flex-col items-center gap-1 px-2.5 py-6 text-center">
               <span className="text-[13px] text-ink-2">{emptyText}</span>
-              {q && <span className="text-[12px] text-mute">Nothing matches “{q}”</span>}
+              {typed && <span className="text-[12px] text-mute">Nothing matches “{typed}”</span>}
             </li>
           )}
         </ul>

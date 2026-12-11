@@ -38,7 +38,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="relative flex min-h-[420px] w-full max-w-[560px] flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative flex min-h-[420px] w-full max-w-[560px] flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div className="flex items-center gap-3 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
           <input type="checkbox" aria-label="Select all files" checked={all} onChange={() => setSel(all ? [] : inbox.map((f) => f.id))} className="h-4 w-4 rounded-[4px] accent-[var(--color-brand)]" />
           <div className="min-w-0 flex-1">
@@ -51,7 +51,7 @@ export default function Demo() {
         <ul className="flex-1 px-2 pb-24 sm:px-3">
           {inbox.map((f) => (
             <li key={f.id}>
-              <label className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[10px] px-3 transition-[background-color] duration-150 hover:bg-paper-2/70 has-[:checked]:bg-[color-mix(in_srgb,var(--color-brand)_6%,transparent)]">
+              <label className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[10px] px-3 transition-[background-color] duration-150 hover:bg-ink/4 has-[:checked]:bg-[color-mix(in_srgb,var(--color-brand)_6%,transparent)]">
                 <input type="checkbox" checked={sel.includes(f.id)} onChange={() => toggle(f.id)} className="h-4 w-4 shrink-0 accent-[var(--color-brand)]" />
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 font-mono text-[9.5px] font-medium uppercase text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                   {f.name.split(".").pop()}

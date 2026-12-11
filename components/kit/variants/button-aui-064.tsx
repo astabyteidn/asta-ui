@@ -13,11 +13,11 @@ const TONE: Record<RaisedTone, string> = {
     "text-on-brand bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-brand)_78%,white)_0%,var(--color-brand)_55%,color-mix(in_srgb,var(--color-brand)_86%,black)_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.28),inset_0_-1px_0_rgb(0_0_0/0.12),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_78%,black),0_2px_4px_-1px_color-mix(in_srgb,var(--color-brand)_45%,transparent),0_6px_14px_-6px_color-mix(in_srgb,var(--color-brand)_50%,transparent)] hover:brightness-[1.06]",
   dark: "text-paper bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-ink)_72%,var(--color-paper))_0%,var(--color-ink)_60%,var(--color-ink)_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_1px_var(--color-ink),0_2px_4px_-1px_rgb(0_0_0/0.35),0_6px_14px_-6px_rgb(0_0_0/0.4)] hover:brightness-[1.12]",
   outline:
-    "text-ink bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-paper-2)_70%,var(--color-paper))_100%)] shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_10px_-6px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:brightness-[0.98]",
+    "text-ink bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-paper-2)_70%,var(--color-paper))_100%)] shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent),0_1px_2px_rgb(0_0_0/0.06),0_4px_10px_-6px_rgb(0_0_0/0.14)] hover:brightness-[0.98]",
   // For dark surfaces: a pale raised button with a deeper drop.
   light:
     "text-ink bg-[linear-gradient(180deg,var(--color-paper)_0%,var(--color-paper-2)_100%)] shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_rgb(0_0_0/0.25),0_6px_16px_-6px_rgb(0_0_0/0.5)] hover:brightness-[0.97]",
-  ghost: "text-ink-2 hover:bg-paper-2 hover:text-ink",
+  ghost: "text-ink-2 hover:bg-ink/6 hover:text-ink",
 };
 
 const SIZE: Record<RaisedSize, string> = {

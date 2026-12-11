@@ -75,8 +75,8 @@ export default function EventCalendarDemo() {
       <div className="w-full max-w-[880px]">
         <EventCalendar events={EVENTS} onEventClick={(e) => setOpened(e.title)} />
       </div>
-      <p className="h-4 text-[12.5px] text-mute" aria-live="polite">
-        {opened ? `Opened ${opened}` : "Click a day, or focus the grid and use the arrow keys. Page Up and Down change the month."}
+      <p className="min-h-4 text-center text-[12.5px] text-mute" aria-live="polite">
+        {opened ? `Opened ${opened}` : "Pick a day, or use the arrow keys. Page Up and Page Down change the month."}
       </p>
     </div>
   );

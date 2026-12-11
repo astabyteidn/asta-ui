@@ -145,11 +145,11 @@ export function InlineFieldList({ fields = FIELDS, onSave, title = "Customer det
       "h-10 w-full min-w-0 rounded-[9px] bg-paper text-[16px] tracking-[-0.005em] text-ink outline-none transition-[box-shadow] duration-150 sm:text-[14px]",
       bad
         ? "shadow-[inset_0_0_0_1.5px_var(--color-ink),0_0_0_3px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
-        : "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
+        : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.05)] focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
     );
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui123 w-full rounded-[14px] bg-paper pb-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui123 w-full rounded-[14px] bg-paper pb-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-inline-edit-aui-123" precedence="asta">
         {CSS}
       </style>
@@ -246,7 +246,7 @@ export function InlineFieldList({ fields = FIELDS, onSave, title = "Customer det
                         onClick={() => open(f)}
                         disabled={saving}
                         aria-label={`${f.label}: ${show(f) || "empty"}. Edit`}
-                        className="group -mx-2.5 flex min-h-10 min-w-0 flex-1 items-center justify-between gap-3 rounded-[8px] px-2.5 text-left text-[14px] tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="group -mx-2.5 flex min-h-10 min-w-0 flex-1 items-center justify-between gap-3 rounded-[8px] px-2.5 text-left text-[14px] tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
                         <span className={cx("truncate", f.type === "number" && "whitespace-nowrap tabular-nums", !f.value && "text-mute")}>{show(f) || "Add a value"}</span>
                         <span className="flex shrink-0 items-center gap-2">

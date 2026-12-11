@@ -29,6 +29,39 @@ const MODELS: ModelOption[] = [
   { value: "astra-fast", label: "Astra Fast", group: "Realtime", hint: "Lowest latency", speed: 5, intelligence: 2, context: "32K" },
 ];
 
+/** Prompts to start from. Parts work like a typed message, so commands and files stay tokens. */
+const EXAMPLES: { title: string; icon: string; parts: ComposerMessage["parts"] }[] = [
+  {
+    title: "Catch up on Q3",
+    icon: "M5 20V11M12 20V5M19 20v-6",
+    parts: [{ type: "command", item: COMMANDS[0] }, { type: "text", text: " what changed in " }, { type: "mention", item: MENTIONS[1] }],
+  },
+  {
+    title: "Write the launch email",
+    icon: "M4 7.5 12 13l8-5.5M5.5 5.5h13a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17V7a1.5 1.5 0 0 1 1.5-1.5Z",
+    parts: [{ type: "command", item: COMMANDS[1] }, { type: "text", text: " a note from " }, { type: "mention", item: MENTIONS[6] }],
+  },
+  {
+    title: "Check the sign-up form",
+    icon: "M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M9 11.5l3 3 8-8.5",
+    parts: [{ type: "command", item: COMMANDS[2] }, { type: "text", text: " " }, { type: "mention", item: MENTIONS[2] }],
+  },
+];
+
+function Parts({ parts }: { parts: ComposerMessage["parts"] }) {
+  return parts.map((p, i) =>
+    p.type === "text" ? (
+      <span key={i} className="whitespace-pre-wrap">
+        {p.text}
+      </span>
+    ) : (
+      <span key={i} className="font-medium text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]">
+        {p.type === "command" ? `/${p.item.label}` : p.item.label}
+      </span>
+    ),
+  );
+}
+
 export default function PromptComposerDemo() {
   const [model, setModel] = useState("astra-2");
   const [running, setRunning] = useState(false);
@@ -49,25 +82,39 @@ export default function PromptComposerDemo() {
   };
 
   return (
-    <div className="flex min-h-[460px] w-full flex-col items-center justify-end gap-6 p-4 pb-8 sm:p-10">
-      <div className="flex w-full max-w-[640px] flex-1 flex-col justify-end">
+    <div className="flex min-h-[540px] w-full flex-col items-center justify-center gap-5 p-4 sm:p-10">
+      <div className="flex min-h-[290px] w-full max-w-[640px] flex-col justify-end gap-6">
         {sent ? (
-          <div className="ml-auto max-w-[85%] rounded-xl bg-paper-2 px-3.5 py-2.5 text-[14px] leading-relaxed text-ink">
-            {sent.parts.map((p, i) =>
-              p.type === "text" ? (
-                <span key={i} className="whitespace-pre-wrap">
-                  {p.text}
-                </span>
-              ) : (
-                <span key={i} className={p.type === "command" ? "rounded-[5px] bg-ink px-1.5 font-medium text-paper" : "rounded-[5px] bg-brand/10 px-1.5 font-medium text-brand"}>
-                  {p.type === "command" ? `/${p.item.label}` : p.item.label}
-                </span>
-              ),
-            )}
+          <div className="max-w-[85%] self-end rounded-[14px] rounded-br-[5px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] px-3.5 py-2.5 text-[14px] leading-relaxed text-ink">
+            <Parts parts={sent.parts} />
             {sent.files.length > 0 && <p className="mt-1 text-[12px] text-mute">{sent.files.map((f) => f.name).join(", ")}</p>}
           </div>
         ) : (
-          <p className="text-center text-[13px] text-mute">Type @ to mention a file, person or doc, or / for a command.</p>
+          <>
+            <h2 className="text-balance text-center text-[26px] font-medium leading-tight tracking-[-0.035em] text-ink">What should we work on?</h2>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {EXAMPLES.map((x) => (
+                <button
+                  key={x.title}
+                  type="button"
+                  onClick={() => send({ text: "", parts: x.parts, files: [] })}
+                  className="flex items-start gap-3 rounded-[12px] p-3 text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,box-shadow,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_35%,transparent)] active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-brand/50 sm:flex-col"
+                >
+                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--color-brand)_13%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]">
+                    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={x.icon} />
+                    </svg>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[13.5px] font-medium tracking-[-0.01em] text-ink">{x.title}</span>
+                    <span className="mt-0.5 block text-[12.5px] leading-snug text-mute">
+                      <Parts parts={x.parts} />
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
         )}
       </div>
       <div className="w-full max-w-[640px]">

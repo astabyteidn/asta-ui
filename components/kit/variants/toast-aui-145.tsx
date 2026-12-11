@@ -101,7 +101,7 @@ export function UndoSnackbar({
       }}
     >
       <style href="asta-aui145" precedence="asta">{CSS}</style>
-      <div className="relative flex items-center gap-1.5 overflow-hidden rounded-[12px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.06),transparent)] py-2 pl-2 pr-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(0_0_0/0.25),0_2px_4px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_45%,transparent)]">
+      <div className="relative flex items-center gap-1.5 overflow-hidden rounded-[12px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.06),transparent)] py-2 pl-2 pr-2 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_0_1px_rgb(0_0_0/0.25),0_2px_4px_rgb(0_0_0/0.14),0_18px_40px_-14px_rgb(0_0_0/0.45)]">
         <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[rgb(255_255_255/0.08)] text-paper/80 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 6.5h16" />

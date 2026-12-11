@@ -108,11 +108,11 @@
  * Each menu is an asta-dropdown, so asta.js handles opening, keyboard nav and aria-checked. */
 .asta-menubar {
   @apply inline-flex items-center gap-0.5 rounded-[10px] bg-paper p-1 text-ink;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-menubar-trigger {
   @apply inline-flex h-7 cursor-pointer items-center rounded-md px-2.5 text-[13px] font-medium text-ink-2 outline-none transition-colors duration-150;
-  @apply hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2 aria-expanded:text-ink;
+  @apply hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-ink/8 aria-expanded:text-ink;
 }
 
 /* ---- Phone input ----
@@ -136,9 +136,9 @@
   @apply h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] sm:text-[14px] tabular-nums outline-none placeholder:text-mute;
 }
 .asta-phone-check {
-  @apply mr-3 grid h-5 w-5 shrink-0 scale-50 place-items-center rounded-full bg-brand text-paper opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)];
+  @apply mr-3 grid h-5 w-5 shrink-0 scale-50 place-items-center text-brand opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)];
   & svg {
-    @apply h-3 w-3;
+    @apply h-4 w-4;
   }
   .asta-phone[data-valid] & {
     @apply scale-100 opacity-100;
@@ -154,20 +154,23 @@
   @apply flex w-full flex-col gap-1.5;
 }
 .asta-sortable-item {
-  @apply relative flex items-center gap-3 rounded-[10px] bg-paper px-2.5 py-2.5 text-[13.5px] text-ink transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(.16,1,.3,1)];
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
+  @apply relative flex items-center gap-3 rounded-xl bg-paper px-2.5 py-2.5 text-[14px] text-ink transition-[transform,scale,box-shadow,background-color] duration-200 ease-[cubic-bezier(.16,1,.3,1)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)] motion-reduce:transition-none;
   &[data-dragging] {
-    @apply z-10 scale-[1.02] shadow-[inset_0_0_0_1.5px_var(--brand),0_14px_30px_-14px_rgb(0_0_0/0.35)];
+    @apply z-10 scale-[1.025] bg-[color-mix(in_srgb,var(--brand)_7%,var(--paper))] shadow-[0_0_0_1.5px_var(--brand),0_24px_44px_-18px_rgb(0_0_0/0.5)];
   }
 }
 .asta-sortable-handle {
-  @apply grid h-7 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-md text-mute outline-none hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:cursor-grabbing;
+  @apply grid h-7 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-md text-mute outline-none hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:cursor-grabbing pointer-coarse:h-11 pointer-coarse:w-9;
+}
+[data-dragging] > .asta-sortable-handle {
+  @apply text-brand;
 }
 .asta-sortable-text {
   @apply min-w-0 flex-1 truncate font-medium;
 }
 .asta-sortable-meta {
-  @apply shrink-0 text-[12px] text-mute;
+  @apply shrink-0 text-[12.5px] text-mute;
 }
 
 /* ---- Cookie consent ----
@@ -178,8 +181,8 @@
  * asta.js stores the choice in localStorage under the data-asta-consent key, hides the banner and fires "asta:consent".
  * Add asta-consent-contained to place it inside a positioned parent instead of the viewport. */
 .asta-consent {
-  @apply fixed inset-x-4 bottom-4 z-50 w-auto max-w-[420px] rounded-[14px] bg-paper p-5 text-ink sm:left-auto;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_24px_60px_-24px_rgb(0_0_0/0.4)];
+  @apply fixed inset-x-4 bottom-4 z-50 w-auto max-w-[420px] rounded-2xl bg-paper p-5 text-ink sm:left-auto;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_32px_64px_-24px_rgb(0_0_0/0.5)];
   @apply transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   &[data-state="closed"] {
     @apply pointer-events-none translate-y-3 opacity-0;
@@ -189,19 +192,23 @@
   @apply absolute inset-x-3 bottom-3;
 }
 .asta-consent-title {
-  @apply text-[14.5px] font-medium tracking-[-0.01em];
+  @apply text-[16px] font-medium tracking-[-0.02em];
 }
 .asta-consent-text {
-  @apply mt-1.5 text-[13px] leading-relaxed text-ink-2;
+  @apply mt-1.5 text-[13.5px] leading-relaxed text-mute;
   & a {
     @apply text-ink underline underline-offset-2;
   }
 }
 .asta-consent-actions {
-  @apply mt-4 flex flex-wrap gap-2 [&>*:last-child]:ml-auto;
+  @apply mt-4 grid grid-cols-2 gap-2;
+  /* Reject and Accept stay the same size; Customize sits quietly under them. */
+  & > [data-asta-consent-customize] {
+    @apply order-last col-span-2;
+  }
 }
 .asta-consent-custom {
-  @apply hidden flex-col gap-1;
+  @apply hidden flex-col gap-1.5;
   .asta-consent[data-view="custom"] & {
     @apply flex;
   }
@@ -210,12 +217,12 @@
   @apply hidden;
 }
 .asta-consent-row {
-  @apply flex items-start justify-between gap-4 rounded-lg px-1 py-2.5;
+  @apply flex items-start justify-between gap-4 rounded-lg bg-paper-2 px-3.5 py-3;
 }
 .asta-consent-row-text {
-  @apply min-w-0 text-[13px];
+  @apply min-w-0 text-[13.5px] font-medium;
   & span {
-    @apply block text-[12px] text-mute;
+    @apply block text-[12.5px] font-normal text-mute;
   }
 }
 
@@ -228,17 +235,17 @@
  * Down: data-down on the delta, ▼ and "Down". The arrow carries the direction, so it never rests on colour alone.
  * Draw the paths on the server. Bars: <div class="asta-chart-bars"><span class="asta-chart-bar" style="--v:.7"></span>…</div>. */
 .asta-chart-card {
-  @apply flex w-full flex-col gap-4 rounded-[14px] bg-paper p-5 text-ink;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
+  @apply flex w-full flex-col gap-4 rounded-2xl bg-paper p-4 text-ink sm:p-5;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-chart-card-head {
   @apply flex flex-wrap items-start justify-between gap-3;
 }
 .asta-chart-card-title {
-  @apply text-[13px] text-ink-2;
+  @apply text-[13.5px] text-mute;
 }
 .asta-chart-card-value {
-  @apply mt-1 flex items-baseline gap-2 text-[26px] font-medium leading-none tracking-[-0.035em] tabular-nums;
+  @apply mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[28px] font-medium leading-none tracking-[-0.04em] tabular-nums;
 }
 .asta-chart-card-delta {
   @apply text-[12.5px] font-medium tracking-normal text-brand;
@@ -277,7 +284,7 @@
   }
 }
 .asta-chart-axis {
-  @apply flex justify-between text-[11px] text-mute;
+  @apply flex justify-between text-[11.5px] tabular-nums text-mute;
 }
 
 /* ---- Invoice ----
@@ -288,7 +295,7 @@
  * Status variants: asta-invoice-status-paid, -overdue, -draft. Narrow containers fold quantity and price away. */
 .asta-invoice {
   @apply @container flex w-full flex-col gap-7 rounded-[14px] bg-paper p-5 text-ink @min-[560px]:p-8;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_18px_44px_-28px_rgb(0_0_0/0.3)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-invoice-head {
   @apply flex flex-wrap items-start justify-between gap-4;
@@ -300,19 +307,19 @@
   @apply flex items-center justify-end gap-2 text-[20px] font-medium tracking-[-0.03em];
 }
 .asta-invoice-status {
-  @apply inline-flex h-6 items-center gap-1 rounded-md bg-paper-2 px-2 text-[11.5px] font-medium tracking-normal;
+  @apply inline-flex h-6 items-center gap-1 rounded-md bg-ink/8 px-2 text-[12px] font-medium tracking-normal;
 }
 .asta-invoice-status-paid {
-  @apply bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] text-brand;
+  @apply bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))];
 }
 .asta-invoice-status-overdue {
-  @apply bg-ink text-paper;
+  @apply bg-transparent text-ink shadow-[inset_0_0_0_1.5px_var(--ink)];
 }
 .asta-invoice-status-draft {
   @apply bg-transparent text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_16%,transparent)];
 }
 .asta-invoice-number {
-  @apply mt-1.5 font-mono text-[12px] text-mute;
+  @apply mt-1.5 text-[12.5px] tabular-nums text-mute;
 }
 .asta-invoice-parties {
   @apply grid gap-5 text-[13px] text-mute @min-[560px]:grid-cols-[1fr_1fr_auto] @min-[560px]:gap-8;
@@ -321,18 +328,18 @@
   }
 }
 .asta-invoice-label {
-  @apply font-mono text-[10.5px] uppercase tracking-wider text-mute;
+  @apply text-[12.5px] text-mute;
 }
 .asta-invoice-items {
   @apply w-full border-separate border-spacing-0 text-[13.5px];
   & th {
-    @apply px-3 pb-2 text-right font-mono text-[10.5px] font-normal uppercase tracking-wider text-mute first:pl-1 first:text-left;
+    @apply px-3 pb-2.5 text-right text-[12.5px] font-normal text-mute first:pl-0 first:text-left last:pr-0;
   }
   & td {
-    @apply px-3 py-2.5 text-right tabular-nums text-ink-2 first:rounded-l-lg first:text-left first:text-ink last:rounded-r-lg last:font-medium last:text-ink;
+    @apply px-3 py-3 text-right tabular-nums text-ink-2 first:pl-0 first:text-left first:text-ink last:pr-0 last:font-medium last:text-ink;
   }
-  & tbody tr:nth-child(odd) td {
-    @apply bg-paper-2;
+  & tbody td {
+    @apply shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_8%,transparent)];
   }
   & td small {
     @apply block text-[12px] text-mute;
@@ -372,7 +379,7 @@
  * containers flips data-view to "message"; [data-asta-inbox-back] goes back. */
 .asta-inbox {
   @apply @container relative w-full overflow-hidden rounded-[14px] bg-paper text-ink;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
   height: var(--h, 560px);
 }
 .asta-inbox-inner {
@@ -391,10 +398,10 @@
   @apply h-9 w-full rounded-lg bg-paper-2 px-3 text-[16px] sm:text-[13px] text-ink outline-none placeholder:text-mute focus:shadow-[inset_0_0_0_1px_var(--brand)] [&::-webkit-search-cancel-button]:hidden;
 }
 .asta-inbox-row {
-  @apply relative flex w-full cursor-pointer gap-3 rounded-[10px] px-2.5 py-2.5 text-left outline-none transition-colors hover:bg-paper-2/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50;
-  @apply aria-[current=true]:bg-paper-2;
+  @apply relative flex w-full cursor-pointer gap-3 rounded-[10px] py-2.5 pl-5 pr-2.5 text-left outline-none transition-colors hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50;
+  @apply aria-[current=true]:bg-[color-mix(in_srgb,var(--brand)_10%,transparent)];
   &[data-unread]::before {
-    @apply absolute left-1 top-3 h-2 w-2 rounded-full bg-brand content-[''];
+    @apply absolute left-1.5 top-[15px] h-2 w-2 rounded-full bg-brand content-[''];
   }
 }
 .asta-inbox-row-text {
@@ -425,7 +432,7 @@
   }
 }
 .asta-inbox-back {
-  @apply mb-2 inline-flex h-8 items-center gap-1 self-start rounded-md px-2 text-[13px] text-mute hover:bg-paper-2 hover:text-ink @min-[640px]:hidden;
+  @apply mb-2 inline-flex h-8 items-center gap-1 self-start rounded-md px-2 text-[13px] text-mute hover:bg-ink/6 hover:text-ink @min-[640px]:hidden;
 }
 .asta-inbox-subject {
   @apply text-[18px] font-medium leading-snug tracking-[-0.02em];
@@ -440,7 +447,7 @@
   @apply mt-5 flex max-w-[60ch] flex-col gap-3 text-[13.5px] leading-relaxed text-ink-2;
 }
 .asta-inbox-reply {
-  @apply mt-auto flex flex-col gap-2 rounded-xl bg-paper-2 p-2.5 pt-3;
+  @apply mt-auto flex flex-col gap-2 rounded-[10px] bg-paper p-2.5 pt-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_11%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_16%,transparent)];
   & textarea {
     @apply w-full resize-none bg-transparent px-1.5 text-[16px] sm:text-[13px] leading-relaxed text-ink outline-none placeholder:text-mute;
   }
@@ -456,16 +463,16 @@
  * Use asta-files-list instead of asta-files-grid for rows (asta-file-row). Under 640px of container width the sidebar folds away. */
 .asta-files {
   @apply @container w-full overflow-hidden rounded-[14px] bg-paper text-ink;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-files-inner {
   @apply grid min-h-[480px] @min-[640px]:grid-cols-[220px_1fr];
 }
 .asta-files-side {
-  @apply hidden flex-col gap-4 bg-paper-2/60 p-3 @min-[640px]:flex;
+  @apply hidden flex-col gap-4 border-r border-ink/8 bg-[color-mix(in_srgb,var(--paper-2)_60%,var(--paper))] p-3 @min-[640px]:flex;
 }
 .asta-files-storage {
-  @apply mt-auto rounded-[10px] bg-paper p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)];
+  @apply mt-auto rounded-[10px] bg-paper p-3 shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)];
 }
 .asta-files-main {
   @apply flex min-w-0 flex-col gap-3 p-3 @min-[640px]:p-4;
@@ -477,16 +484,16 @@
   }
 }
 .asta-files-search {
-  @apply h-8 min-w-0 flex-1 rounded-lg bg-paper-2 px-3 text-[16px] sm:text-[13px] text-ink outline-none placeholder:text-mute focus:shadow-[inset_0_0_0_1px_var(--brand)] [&::-webkit-search-cancel-button]:hidden;
+  @apply h-8 min-w-0 flex-1 rounded-md bg-paper px-3 text-[16px] sm:text-[13.5px] text-ink outline-none transition-shadow duration-150 placeholder:text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_srgb,var(--brand)_16%,transparent)] [&::-webkit-search-cancel-button]:hidden;
 }
 .asta-files-grid {
-  @apply grid grid-cols-2 gap-3 @min-[520px]:grid-cols-3 @min-[860px]:grid-cols-4;
+  @apply grid grid-cols-2 gap-3 @min-[520px]:grid-cols-[repeat(auto-fill,minmax(180px,1fr))];
 }
 .asta-files-list {
   @apply flex flex-col gap-0.5;
 }
 .asta-files-bar {
-  @apply flex items-center gap-2 rounded-[10px] bg-ink py-1.5 pl-3.5 pr-1.5 text-[12.5px] text-paper shadow-[0_12px_28px_-12px_rgb(0_0_0/0.5)];
+  @apply flex items-center gap-1.5 rounded-xl bg-paper py-1.5 pl-3.5 pr-1.5 text-[13px] text-ink shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_14px_32px_-14px_rgb(0_0_0/0.35)] transition-[translate,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none;
   & > :first-child {
     @apply mr-auto truncate tabular-nums;
   }
@@ -503,9 +510,12 @@
 }
 .asta-billing-group {
   @apply grid gap-3 py-6 first:pt-0 @min-[720px]:grid-cols-[220px_1fr] @min-[720px]:gap-10;
+  & + & {
+    @apply shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
+  }
 }
 .asta-billing-title {
-  @apply text-[14px] font-medium tracking-[-0.01em];
+  @apply text-[15px] font-medium tracking-[-0.01em];
 }
 .asta-billing-hint {
   @apply mt-1 text-[12.5px] leading-relaxed text-mute;
@@ -514,9 +524,8 @@
   @apply grid gap-2 @min-[560px]:grid-cols-3;
 }
 .asta-billing-plan {
-  @apply relative flex cursor-pointer flex-col gap-1 rounded-[12px] bg-paper-2 p-4 transition-[box-shadow,background-color] duration-200;
-  @apply hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent)];
-  @apply has-checked:bg-paper has-checked:shadow-[inset_0_0_0_2px_var(--brand)] has-focus-visible:ring-2 has-focus-visible:ring-brand/50;
+  @apply relative flex cursor-pointer flex-col gap-1 rounded-[12px] p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent)] transition-[box-shadow,background-color] duration-200 hover:bg-ink/4;
+  @apply has-checked:bg-[color-mix(in_srgb,var(--brand)_9%,var(--paper))] has-checked:shadow-[inset_0_0_0_1.5px_var(--brand),0_10px_24px_-14px_color-mix(in_srgb,var(--brand)_55%,transparent)] has-focus-visible:ring-2 has-focus-visible:ring-brand/50;
   & input {
     @apply sr-only;
   }
@@ -531,7 +540,7 @@
   @apply flex items-center justify-between gap-2 text-[13.5px] font-medium;
 }
 .asta-billing-plan-current {
-  @apply rounded-md bg-ink px-1.5 py-0.5 text-[10.5px] font-medium text-paper;
+  @apply rounded-md bg-brand px-1.5 py-0.5 text-[11px] font-medium text-on-brand;
 }
 .asta-billing-plan-price {
   @apply text-[22px] font-medium tracking-[-0.03em] tabular-nums;
@@ -542,11 +551,11 @@
 .asta-billing-usage {
   @apply grid gap-3 @min-[560px]:grid-cols-2;
   & > * {
-    @apply rounded-[12px] bg-paper-2 p-4;
+    @apply rounded-[12px] p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent)];
   }
 }
 .asta-billing-row {
-  @apply flex items-center gap-3 rounded-[10px] bg-paper-2 px-4 py-3 text-[12px] text-mute;
+  @apply flex items-center gap-3.5 rounded-[12px] px-4 py-3 text-[12.5px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent)];
   & b {
     @apply block text-[13.5px] font-medium text-ink;
   }
@@ -555,9 +564,12 @@
   }
 }
 .asta-billing-invoices {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col;
   & li {
-    @apply flex items-center gap-3 rounded-[10px] px-4 py-2.5 text-[13px] odd:bg-paper-2;
+    @apply flex items-center gap-3 py-2.5 text-[13.5px];
+  }
+  & li + li {
+    @apply shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
   }
   & li > :first-child {
     @apply w-[92px] shrink-0 tabular-nums text-ink-2;
@@ -580,7 +592,7 @@
   @apply @container flex w-full flex-col gap-3;
 }
 .asta-testimonials-row {
-  @apply overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)];
+  @apply -my-5 overflow-hidden py-5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)];
 }
 .asta-testimonials-track {
   @apply flex w-max;
@@ -597,7 +609,7 @@
   animation-name: asta-tm-right;
 }
 .asta-testimonial {
-  @apply flex h-full flex-col justify-between gap-5 rounded-[12px] bg-paper-2 p-5 text-ink;
+  @apply flex h-full flex-col justify-between gap-6 rounded-[14px] bg-paper p-5 text-ink shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
   & blockquote {
     @apply text-[14px] leading-relaxed;
   }
@@ -612,5 +624,5 @@
   @apply mb-3 flex gap-0.5 text-[13px] leading-none tracking-[2px] text-brand;
 }
 .asta-testimonials-grid {
-  @apply grid gap-3 @min-[560px]:grid-cols-2 @min-[860px]:grid-cols-3;
+  @apply grid gap-4 @min-[560px]:grid-cols-2 @min-[860px]:grid-cols-3;
 }

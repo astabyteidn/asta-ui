@@ -38,7 +38,7 @@ const EASE = "cubic-bezier(.16,1,.3,1)";
 const OUTLINE = buttonClass({ variant: "outline", size: "sm" });
 const SOLID = buttonClass({ variant: "solid", size: "sm" });
 const FIELD =
-  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[14px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]";
+  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[14px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_2px_rgb(0_0_0/0.05)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]";
 
 const MEMBERS: DangerMember[] = [
   { id: "u1", name: "Dimas Arya", email: "dimas@astabyte.com" },
@@ -124,7 +124,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
   };
 
   const card =
-    "w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+    "w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
   if (deleted) {
     return (
@@ -173,7 +173,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
         {rows.map((r) => {
           const on = open === r.id;
           return (
-            <li key={r.id} className={cx("rounded-[10px] px-3 py-4 transition-[background-color] duration-150 [&+&]:mt-px", on ? "bg-paper-2/60" : "hover:bg-paper-2/50")}>
+            <li key={r.id} className={cx("rounded-[10px] px-3 py-4 transition-[background-color] duration-150 [&+&]:mt-px", on ? "bg-paper-2/60" : "hover:bg-ink/4")}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                 <div className="min-w-0">
                   <h3 className="flex flex-wrap items-center gap-2 text-[14px] font-medium tracking-[-0.01em] text-ink">
@@ -217,7 +217,7 @@ export function DangerZoneSettings({ workspace = "astabyte-studio", members = ME
               )}
 
               {on && (
-                <form id={`${uid}-${r.id}`} onSubmit={(e) => run(e, r.id)} onKeyDown={(e) => e.key === "Escape" && !busy && cancel()} noValidate className="mt-4 rounded-[10px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]" style={{ animation: `aui204-in .3s ${EASE} both` }}>
+                <form id={`${uid}-${r.id}`} onSubmit={(e) => run(e, r.id)} onKeyDown={(e) => e.key === "Escape" && !busy && cancel()} noValidate className="mt-4 rounded-[10px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)]" style={{ animation: `aui204-in .3s ${EASE} both` }}>
                   {r.id === "transfer" && (
                     <>
                       <label htmlFor={`${uid}-owner`} className="text-[13px] font-medium text-ink">

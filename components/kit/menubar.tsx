@@ -4,8 +4,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const KEYFRAMES = `@keyframes asta-menubar-in { from { opacity: 0; transform: translateY(-4px) scale(.97) } }
-@media (prefers-reduced-motion: reduce) { .asta-menubar-panel { animation: none !important } }`;
+const KEYFRAMES = `@keyframes asta-menubar-in { from { opacity: 0; transform: scale(.94) } }
+@keyframes asta-menubar-tick { from { stroke-dashoffset: 1 } }
+@keyframes asta-menubar-dot { from { opacity: 0; transform: scale(.4) } }
+@media (prefers-reduced-motion: reduce) { .asta-menubar-panel, .asta-menubar-mark { animation: none !important } }`;
 
 interface Common {
   label: string;
@@ -36,15 +38,15 @@ const actionable = (it: MenubarItem): it is Actionable => it.type !== "separator
 const enabled = (it: MenubarItem) => actionable(it) && !it.disabled;
 
 const Check = () => (
-  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m4 12 5.5 5.5L20 7" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} className="asta-menubar-mark animate-[asta-menubar-tick_.28s_cubic-bezier(.16,1,.3,1)_both] [stroke-dasharray:1]" />
   </svg>
 );
 
 /**
  * The menu row of a desktop-style app: File, Edit, View. Click or press ↓ to open a menu. While one is open,
  * pointing at another switches to it at once, and ← → walk between them. Items take shortcuts, check marks and
- * radio dots. Escape closes and hands focus back, and type-ahead jumps to an item by its first letter.
+ * radio dots. A check or radio item keeps the menu open, so you see the mark draw. Escape closes and hands focus back, and type-ahead jumps to an item by its first letter.
  */
 export function Menubar({ menus, label = "Menu bar", className }: MenubarProps) {
   const [open, setOpen] = useState<number | null>(null);
@@ -114,7 +116,7 @@ export function Menubar({ menus, label = "Menu bar", className }: MenubarProps) 
     if (!enabled(it)) return;
     if (it.type === "checkbox") it.onCheckedChange(!it.checked);
     else if (it.type === "radio" || it.type === undefined || it.type === "item") it.onSelect?.();
-    close();
+    if (it.type !== "checkbox" && it.type !== "radio") close();
   };
 
   const onTopKey = (e: KeyboardEvent, i: number) => {
@@ -196,9 +198,9 @@ export function Menubar({ menus, label = "Menu bar", className }: MenubarProps) 
               }}
               onKeyDown={(e) => onTopKey(e, i)}
               className={cx(
-                "flex h-8 select-none items-center rounded-md px-2.5 text-[13px] font-medium outline-none transition-colors duration-150",
+                "flex h-8 select-none items-center rounded-md px-2.5 text-[13.5px] font-medium outline-none [@media(pointer:coarse)]:h-11",
                 "focus-visible:ring-2 focus-visible:ring-brand/50",
-                isOpen ? "bg-paper-2 text-ink" : "text-ink-2 hover:bg-paper-2 hover:text-ink",
+                isOpen ? "bg-ink/8 text-ink" : "text-ink-2 hover:bg-ink/6 hover:text-ink",
               )}
             >
               {m.label}
@@ -211,8 +213,8 @@ export function Menubar({ menus, label = "Menu bar", className }: MenubarProps) 
                 onKeyDown={onMenuKey}
                 style={{ transform: shift ? `translateX(${shift}px)` : undefined }}
                 className={cx(
-                  "asta-menubar-panel absolute left-0 top-full z-50 mt-1.5 flex min-w-[232px] origin-top-left flex-col rounded-[11px] bg-paper p-1",
-                  "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.28),0_2px_6px_-2px_rgb(0_0_0/0.08)]",
+                  "asta-menubar-panel absolute left-0 top-full z-50 mt-1.5 flex min-w-[232px] origin-top-left flex-col rounded-xl bg-paper p-1.5",
+                  "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.15)]",
                   !instant && "animate-[asta-menubar-in_.18s_cubic-bezier(.16,1,.3,1)_both]",
                 )}
               >
@@ -220,7 +222,7 @@ export function Menubar({ menus, label = "Menu bar", className }: MenubarProps) 
                   if (it.type === "separator") return <div key={`s${j}`} role="separator" className="mx-2 my-1 h-px bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" />;
                   if (it.type === "label")
                     return (
-                      <p key={`l${j}`} className="px-2.5 pb-1 pt-2 font-mono text-[10.5px] uppercase tracking-wider text-mute">
+                      <p key={`l${j}`} className="px-2 pb-1 pt-1.5 text-[12px] font-medium text-mute">
                         {it.label}
                       </p>
                     );
@@ -240,15 +242,15 @@ export function Menubar({ menus, label = "Menu bar", className }: MenubarProps) 
                       onClick={() => activate(it)}
                       onPointerMove={() => !it.disabled && hi !== j && setHi(j)}
                       className={cx(
-                        "flex h-8 w-full select-none items-center gap-2 rounded-[7px] px-2 text-left text-[13px] outline-none",
-                        hi === j ? "bg-paper-2 text-ink" : "text-ink-2",
+                        "flex h-9 w-full select-none items-center gap-2.5 rounded-md px-2 text-left text-[13.5px] text-ink outline-none [@media(pointer:coarse)]:h-11",
+                        hi === j && "bg-ink/8",
                         it.disabled && "opacity-45",
                       )}
                     >
-                      <span className="flex w-4 shrink-0 justify-center text-ink">
+                      <span className="flex w-4 shrink-0 justify-center text-brand">
                         {it.type === "checkbox" && it.checked && <Check />}
-                        {it.type === "radio" && it.checked && <span className="h-1.5 w-1.5 rounded-full bg-current" />}
-                        {(it.type === undefined || it.type === "item") && it.icon && <span className="flex text-mute [&_svg]:h-3.5 [&_svg]:w-3.5">{it.icon}</span>}
+                        {it.type === "radio" && it.checked && <span className="asta-menubar-mark h-2 w-2 animate-[asta-menubar-dot_.28s_cubic-bezier(.16,1,.3,1)_both] rounded-full bg-current" />}
+                        {(it.type === undefined || it.type === "item") && it.icon && <span className={cx("flex [&_svg]:h-4 [&_svg]:w-4", hi === j ? "text-brand" : "text-mute")}>{it.icon}</span>}
                       </span>
                       <span className="flex-1 truncate">{it.label}</span>
                       {it.shortcut && <span className="pl-4 text-[12px] tracking-wide text-mute">{it.shortcut}</span>}

@@ -115,7 +115,7 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
           className={cx(
             h,
             "inline-flex origin-center animate-[aui148-open_.32s_cubic-bezier(.16,1,.3,1)_both] items-center justify-between rounded-lg bg-paper p-0.5",
-            "shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]",
+            "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.09)]",
             disabled && "pointer-events-none opacity-50",
           )}
         >
@@ -124,7 +124,7 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
             aria-label={qty === 1 ? `Remove ${product} from cart` : `One less ${product}`}
             disabled={disabled}
             onClick={() => set(qty - 1)}
-            className={cx(size === "md" ? "w-9" : "w-7", "grid h-full shrink-0 place-items-center rounded-[6px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50")}
+            className={cx(size === "md" ? "w-9" : "w-7", "grid h-full shrink-0 place-items-center rounded-[6px] text-ink-2 outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50")}
           >
             <Icon d={qty === 1 ? TRASH : MINUS} />
           </button>
@@ -145,7 +145,7 @@ export function CartQuantity({ value, defaultValue = 0, onChange, stock = 99, pr
             onClick={() => set(qty + 1)}
             className={cx(
               size === "md" ? "w-9" : "w-7",
-              "grid h-full shrink-0 place-items-center rounded-[6px] text-ink-2 outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50",
+              "grid h-full shrink-0 place-items-center rounded-[6px] text-ink-2 outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50",
               qty >= stock && "cursor-not-allowed opacity-35 hover:bg-transparent active:scale-100",
             )}
           >

@@ -110,7 +110,7 @@ export function WhatsNewStackCard({ updates = SAMPLE, onOpen, onDismiss, onDismi
               key={u.id}
               aria-hidden={!top || undefined}
               inert={!top || undefined}
-              className="relative col-start-1 row-start-1 origin-top rounded-[12px] bg-paper p-3.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_10px_24px_-12px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] transition-[transform,opacity] duration-300"
+              className="relative col-start-1 row-start-1 origin-top rounded-[12px] bg-paper p-3.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_10px_24px_-12px_rgb(0_0_0/0.22)] transition-[transform,opacity] duration-300"
               style={{
                 zIndex: 10 - Math.max(depth, 0) + (out ? 10 : 0),
                 transform: out ? "translateX(36px) rotate(2deg)" : `translateY(${-depth * 6}px) scale(${1 - depth * 0.05})`,
@@ -130,7 +130,7 @@ export function WhatsNewStackCard({ updates = SAMPLE, onOpen, onDismiss, onDismi
                     type="button"
                     onClick={() => dismiss(u.id)}
                     aria-label={`Dismiss ${u.title}`}
-                    className="-mr-1.5 -mt-1.5 grid h-7 w-7 shrink-0 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="-mr-1.5 -mt-1.5 grid h-7 w-7 shrink-0 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.92] focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
                       <path d="m5 5 14 14" />

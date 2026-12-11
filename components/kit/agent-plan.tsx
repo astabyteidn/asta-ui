@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Badge } from "@/components/kit/badge";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
@@ -8,6 +9,8 @@ const CURVE = "cubic-bezier(.16,1,.3,1)";
 const KEYFRAMES = `@keyframes asta-plan-spin { to { transform: rotate(360deg) } }
 @keyframes asta-plan-pop { from { opacity: 0; transform: scale(.6) } }
 @keyframes asta-plan-draw { from { stroke-dashoffset: 1 } }
+@keyframes asta-plan-sweep { from { transform: translateX(-100%) } to { transform: translateX(260%) } }
+.asta-plan-a[data-rest] * { animation-play-state: paused }
 @keyframes asta-plan-in { from { opacity: 0; transform: translateY(4px) } }
 @media (prefers-reduced-motion: reduce) { .asta-plan-a, .asta-plan-a * { animation: none !important; transition-duration: 0s !important } }`;
 
@@ -60,6 +63,7 @@ function useNow(on: boolean, el: RefObject<HTMLElement | null>) {
     const sync = () => {
       clearInterval(timer);
       timer = undefined;
+      node?.toggleAttribute("data-rest", !seen || document.hidden);
       if (seen && !document.hidden) {
         tick();
         timer = setInterval(tick, 250);
@@ -76,6 +80,7 @@ function useNow(on: boolean, el: RefObject<HTMLElement | null>) {
     sync();
     return () => {
       clearInterval(timer);
+      node?.removeAttribute("data-rest");
       io?.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
@@ -102,7 +107,7 @@ function StatusIcon({ status, small }: { status: PlanStepStatus; small?: boolean
     );
   if (status === "failed")
     return (
-      <span className={cx(box, "asta-plan-a grid shrink-0 place-items-center rounded-full bg-ink text-paper animate-[asta-plan-pop_.35s_cubic-bezier(.16,1,.3,1)_both]")} aria-hidden>
+      <span className={cx(box, "asta-plan-a grid shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-ink)_18%,var(--color-paper))] text-ink animate-[asta-plan-pop_.35s_cubic-bezier(.16,1,.3,1)_both]")} aria-hidden>
         <svg viewBox="0 0 24 24" className="h-[70%] w-[70%]" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round">
           <path d="M12 7.5v5" />
           <path d="M12 16h.01" />
@@ -130,7 +135,7 @@ function elapsed(s: PlanStep, now: number) {
 /**
  * A task list an agent works through while you watch. Steps go from pending to running to done, skipped or
  * failed, each with its own timer. The running step opens by itself to show its live log line, and its check
- * draws in when it finishes. Failures use a word and an icon, not red.
+ * draws in when it finishes. A sheen crosses the running step, and the bar on top has one segment per step. Failures use a word and an icon, not red.
  */
 export function AgentPlan({ title, steps, action, footer, className }: AgentPlanProps) {
   const root = useRef<HTMLElement>(null);
@@ -160,7 +165,7 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
       ref={root}
       aria-label={title}
       className={cx(
-        "asta-plan-a flex w-full flex-col rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)]",
+        "asta-plan-a flex w-full flex-col rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -170,26 +175,30 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
       </p>
       <header className="flex flex-col gap-3 px-4 pb-3 pt-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[12px] text-mute">
-              {running && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand animate-[asta-plan-pop_1.2s_ease-in-out_infinite_alternate]" />}
-              <span className={cx(failedAt >= 0 && "font-medium text-ink")}>{state}</span>
-              {spent > 0 && <span className="tabular-nums">· {formatStepTime(spent)}</span>}
-            </p>
-            <h3 className="mt-0.5 text-[14.5px] font-medium leading-snug tracking-[-0.01em]">{title}</h3>
-          </div>
+          <h3 className="min-w-0 text-[15px] font-medium leading-snug tracking-[-0.015em]">{title}</h3>
           {action}
         </div>
-        <div className="flex items-center gap-3">
-          <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-paper-2">
-            <span
-              className={cx("absolute inset-0 origin-left transition-[transform,background-color] duration-700 motion-reduce:transition-none", failedAt >= 0 ? "bg-ink" : "bg-brand")}
-              style={{ transform: `scaleX(${total ? doneCount / total : 0})`, transitionTimingFunction: CURVE }}
-            />
-          </div>
-          <p className="shrink-0 text-[12px] tabular-nums text-mute">
-            <span className="font-medium text-ink">{doneCount}</span> of {total}
+        <div className="flex items-center gap-2.5">
+          <Badge size="sm" tone={running || allDone ? "accent" : "neutral"} pulse={running}>
+            {state}
+          </Badge>
+          <p className="ml-auto shrink-0 text-[12.5px] tabular-nums text-mute">
+            <span className="text-ink">{doneCount}</span> of {total}
+            {spent >= 100 && ` · ${formatStepTime(spent)}`}
           </p>
+        </div>
+        <div aria-hidden className="flex gap-1">
+          {steps.map((s) => (
+            <span key={s.id} className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-ink/8">
+              <span
+                className={cx(
+                  "block h-full origin-left rounded-full transition-transform motion-reduce:transition-none",
+                  s.status === "failed" ? "bg-ink" : s.status === "skipped" ? "bg-[color-mix(in_srgb,var(--color-ink)_26%,transparent)]" : "bg-brand",
+                )}
+                style={{ transform: `scaleX(${settled(s.status) ? 1 : s.status === "running" ? 0.75 : 0})`, transitionDuration: s.status === "running" ? "6s" : ".5s", transitionTimingFunction: CURVE }}
+              />
+            </span>
+          ))}
         </div>
       </header>
 
@@ -219,9 +228,11 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
                   {s.title}
                 </span>
                 {(s.status === "skipped" || s.status === "failed") && (
-                  <span className={cx("shrink-0 rounded px-1.5 py-px text-[11px]", s.status === "failed" ? "bg-ink font-medium text-paper" : "bg-paper-2 text-mute")}>{WORD[s.status]}</span>
+                  <Badge size="sm" variant={s.status === "failed" ? "soft" : "outline"}>
+                    {WORD[s.status]}
+                  </Badge>
                 )}
-                {t !== undefined && s.status !== "skipped" && <span className="w-12 shrink-0 text-right text-[12px] tabular-nums text-mute">{formatStepTime(t)}</span>}
+                {t !== undefined && t >= 100 && s.status !== "skipped" && <span className="w-12 shrink-0 text-right text-[12px] tabular-nums text-mute">{formatStepTime(t)}</span>}
                 {canOpen && (
                   <svg
                     viewBox="0 0 24 24"
@@ -230,7 +241,7 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
                     style={{ transitionTimingFunction: CURVE }}
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
@@ -241,8 +252,13 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
             );
             return (
               <li key={s.id} className="relative">
+                {s.status === "running" && (
+                  <span aria-hidden className="asta-plan-a pointer-events-none absolute inset-0 overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] animate-[asta-plan-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
+                    <span className="absolute inset-y-0 left-0 w-1/2 bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--color-brand)_16%,transparent),transparent)] animate-[asta-plan-sweep_2.2s_linear_infinite] motion-reduce:hidden" />
+                  </span>
+                )}
                 {i < total - 1 && (
-                  <span aria-hidden className="pointer-events-none absolute bottom-[-6px] left-[17px] top-[30px] w-px bg-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" />
+                  <span aria-hidden className={cx("pointer-events-none absolute bottom-[-8px] left-[16.5px] top-[32px] w-px transition-colors duration-500", s.status === "done" ? "bg-[color-mix(in_srgb,var(--color-brand)_55%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]")} />
                 )}
                 {canOpen ? (
                   <button
@@ -250,25 +266,25 @@ export function AgentPlan({ title, steps, action, footer, className }: AgentPlan
                     aria-expanded={open}
                     aria-controls={bodyId}
                     onClick={() => setPinned((p) => ({ ...p, [s.id]: !open }))}
-                    className="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2 py-2 outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="relative flex min-h-10 w-full items-center gap-2.5 rounded-[10px] px-2 py-2 outline-none pointer-coarse:min-h-11 transition-colors duration-200 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     {row}
                     <span className="sr-only">, {WORD[s.status]}</span>
                   </button>
                 ) : (
-                  <div className="flex min-h-10 w-full items-center gap-2.5 px-2 py-2">
+                  <div className="relative flex min-h-10 w-full items-center gap-2.5 px-2 py-2">
                     {row}
                     <span className="sr-only">, {WORD[s.status]}</span>
                   </div>
                 )}
                 {open && (
-                  <div id={bodyId} className="asta-plan-a flex flex-col gap-1.5 pb-2 pl-[38px] pr-2 animate-[asta-plan-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
+                  <div id={bodyId} className="asta-plan-a relative flex flex-col gap-1.5 pb-2.5 pl-[36px] pr-2 animate-[asta-plan-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
                     {s.detail && (
                       <p
                         key={s.detail}
                         className={cx(
-                          "asta-plan-a truncate text-[12px] leading-relaxed animate-[asta-plan-in_.3s_cubic-bezier(.16,1,.3,1)_both]",
-                          s.status === "running" ? "font-mono text-mute" : s.status === "failed" ? "whitespace-normal text-ink" : "text-mute",
+                          "asta-plan-a truncate text-[12.5px] leading-relaxed animate-[asta-plan-in_.3s_cubic-bezier(.16,1,.3,1)_both]",
+                          s.status === "running" ? "text-ink-2" : s.status === "failed" ? "whitespace-normal text-ink" : "text-mute",
                         )}
                         title={s.detail}
                       >

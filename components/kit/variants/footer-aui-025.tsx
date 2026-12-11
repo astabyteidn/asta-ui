@@ -134,7 +134,7 @@ function Socials({ socials, className }: { socials: { label: string; href: strin
             href={s.href}
             aria-label={s.label}
             className={cx(
-              "grid h-8 w-8 place-items-center rounded-[8px] text-mute transition-[transform,color,background-color] duration-300 hover:-translate-y-px hover:bg-paper-2 hover:text-ink active:scale-90 motion-reduce:transition-colors",
+              "grid h-8 w-8 place-items-center rounded-[8px] text-mute transition-[transform,color,background-color] duration-300 hover:-translate-y-px hover:bg-ink/6 hover:text-ink active:scale-90 motion-reduce:transition-colors",
               EASE,
               ring,
             )}

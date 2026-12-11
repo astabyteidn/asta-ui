@@ -5,9 +5,9 @@ import { Avatar } from "@/components/kit/avatar";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
-const RING = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]";
 const HOVER = "hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,transparent)]";
-const ON = "bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
+const ON = "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)]";
+const TINT = "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand";
 
 export interface SidebarItem {
   id: string;
@@ -42,7 +42,7 @@ export interface SidebarProps {
   /** Links pinned to the bottom, under the promo card. */
   footer?: SidebarItem[];
   promo?: SidebarPromo;
-  /** The striped button near the bottom, for an upgrade or a plan. */
+  /** The brand button near the bottom, for an upgrade or a plan. */
   cta?: { label: string; icon?: ReactNode; onClick?: () => void };
   /** Workspace switcher at the very bottom. The menu opens upward. */
   workspaces?: SidebarWorkspace[];
@@ -60,7 +60,7 @@ export interface SidebarProps {
 }
 
 const Icon = ({ d, className = "" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={cx("h-4 w-4", className)} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -70,7 +70,7 @@ function Logo({ w, size = "sm" }: { w: SidebarWorkspace; size?: "sm" | "md" }) {
     <span
       aria-hidden
       className={cx(
-        "flex shrink-0 items-center justify-center overflow-hidden bg-brand font-semibold text-paper [&>*]:h-full [&>*]:w-full",
+        "flex shrink-0 items-center justify-center overflow-hidden bg-brand font-semibold text-on-brand [&>*]:h-full [&>*]:w-full",
         size === "sm" ? "h-5 w-5 rounded-[5px] text-[11px]" : "h-7 w-7 rounded-[7px] text-[12.5px]",
       )}
     >
@@ -122,9 +122,9 @@ function Row({ it, on, collapsed, onClick, flat }: { it: SidebarItem; on: boolea
       aria-current={on ? "page" : undefined}
       aria-label={collapsed ? it.label : undefined}
       onClick={onClick}
-      className={cx(itemCls, on ? cx("text-ink", flat && ON) : cx("text-ink-2 hover:text-ink", HOVER))}
+      className={cx(itemCls, on ? cx("font-medium text-brand", flat && ON) : cx("text-ink-2 hover:text-ink", HOVER))}
     >
-      <span className={cx("relative flex w-10 shrink-0 justify-center transition-colors duration-200 [&_svg]:h-[18px] [&_svg]:w-[18px]", on ? "text-ink" : "text-mute group-hover/item:text-ink")}>
+      <span className={cx("relative flex w-10 shrink-0 justify-center transition-colors duration-200 [&_svg]:h-[18px] [&_svg]:w-[18px]", on ? "text-brand" : "text-mute group-hover/item:text-ink")}>
         {it.icon}
         {!!it.badge && (
           <span
@@ -155,8 +155,8 @@ function Row({ it, on, collapsed, onClick, flat }: { it: SidebarItem; on: boolea
 }
 
 /**
- * App sidebar: a wordmark, grouped navigation with a sliding grey pill, then a promo card, footer
- * links, a striped call to action and the workspace switcher at the bottom. It folds to a 64px icon
+ * App sidebar: a wordmark, grouped navigation with a sliding brand pill, then a promo card, footer
+ * links, a brand call to action and the workspace switcher at the bottom. It folds to a 64px icon
  * rail where labels fade out and tooltips take over. Arrow keys move between items.
  */
 export function Sidebar({
@@ -253,7 +253,7 @@ export function Sidebar({
       data-collapsed={collapsed || undefined}
       className={cx(
         // perf-ok: the width glide is deliberate. It runs once per click, and the page beside the sidebar has to follow it; a transform would leave a gap or overlap the content.
-        "relative flex h-full shrink-0 flex-col bg-paper-2 px-3 py-3 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[width] duration-500",
+        "relative flex h-full shrink-0 flex-col bg-paper-2 px-3 py-3 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-[width] duration-[380ms]",
         EASE,
         collapsed ? "w-16" : "w-[248px]",
         className,
@@ -281,7 +281,7 @@ export function Sidebar({
               HOVER,
             )}
           >
-            <Icon d="M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM9.5 4.5v15M15.5 10l-2 2 2 2" className={cx("transition-transform duration-500", EASE, collapsed && "-scale-x-100")} />
+            <Icon d="M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM9.5 4.5v15M15.5 10l-2 2 2 2" className={cx("transition-transform duration-[380ms]", EASE, collapsed && "-scale-x-100")} />
             {collapsed && <Tip>Expand</Tip>}
           </button>
         </div>
@@ -296,7 +296,7 @@ export function Sidebar({
             <span
               ref={indicator}
               aria-hidden
-              className={cx("absolute inset-x-0 top-0 h-9 rounded-lg opacity-0 transition-[transform,opacity] duration-500", ON, EASE)}
+              className={cx("absolute inset-x-0 top-0 h-9 rounded-lg opacity-0 transition-[transform,opacity] duration-[320ms]", ON, EASE)}
             />
             {groups.map((g, gi) => (
               <div key={g.label ?? gi} className={cx(gi > 0 && "mt-5")}>
@@ -326,10 +326,10 @@ export function Sidebar({
         {/* Promo card: gone on the rail, fades back in once the column has room again. */}
         {promo && promoOpen && !collapsed && (
           <div
-            className={cx("group/promo relative mt-3 min-w-[222px] shrink-0 rounded-xl bg-paper p-4", RING, promo.onClick && "transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_2%,var(--color-paper))]")}
+            className={cx("group/promo relative mt-3 min-w-[222px] shrink-0 rounded-xl bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_8px_20px_-12px_rgb(0_0_0/0.2)]", promo.onClick && "transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_2%,var(--color-paper))]")}
             style={{ animation: "kit-sb-fade .3s .25s cubic-bezier(.16,1,.3,1) both" }}
           >
-            {promo.icon && <span className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-paper-2 text-mute [&_svg]:h-4 [&_svg]:w-4">{promo.icon}</span>}
+            {promo.icon && <span className={cx("mb-3 flex h-8 w-8 items-center justify-center rounded-lg [&_svg]:h-4 [&_svg]:w-4", TINT)}>{promo.icon}</span>}
             {promo.onClick ? (
               <button type="button" onClick={promo.onClick} className="block text-left text-[14px] font-medium text-ink outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-brand/50">
                 {promo.title}
@@ -346,7 +346,7 @@ export function Sidebar({
                   setPromoOpen(false);
                   promo.onDismiss?.();
                 }}
-                className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <Icon d="M6 6l12 12M18 6 6 18" className="h-3.5 w-3.5" />
               </button>
@@ -365,30 +365,20 @@ export function Sidebar({
           </ul>
         )}
 
-        {/* Call to action: outlined, with a hatched tail. */}
+        {/* Call to action: a soft brand tint, so it never competes with the page's own primary button. */}
         {cta && (
           <button
             type="button"
             onClick={cta.onClick}
             aria-label={collapsed ? cta.label : undefined}
-            className={cx(itemCls, "mt-2 h-10 shrink-0 overflow-visible bg-paper font-medium text-ink", RING, "hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))]")}
+            className={cx(itemCls, "mt-2 h-10 shrink-0 overflow-visible font-medium hover:bg-[color-mix(in_srgb,var(--color-brand)_16%,transparent)]", TINT)}
           >
-            <span
-              aria-hidden
-              className={cx(
-                "pointer-events-none absolute inset-y-0 right-0 w-3/5 rounded-r-lg bg-[repeating-linear-gradient(-45deg,color-mix(in_srgb,var(--color-ink)_9%,transparent)_0_1px,transparent_1px_6px)] [mask-image:linear-gradient(to_right,transparent,black)] transition-opacity duration-300",
-                collapsed ? "opacity-0" : "opacity-100",
-              )}
+            <span className="flex w-10 shrink-0 justify-center [&_svg]:h-[18px] [&_svg]:w-[18px]">{cta.icon ?? <Icon d="M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6Z" />}</span>
+            <Label hidden={collapsed}>{cta.label}</Label>
+            <Icon
+              d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"
+              className={cx("mr-3 shrink-0 transition-[opacity,translate] duration-300", EASE, collapsed ? "opacity-0" : "group-hover/item:translate-x-0.5")}
             />
-            <span className="relative flex w-10 shrink-0 justify-center">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-paper [&_svg]:h-3 [&_svg]:w-3">
-                {cta.icon ?? <Icon d="M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6Z" />}
-              </span>
-            </span>
-            <Label hidden={collapsed} className="relative">
-              <span className="block text-center">{cta.label}</span>
-            </Label>
-            {!collapsed && <span aria-hidden className="w-10 shrink-0" />}
             {collapsed && <Tip>{cta.label}</Tip>}
           </button>
         )}
@@ -435,10 +425,10 @@ export function Sidebar({
                     trigger.current?.focus();
                   } else rove(e, "[role=menuitemradio]", e.currentTarget);
                 }}
-                className="absolute bottom-[calc(100%+6px)] left-0 z-30 w-[232px] origin-bottom-left rounded-xl bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_36px_-14px_rgb(0_0_0/0.3)]"
-                style={{ animation: "kit-sb-pop .28s cubic-bezier(.16,1,.3,1) both" }}
+                className="absolute bottom-[calc(100%+6px)] left-0 z-30 w-[232px] origin-bottom-left rounded-xl bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.4),0_4px_10px_-6px_rgb(0_0_0/0.15)]"
+                style={{ animation: "kit-sb-pop .2s cubic-bezier(.16,1,.3,1) both" }}
               >
-                <p className="px-2 pb-1.5 pt-1 text-[11.5px] text-mute">Workspaces</p>
+                <p className="px-2 pb-1.5 pt-1 text-[12px] font-medium text-mute">Workspaces</p>
                 {workspaces.map((w) => {
                   const on = w.id === current.id;
                   return (
@@ -448,7 +438,7 @@ export function Sidebar({
                       role="menuitemradio"
                       aria-checked={on}
                       onClick={() => pick(w.id)}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left outline-none transition-colors hover:bg-paper-2 focus-visible:bg-paper-2"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left outline-none hover:bg-ink/6 focus-visible:bg-ink/8"
                     >
                       <Logo w={w} size="md" />
                       <span className="flex min-w-0 flex-1 flex-col leading-tight">

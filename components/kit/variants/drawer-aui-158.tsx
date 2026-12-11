@@ -111,7 +111,7 @@ export function SnapSheet({ expanded, defaultExpanded = false, onExpandedChange,
         role="region"
         aria-labelledby={`${uid}-h`}
         onKeyDown={onKey}
-        className="pointer-events-auto absolute inset-x-0 bottom-0 mx-auto flex max-h-[calc(100%-40px)] max-w-[560px] flex-col rounded-t-[18px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_-1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_-16px_40px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)] will-change-transform motion-reduce:!transition-none"
+        className="pointer-events-auto absolute inset-x-0 bottom-0 mx-auto flex max-h-[calc(100%-40px)] max-w-[560px] flex-col rounded-t-[18px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_-1px_2px_rgb(0_0_0/0.05),0_-16px_40px_-16px_rgb(0_0_0/0.28)] will-change-transform motion-reduce:!transition-none"
         style={{ transform: `translateY(calc(${base}))`, transition: `transform .5s ${EASE}` }}
       >
         <div onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} className="shrink-0 cursor-grab select-none [touch-action:none] active:cursor-grabbing">

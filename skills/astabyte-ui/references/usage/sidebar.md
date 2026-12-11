@@ -42,7 +42,7 @@ export interface SidebarProps {
   /** Links pinned to the bottom, under the promo card. */
   footer?: SidebarItem[];
   promo?: SidebarPromo;
-  /** The striped button near the bottom, for an upgrade or a plan. */
+  /** The brand button near the bottom, for an upgrade or a plan. */
   cta?: { label: string; icon?: ReactNode; onClick?: () => void };
   /** Workspace switcher at the very bottom. The menu opens upward. */
   workspaces?: SidebarWorkspace[];
@@ -85,10 +85,11 @@ export function Sidebar({
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/astabyte/button";
 import { Sidebar, type SidebarGroup, type SidebarItem } from "@/components/astabyte/sidebar";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -98,33 +99,39 @@ const GROUPS: SidebarGroup[] = [
     items: [
       { id: "home", label: "Home", icon: icon("M4 10.5 12 4l8 6.5M6 9v10.5h12V9M10 19.5v-5h4v5") },
       { id: "projects", label: "Projects", icon: icon("M3.5 7A1.5 1.5 0 0 1 5 5.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z") },
-      { id: "studio", label: "Studio", icon: icon("M5 6h8.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM15.5 10.5l5.5-3.5v10l-5.5-3.5") },
-      { id: "flows", label: "Flows", icon: icon("M5 3.5h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5ZM15 13.5h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5ZM7 10.5V14a2.5 2.5 0 0 0 2.5 2.5h4") },
-      { id: "assets", label: "Assets", icon: icon("M12 4l8.5 4.5L12 13 3.5 8.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"), badge: 3 },
+      { id: "review", label: "Review", icon: icon("M5 5.5h14v10h-9l-4 3.5v-3.5H5z"), badge: 3 },
+      { id: "assets", label: "Assets", icon: icon("M12 4l8.5 4.5L12 13 3.5 8.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5") },
     ],
   },
   {
     label: "Pinned",
     items: [
-      { id: "image", label: "Image editor", icon: icon("M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7.25 9.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0M4 17l5-5 4 4 2.5-2.5 4.5 4.5") },
-      { id: "video", label: "Video", icon: icon("M5 6h8.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM15.5 10.5l5.5-3.5v10l-5.5-3.5") },
-      { id: "voice", label: "Voice", icon: icon("M12 3.5h0a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h0a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3ZM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5") },
-      { id: "captions", label: "Captions", icon: icon("M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7 12.5h3M13 12.5h4M7 15.5h6M16 15.5h1") },
-      { id: "more", label: "More tools", icon: icon("M4.5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17.5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0") },
+      { id: "autumn", label: "Autumn campaign", icon: icon("M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7.25 9.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0M4 17l5-5 4 4 2.5-2.5 4.5 4.5") },
+      { id: "launch", label: "Launch video", icon: icon("M5 6h8.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM15.5 10.5l5.5-3.5v10l-5.5-3.5") },
     ],
   },
+];
+
+const FILES: [art: string, name: string, when: string][] = [
+  ["bathers", "Riverside cover", "12 minutes ago"],
+  ["wheat", "Field notes", "1 hour ago"],
+  ["parasol", "Summer poster", "Yesterday"],
+  ["grande-jatte", "Sunday park", "Monday"],
+  ["hoarfrost", "Winter teaser", "Last week"],
 ];
 
 const FOOTER: SidebarItem[] = [{ id: "api", label: "MCP and API", icon: icon("M5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7.5 9.5l3 2.5-3 2.5M12.5 15h4") }];
 
 export default function SidebarDemo() {
-  const [page, setPage] = useState("studio");
-  const title = [...GROUPS.flatMap((g) => g.items), ...FOOTER].find((i) => i.id === page)?.label;
+  const [page, setPage] = useState("projects");
+  const items = [...GROUPS.flatMap((g) => g.items), ...FOOTER];
+  const at = items.findIndex((i) => i.id === page);
+  // Each page starts the same files at a different place, so moving around feels real.
+  const files = [...FILES.slice(at % FILES.length), ...FILES.slice(0, at % FILES.length)].slice(0, 4);
 
   return (
-    <div className="flex min-h-[820px] w-full items-center justify-center p-3 sm:p-6">
-      {/* A small app frame: the sidebar on the left, a mock page on the right. */}
-      <div className="flex h-[820px] w-full max-w-[860px] overflow-hidden rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_24px_60px_-30px_rgb(0_0_0/0.35)]">
+    <div className="flex min-h-[680px] w-full items-center justify-center p-3 sm:p-6">
+      <div className="flex h-[640px] overflow-hidden rounded-2xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] sm:w-full sm:max-w-[860px]">
         <Sidebar
           brand="Astabyte"
           groups={GROUPS}
@@ -133,27 +140,32 @@ export default function SidebarDemo() {
           onNavigate={setPage}
           promo={{
             title: "Invite your team",
-            text: "Bring people in to edit and share projects together.",
-            icon: icon("M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4Z"),
-            onClick: () => setPage("home"),
+            text: "Work on the same files together.",
             onDismiss: () => {},
           }}
-          cta={{ label: "Upgrade" }}
+          cta={{ label: "Upgrade to Pro" }}
           workspaces={[
-            { id: "studio", name: "Astabyte Studio", plan: "Team plan" },
-            { id: "personal", name: "Personal", plan: "Pro plan" },
-            { id: "labs", name: "Astabyte Labs", plan: "Free" },
+            { id: "studio", name: "Astabyte Studio", plan: "12 members" },
+            { id: "labs", name: "Astabyte Labs", plan: "4 members" },
+            { id: "personal", name: "Personal", plan: "Just you" },
           ]}
         />
         <main className="min-w-0 flex-1 p-6 max-sm:hidden">
-          <p className="text-[12px] text-mute">Astabyte Studio</p>
-          <h3 className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-ink">{title}</h3>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {Array.from({ length: 3 }, (_, i) => (
-              <div key={i} className="h-24 rounded-[10px] bg-paper-2" />
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="truncate text-[20px] font-medium tracking-[-0.03em] text-ink">{items[at]?.label}</h3>
+            <Button size="sm" variant="accent">
+              New file
+            </Button>
+          </div>
+          <div key={page} className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6">
+            {files.map(([art, name, when]) => (
+              <div key={name} className="min-w-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none starting:translate-y-1.5 starting:opacity-0">
+                <img src={`/lab/art/${art}.webp`} alt="" width={320} height={240} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" />
+                <p className="mt-2.5 truncate text-[14px] font-medium text-ink">{name}</p>
+                <p className="text-[12.5px] text-mute">{when}</p>
+              </div>
             ))}
           </div>
-          <div className="mt-3 h-40 rounded-[10px] bg-paper-2" />
         </main>
       </div>
     </div>

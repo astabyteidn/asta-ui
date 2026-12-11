@@ -91,7 +91,7 @@ export function CardSegmented({ segments = SEGMENTS, value, defaultValue, onChan
             className={cx(
               "absolute left-0 top-0 w-full rounded-[9px] bg-paper transition-[transform] duration-[380ms] motion-reduce:transition-none",
               "h-[calc(100%/var(--n))] translate-y-[calc(var(--i)*100%)] sm:h-full sm:w-[calc(100%/var(--n))] sm:translate-x-[calc(var(--i)*100%)] sm:translate-y-0",
-              "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+              "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),0_8px_20px_-10px_rgb(0_0_0/0.22)]",
             )}
             style={vars}
           />

@@ -39,7 +39,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="relative h-[440px] w-full max-w-[720px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative h-[440px] w-full max-w-[720px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div className="flex items-end justify-between px-5 pb-3 pt-5">
           <div>
             <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Orders</p>
@@ -56,7 +56,7 @@ export default function Demo() {
                   setI(j);
                   setOpen(true);
                 }}
-                className="flex h-[52px] w-full items-center gap-3 rounded-[10px] px-3 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current]:bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)]"
+                className="flex h-[52px] w-full items-center gap-3 rounded-[10px] px-3 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current]:bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)]"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                   {initials(r.who)}

@@ -161,7 +161,7 @@ function TaskToast({ item: t, onDismiss }: { item: Item; onDismiss: () => void }
   return (
     <li
       role={t.phase === "error" ? "alert" : "status"}
-      className="relative overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] transition-[transform,opacity] duration-200"
+      className="relative overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_18px_40px_-14px_rgb(0_0_0/0.26)] transition-[transform,opacity] duration-200"
       style={{
         animation: `aui146-in .4s ${EASE} both`,
         opacity: t.leaving ? 0 : 1,
@@ -223,7 +223,7 @@ function TaskToast({ item: t, onDismiss }: { item: Item; onDismiss: () => void }
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss"
-            className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="m5 5 14 14" />

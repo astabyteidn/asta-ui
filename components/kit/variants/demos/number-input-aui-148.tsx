@@ -24,7 +24,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-2">
+      <div className="w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] p-2">
         <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-3.5 sm:px-5">
           <div>
             <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Astabyte store</p>
@@ -39,7 +39,7 @@ export default function Demo() {
         </div>
         <ul className="flex flex-col">
           {PRODUCTS.map((p) => (
-            <li key={p.id} className="flex items-center gap-3.5 rounded-[10px] px-2 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70 sm:px-3">
+            <li key={p.id} className="flex items-center gap-3.5 rounded-[10px] px-2 py-2.5 transition-[background-color] duration-150 hover:bg-ink/4 sm:px-3">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[10px] bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d={p.art} />

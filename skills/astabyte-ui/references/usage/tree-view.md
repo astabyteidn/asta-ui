@@ -79,17 +79,17 @@ export default function TreeViewDemo() {
   const parts = sel?.split("/") ?? [];
 
   return (
-    <div className="flex min-h-[460px] w-full items-center justify-center p-6 sm:p-10">
-      <div className="flex w-full max-w-md flex-col gap-3">
-        <div className="rounded-xl bg-paper p-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
-          <p className="px-2.5 pb-2 pt-1.5 text-[11.5px] font-medium text-mute">Explorer</p>
+    <div className="flex min-h-[520px] w-full items-start justify-center p-4 pt-8 sm:p-10">
+      <div className="w-full max-w-sm overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
+        <h2 className="px-4 pb-1 pt-3.5 text-[15px] font-medium tracking-[-0.01em] text-ink">storefront</h2>
+        <div className="p-2">
           <TreeView nodes={FILES} label="Project files" selected={sel} onSelect={(id) => setSel(id)} defaultExpanded={["src", "src/app"]} />
         </div>
-        <p className="flex min-h-5 flex-wrap items-center justify-center gap-1 text-[12.5px] text-mute" aria-live="polite">
+        <p className="flex min-h-10 flex-wrap items-center gap-1.5 bg-paper-2 px-4 py-2 text-[12.5px] text-mute" aria-live="polite">
           {parts.map((p, i) => (
-            <span key={i} className="inline-flex items-center gap-1">
+            <span key={i} className="inline-flex items-center gap-1.5">
               {i > 0 && <span aria-hidden>/</span>}
-              <span className={i === parts.length - 1 ? "text-ink-2" : undefined}>{p}</span>
+              <span className={i === parts.length - 1 ? "font-medium text-ink" : undefined}>{p}</span>
             </span>
           ))}
         </p>

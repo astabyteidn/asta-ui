@@ -96,7 +96,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
 
   if (!v)
     return (
-      <div className={cx("w-full rounded-[14px] bg-paper p-8 text-center text-[13.5px] text-mute shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+      <div className={cx("w-full rounded-[14px] bg-paper p-8 text-center text-[13.5px] text-mute shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
         No history yet. Changes show up here after the first save.
       </div>
     );
@@ -106,7 +106,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
       aria-labelledby={`${uid}-t`}
       className={cx(
         "w-full overflow-hidden rounded-[14px] bg-paper",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -144,7 +144,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
                 onClick={() => choose(i)}
                 className={cx(
                   "relative shrink-0 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:w-[176px]",
-                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper-2/70",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper))]",
                 )}
               >
                 <span className="flex items-center gap-1.5 text-[13px] font-medium text-ink">
@@ -184,7 +184,7 @@ export function RecordHistory({ record = "Billing settings", versions = VERSIONS
                     </p>
                   )}
                   {c.after !== undefined && c.after !== "" ? (
-                    <p className="flex gap-2 rounded-[7px] bg-paper px-2.5 py-1.5 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_2px_0_0_var(--color-brand)]">
+                    <p className="flex gap-2 rounded-[7px] bg-paper px-2.5 py-1.5 text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_2px_0_0_var(--color-brand)]">
                       <span aria-hidden className="w-3 shrink-0 select-none text-center text-brand">+</span>
                       <span className="sr-only">After: </span>
                       <span className="min-w-0 break-all">{c.after}</span>

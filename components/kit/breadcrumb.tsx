@@ -97,7 +97,7 @@ function Overflow({ items }: { items: Crumb[] }) {
     all[next]?.focus();
   };
 
-  const ROW = "flex w-full min-w-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink";
+  const ROW = "flex w-full min-w-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] text-ink-2 outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:bg-ink/6 focus-visible:text-ink";
 
   return (
     <div ref={root} className="relative flex">
@@ -116,7 +116,7 @@ function Overflow({ items }: { items: Crumb[] }) {
           }
         }}
         className={cx(
-          "flex h-6 w-7 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50",
+          "flex h-6 w-7 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50",
           open && "bg-paper-2 text-ink",
         )}
       >

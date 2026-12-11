@@ -45,7 +45,7 @@ export default function Demo() {
             type="button"
             aria-pressed={scene === s.id}
             onClick={() => pick(s.id)}
-            className="h-7 rounded-[6px] px-3 text-[12.5px] font-medium tracking-[-0.01em] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+            className="h-7 rounded-[6px] px-3 text-[12.5px] font-medium tracking-[-0.01em] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
           >
             {s.label}
           </button>
@@ -55,7 +55,7 @@ export default function Demo() {
       {/* An app sidebar with the trial card pinned to its foot. */}
       <aside className="flex h-[440px] w-full max-w-[280px] flex-col rounded-[14px] bg-paper-2 p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
         <div className="flex items-center gap-2 px-2 py-1.5">
-          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-[8px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[11px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-[8px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[11px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">
             A
           </span>
           <span className="min-w-0">
@@ -70,7 +70,7 @@ export default function Demo() {
               href="#"
               onClick={(e) => e.preventDefault()}
               aria-current={i === 1 ? "page" : undefined}
-              className="flex h-9 items-center gap-2.5 rounded-[8px] px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper/60 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:bg-paper aria-[current=page]:font-medium aria-[current=page]:text-ink aria-[current=page]:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+              className="flex h-9 items-center gap-2.5 rounded-[8px] px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper/60 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:bg-paper aria-[current=page]:font-medium aria-[current=page]:text-ink aria-[current=page]:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
             >
               <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d={d} />

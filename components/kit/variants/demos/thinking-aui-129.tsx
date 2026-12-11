@@ -43,7 +43,7 @@ export default function Demo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <div className="w-full max-w-[480px] space-y-4">
-        <div className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[5px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.08),transparent)] px-3.5 py-2.5 text-pretty text-[13.5px] leading-relaxed text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_4px_12px_-6px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]">
+        <div className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[5px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.08),transparent)] px-3.5 py-2.5 text-pretty text-[13.5px] leading-relaxed text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_4px_12px_-6px_rgb(0_0_0/0.3)]">
           Invoices show <span className="whitespace-nowrap tabular-nums">Rp 1.239.999,50</span>. Can you make them round to whole rupiah?
         </div>
         <AgentSteps steps={steps} title="Fixing invoice rounding" onStop={() => setStopped(true)} onRetry={() => setFail(false)} />

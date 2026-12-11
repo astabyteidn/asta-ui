@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FeatureFlags, type FeatureFlag, type FlagChange, type NewFeatureFlag } from "@/components/kit/feature-flags";
+import { SegmentedControl } from "@/components/kit/segmented-control";
 
 const DAY = 86_400_000;
 const ago = (days: number) => new Date(Date.now() - days * DAY);
@@ -106,19 +107,7 @@ export default function FeatureFlagsDemo() {
         onCreate={create}
         className="max-w-[880px]"
       />
-      <div role="group" aria-label="Preview state" className="flex gap-1 rounded-lg bg-paper-2 p-1">
-        {VIEWS.map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={view === v}
-            onClick={() => setView(v)}
-            className="h-7 rounded-md px-2.5 text-[12.5px] text-mute outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
-          >
-            {v}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl size="sm" label="Preview state" segments={VIEWS.map((v) => ({ value: v, label: v }))} value={view} onChange={(v) => setView(v as typeof view)} />
     </div>
   );
 }

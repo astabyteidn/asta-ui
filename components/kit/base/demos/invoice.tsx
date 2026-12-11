@@ -18,7 +18,7 @@ export default function InvoiceDemo() {
         due="Nov 15, 2026"
         brand={
           <p className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.03em]">
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-ink text-[11px] text-paper">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-brand text-[11px] text-on-brand">
               A
             </span>
             Astabyte

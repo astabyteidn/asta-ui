@@ -270,7 +270,7 @@ function Panel({ menu }: { menu: MinimalNavbarMenu }) {
                 href={it.href}
                 style={at(ci * 3 + n)}
                 className={cx(
-                  "aui-009-t group/t flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 transition-[background-color,opacity] duration-200 hover:bg-paper-2 group-has-[a:hover]/m:opacity-65 hover:!opacity-100",
+                  "aui-009-t group/t flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 transition-[background-color,opacity] duration-200 hover:bg-ink/6 group-has-[a:hover]/m:opacity-65 hover:!opacity-100",
                   FOCUS,
                 )}
               >
@@ -520,7 +520,7 @@ export function MinimalNavbar({
   }, [sheet, close]);
 
   const pill = cx(
-    "group/p flex h-8 items-center gap-1 rounded-lg px-2.5 text-[14px] font-medium text-ink/70 transition-colors duration-200 hover:bg-paper-2 hover:text-ink aria-expanded:bg-paper-2 aria-expanded:text-ink",
+    "group/p flex h-8 items-center gap-1 rounded-lg px-2.5 text-[14px] font-medium text-ink/70 transition-colors duration-200 hover:bg-ink/6 hover:text-ink aria-expanded:bg-ink/6 aria-expanded:text-ink",
     FOCUS,
   );
 
@@ -590,7 +590,7 @@ export function MinimalNavbar({
           <a
             href={secondary.href}
             style={at(items.length + 1)}
-            className={cx("aui-009-in hidden h-8 items-center rounded-lg px-3 text-[13px] font-medium text-ink/70 transition-colors hover:bg-paper-2 hover:text-ink @min-[760px]:inline-flex", FOCUS)}
+            className={cx("aui-009-in hidden h-8 items-center rounded-lg px-3 text-[13px] font-medium text-ink/70 transition-colors hover:bg-ink/6 hover:text-ink @min-[760px]:inline-flex", FOCUS)}
           >
             {secondary.label}
           </a>
@@ -613,7 +613,7 @@ export function MinimalNavbar({
             aria-expanded={sheet}
             aria-controls={id}
             onClick={() => setSheet((v) => !v)}
-            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-paper-2 @min-[640px]:hidden", FOCUS)}
+            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-ink/6 @min-[640px]:hidden", FOCUS)}
           >
             <span className={cx("absolute h-[1.5px] w-4 rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "rotate-45" : "-translate-y-[3.5px]")} />
             <span className={cx("absolute h-[1.5px] w-4 rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "-rotate-45" : "translate-y-[3.5px]")} />
@@ -641,7 +641,7 @@ export function MinimalNavbar({
                   <ul className="overflow-hidden px-2" inert={section !== it.label || undefined}>
                     {flat(it.menu).map((t) => (
                       <li key={t.title}>
-                        <a href={t.href} onClick={() => close(false)} className={cx("flex items-center gap-3 rounded-[8px] px-2 py-2 hover:bg-paper-2", FOCUS)}>
+                        <a href={t.href} onClick={() => close(false)} className={cx("flex items-center gap-3 rounded-[8px] px-2 py-2 hover:bg-ink/6", FOCUS)}>
                           {t.icon && <Badge icon={t.icon} size="h-7 w-7" />}
                           <span className="flex flex-col">
                             <span className="text-[14px] font-medium text-ink">{t.title}</span>

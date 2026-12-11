@@ -23,7 +23,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="flex w-full max-w-[600px] flex-col overflow-visible rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="flex w-full max-w-[600px] flex-col overflow-visible rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
           <div>
             <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Deployments</p>
@@ -40,7 +40,7 @@ export default function Demo() {
             ["1f09bd3", "feat/invoices", "Add PDF export for orders", "Building", "just now", "DA"],
             ["77de0a1", "main", "Bump image cache to 1 hour", "Ready", "1 h ago", "NS"],
           ].map(([sha, branch, msg, state, when, who]) => (
-            <li key={sha} className="flex min-h-[52px] items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70">
+            <li key={sha} className="flex min-h-[52px] items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-ink/4">
               <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                 {who}
               </span>

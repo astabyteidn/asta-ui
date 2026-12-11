@@ -12,7 +12,8 @@ const MESSAGES: InboxMessage[] = [
     body: [
       "Hi team,",
       "Loved the new hero. Two small things on mobile before we ship: the price row wraps under 360px, and the sticky cart button covers the last FAQ item.",
-      "Otherwise this is ready. Can we aim for Thursday?",
+      "I also asked support what people write in about most. Delivery dates come first, so a line under the price would help. I put a rough version in the shared file.",
+      "Otherwise this is ready. Can we aim for Thursday? I'm free after 2 if you want to look at it together.",
       "Ingrid",
     ],
     time: "9:41",
@@ -25,7 +26,7 @@ const MESSAGES: InboxMessage[] = [
     email: "billing@astabyte.com",
     subject: "Invoice INV-2026-0142 is due Nov 15",
     preview: "Your invoice for $13,697.71 is ready. Pay online in a minute…",
-    body: ["Your invoice for $13,697.71 is ready.", "You can pay online, or download the PDF for bank transfer. Thanks for working with us."],
+    body: ["Your invoice for $13,697.71 is ready.", "You can pay online, or download the PDF for bank transfer. Thanks for working with us.", "The invoice covers the October build, two rounds of review and the hosting for this quarter. Reply here if a line looks wrong and we will fix it the same day."],
     time: "8:12",
     unread: true,
     label: "Billing",

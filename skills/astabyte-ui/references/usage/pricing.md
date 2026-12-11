@@ -14,7 +14,7 @@ export interface Plan {
   price: Record<Billing, number>;
   features: string[];
   cta: { label: string; href: string };
-  /** The recommended plan gets the dark card and a badge. */
+  /** The recommended plan gets the raised card with a brand edge, and this as its badge. */
   highlight?: string;
 }
 

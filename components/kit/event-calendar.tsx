@@ -75,11 +75,11 @@ function Arrow({ dir }: { dir: 1 | -1 }) {
 }
 
 const navBtn =
-  "grid h-8 w-8 place-items-center rounded-md text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50";
+  "grid h-8 w-8 place-items-center rounded-lg text-ink-2 outline-none transition-[background-color,color,scale] duration-150 active:scale-90 pointer-coarse:h-11 pointer-coarse:w-11 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50";
 
 /**
- * A month calendar with event pills and a list for the selected day. Months slide in from the side you
- * moved to. Arrow keys move by day and week, Home and End jump to the week's ends, Page Up and Page
+ * A month calendar with a dot per event (titles once it is wide) and a list for the selected day. The blue
+ * tile glides to the day you pick and months slide in from the side you moved to. Arrow keys move by day and week, Home and End jump to the week's ends, Page Up and Page
  * Down change the month, and Enter selects.
  */
 export function EventCalendar({ events, selected, defaultSelected, onSelect, today: todayProp, locale, weekStartsOn = 1, onEventClick, className }: EventCalendarProps) {
@@ -135,9 +135,11 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
     [locale],
   );
 
-  // Always six weeks, so the height never jumps between months.
-  const start = addDays(view, -((view.getDay() - weekStartsOn + 7) % 7));
-  const days = Array.from({ length: 42 }, (_, i) => addDays(start, i));
+  // The weeks the month needs. The grid keeps one height, so it never jumps between months.
+  const offset0 = (view.getDay() - weekStartsOn + 7) % 7;
+  const start = addDays(view, -offset0);
+  const weeks = Math.ceil((offset0 + new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()) / 7);
+  const days = Array.from({ length: weeks * 7 }, (_, i) => addDays(start, i));
   const weekdays = days.slice(0, 7).map((d) => fmt.weekday.format(d));
   // The focusable cell: the focused day if it's on screen, else the 1st of the month.
   const tabDay = days.some((d) => keyOf(d) === keyOf(focusDay)) ? focusDay : view;
@@ -196,158 +198,199 @@ export function EventCalendar({ events, selected, defaultSelected, onSelect, tod
   };
 
   const dayEvents = byDay.get(keyOf(sel)) ?? [];
-  const rows = Array.from({ length: 6 }, (_, r) => days.slice(r * 7, r * 7 + 7));
+  const rows = Array.from({ length: weeks }, (_, r) => days.slice(r * 7, r * 7 + 7));
+  const at = days.findIndex((d) => keyOf(d) === keyOf(sel));
+  // Quiet days also list what comes next, so there is always something to read.
+  const next = dayEvents.length < 3 ? events.filter((e) => day0(e.date) > sel).sort((a, b) => day0(a.date).getTime() - day0(b.date).getTime() || minutesOf(a) - minutesOf(b)).slice(0, 3) : [];
 
   return (
-    <div className={cx("kit-ec grid w-full gap-6 md:grid-cols-[minmax(0,1fr)_240px]", !ready && "invisible", className)} aria-hidden={!ready || undefined}>
+    <div className={cx("kit-ec @container w-full", !ready && "invisible", className)} aria-hidden={!ready || undefined}>
       <style href="asta-event-calendar" precedence="asta">{KEYFRAMES}</style>
+      <div className="grid overflow-hidden rounded-2xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] @2xl:grid-cols-[minmax(0,1fr)_264px]">
+        <div className="min-w-0 p-4 @md:p-5">
+          <header className="mb-3 flex items-center gap-1">
+            <h3 className="mr-auto pl-1 text-[17px] font-medium tracking-[-0.02em] text-ink" aria-live="polite">
+              {fmt.month.format(view)}
+            </h3>
+            <button
+              type="button"
+              onClick={() => today && pick(today, false)}
+              className="h-8 rounded-lg px-3 text-[13px] font-medium text-ink-2 outline-none transition-colors duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:h-11"
+            >
+              Today
+            </button>
+            <button type="button" aria-label="Previous month" onClick={() => goMonth(-1)} className={navBtn}>
+              <Arrow dir={-1} />
+            </button>
+            <button type="button" aria-label="Next month" onClick={() => goMonth(1)} className={navBtn}>
+              <Arrow dir={1} />
+            </button>
+          </header>
 
-      <div className="min-w-0">
-        <header className="mb-4 flex items-center gap-2">
-          <h3 className="mr-auto text-[17px] font-medium tracking-[-0.02em] text-ink" aria-live="polite">
-            {fmt.month.format(view)}
-          </h3>
-          <button
-            type="button"
-            onClick={() => today && pick(today, false)}
-            className="h-8 rounded-md px-3 text-[13px] text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-          >
-            Today
-          </button>
-          <button type="button" aria-label="Previous month" onClick={() => goMonth(-1)} className={navBtn}>
-            <Arrow dir={-1} />
-          </button>
-          <button type="button" aria-label="Next month" onClick={() => goMonth(1)} className={navBtn}>
-            <Arrow dir={1} />
-          </button>
-        </header>
-
-        <div className="overflow-hidden">
-          <div
-            ref={grid}
-            key={keyOf(view)}
-            role="grid"
-            aria-label={fmt.month.format(view)}
-            style={dir ? { animation: `${dir > 0 ? "kit-ec-next" : "kit-ec-prev"} .45s ${CURVE}` } : undefined}
-          >
-            <div role="row" className="grid grid-cols-7 pb-2">
+          <div ref={grid} role="grid" aria-label={fmt.month.format(view)} className="overflow-hidden">
+            <div role="row" className="grid grid-cols-7 pb-1">
               {weekdays.map((w) => (
-                <span key={w} role="columnheader" className="px-2 text-[11.5px] font-medium text-mute">
+                <span key={w} role="columnheader" className="text-center text-[12px] font-medium text-mute @4xl:px-2.5 @4xl:text-left">
                   {w}
                 </span>
               ))}
             </div>
-            {rows.map((week, r) => (
-              <div key={r} role="row" className="grid grid-cols-7 gap-1 pb-1">
-                {week.map((d) => {
-                  const k = keyOf(d);
-                  const list = byDay.get(k) ?? [];
-                  const out = !sameMonth(d, view);
-                  const isToday = !!today && k === keyOf(today);
-                  const isSel = k === keyOf(sel);
-                  const label = `${fmt.long.format(d)}${isToday ? ", today" : ""}, ${list.length ? `${list.length} event${list.length > 1 ? "s" : ""}` : "no events"}`;
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      role="gridcell"
-                      data-day={k}
-                      aria-label={label}
-                      aria-selected={isSel}
-                      aria-current={isToday ? "date" : undefined}
-                      tabIndex={k === keyOf(tabDay) ? 0 : -1}
-                      onClick={() => pick(d)}
-                      onKeyDown={(e) => onKey(e, d)}
-                      onFocus={() => {
-                        if (k !== keyOf(focusDay)) setFocusDay(d);
-                      }}
-                      className={cx(
-                        "group relative flex h-[76px] flex-col items-stretch gap-1 rounded-[10px] p-1.5 text-left outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 sm:h-[88px]",
-                        isSel ? "bg-paper-2" : "hover:bg-[color-mix(in_srgb,var(--color-paper-2)_60%,transparent)]",
-                      )}
-                    >
-                      <span
-                        className={cx(
-                          "grid h-6 w-6 place-items-center rounded-full text-[12.5px] tabular-nums transition-colors duration-200",
-                          isToday ? "bg-brand font-medium text-on-brand" : out ? "text-mute/60" : "text-ink",
-                        )}
+            <div
+              key={keyOf(view)}
+              role="rowgroup"
+              className="relative grid h-[318px] @4xl:h-[560px]"
+              style={{ gridTemplateRows: `repeat(${weeks}, minmax(0, 1fr))`, animation: dir ? `${dir > 0 ? "kit-ec-next" : "kit-ec-prev"} .45s ${CURVE}` : undefined }}
+            >
+              {/* One tile for the picked day. It glides from day to day. */}
+              {at >= 0 && (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-0 top-0 p-0.5 transition-transform duration-400 ease-[cubic-bezier(.16,1,.3,1)]"
+                  style={{ width: `${100 / 7}%`, height: `${100 / weeks}%`, transform: `translate(${(at % 7) * 100}%, ${Math.floor(at / 7) * 100}%)` }}
+                >
+                  <span className="mx-auto block h-full max-w-[56px] rounded-xl bg-brand shadow-[0_6px_14px_-6px_color-mix(in_srgb,var(--color-brand)_60%,transparent)] @4xl:max-w-none @4xl:bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] @4xl:shadow-[inset_0_0_0_1.5px_var(--color-brand)]" />
+                </span>
+              )}
+              {rows.map((week, r) => (
+                <div key={r} role="row" className="relative grid grid-cols-7">
+                  {week.map((d) => {
+                    const k = keyOf(d);
+                    const list = byDay.get(k) ?? [];
+                    const out = !sameMonth(d, view);
+                    const isToday = !!today && k === keyOf(today);
+                    const isSel = k === keyOf(sel);
+                    const label = `${fmt.long.format(d)}${isToday ? ", today" : ""}, ${list.length ? `${list.length} event${list.length > 1 ? "s" : ""}` : "no events"}`;
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        role="gridcell"
+                        data-day={k}
+                        aria-label={label}
+                        aria-selected={isSel}
+                        aria-current={isToday ? "date" : undefined}
+                        tabIndex={k === keyOf(tabDay) ? 0 : -1}
+                        onClick={() => pick(d)}
+                        onKeyDown={(e) => onKey(e, d)}
+                        onFocus={() => {
+                          if (k !== keyOf(focusDay)) setFocusDay(d);
+                        }}
+                        className="group relative flex min-w-0 flex-col items-center justify-center gap-1 p-0.5 outline-none @4xl:items-stretch @4xl:justify-start @4xl:p-2"
                       >
-                        {d.getDate()}
-                      </span>
-                      {/* Pills on wider screens, dots on narrow ones. */}
-                      <span className="hidden min-w-0 flex-col gap-0.5 sm:flex" aria-hidden>
-                        {list.slice(0, 2).map((ev) => (
-                          <span
-                            key={ev.id}
-                            className={cx(
-                              "truncate rounded-[5px] px-1.5 text-[11px] leading-[18px]",
-                              ev.accent ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] text-ink-2",
-                              out && "opacity-50",
-                            )}
-                          >
-                            {ev.title}
-                          </span>
-                        ))}
-                        {list.length > 2 && <span className="px-1.5 text-[11px] leading-4 text-mute">+{list.length - 2} more</span>}
-                      </span>
-                      {list.length > 0 && (
-                        <span className="flex gap-0.5 px-1 sm:hidden" aria-hidden>
+                        <span
+                          aria-hidden
+                          className={cx(
+                            "absolute inset-0.5 mx-auto max-w-[56px] rounded-xl transition-colors duration-150 group-focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-brand)_55%,transparent)] @4xl:max-w-none",
+                            !isSel && "group-hover:bg-ink/6",
+                            !isSel && isToday && "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-brand)_45%,transparent)]",
+                            isSel && "group-focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand),inset_0_0_0_3.5px_var(--color-paper)]",
+                          )}
+                        />
+                        <span
+                          className={cx(
+                            "relative text-[14px] leading-none tabular-nums transition-colors duration-200 @4xl:px-0.5 @4xl:text-left @4xl:text-[13px]",
+                            isSel ? "font-medium text-on-brand @4xl:text-brand" : isToday ? "font-medium text-brand" : out ? "text-mute/60" : "text-ink",
+                          )}
+                        >
+                          {d.getDate()}
+                        </span>
+                        {/* Dots on a small calendar, titles on a wide one. */}
+                        <span className="relative flex h-[5px] gap-[3px] @4xl:hidden" aria-hidden>
                           {list.slice(0, 3).map((ev) => (
-                            <span key={ev.id} className={cx("h-1.5 w-1.5 rounded-full", ev.accent ? "bg-brand" : "bg-mute")} />
+                            <span key={ev.id} className={cx("h-[5px] w-[5px] rounded-full transition-colors duration-200", isSel ? "bg-on-brand" : ev.accent ? "bg-brand" : "bg-ink/30", out && "opacity-50")} />
                           ))}
                         </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
+                        <span className="relative mt-1 hidden min-w-0 flex-col gap-0.5 text-left @4xl:flex" aria-hidden>
+                          {list.slice(0, 2).map((ev) => (
+                            <span
+                              key={ev.id}
+                              className={cx(
+                                "truncate rounded-[5px] px-1.5 text-[11.5px] leading-[19px]",
+                                ev.accent ? "bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-brand" : "bg-ink/6 text-ink-2",
+                                out && "opacity-50",
+                              )}
+                            >
+                              {ev.title}
+                            </span>
+                          ))}
+                          {list.length > 2 && <span className="px-1.5 text-[11.5px] leading-4 text-mute">{list.length - 2} more</span>}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <aside aria-label="Selected day" className="min-w-0 md:pt-12">
-        <div key={keyOf(sel)} style={{ animation: `kit-ec-up .4s ${CURVE}` }}>
-          <p className="text-[12px] font-medium text-mute">{today && keyOf(sel) === keyOf(today) ? "Today" : "Selected"}</p>
-          <h4 className="mt-1 text-[15px] font-medium tracking-[-0.01em] text-ink">{fmt.head.format(sel)}</h4>
-          {dayEvents.length ? (
-            <ul className="mt-4 flex flex-col gap-1">
-              {dayEvents.map((ev, i) => {
-                const body = (
-                  <>
-                    <span className={cx("mt-1.5 h-2 w-2 shrink-0 rounded-full", ev.accent ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]")} />
-                    <span className="min-w-0">
-                      <span className="block truncate text-[13.5px] text-ink">{ev.title}</span>
-                      <span className="block text-[12px] tabular-nums text-mute">
+        <aside aria-label="Selected day" className="min-w-0 border-t border-ink/8 bg-[color-mix(in_srgb,var(--color-paper-2)_55%,var(--color-paper))] p-4 @md:p-5 @2xl:border-l @2xl:border-t-0">
+          <div key={keyOf(sel)} style={{ animation: `kit-ec-up .4s ${CURVE}` }}>
+            <p className={cx("text-[12.5px] font-medium", today && keyOf(sel) === keyOf(today) ? "text-brand" : "text-mute")}>{today && keyOf(sel) === keyOf(today) ? "Today" : "Selected"}</p>
+            <h4 className="mt-0.5 text-[17px] font-medium tracking-[-0.02em] text-ink">{fmt.head.format(sel)}</h4>
+            {dayEvents.length ? (
+              <ul className="mt-4 flex flex-col gap-1.5">
+                {dayEvents.map((ev, i) => {
+                  const body = (
+                    <>
+                      <span aria-hidden className={cx("absolute inset-y-2.5 left-2 w-[3px] rounded-full", ev.accent ? "bg-brand" : "bg-ink/20")} />
+                      <span className="block truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{ev.title}</span>
+                      <span className="mt-0.5 block text-[12.5px] tabular-nums text-mute">
                         {ev.time ?? "All day"}
-                        {ev.note && ` · ${ev.note}`}
+                        {ev.note && `, ${ev.note}`}
                       </span>
-                    </span>
-                  </>
-                );
-                const cls = "flex w-full gap-3 rounded-lg px-2 py-2 text-left";
-                return (
-                  <li key={ev.id} style={{ animation: `kit-ec-up .4s ${CURVE} ${i * 45}ms both` }}>
-                    {onEventClick ? (
+                    </>
+                  );
+                  const cls =
+                    "relative block w-full rounded-[10px] bg-paper py-2.5 pl-5 pr-3 text-left shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent),0_1px_2px_rgb(0_0_0/0.05)]";
+                  return (
+                    <li key={ev.id} style={{ animation: `kit-ec-up .4s ${CURVE} ${i * 45}ms both` }}>
+                      {onEventClick ? (
+                        <button
+                          type="button"
+                          onClick={() => onEventClick(ev)}
+                          className={cx(cls, "outline-none transition-[background-color,scale] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper))] active:scale-[.985] focus-visible:ring-2 focus-visible:ring-brand/50")}
+                        >
+                          {body}
+                        </button>
+                      ) : (
+                        <div className={cls}>{body}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-4 rounded-[10px] border border-dashed border-ink/15 px-3 py-3 text-[13.5px] text-mute">Nothing planned.</p>
+            )}
+            {next.length > 0 && (
+              <>
+                <p className="mt-5 text-[12.5px] font-medium text-mute">Coming up</p>
+                <ul className="-mx-2 mt-1 flex flex-col">
+                  {next.map((ev, i) => (
+                    <li key={ev.id} style={{ animation: `kit-ec-up .4s ${CURVE} ${(dayEvents.length + i) * 45}ms both` }}>
                       <button
                         type="button"
-                        onClick={() => onEventClick(ev)}
-                        className={cx(cls, "outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50")}
+                        onClick={() => pick(day0(ev.date), false)}
+                        className="flex w-full items-center gap-3 rounded-[10px] px-2 py-1.5 text-left outline-none transition-colors duration-150 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
-                        {body}
+                        <span className="grid h-10 w-10 shrink-0 place-content-center rounded-lg bg-paper text-center shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                          <span className="text-[10.5px] leading-3 text-mute">{fmt.weekday.format(ev.date)}</span>
+                          <span className="text-[14px] font-medium leading-4 tabular-nums text-ink">{ev.date.getDate()}</span>
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-[13.5px] text-ink">{ev.title}</span>
+                          <span className="block text-[12.5px] tabular-nums text-mute">{ev.time ?? "All day"}</span>
+                        </span>
                       </button>
-                    ) : (
-                      <div className={cls}>{body}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-4 rounded-[10px] bg-paper-2 px-3 py-4 text-[13px] text-mute">Nothing planned.</p>
-          )}
-        </div>
-      </aside>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

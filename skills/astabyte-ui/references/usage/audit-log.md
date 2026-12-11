@@ -51,6 +51,7 @@ export interface AuditFilters {
 }
 
 export interface AuditLogProps {
+  /** Pass a new array to add events: the new ones slide in at the top. */
   defaultEvents?: AuditEvent[];
   /** Fetch the next, older page. Reject to show an inline retry. */
   onLoadMore?: () => Promise<{ events: AuditEvent[]; hasMore?: boolean }> | { events: AuditEvent[]; hasMore?: boolean };
@@ -78,7 +79,7 @@ export interface AuditLogProps {
 export function auditToCsv(events: AuditEvent[])
 
 export function AuditLog({
-  defaultEvents = [],
+  defaultEvents = NONE,
   onLoadMore,
   hasMore: hasMoreProp = false,
   onExport,
@@ -100,8 +101,9 @@ export function AuditLog({
 ```tsx
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AuditLog, type AuditActor, type AuditEvent } from "@/components/astabyte/audit-log";
+import { SegmentedControl } from "@/components/astabyte/segmented-control";
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -163,16 +165,26 @@ async function loadMore() {
   return page === 1 ? { events: OLDER, hasMore: true } : { events: [], hasMore: false };
 }
 
+// Arrives while you look at the log.
+const liveEvent = (): AuditEvent => ({ id: "evt_01JFA7C3VX", at: new Date(), actor: BIMA, category: "members", action: "changed the role of", target: "Dewi Lestari", detail: "to Admin", ...JKT, changes: [{ field: "Role", before: "Billing admin", after: "Admin" }] });
+
+const NONE: AuditEvent[] = [];
 const VIEWS = ["Log", "Empty", "Loading", "Error"] as const;
 
 export default function AuditLogDemo() {
   const [view, setView] = useState<(typeof VIEWS)[number]>("Log");
+  const [events, setEvents] = useState(EVENTS);
+
+  useEffect(() => {
+    const t = setTimeout(() => setEvents([liveEvent(), ...EVENTS]), 2600);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <div className="flex min-h-[640px] w-full flex-col items-center justify-center gap-5 p-4 sm:p-10">
       <AuditLog
         key={view}
-        defaultEvents={view === "Log" ? EVENTS : []}
+        defaultEvents={view === "Log" ? events : NONE}
         hasMore={view === "Log"}
         onLoadMore={loadMore}
         loading={view === "Loading"}
@@ -181,22 +193,16 @@ export default function AuditLogDemo() {
         maxHeight={520}
         className="max-w-[880px]"
       />
-      <div role="group" aria-label="Preview state" className="flex gap-1 rounded-lg bg-paper-2 p-1">
-        {VIEWS.map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={view === v}
-            onClick={() => {
-              page = 0;
-              setView(v);
-            }}
-            className="h-7 rounded-md px-2.5 text-[12.5px] text-mute outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
-          >
-            {v}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        size="sm"
+        label="Preview state"
+        segments={VIEWS.map((v) => ({ value: v, label: v }))}
+        value={view}
+        onChange={(v) => {
+          page = 0;
+          setView(v as typeof view);
+        }}
+      />
     </div>
   );
 }

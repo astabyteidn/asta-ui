@@ -54,8 +54,8 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     // Reopened mid-exit: drop the held exit frame, or the panel stays invisible once the enter ends.
     for (const el of [p, backdrop.current]) el?.getAnimations().forEach((a) => a.cancel());
     const from = still() ? "none" : fromTrigger();
-    p.animate([{ transform: from, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: EASE });
-    backdrop.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+    p.animate([{ transform: from, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: EASE });
+    backdrop.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
   }, [open]);
 
   // Exit: shrink back into the trigger, then unmount (Radix returns focus via onCloseAutoFocus).
@@ -63,8 +63,8 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     if (open || !mounted) return;
     const p = panel.current;
     if (!p || still()) return setMounted(false);
-    backdrop.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-out", fill: "forwards" });
-    const a = p.animate([{ transform: "none", opacity: 1 }, { transform: fromTrigger(), opacity: 0 }], { duration: 280, easing: EASE, fill: "forwards" });
+    backdrop.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-out", fill: "forwards" });
+    const a = p.animate([{ transform: "none", opacity: 1 }, { transform: fromTrigger(), opacity: 0 }], { duration: 180, easing: EASE, fill: "forwards" });
     a.onfinish = () => setMounted(false);
     return () => {
       a.onfinish = null;
@@ -75,7 +75,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
 
   const layer = (
     <div className={cx(contained ? "absolute" : "fixed", "inset-0 z-50 flex items-center justify-center p-4")}>
-      <D.Overlay forceMount ref={backdrop} className={cx("absolute inset-0 bg-[color-mix(in_srgb,var(--color-ink)_38%,transparent)] will-change-[opacity]", contained && "rounded-[inherit]")} />
+      <D.Overlay forceMount ref={backdrop} className={cx("absolute inset-0 bg-black/45 will-change-[opacity]", contained && "rounded-[inherit]")} />
       <D.Content
         forceMount
         ref={panel}
@@ -94,13 +94,13 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
         }}
         className={cx(
           "relative max-h-full w-full max-w-[400px] overflow-y-auto overscroll-contain rounded-2xl bg-paper p-6 outline-none",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_24px_60px_-20px_rgb(0_0_0/0.45)]",
+          "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_28px_70px_-20px_rgb(0_0_0/0.6)]",
           className,
         )}
       >
         <D.Close
           aria-label="Close"
-          className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-lg text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m5 5 14 14" />

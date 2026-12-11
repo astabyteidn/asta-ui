@@ -2431,7 +2431,7 @@
   const clEntries = (root) => [...root.querySelectorAll(".asta-whats-new-entry")];
 
   function clApply(root) {
-    const tag = root.querySelector("[data-asta-whats-new-tag][aria-pressed=true]")?.dataset.astaChangelogTag ?? "all";
+    const tag = root.querySelector("[data-asta-whats-new-tag][aria-pressed=true]")?.dataset.astaWhatsNewTag ?? "all";
     const q = (root.querySelector("[data-asta-whats-new-search]")?.value ?? "").trim().toLowerCase();
     let shown = 0;
     for (const li of clEntries(root)) {
@@ -2520,7 +2520,7 @@
       clMarkRead(root);
       clFocus(root.querySelector(".asta-whats-new-title"));
     } else if (near(e, "[data-asta-whats-new-clear]")) {
-      root.querySelectorAll("[data-asta-whats-new-tag]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.astaChangelogTag === "all")));
+      root.querySelectorAll("[data-asta-whats-new-tag]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.astaWhatsNewTag === "all")));
       const field = root.querySelector("[data-asta-whats-new-search]");
       if (field) field.value = "";
       clApply(root);

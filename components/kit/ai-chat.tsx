@@ -15,6 +15,15 @@ export interface AiChatMessage {
   failed?: boolean;
 }
 
+export interface AiChatSuggestion {
+  /** Sent as the prompt. */
+  text: string;
+  /** A muted second line. */
+  hint?: string;
+  /** A 16px icon. Defaults to a chat bubble. */
+  icon?: ReactNode;
+}
+
 export interface AiChatProps {
   /**
    * Produces the reply to the latest prompt. Return an async iterable of text chunks to stream it, or a
@@ -24,8 +33,8 @@ export interface AiChatProps {
   defaultMessages?: AiChatMessage[];
   /** Called whenever a message is added or a reply finishes. */
   onMessagesChange?: (messages: AiChatMessage[]) => void;
-  /** Prompt chips shown while the conversation is empty. */
-  suggestions?: string[];
+  /** Prompts shown while the conversation is empty: plain strings, or with an icon and a second line. */
+  suggestions?: (string | AiChatSuggestion)[];
   title?: string;
   /** Shown above the suggestions while the conversation is empty. */
   greeting?: string;
@@ -35,17 +44,36 @@ export interface AiChatProps {
 
 const KEYFRAMES = `@keyframes kit-ac-tok { from { opacity: 0 } }
 @keyframes kit-ac-in { from { opacity: 0; transform: translateY(8px) } }
-@keyframes kit-ac-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0) } 40% { opacity: 1; transform: translateY(-2px) } }
+@keyframes kit-ac-wave { 0%, 60%, 100% { opacity: .35 } 30% { opacity: 1 } }
+@keyframes kit-ac-breathe { 50% { opacity: .3 } }
+@keyframes kit-ac-turn { 0% { transform: rotate(0) scale(1) } 50% { transform: rotate(45deg) scale(.78) } 100% { transform: rotate(90deg) scale(1) } }
+@keyframes kit-ac-arrive { from { opacity: 0; transform: scale(.9) rotate(-20deg) } }
 @keyframes kit-ac-pop { from { opacity: 0; transform: scale(.6) } }
 @media (prefers-reduced-motion: reduce) { .kit-ac, .kit-ac * { animation: none !important; transition-duration: 0s !important; } }`;
 
 let seq = 0;
 const uid = () => `m${Date.now().toString(36)}${(seq++).toString(36)}`;
 
-function Mark() {
+const THINKING = [..."Thinking"];
+
+/** The assistant's sparkle. It turns slowly while a reply is on its way. */
+function Mark({ live, big }: { live?: boolean; big?: boolean }) {
   return (
-    <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand">
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
+    <span
+      aria-hidden
+      className={cx(
+        "grid shrink-0 place-items-center",
+        big
+          ? "relative h-14 w-14 rounded-[16px] bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.18),transparent)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_0_0_7px_color-mix(in_srgb,var(--color-brand)_10%,transparent),0_16px_36px_-8px_color-mix(in_srgb,var(--color-brand)_60%,transparent)]"
+          : "h-7 w-7 rounded-lg bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand",
+      )}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className={big ? "h-7 w-7" : "h-3.5 w-3.5"}
+        fill="currentColor"
+        style={big ? { animation: `kit-ac-arrive .9s ${CURVE} .05s both` } : live ? { animation: `kit-ac-turn 1.8s ${CURVE} infinite` } : undefined}
+      >
         <path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" />
         <path d="M19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" opacity=".55" />
       </svg>
@@ -60,14 +88,14 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="grid h-7 w-7 place-items-center rounded-md text-mute outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+      className="grid h-7 w-7 place-items-center rounded-md text-mute outline-none transition-colors duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:h-11 pointer-coarse:w-11"
     >
       {children}
     </button>
   );
 }
 
-const svg = { viewBox: "0 0 24 24", className: "h-3.5 w-3.5", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const svg = { viewBox: "0 0 24 24", className: "h-4 w-4", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
 /** The tokens that arrived in one frame. Batches never change once added, so old ones skip re-rendering. */
 const Batch = memo(function Batch({ tokens }: { tokens: string[] }) {
@@ -94,23 +122,27 @@ const Message = memo(function Message({ m, live, waiting, parts, isLast, copied,
   if (m.role === "user") {
     return (
       <li className="flex justify-end" style={{ animation: `kit-ac-in .4s ${CURVE}` }}>
-        <p className="max-w-[80%] whitespace-pre-wrap rounded-xl bg-paper-2 px-3.5 py-2.5 text-[14px] leading-relaxed text-ink">{m.content}</p>
+        <p className="max-w-[80%] whitespace-pre-wrap rounded-[14px] rounded-br-[5px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] px-3.5 py-2.5 text-[14px] leading-relaxed text-ink">{m.content}</p>
       </li>
     );
   }
   return (
     <li className="group flex gap-3">
-      <Mark />
+      <Mark live={live} />
       <div className="min-w-0 flex-1 pt-0.5">
         {live && waiting ? (
-          <span role="img" className="inline-flex h-6 items-center gap-1" aria-label="Thinking">
-            {[0, 1, 2].map((i) => (
-              <span key={i} className="h-1.5 w-1.5 rounded-full bg-mute" style={{ animation: `kit-ac-dot 1.1s ${CURVE} ${i * 140}ms infinite` }} />
+          // A light runs through the letters.
+          <span role="img" className="inline-flex h-6 items-center text-[14px] text-ink" aria-label="Thinking">
+            {THINKING.map((c, i) => (
+              <span key={i} style={{ animation: `kit-ac-wave 1.5s ease-in-out ${i * 80}ms infinite both` }}>
+                {c}
+              </span>
             ))}
           </span>
         ) : (
           <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-ink">
             {parts && parts.length ? parts.map((b, i) => <Batch key={i} tokens={b} />) : m.content}
+            {live && <span aria-hidden className="ml-1 inline-block h-2 w-2 rounded-full bg-brand" style={{ animation: "kit-ac-breathe 1s ease-in-out infinite" }} />}
           </p>
         )}
         {!live && (m.stopped || m.failed) && <p className="mt-1.5 text-[12.5px] text-mute">{m.failed ? "Something went wrong. Try again." : "Stopped."}</p>}
@@ -124,11 +156,11 @@ const Message = memo(function Message({ m, live, waiting, parts, isLast, copied,
             {m.content && (
               <IconButton label={copied ? "Copied" : "Copy"} onClick={() => onCopy(m)}>
                 {copied ? (
-                  <svg {...svg} key="ok" style={{ animation: `kit-ac-pop .3s ${CURVE}` }}>
+                  <svg key="ok" {...svg} style={{ animation: `kit-ac-pop .3s ${CURVE}` }}>
                     <path d="m5 12.5 4.5 4.5L19 7.5" />
                   </svg>
                 ) : (
-                  <svg {...svg} key="copy">
+                  <svg key="copy" {...svg}>
                     <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
                     <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
                   </svg>
@@ -333,7 +365,7 @@ export function AiChat({
   return (
     <div
       className={cx(
-        "kit-ac flex h-[540px] w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)]",
+        "kit-ac flex h-[540px] w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -342,8 +374,8 @@ export function AiChat({
         {status}
       </p>
 
-      <header className="flex items-center gap-2.5 px-5 pb-3 pt-4">
-        <Mark />
+      <header className="flex h-14 items-center gap-2.5 px-4 shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
+        <Mark live={!!streaming} />
         <h3 className="text-[14px] font-medium tracking-[-0.01em] text-ink">{title}</h3>
       </header>
 
@@ -357,29 +389,49 @@ export function AiChat({
           const el = e.currentTarget;
           pinned.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
         }}
-        className="min-h-0 flex-1 overflow-y-auto px-5 [scrollbar-width:thin]"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 [scrollbar-width:thin]"
       >
         {empty ? (
-          <div className="flex h-full flex-col items-center justify-center pb-6 text-center" style={{ animation: `kit-ac-in .5s ${CURVE}` }}>
-            <p className="text-[22px] font-medium tracking-[-0.03em] text-ink">{greeting}</p>
+          <div className="flex min-h-full flex-col items-center justify-center py-4 text-center sm:py-6">
+            <Mark big />
+            <p className="mt-4 text-balance text-[22px] sm:mt-6 font-medium leading-tight tracking-[-0.03em] text-ink" style={{ animation: `kit-ac-in .5s ${CURVE} 60ms both` }}>
+              {greeting}
+            </p>
             {suggestions.length > 0 && (
-              <div className="mt-6 flex max-w-[440px] flex-wrap justify-center gap-2">
-                {suggestions.map((s, i) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => send(s)}
-                    className="rounded-lg bg-paper-2 px-3 py-2 text-left text-[13px] leading-snug text-ink-2 outline-none transition-[color,background-color,transform] duration-300 hover:-translate-y-px hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-                    style={{ animation: `kit-ac-in .5s ${CURVE} ${80 + i * 50}ms both` }}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
+              <ul className="mt-5 flex w-full max-w-[420px] sm:mt-6 flex-col gap-2">
+                {suggestions.map((x, i) => {
+                  const s = typeof x === "string" ? { text: x } : x;
+                  return (
+                    <li key={s.text} style={{ animation: `kit-ac-in .5s ${CURVE} ${140 + i * 60}ms both` }}>
+                      <button
+                        type="button"
+                        onClick={() => send(s.text)}
+                        className="group/s flex min-h-13 w-full items-center gap-3 rounded-[11px] p-2 pr-3.5 text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-[background-color,box-shadow,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_35%,transparent)] active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-brand/50"
+                      >
+                        <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))] [&>svg]:h-[18px] [&>svg]:w-[18px]">
+                          {s.icon ?? (
+                            <svg {...svg}>
+                              <path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-4.1A7.5 7.5 0 1 1 20 11.5Z" />
+                            </svg>
+                          )}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-ink">{s.text}</span>
+                          {s.hint && <span className="block truncate text-[12.5px] text-mute">{s.hint}</span>}
+                        </span>
+                        <svg {...svg} className="h-4 w-4 shrink-0 text-mute transition-[color,transform] duration-200 group-hover/s:translate-x-0.5 group-hover/s:text-ink">
+                          <path d="M5 12h14" />
+                          <path d="m13 6 6 6-6 6" />
+                        </svg>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </div>
         ) : (
-          <ol className="flex flex-col gap-6 py-2">
+          <ol className="flex flex-col gap-6 py-5">
             {shown.map((m) => (
               <Message
                 key={m.id}
@@ -404,7 +456,7 @@ export function AiChat({
           send(text);
         }}
       >
-        <div className="flex items-end gap-2 rounded-xl bg-paper p-1.5 pl-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
+        <div className="flex items-end gap-2 rounded-[12px] bg-paper p-1.5 pl-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
           <label htmlFor={inputId} className="sr-only">
             Message
           </label>
@@ -428,34 +480,38 @@ export function AiChat({
             }}
             className="block max-h-36 min-h-[36px] flex-1 resize-none bg-transparent py-2 text-[16px] sm:text-[14px] leading-relaxed text-ink outline-none [field-sizing:content] placeholder:text-mute"
           />
-          {streaming ? (
-            <button
-              key="stop"
-              type="button"
-              onClick={stop}
-              aria-label="Stop"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink text-paper outline-none transition-transform duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50"
-              style={{ animation: `kit-ac-pop .3s ${CURVE}` }}
+          {/* One button: the arrow folds into a stop square while a reply streams. */}
+          <button
+            type={streaming ? "button" : "submit"}
+            onClick={(e) => {
+              if (!streaming) return;
+              e.preventDefault();
+              stop();
+            }}
+            aria-label={streaming ? "Stop" : "Send"}
+            disabled={!streaming && !text.trim()}
+            className="relative grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2)] outline-none transition-[opacity,transform] duration-150 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className={cx("col-start-1 row-start-1 h-[18px] w-[18px] transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]", streaming ? "-translate-y-2 scale-75 opacity-0" : "")}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
             >
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-current" />
-            </button>
-          ) : (
-            <button
-              key="send"
-              type="submit"
-              aria-label="Send"
-              disabled={!text.trim()}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-on-brand outline-none transition-[opacity,transform] duration-200 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-              style={{ animation: `kit-ac-pop .3s ${CURVE}` }}
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 20V4" />
-                <path d="m6 10 6-6 6 6" />
-              </svg>
-            </button>
-          )}
+              <path d="M12 20V4" />
+              <path d="m6 10 6-6 6 6" />
+            </svg>
+            <span
+              aria-hidden
+              className={cx("col-start-1 row-start-1 h-3 w-3 rounded-[3px] bg-current transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]", streaming ? "" : "rotate-45 scale-50 opacity-0")}
+            />
+          </button>
         </div>
-        <p className="mt-2 text-center text-[11.5px] text-mute">Replies can be wrong. Check anything important.</p>
+        <p className="mt-2 text-center text-[12px] text-mute">Replies can be wrong. Check anything important.</p>
       </form>
     </div>
   );

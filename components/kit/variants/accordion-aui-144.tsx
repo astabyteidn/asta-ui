@@ -82,7 +82,7 @@ export function SetupChecklist({ steps = STEPS, done, defaultDone = ["site"], on
   const all = count === steps.length;
   const left = steps.filter((s) => !finished.includes(s.id)).length;
 
-  const card = "w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  const card = "w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
   if (all) {
     return (
@@ -141,7 +141,7 @@ export function SetupChecklist({ steps = STEPS, done, defaultDone = ["site"], on
           const t = `${uid}-${s.id}-t`;
           const p = `${uid}-${s.id}-p`;
           return (
-            <li key={s.id} data-state={on ? "open" : "closed"} className="group/step rounded-[10px] transition-[background-color,box-shadow] duration-200 data-[state=open]:bg-paper-2 data-[state=open]:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
+            <li key={s.id} data-state={on ? "open" : "closed"} className="group/step rounded-[10px] transition-[background-color,box-shadow] duration-200 data-[state=open]:bg-ink/6 data-[state=open]:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
               <div className="flex items-center gap-3 px-3">
                 <button
                   type="button"

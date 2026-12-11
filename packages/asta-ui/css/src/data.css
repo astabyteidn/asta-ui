@@ -17,7 +17,7 @@
   @apply flex flex-wrap items-center gap-2;
 }
 .asta-data-table-search {
-  @apply flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg bg-paper px-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
+  @apply flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md bg-paper px-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
   @apply transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_srgb,var(--brand)_16%,transparent)] sm:max-w-[280px];
   & > svg {
     @apply h-3.5 w-3.5 shrink-0 text-mute;
@@ -39,16 +39,23 @@
   @apply py-3 pl-4 pr-1 align-middle;
 }
 .asta-data-table-row {
-  @apply has-[[data-asta-dt-row]:checked]:!bg-[color-mix(in_srgb,var(--brand)_7%,transparent)];
+  @apply has-[[data-asta-dt-row]:checked]:!bg-[color-mix(in_srgb,var(--brand)_8%,transparent)];
 }
 .asta-data-table-id {
-  @apply font-mono text-[12.5px] text-mute;
+  @apply font-medium tabular-nums text-ink;
 }
 .asta-data-table-empty {
   @apply px-4 py-14 text-center;
 }
 .asta-data-table-footer {
   @apply flex flex-wrap items-center justify-between gap-3 px-1 text-[12.5px] text-mute;
+}
+/* Inside the table frame it becomes the bottom bar of the card. */
+.asta-table-wrap > .asta-data-table-footer {
+  @apply min-h-12 border-t border-ink/8 py-1.5 pl-4 pr-2;
+}
+.asta-data-table .asta-table-wrap {
+  @apply shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-data-table-range {
   @apply tabular-nums;
@@ -70,7 +77,7 @@
   }
 }
 .asta-data-table-step {
-  @apply grid h-7 w-7 place-items-center rounded-md text-ink-2 outline-none transition-[background-color,transform,opacity] hover:bg-paper-2 hover:text-ink;
+  @apply grid h-8 w-8 place-items-center rounded-md text-ink-2 outline-none transition-[background-color,scale,opacity] hover:bg-ink/6 hover:text-ink;
   @apply focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90 aria-disabled:pointer-events-none aria-disabled:opacity-30 [&>svg]:h-3.5 [&>svg]:w-3.5;
 }
 
@@ -88,9 +95,9 @@
   @apply outline-none [&:focus-visible>div:first-child]:ring-2 [&:focus-visible>div:first-child]:ring-inset [&:focus-visible>div:first-child]:ring-brand/50;
 }
 .asta-tree-row {
-  @apply flex h-8 select-none items-center gap-2 rounded-lg pl-2 pr-2.5 text-[13px] transition-colors duration-150;
-  @apply cursor-pointer text-ink-2 hover:bg-[color-mix(in_srgb,var(--paper-2)_60%,transparent)] hover:text-ink;
-  @apply data-[selected]:bg-paper-2 data-[selected]:text-ink;
+  @apply flex h-8 select-none items-center gap-2 rounded-lg pl-2 pr-2.5 text-[13.5px] transition-colors duration-150 pointer-coarse:h-11;
+  @apply cursor-pointer text-ink-2 hover:bg-ink/6 hover:text-ink active:bg-ink/8;
+  @apply data-[selected]:bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] data-[selected]:font-medium data-[selected]:text-ink;
   [aria-disabled="true"] > & {
     @apply cursor-not-allowed text-mute opacity-50 hover:bg-transparent hover:text-mute;
   }
@@ -126,7 +133,7 @@
 .asta-tree-chevron {
   @apply grid h-4 w-4 shrink-0 place-items-center text-mute;
   & > svg {
-    @apply h-3 w-3 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+    @apply h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   }
   [data-open] > & > svg {
     @apply rotate-90;
@@ -156,10 +163,33 @@
   @apply flex-1 truncate;
 }
 .asta-tree-meta {
-  @apply shrink-0 text-[11.5px] tabular-nums text-mute;
+  @apply shrink-0 text-[12px] font-normal tabular-nums text-mute;
 }
+/* The guide line sits under the folder's chevron. Blue next to the selected row. */
 .asta-tree-group {
-  @apply flex flex-col gap-px pt-px empty:hidden;
+  @apply relative flex flex-col gap-px pt-px empty:hidden;
+  @apply before:absolute before:inset-y-0.5 before:left-[var(--guide,15.5px)] before:w-px before:rounded-full before:bg-ink/10;
+  &:has(> li > [data-selected])::before {
+    @apply bg-brand/60;
+  }
+  [aria-level="2"] > & {
+    --guide: 33.5px;
+  }
+  [aria-level="3"] > & {
+    --guide: 51.5px;
+  }
+  [aria-level="4"] > & {
+    --guide: 69.5px;
+  }
+  [aria-level="5"] > & {
+    --guide: 87.5px;
+  }
+  [aria-level="6"] > & {
+    --guide: 105.5px;
+  }
+  [aria-level="7"] > & {
+    --guide: 123.5px;
+  }
 }
 .asta-tree-loading {
   @apply flex h-8 items-center gap-2 pl-2 text-[12.5px] text-mute [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:animate-spin;
@@ -193,19 +223,25 @@
   @apply absolute h-2.5 w-2.5 animate-[asta-timeline-ping_2.4s_cubic-bezier(.16,1,.3,1)_infinite] rounded-full bg-brand;
 }
 .asta-timeline-dot {
-  @apply relative h-2.5 w-2.5 rounded-full bg-ink;
+  @apply relative flex h-5 w-5 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--brand)_16%,var(--paper))] text-brand;
+  & > svg {
+    @apply h-3 w-3;
+  }
   .asta-timeline-active & {
-    @apply bg-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_16%,transparent)];
+    @apply h-3 w-3 bg-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)];
   }
   .asta-timeline-pending & {
-    @apply bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--ink)_22%,transparent)];
+    @apply h-3 w-3 bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--ink)_22%,transparent)];
   }
 }
 .asta-timeline-track {
-  @apply relative -mb-0.5 mt-0.5 w-px flex-1 overflow-hidden bg-[color-mix(in_srgb,var(--ink)_12%,transparent)];
+  @apply relative my-1 w-[1.5px] flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--ink)_12%,transparent)];
+  .asta-timeline-active & {
+    @apply bg-[linear-gradient(var(--brand),color-mix(in_srgb,var(--ink)_12%,transparent)_70%)];
+  }
 }
 .asta-timeline-progress {
-  @apply absolute inset-0 origin-top bg-ink;
+  @apply absolute inset-0 origin-top bg-brand;
 }
 .asta-timeline-draw {
   @apply animate-[asta-timeline-line_.7s_cubic-bezier(.16,1,.3,1)_both];
@@ -251,35 +287,35 @@
   grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
 }
 .asta-kanban-col {
-  @apply flex min-h-[340px] flex-col rounded-xl bg-paper-2 p-2;
+  @apply flex min-h-[340px] flex-col rounded-[14px] bg-paper-2 p-2 transition-colors duration-200 has-[[data-asta-kanban-gap]]:bg-[color-mix(in_srgb,var(--brand)_7%,var(--paper-2))];
 }
 .asta-kanban-head {
   @apply flex items-center gap-2 px-1.5 pb-2.5 pt-1;
 }
 .asta-kanban-title {
-  @apply text-[13px] font-medium text-ink;
+  @apply text-[14px] font-medium tracking-[-0.01em] text-ink;
 }
 .asta-kanban-count {
-  @apply text-[12px] tabular-nums text-mute;
+  @apply flex h-5 min-w-5 items-center justify-center rounded-md bg-ink/6 px-1.5 text-[12px] font-medium tabular-nums text-ink-2;
 }
 .asta-kanban-list {
   @apply relative flex flex-1 flex-col gap-2;
 }
 .asta-kanban-card {
-  @apply rounded-[10px] bg-paper p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)];
+  @apply rounded-[10px] bg-paper p-3 shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)];
   @apply relative cursor-grab select-none outline-none focus-visible:ring-2 focus-visible:ring-brand/50;
   @apply data-[dragging]:opacity-40;
-  @apply data-[picked]:z-10 data-[picked]:scale-[1.02] data-[picked]:!shadow-[inset_0_0_0_1.5px_var(--brand),0_14px_30px_-14px_rgb(0_0_0/0.3)];
-  @apply transition-[scale,box-shadow,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+  @apply data-[picked]:z-10 data-[picked]:-rotate-1 data-[picked]:scale-[1.03] data-[picked]:!shadow-[0_0_0_1.5px_var(--brand),0_22px_40px_-18px_rgb(0_0_0/0.5)];
+  @apply transition-[scale,rotate,box-shadow,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
 }
 .asta-kanban-card-title {
-  @apply text-[13.5px] leading-snug text-ink;
+  @apply text-[14px] font-medium leading-snug tracking-[-0.01em] text-ink;
 }
 .asta-kanban-meta {
-  @apply mt-3 flex items-center gap-2 text-[11.5px] text-mute;
+  @apply mt-3 flex items-center min-h-6 gap-2 text-[12.5px] text-mute;
 }
 .asta-kanban-tag {
-  @apply rounded-md bg-paper-2 px-1.5 leading-5;
+  @apply rounded-md bg-ink/8 px-1.5 text-[11.5px] font-medium leading-5 text-ink;
 }
 .asta-kanban-due {
   @apply tabular-nums;
@@ -300,53 +336,57 @@
  *   <aside class="asta-event-calendar-side"><div data-asta-cal-panel="2026-11-19">…</div></aside></div>
  * Days outside the month carry data-out; today carries aria-current="date". Accents: .asta-event-calendar-event-accent, -dot-accent. */
 .asta-event-calendar {
-  @apply grid w-full gap-6 md:grid-cols-[minmax(0,1fr)_240px];
+  @apply grid w-full overflow-hidden rounded-2xl bg-paper text-ink shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] md:grid-cols-[minmax(0,1fr)_264px];
 }
 .asta-event-calendar-main {
-  @apply min-w-0;
+  @apply @container min-w-0 p-4 sm:p-5;
 }
 .asta-event-calendar-head {
-  @apply mb-4 flex items-center gap-2;
+  @apply mb-3 flex items-center gap-1;
 }
 .asta-event-calendar-month {
-  @apply mr-auto text-[17px] font-medium tracking-[-0.02em] text-ink;
+  @apply mr-auto pl-1 text-[17px] font-medium tracking-[-0.02em] text-ink;
 }
 .asta-event-calendar-today {
-  @apply inline-flex h-8 items-center rounded-md px-3 text-[13px] text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply inline-flex h-8 items-center rounded-lg px-3 text-[13px] font-medium text-ink-2 outline-none transition-colors duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:h-11;
 }
 .asta-event-calendar-nav {
-  @apply grid h-8 w-8 place-items-center rounded-md text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 [&>svg]:h-4 [&>svg]:w-4;
+  @apply grid h-8 w-8 place-items-center rounded-lg text-ink-2 outline-none transition-colors duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:h-11 pointer-coarse:w-11 [&>svg]:h-4 [&>svg]:w-4;
 }
 .asta-event-calendar-viewport {
   @apply -m-1 overflow-hidden p-1;
 }
 .asta-event-calendar-weekdays {
-  @apply grid grid-cols-7 pb-2;
+  @apply grid grid-cols-7 pb-1;
 }
 .asta-event-calendar-weekday {
-  @apply px-2 text-[11.5px] font-medium text-mute;
+  @apply text-center text-[12px] font-medium text-mute @min-[560px]:px-2.5 @min-[560px]:text-left;
 }
 .asta-event-calendar-week {
   @apply grid grid-cols-7 gap-1 pb-1;
 }
 .asta-event-calendar-day {
-  @apply relative flex h-[76px] min-w-0 flex-col items-stretch gap-1 rounded-[10px] p-1.5 text-left outline-none transition-colors duration-200;
-  @apply hover:bg-[color-mix(in_srgb,var(--paper-2)_60%,transparent)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 aria-selected:!bg-paper-2 sm:h-[88px];
+  @apply relative flex h-[54px] min-w-0 flex-col items-center gap-1 rounded-xl pt-2 text-center outline-none transition-colors duration-200;
+  @apply hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 aria-selected:!bg-[color-mix(in_srgb,var(--brand)_9%,transparent)] aria-selected:shadow-[inset_0_0_0_1.5px_var(--brand)];
+  @apply @min-[560px]:h-[84px] @min-[560px]:items-stretch @min-[560px]:p-1.5 @min-[560px]:text-left;
 }
 .asta-event-calendar-num {
-  @apply grid h-6 w-6 place-items-center rounded-full text-[12.5px] tabular-nums text-ink transition-colors duration-200;
+  @apply grid h-6 w-6 place-items-center shrink-0 rounded-md text-[13.5px] tabular-nums text-ink transition-colors duration-200;
   [data-out] > & {
-    @apply text-mute/60;
+    @apply text-mute opacity-70;
   }
   [aria-current="date"] > & {
-    @apply bg-brand font-medium text-on-brand;
+    @apply bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] font-medium text-brand;
+  }
+  [aria-selected="true"] > & {
+    @apply font-medium text-brand;
   }
 }
 .asta-event-calendar-events {
-  @apply hidden min-w-0 flex-col gap-0.5 sm:flex;
+  @apply hidden min-w-0 flex-col gap-0.5 @min-[560px]:flex;
 }
 .asta-event-calendar-event {
-  @apply truncate rounded-[5px] bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] px-1.5 text-[11px] leading-[18px] text-ink-2;
+  @apply truncate rounded-[5px] bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] px-1.5 text-[11.5px] leading-[19px] text-ink-2;
   [data-out] & {
     @apply opacity-50;
   }
@@ -355,37 +395,37 @@
   @apply bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] text-brand;
 }
 .asta-event-calendar-more {
-  @apply px-1.5 text-[11px] leading-4 text-mute;
+  @apply px-1.5 text-[11.5px] leading-4 text-mute;
 }
 .asta-event-calendar-dots {
-  @apply flex gap-0.5 px-1 sm:hidden;
+  @apply flex gap-[3px] @min-[560px]:hidden;
 }
 .asta-event-calendar-dot {
-  @apply h-1.5 w-1.5 rounded-full bg-mute;
+  @apply h-[5px] w-[5px] rounded-full bg-ink/30;
 }
 .asta-event-calendar-dot-accent {
   @apply bg-brand;
 }
 .asta-event-calendar-side {
-  @apply min-w-0 md:pt-12;
+  @apply min-w-0 border-t border-ink/8 bg-[color-mix(in_srgb,var(--paper-2)_55%,var(--paper))] p-4 sm:p-5 md:border-l md:border-t-0;
 }
 .asta-event-calendar-label {
-  @apply text-[12px] font-medium text-mute;
+  @apply text-[12.5px] font-medium text-mute;
 }
 .asta-event-calendar-date {
-  @apply mt-1 text-[15px] font-medium tracking-[-0.01em] text-ink;
+  @apply mt-0.5 text-[17px] font-medium tracking-[-0.02em] text-ink;
 }
 .asta-event-calendar-items {
-  @apply mt-4 flex flex-col gap-1;
+  @apply mt-4 flex flex-col gap-1.5;
 }
 .asta-event-calendar-item {
-  @apply flex w-full gap-3 rounded-lg px-2 py-2 text-left;
+  @apply flex w-full gap-3 rounded-[10px] bg-paper px-3 py-2.5 text-left shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)];
   &:is(a, button) {
-    @apply outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50;
+    @apply outline-none transition-colors duration-150 hover:bg-[color-mix(in_srgb,var(--ink)_4%,var(--paper))] focus-visible:ring-2 focus-visible:ring-brand/50;
   }
 }
 .asta-event-calendar-item-dot {
-  @apply mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[color-mix(in_srgb,var(--ink)_22%,transparent)];
+  @apply -ml-1 w-[3px] shrink-0 self-stretch rounded-full bg-ink/20;
 }
 .asta-event-calendar-item-dot-accent {
   @apply bg-brand;
@@ -394,13 +434,13 @@
   @apply min-w-0;
 }
 .asta-event-calendar-item-title {
-  @apply block truncate text-[13.5px] text-ink;
+  @apply block truncate text-[14px] font-medium tracking-[-0.01em] text-ink;
 }
 .asta-event-calendar-item-meta {
-  @apply block text-[12px] tabular-nums text-mute;
+  @apply mt-0.5 block text-[12.5px] tabular-nums text-mute;
 }
 .asta-event-calendar-empty {
-  @apply mt-4 rounded-[10px] bg-paper-2 px-3 py-4 text-[13px] text-mute;
+  @apply mt-4 rounded-[10px] border border-dashed border-ink/15 px-3 py-3 text-[13.5px] text-mute;
 }
 
 /* ---- File card ----
@@ -413,45 +453,49 @@
  * List view: .asta-file-row (+ .asta-file-row-thumb, -title, -meta, -actions). Selected: .asta-file-card-selected, .asta-file-row-selected.
  * No picture: <span class="asta-file-card-initial">Q</span> in place of the img. */
 .asta-file-card {
-  @apply relative overflow-hidden rounded-[12px] bg-paper;
-  @apply after:pointer-events-none after:absolute after:inset-0 after:z-[3] after:rounded-[inherit] after:transition-shadow after:duration-150;
-  @apply after:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)] hover:after:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_22%,transparent)] has-[:focus-visible]:after:shadow-[inset_0_0_0_2px_var(--brand)];
+  @apply relative rounded-[14px] bg-paper p-1.5 text-ink transition-shadow duration-200;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)] hover:shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent),0_12px_32px_-14px_rgb(0_0_0/0.24)] has-[:focus-visible]:shadow-[0_0_0_2px_var(--brand)];
 }
 .asta-file-card-selected {
-  @apply after:shadow-[inset_0_0_0_2px_var(--brand)] hover:after:shadow-[inset_0_0_0_2px_var(--brand)];
+  @apply bg-[color-mix(in_srgb,var(--brand)_7%,var(--paper))] shadow-[0_0_0_2px_var(--brand)] hover:shadow-[0_0_0_2px_var(--brand)];
 }
 .asta-file-row {
-  @apply relative flex h-14 items-center gap-3 rounded-[10px] px-2 transition-[box-shadow,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--ink)_4%,transparent)];
+  @apply relative flex h-14 items-center gap-3 rounded-[10px] px-2 transition-[box-shadow,background-color] duration-150 hover:bg-ink/4 has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--brand)];
 }
 .asta-file-row-selected {
-  @apply bg-[color-mix(in_srgb,var(--brand)_8%,transparent)];
+  @apply bg-[color-mix(in_srgb,var(--brand)_10%,transparent)];
 }
 .asta-file-card-open {
   @apply absolute inset-0 z-[1] cursor-pointer rounded-[inherit] outline-none;
 }
 .asta-file-card-media {
-  @apply relative aspect-[16/10] overflow-hidden bg-paper-2;
+  @apply relative aspect-[16/10] overflow-hidden rounded-[9px] bg-paper-2 transition-[translate,scale,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+  @apply after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)];
+  /* The preview lifts off the card. It sits above the link so the star stays clickable, and lets other clicks through. */
+  .asta-file-card-open ~ & {
+    @apply pointer-events-none z-[2];
+  }
+  .asta-file-card:hover > & {
+    @apply -translate-y-1.5 scale-[1.015] shadow-[0_18px_30px_-14px_rgb(0_0_0/0.45)] motion-reduce:translate-none motion-reduce:scale-none;
+  }
 }
 .asta-file-row-thumb {
   @apply relative h-10 w-16 shrink-0 overflow-hidden rounded-[6px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)];
 }
 .asta-file-card-thumb {
-  @apply absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
-  :is(.asta-file-card, .asta-file-row):hover & {
-    @apply scale-[1.03];
-  }
+  @apply absolute inset-0 h-full w-full object-cover;
 }
 .asta-file-card-initial {
   @apply absolute inset-0 grid place-items-center text-[28px] font-semibold tracking-[-0.04em] text-mute;
 }
 .asta-file-card-corner {
-  @apply absolute right-2.5 top-2.5 z-[2];
+  @apply pointer-events-auto absolute right-2 top-2 z-[2];
 }
 .asta-file-card-star {
-  @apply relative z-[2] grid h-7 w-7 cursor-pointer place-items-center rounded-[7px] outline-none transition-[opacity,color,background-color] duration-150;
+  @apply relative z-[2] grid h-8 w-8 cursor-pointer place-items-center rounded-lg outline-none transition-[opacity,color,background-color,scale] duration-150 before:absolute before:-inset-1.5 active:scale-90 pointer-coarse:opacity-100;
   @apply focus-visible:opacity-100 focus-visible:shadow-[0_0_0_2px_var(--brand)];
   @apply text-ink-2 opacity-0 hover:text-ink aria-pressed:text-brand aria-pressed:opacity-100;
-  @apply bg-paper shadow-[0_1px_3px_rgb(0_0_0/0.12)];
+  @apply bg-paper shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_3px_rgb(0_0_0/0.14)];
   .asta-file-row & {
     @apply bg-transparent shadow-none;
   }
@@ -466,7 +510,7 @@
   }
 }
 .asta-file-card-body {
-  @apply flex items-center gap-2.5 px-3.5 py-3;
+  @apply flex items-center gap-2 px-2 pb-2 pt-3;
 }
 .asta-file-card-icon {
   @apply h-4 w-4 shrink-0 text-mute [&>svg]:h-full [&>svg]:w-full;
@@ -475,16 +519,16 @@
   @apply min-w-0 flex-1;
 }
 .asta-file-card-title {
-  @apply block truncate text-[13.5px] font-medium text-ink;
+  @apply block truncate text-[14px] font-medium leading-5 tracking-[-0.01em] text-ink;
 }
 .asta-file-card-meta {
-  @apply mt-0.5 block truncate text-[12px] text-mute;
+  @apply mt-0.5 block truncate text-[12.5px] leading-4 text-mute;
 }
 .asta-file-card-actions {
   @apply relative z-[2] shrink-0;
 }
 .asta-file-row-title {
-  @apply min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink;
+  @apply min-w-0 flex-1 truncate text-[14px] font-medium text-ink;
 }
 .asta-file-row-meta {
   @apply hidden shrink-0 text-[12.5px] text-mute sm:block;
@@ -513,7 +557,7 @@
   @apply pointer-events-none h-full w-full select-none object-cover;
 }
 .asta-image-compare-tag {
-  @apply pointer-events-none absolute top-3 rounded-md bg-paper/80 px-2 py-1 text-[11.5px] font-medium text-ink backdrop-blur transition-opacity duration-300;
+  @apply pointer-events-none absolute top-3 rounded-lg bg-paper px-2.5 py-1 text-[12.5px] font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0/0.18)] transition-opacity duration-300;
 }
 .asta-image-compare-before {
   @apply left-3;
@@ -531,13 +575,13 @@
   @apply pointer-events-none absolute inset-0;
 }
 .asta-image-compare-line {
-  @apply absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-paper shadow-[0_0_0_0.5px_rgb(0_0_0/0.12)];
+  @apply absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_6px_rgb(0_0_0/0.28)];
 }
 .asta-image-compare-handle {
-  @apply pointer-events-auto absolute left-0 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink outline-none;
-  @apply shadow-[0_6px_18px_-6px_rgb(0_0_0/0.4),0_0_0_1px_rgb(0_0_0/0.06)] focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  @apply pointer-events-auto absolute left-0 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand text-on-brand outline-none pointer-coarse:h-11 pointer-coarse:w-11;
+  @apply shadow-[0_0_0_2.5px_white,0_8px_20px_-4px_rgb(0_0_0/0.5)] focus-visible:shadow-[0_0_0_2.5px_white,0_0_0_5px_var(--brand)];
   & > svg {
-    @apply h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
+    @apply h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
   }
   .asta-image-compare:hover & > svg {
     @apply scale-110;
@@ -594,10 +638,11 @@
   @apply absolute inset-0 origin-left rounded-full bg-brand;
 }
 .asta-carousel-arrows {
-  @apply flex items-center gap-1;
+  @apply flex items-center gap-2;
 }
 .asta-carousel-arrow {
-  @apply flex h-8 w-8 items-center justify-center rounded-lg text-ink outline-none transition-[background-color,opacity,transform] duration-200 hover:bg-paper-2;
+  @apply flex h-9 w-9 items-center justify-center rounded-lg bg-paper text-ink outline-none transition-[background-color,opacity,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--ink)_4%,var(--paper))] pointer-coarse:h-11 pointer-coarse:w-11;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.06)];
   @apply focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30 [&>svg]:h-4 [&>svg]:w-4;
 }
 
@@ -612,8 +657,8 @@
   @apply relative inline-flex;
 }
 .asta-notification-center-bell {
-  @apply relative grid h-9 w-9 place-items-center rounded-lg text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink;
-  @apply focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2 aria-expanded:text-ink;
+  @apply relative grid h-9 w-9 place-items-center rounded-lg text-ink-2 outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink;
+  @apply focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] aria-expanded:text-brand;
 }
 .asta-notification-center-bell-icon {
   @apply grid origin-[50%_15%] place-items-center [&>svg]:h-[18px] [&>svg]:w-[18px];
@@ -625,8 +670,8 @@
   }
 }
 .asta-notification-center-panel {
-  @apply absolute right-0 top-full z-50 mt-2 w-[380px] max-w-[calc(100vw-32px)] overflow-hidden rounded-xl bg-paper text-left;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.3),0_4px_10px_-6px_rgb(0_0_0/0.12)];
+  @apply absolute right-0 top-full z-50 mt-2 w-[380px] max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl bg-paper text-left;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.3),0_4px_10px_-6px_rgb(0_0_0/0.12)];
   [data-align="start"] > & {
     @apply left-0 right-auto;
   }
@@ -638,10 +683,10 @@
   @apply flex items-center justify-between gap-3 px-4 pb-2 pt-3.5;
 }
 .asta-notification-center-title {
-  @apply text-[14px] font-medium tracking-[-0.01em] text-ink;
+  @apply text-[16px] font-medium tracking-[-0.015em] text-ink;
 }
 .asta-notification-center-all {
-  @apply rounded-md px-2 py-1 text-[12.5px] text-brand outline-none transition-[color,opacity] duration-200 hover:bg-[color-mix(in_srgb,var(--brand)_8%,transparent)];
+  @apply rounded-md px-2 py-1 text-[13px] font-medium text-brand outline-none transition-[color,opacity] duration-200 hover:bg-[color-mix(in_srgb,var(--brand)_8%,transparent)];
   @apply focus-visible:ring-2 focus-visible:ring-brand/50 aria-disabled:pointer-events-none aria-disabled:text-mute aria-disabled:opacity-50;
 }
 .asta-notification-center-tabs {
@@ -652,34 +697,37 @@
   @apply transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)];
 }
 .asta-notification-center-tab {
-  @apply relative z-10 flex h-7 items-center justify-center gap-1.5 rounded-[7px] text-[12.5px] text-mute outline-none transition-colors duration-300;
-  @apply hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-selected:text-ink;
+  @apply relative z-10 flex h-8 items-center justify-center gap-1.5 rounded-[7px] text-[13px] text-mute outline-none transition-colors duration-300;
+  @apply hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:h-11 aria-selected:text-ink;
 }
 .asta-notification-center-tabcount {
-  @apply text-[11.5px] tabular-nums text-mute;
+  @apply rounded-md bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] px-1.5 text-[12px] font-medium leading-[18px] tabular-nums text-brand empty:hidden;
 }
 .asta-notification-center-body {
   @apply mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2 [scrollbar-width:thin];
 }
 .asta-notification-center-day {
-  @apply px-4 pb-1 pt-3 text-[11.5px] font-medium text-mute;
+  @apply px-4 pb-1 pt-3 text-[12.5px] font-medium text-mute;
 }
 .asta-notification-center-entry {
-  @apply relative px-1.5;
+  @apply relative mt-px px-1.5;
 }
 .asta-notification-center-item {
-  @apply flex w-full gap-3 rounded-[10px] py-2.5 pl-2.5 pr-9 text-left outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply flex w-full gap-3 rounded-[10px] py-2.5 pl-2.5 pr-9 text-left outline-none transition-colors duration-200 hover:bg-ink/6 focus-visible:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50;
+  .asta-notification-center-entry:not([data-read]) > & {
+    @apply bg-[color-mix(in_srgb,var(--brand)_6%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand)_10%,transparent)];
+  }
 }
 .asta-notification-center-icon {
-  @apply grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-mute [&>svg]:h-4 [&>svg]:w-4;
+  @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--brand)_13%,transparent)] text-brand [&>svg]:h-4 [&>svg]:w-4;
 }
 .asta-notification-center-text {
   @apply min-w-0 flex-1;
 }
 .asta-notification-center-item-title {
-  @apply block text-[13px] leading-snug text-ink transition-colors duration-300;
+  @apply block text-[13.5px] font-medium leading-snug text-ink transition-colors duration-300;
   [data-read] & {
-    @apply text-ink-2;
+    @apply font-normal text-ink-2;
   }
 }
 .asta-notification-center-unread {
@@ -692,10 +740,10 @@
   @apply mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-mute;
 }
 .asta-notification-center-time {
-  @apply mt-1 block text-[11.5px] tabular-nums text-mute;
+  @apply mt-1 block text-[12.5px] tabular-nums text-mute;
 }
 .asta-notification-center-dot {
-  @apply absolute right-3 top-3.5 grid h-6 w-6 place-items-center rounded-full outline-none transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)];
+  @apply absolute right-3 top-3.5 grid h-6 w-6 place-items-center rounded-full outline-none transition-[opacity,scale] duration-500 ease-[cubic-bezier(.16,1,.3,1)];
   @apply hover:scale-110 focus-visible:ring-2 focus-visible:ring-brand/50;
   & > span {
     @apply h-2 w-2 rounded-full bg-brand;
@@ -708,7 +756,7 @@
   @apply flex flex-col items-center px-6 py-12 text-center;
 }
 .asta-notification-center-empty-icon {
-  @apply grid h-11 w-11 place-items-center rounded-full bg-paper-2 text-mute [&>svg]:h-5 [&>svg]:w-5;
+  @apply grid h-11 w-11 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] text-brand [&>svg]:h-5 [&>svg]:w-5;
 }
 .asta-notification-center-empty-title {
   @apply mt-4 text-[14px] font-medium text-ink;
@@ -733,10 +781,10 @@
   @apply w-full max-w-[560px];
 }
 .asta-comments-title {
-  @apply mb-5 flex items-baseline gap-2 text-[15px] font-medium tracking-[-0.01em] text-ink;
+  @apply mb-5 flex items-center gap-2 text-[16px] font-medium tracking-[-0.015em] text-ink;
 }
 .asta-comments-total {
-  @apply text-[12.5px] font-normal tabular-nums text-mute;
+  @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-ink/6 px-1.5 text-[12px] font-medium tracking-normal tabular-nums text-ink-2;
 }
 .asta-comments-list {
   @apply flex flex-col gap-6;
@@ -745,10 +793,19 @@
   @apply relative mt-4 hidden flex-col gap-4 pl-11 has-[article,form]:flex;
 }
 .asta-comments-line {
-  @apply absolute bottom-1 left-4 top-0 w-px bg-[color-mix(in_srgb,var(--ink)_9%,transparent)];
+  @apply hidden;
 }
 .asta-comments-reply-list {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-4 empty:hidden;
+}
+/* Each reply hangs off its parent with a small rounded corner. */
+.asta-comments-reply-list > *,
+[data-asta-comment-replybox] {
+  @apply relative before:absolute before:-left-[28.5px] before:-top-4 before:h-8 before:w-5 before:rounded-bl-[10px] before:border-b before:border-l before:border-ink/12;
+}
+.asta-comments-reply-list > :not(:last-child),
+.asta-comments-reply-list:has(~ [data-asta-comment-replybox]) > * {
+  @apply after:absolute after:-bottom-px after:-left-[28.5px] after:top-0 after:w-px after:bg-ink/12;
 }
 .asta-comments-item {
   @apply flex gap-3;
@@ -760,22 +817,22 @@
   @apply flex items-baseline gap-2;
 }
 .asta-comments-author {
-  @apply text-[13.5px] font-medium text-ink;
+  @apply text-[14px] font-medium text-ink;
 }
 .asta-comments-time {
-  @apply text-[12px] text-mute;
+  @apply text-[12.5px] text-mute;
 }
 .asta-comments-text {
   @apply mt-0.5 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-ink-2;
 }
 .asta-comments-actions {
-  @apply -ml-2.5 mt-1.5 flex items-center gap-0.5;
+  @apply -ml-2 mt-1 flex items-center gap-0.5;
 }
 .asta-comments-like {
-  @apply inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] tabular-nums text-mute outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply relative inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium tabular-nums text-mute outline-none transition-[background-color,color,scale] duration-150 before:absolute before:inset-x-0 before:-inset-y-2 active:scale-95 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
   @apply aria-pressed:bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] aria-pressed:text-brand aria-pressed:hover:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] aria-pressed:hover:text-brand;
   & > svg {
-    @apply h-3.5 w-3.5 fill-none;
+    @apply h-4 w-4 fill-none;
   }
   &[aria-pressed="true"] > svg {
     @apply fill-current;
@@ -788,10 +845,10 @@
   }
 }
 .asta-comments-reply {
-  @apply inline-flex h-7 items-center rounded-full px-2.5 text-[12px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply relative inline-flex h-7 items-center rounded-lg px-2 text-[12.5px] font-medium text-mute outline-none transition-colors before:absolute before:inset-x-0 before:-inset-y-2 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
 }
 .asta-comments-footer {
-  @apply mt-8;
+  @apply mt-6 border-t border-ink/8 pt-5;
 }
 .asta-comments-form {
   @apply flex gap-3;

@@ -128,7 +128,7 @@ export default function IconGrid() {
 
   return (
     <div ref={rootRef} className="mt-10" style={{ "--ic-size": `${SIZE.initial}px`, "--ic-stroke": String(STROKE.initial) } as CSSProperties}>
-      <div className="sticky top-14 z-20 -mx-[var(--gutter)] bg-paper px-[var(--gutter)] pb-3 pt-3.5 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-gradient-to-b after:from-paper after:to-transparent before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-paper">
+      <div className="sticky top-14 z-20 -mx-[var(--gutter)] bg-[var(--color-chrome)] px-[var(--gutter)] pb-3 pt-3.5 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-gradient-to-b after:from-[var(--color-chrome)] after:to-transparent before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-paper">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
           <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-lg bg-paper-2 px-4 text-mute focus-within:outline-2 focus-within:outline-brand">
             <Icon name="search" className="h-4 w-4" />

@@ -32,6 +32,8 @@ export interface CarouselProps {
   onIndexChange?: (index: number) => void;
   /** Wrap from the last slide to the first and back. */
   loop?: boolean;
+  /** How much of the next slide shows at the edge, in px. Default 0. */
+  peek?: number;
   /** Milliseconds per slide. Pauses on hover, focus and drag, and stays off for reduced motion. */
   autoplay?: number;
   /** Accessible name, e.g. "Featured products". */
@@ -46,7 +48,7 @@ function Arrow({ dir, disabled, onClick }: { dir: -1 | 1; disabled: boolean; onC
       aria-label={dir === 1 ? "Next slide" : "Previous slide"}
       disabled={disabled}
       onClick={onClick}
-      className="flex h-8 w-8 items-center justify-center rounded-lg text-ink outline-none transition-[background-color,opacity,transform] duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30"
+      className="flex h-9 w-9 items-center justify-center rounded-lg bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,opacity,scale] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-95 pointer-coarse:h-11 pointer-coarse:w-11 disabled:pointer-events-none disabled:opacity-30"
     >
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d={dir === 1 ? "M9.5 6l6 6-6 6" : "M14.5 6l-6 6 6 6"} />
@@ -56,10 +58,11 @@ function Arrow({ dir, disabled, onClick }: { dir: -1 | 1; disabled: boolean; onC
 }
 
 /**
- * Slides you swipe or drag, step with the arrows, or jump to with the dots. The active dot stretches into a
- * bar (with autoplay, the bar fills as the slide's time runs out). Arrow keys work once the carousel has focus.
+ * Slides you swipe or drag, step with the arrows, or jump to with the dots. The slide in front grows to full size
+ * while its neighbours sit a step back, and the active dot stretches into a bar (with autoplay, the bar fills as
+ * the slide's time runs out). Arrow keys work once the carousel has focus.
  */
-export function Carousel({ children, index, defaultIndex = 0, onIndexChange, loop = false, autoplay, label = "Carousel", className }: CarouselProps) {
+export function Carousel({ children, index, defaultIndex = 0, onIndexChange, loop = false, peek = 0, autoplay, label = "Carousel", className }: CarouselProps) {
   const slides = Children.toArray(children);
   const count = slides.length;
   const uid = useId();
@@ -177,13 +180,14 @@ export function Carousel({ children, index, defaultIndex = 0, onIndexChange, loo
             moved.current = false;
           }
         }}
-        className="overflow-hidden rounded-[14px] [touch-action:pan-y]"
+        className={cx("overflow-hidden rounded-[14px] [touch-action:pan-y]", count > 1 && "cursor-grab active:cursor-grabbing")}
       >
         <div
           ref={track}
           aria-live={playing ? "off" : "polite"}
           className="flex select-none transition-transform duration-[560ms] ease-[cubic-bezier(.16,1,.3,1)] will-change-transform data-[dragging]:transition-none motion-reduce:transition-none"
-          style={{ gap: GAP, transform: `translateX(calc(${-current} * (100% + ${GAP}px) + var(--dx, 0px)))` }}
+          // The last slide sits flush right, so the one before it peeks in from the left.
+          style={{ gap: GAP, transform: `translateX(calc(${-current} * (100% + ${GAP - peek}px) + ${current === count - 1 && count > 1 ? peek : 0}px + var(--dx, 0px)))` }}
         >
           {slides.map((slide, i) => (
             <div
@@ -194,7 +198,12 @@ export function Carousel({ children, index, defaultIndex = 0, onIndexChange, loo
               aria-label={`${i + 1} of ${count}`}
               aria-hidden={i !== current}
               inert={i !== current}
-              className="w-full shrink-0 [&_img]:pointer-events-none"
+              className={cx(
+                "shrink-0 transition-[scale,opacity] duration-[560ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none [&_img]:pointer-events-none",
+                i !== current && "scale-[.94] opacity-45",
+                i < current ? "origin-right" : "origin-left",
+              )}
+              style={{ width: `calc(100% - ${count > 1 ? peek : 0}px)` }}
             >
               {slide}
             </div>
@@ -246,7 +255,7 @@ export function Carousel({ children, index, defaultIndex = 0, onIndexChange, loo
               );
             })}
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <Arrow dir={-1} disabled={!canPrev} onClick={() => goTo(current - 1)} />
             <Arrow dir={1} disabled={!canNext} onClick={() => goTo(current + 1)} />
           </div>

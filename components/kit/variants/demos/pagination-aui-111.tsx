@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { LoadMorePager } from "@/components/kit/variants/pagination-aui-111";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 const TOTAL = 26;
 const STEP = 6;
@@ -59,7 +59,7 @@ export default function Demo() {
               setError(null);
               failedOnce.current = false;
             }}
-            className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Reset demo
           </button>
@@ -67,7 +67,7 @@ export default function Demo() {
         <div ref={list} className="max-h-[310px] overflow-y-auto overscroll-contain border-t border-line">
           <ul className="px-2 pt-2 sm:px-3">
             {Array.from({ length: loaded }, (_, i) => invoice(i)).map((inv) => (
-              <li key={inv.no} className="flex min-h-[52px] items-center justify-between gap-3 rounded-[10px] px-3 py-2 transition-[background-color] duration-150 hover:bg-paper-2/70">
+              <li key={inv.no} className="flex min-h-[52px] items-center justify-between gap-3 rounded-[10px] px-3 py-2 transition-[background-color] duration-150 hover:bg-ink/4">
                 <div className="flex min-w-0 items-center gap-3">
                   <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                     {inv.client.split(" ").slice(0, 2).map((w) => w[0]).join("")}

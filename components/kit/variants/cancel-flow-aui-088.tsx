@@ -36,7 +36,7 @@ export interface CancelDeleteWorkspaceProps {
 
 const POINTS = ["Billing stops and the Pro plan ends today. Unused days are refunded.", "All 38 projects, files and comments are deleted after the grace period.", "The 12 members lose access straight away."];
 
-const CARD = "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+const CARD = "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 const WELL = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 
 /**
@@ -223,7 +223,7 @@ export function CancelDeleteWorkspace({
         <legend className="text-[12px] text-mute">What happens</legend>
         <div className="mt-2 flex flex-col gap-1">
           {consequences.map((c, i) => (
-            <label key={c} htmlFor={`${uid}-c${i}`} className="-mx-2 flex cursor-pointer items-start gap-3 rounded-[8px] px-2 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70">
+            <label key={c} htmlFor={`${uid}-c${i}`} className="-mx-2 flex cursor-pointer items-start gap-3 rounded-[8px] px-2 py-2.5 transition-[background-color] duration-150 hover:bg-ink/4">
               <input
                 id={`${uid}-c${i}`}
                 type="checkbox"
@@ -237,10 +237,10 @@ export function CancelDeleteWorkspace({
                 className={cx(
                   "mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] transition-[background-color,box-shadow] duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-paper",
                   ticked[i]
-                    ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]"
+                    ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]"
                     : tried
                       ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
-                      : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+                      : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent),0_1px_1px_rgb(0_0_0/0.06)]",
                 )}
               >
                 <svg viewBox="0 0 24 24" className={cx("h-3 w-3 transition-[opacity,transform] duration-150", ticked[i] ? "opacity-100" : "scale-90 opacity-0")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
@@ -276,7 +276,7 @@ export function CancelDeleteWorkspace({
           aria-describedby={typeErr ? `${uid}-ye` : undefined}
           className={cx(
             "mt-2 h-11 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink outline-none transition-[box-shadow] duration-150 sm:h-10 sm:text-[14px]",
-            typeErr ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]",
+            typeErr ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.05)]",
             "focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_22%,transparent)]",
           )}
         />

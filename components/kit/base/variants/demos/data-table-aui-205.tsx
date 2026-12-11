@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { EditableDataTable, type CellChange, type EditableColumn, type EditableRow } from "@/components/kit/base/variants/data-table-aui-205";
 
-const KBD = "grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]";
+const KBD = "grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-paper px-1 font-sans text-[10.5px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]";
 const rupiah = (v: string | number) => `Rp ${Number(v).toLocaleString("id-ID")}`;
 
 const COLUMNS: EditableColumn[] = [

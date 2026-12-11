@@ -29,8 +29,11 @@ export interface SelectProps {
   className?: string;
 }
 
-const KEYFRAMES = `@keyframes kit-select-in { from { opacity: 0; transform: translateY(-4px) scale(.97) } }
-@keyframes kit-select-out { to { opacity: 0; transform: scale(.98) } }`;
+const KEYFRAMES = `@keyframes kit-select-in { from { opacity: 0; transform: translateY(-6px) scale(.95) } }
+@keyframes kit-select-out { to { opacity: 0; transform: scale(.98) } }
+@keyframes kit-select-check { from { stroke-dashoffset: 1 } }
+@keyframes kit-select-roll { from { opacity: 0; transform: translateY(calc(var(--kit-roll) * 100%)) } }
+@keyframes kit-select-unroll { to { opacity: 0; transform: translateY(calc(var(--kit-roll) * -100%)) } }`;
 
 const trigger = (size: "sm" | "md") =>
   cx(
@@ -45,10 +48,10 @@ const panel = (origin: string) =>
     "z-50 overflow-hidden rounded-xl bg-paper p-1 outline-none",
     "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-8px_rgb(0_0_0/0.22),0_4px_8px_-4px_rgb(0_0_0/0.08)]",
     origin,
-    "data-[state=open]:animate-[kit-select-in_.22s_cubic-bezier(.16,1,.3,1)_both] data-[state=closed]:animate-[kit-select-out_.12s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none",
+    "data-[state=open]:animate-[kit-select-in_.2s_cubic-bezier(.16,1,.3,1)_both] data-[state=closed]:animate-[kit-select-out_.1s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none",
   );
 
-const row = "flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 py-2 text-[14px] text-ink-2 outline-none transition-colors duration-150";
+const row = "flex cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] text-ink-2 outline-none transition-colors duration-150";
 
 function Chevron() {
   return (
@@ -69,18 +72,38 @@ function Chevron() {
 
 function Check({ on }: { on: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={cx("h-4 w-4 shrink-0 text-brand transition-opacity", on ? "opacity-100" : "opacity-0")} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {on && <path d="m4 12.5 5.5 5.5L20 7" pathLength={1} strokeDasharray="1 2" className="animate-[kit-select-check_.4s_cubic-bezier(.16,1,.3,1)_.08s_both] motion-reduce:!animate-none" />}
     </svg>
   );
 }
 
-function Shown({ option, placeholder }: { option?: SelectOption; placeholder: string }) {
-  return (
+/** The picked option on the trigger. On a change the old label rolls out and the new one rolls in, up or down like the list. */
+function Shown({ options, option, placeholder }: { options: SelectOption[]; option?: SelectOption; placeholder: string }) {
+  const [roll, setRoll] = useState<{ now?: SelectOption; was?: SelectOption; dir: number; n: number }>({ now: option, dir: 0, n: 0 });
+  if (roll.now?.value !== option?.value) {
+    const at = (o?: SelectOption) => options.findIndex((x) => x.value === o?.value);
+    setRoll({ now: option, was: roll.now, dir: at(option) > at(roll.now) ? 1 : -1, n: roll.n + 1 });
+  }
+  const face = (o?: SelectOption) => (
     <>
-      {option?.icon && <span className="inline-flex shrink-0 text-ink-2 [&_svg]:h-4 [&_svg]:w-4">{option.icon}</span>}
-      <span className={cx("min-w-0 flex-1 truncate", option ? "text-ink" : "text-mute")}>{option?.label ?? placeholder}</span>
+      {o?.icon && <span className="inline-flex shrink-0 text-ink-2 [&_svg]:h-4 [&_svg]:w-4">{o.icon}</span>}
+      <span className={cx("min-w-0 flex-1 truncate", o ? "text-ink" : "text-mute")}>{o?.label ?? placeholder}</span>
     </>
+  );
+  const line = "col-start-1 row-start-1 flex min-w-0 items-center gap-2 motion-reduce:!animate-none";
+  return (
+    <span className="grid min-w-0 flex-1 overflow-hidden" style={{ ["--kit-roll" as string]: roll.dir }}>
+      <style href="asta-select" precedence="asta">{KEYFRAMES}</style>
+      {roll.n > 0 && (
+        <span key={`out-${roll.n}`} aria-hidden className={cx(line, "animate-[kit-select-unroll_.22s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:hidden")}>
+          {face(roll.was)}
+        </span>
+      )}
+      <span key={roll.n} className={cx(line, roll.n > 0 && "animate-[kit-select-roll_.32s_cubic-bezier(.16,1,.3,1)_both]")}>
+        {face(option)}
+      </span>
+    </span>
   );
 }
 
@@ -107,17 +130,16 @@ function PlainSelect({ options, value, defaultValue, onChange, placeholder = "Se
       disabled={disabled}
     >
       <S.Trigger aria-label={label} className={cx(trigger(size), className)}>
-        <Shown option={selected} placeholder={placeholder} />
+        <Shown options={options} option={selected} placeholder={placeholder} />
         <S.Icon className="flex">
           <Chevron />
         </S.Icon>
       </S.Trigger>
       <S.Portal>
         <S.Content position="popper" sideOffset={6} collisionPadding={8} className={cx(panel("origin-[var(--radix-select-content-transform-origin)]"), "w-[var(--radix-select-trigger-width)]")}>
-          <style href="asta-select" precedence="asta">{KEYFRAMES}</style>
           <S.Viewport className="max-h-60 [scrollbar-width:thin]">
             {options.map((o) => (
-              <S.Item key={o.value} value={o.value} disabled={o.disabled} className={cx(row, "data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40")}>
+              <S.Item key={o.value} value={o.value} disabled={o.disabled} className={cx(row, "data-[highlighted]:bg-ink/6 data-[highlighted]:text-ink data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40")}>
                 {o.icon && <span className="inline-flex shrink-0 [&_svg]:h-4 [&_svg]:w-4">{o.icon}</span>}
                 <span className="min-w-0 flex-1 truncate">
                   <S.ItemText>{o.label}</S.ItemText>
@@ -187,7 +209,7 @@ function SearchSelect({ options, value, defaultValue, onChange, placeholder = "S
   return (
     <Popover.Root open={open} onOpenChange={show}>
       <Popover.Trigger aria-label={label} aria-haspopup="listbox" disabled={disabled} className={cx(trigger(size), className)}>
-        <Shown option={selected} placeholder={placeholder} />
+        <Shown options={options} option={selected} placeholder={placeholder} />
         <Chevron />
       </Popover.Trigger>
       {name && <input type="hidden" name={name} value={current ?? ""} />}
@@ -203,7 +225,6 @@ function SearchSelect({ options, value, defaultValue, onChange, placeholder = "S
           onKeyDown={onKey}
           className={cx(panel("origin-[var(--radix-popover-content-transform-origin)]"), "w-[var(--radix-popover-trigger-width)]")}
         >
-          <style href="asta-select-2" precedence="asta">{KEYFRAMES}</style>
           <div className="mb-1 flex items-center gap-2 rounded-lg bg-paper-2 px-2.5">
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <circle cx="10.75" cy="10.75" r="6.75" />
@@ -239,7 +260,7 @@ function SearchSelect({ options, value, defaultValue, onChange, placeholder = "S
                 aria-disabled={o.disabled || undefined}
                 onPointerMove={() => !o.disabled && setActive(i)}
                 onClick={() => pick(o)}
-                className={cx(row, i === active && !o.disabled && "bg-paper-2 text-ink", o.disabled && "cursor-not-allowed opacity-40")}
+                className={cx(row, i === active && !o.disabled && "bg-ink/6 text-ink", o.disabled && "cursor-not-allowed opacity-40")}
               >
                 {o.icon && <span className="inline-flex shrink-0 [&_svg]:h-4 [&_svg]:w-4">{o.icon}</span>}
                 <span className="min-w-0 flex-1 truncate">{o.label}</span>

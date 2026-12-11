@@ -4,10 +4,12 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const EASE = "cubic-bezier(.16,1,.3,1)";
+const SPRING = "linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938,1.077 20.4%,1.121 22.5%,1.149 25.5%,1.163,1.154 34.6%,1.017 52.2%,.993 62.5%,.998 85%,1)";
 
 export interface SortableListProps<T extends { id: string }> {
   items: T[];
   onReorder: (items: T[]) => void;
+  /** `index` is where the row would land if you let go now, so a rank number can roll while you drag. */
   renderItem: (item: T, state: { index: number; dragging: boolean }) => ReactNode;
   /** Accessible name of the list. */
   label: string;
@@ -40,8 +42,8 @@ const Grip = () => (
 );
 
 /**
- * A list you put in order. Drag a row by its handle and the others slide aside to open a gap where it will
- * land. With the keyboard, Space picks a row up, the arrows move it and Space drops it (Escape puts it back).
+ * A list you put in order. Drag a row by its handle: it lifts, and the others spring aside to open a gap where it
+ * will land. With the keyboard, Space picks a row up, the arrows move it and Space drops it (Escape puts it back).
  * Every move is announced, and rows glide to their new places instead of jumping.
  */
 export function SortableList<T extends { id: string }>({ items, onReorder, renderItem, label, getLabel = (it) => it.id, className }: SortableListProps<T>) {
@@ -99,7 +101,7 @@ export function SortableList<T extends { id: string }>({ items, onReorder, rende
     if (!drag) return;
     const dy = e.clientY - drag.startY;
     const el = rows.current.get(drag.id);
-    if (el) el.style.transform = `translateY(${dy}px) scale(1.015)`;
+    if (el) el.style.transform = `translateY(${dy}px)`;
     const center = drag.tops[drag.from] + drag.heights[drag.from] / 2 + dy;
     let to = drag.from;
     drag.tops.forEach((t, i) => {
@@ -177,6 +179,7 @@ export function SortableList<T extends { id: string }>({ items, onReorder, rende
           const dragging = drag?.id === it.id;
           const lifted = dragging || grabbed === it.id;
           const shift = shiftFor(i);
+          const index = dragging ? drag!.to : i + Math.sign(shift);
           return (
             <li
               key={it.id}
@@ -184,11 +187,12 @@ export function SortableList<T extends { id: string }>({ items, onReorder, rende
                 if (el) rows.current.set(it.id, el);
                 else rows.current.delete(it.id);
               }}
-              style={dragging ? undefined : { transform: shift ? `translateY(${shift}px)` : undefined, transition: drag ? `transform .28s ${EASE}` : undefined }}
+              style={dragging ? undefined : { transform: shift ? `translateY(${shift}px)` : undefined, transition: drag ? `transform .5s ${SPRING}` : undefined }}
               className={cx(
-                "relative flex items-center gap-2 rounded-[11px] bg-paper py-2 pl-1.5 pr-3",
-                "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] transition-shadow duration-200",
-                lifted && "z-10 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_55%,transparent),0_14px_30px_-14px_rgb(0_0_0/0.35)]",
+                "relative flex items-center gap-2 rounded-xl py-2 pl-1.5 pr-3 transition-[box-shadow,scale,background-color] duration-200 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:!transition-none",
+                lifted
+                  ? "z-10 scale-[1.025] bg-[color-mix(in_srgb,var(--color-brand)_7%,var(--color-paper))] shadow-[0_0_0_1.5px_var(--color-brand),0_24px_44px_-18px_rgb(0_0_0/0.5)]"
+                  : "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05)]",
               )}
             >
               <button
@@ -211,15 +215,15 @@ export function SortableList<T extends { id: string }>({ items, onReorder, rende
                   }
                 }}
                 className={cx(
-                  "flex h-8 w-7 shrink-0 touch-none items-center justify-center rounded-md outline-none transition-colors",
+                  "flex h-9 w-7 shrink-0 touch-none items-center justify-center rounded-lg outline-none transition-colors pointer-coarse:h-11 pointer-coarse:w-9",
                   "focus-visible:ring-2 focus-visible:ring-brand/50",
-                  dragging ? "cursor-grabbing text-ink" : "cursor-grab text-mute hover:bg-paper-2 hover:text-ink",
+                  dragging ? "cursor-grabbing text-brand" : "cursor-grab text-mute hover:bg-ink/6 hover:text-ink",
                   grabbed === it.id && "bg-brand text-on-brand hover:bg-brand hover:text-on-brand",
                 )}
               >
                 <Grip />
               </button>
-              <div className="min-w-0 flex-1">{renderItem(it, { index: i, dragging: lifted })}</div>
+              <div className="min-w-0 flex-1">{renderItem(it, { index, dragging: lifted })}</div>
             </li>
           );
         })}

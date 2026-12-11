@@ -24,7 +24,7 @@ export default function Demo() {
                   className={
                     m.me
                       ? "max-w-[85%] rounded-[12px] rounded-br-[4px] bg-ink px-3 py-2 text-[13px] leading-snug text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]"
-                      : "max-w-[85%] rounded-[12px] rounded-bl-[4px] bg-paper px-3 py-2 text-[13px] leading-snug text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+                      : "max-w-[85%] rounded-[12px] rounded-bl-[4px] bg-paper px-3 py-2 text-[13px] leading-snug text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)]"
                   }
                 >
                   {m.text}

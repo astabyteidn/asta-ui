@@ -107,7 +107,7 @@ export function PaySheet({
     <section
       aria-label={`Pay ${merchant}`}
       className={cx(
-        "aui219 w-full max-w-[400px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui219 w-full max-w-[400px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -145,7 +145,7 @@ export function PaySheet({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="grid size-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="grid size-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <svg strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                   <path d="m5 5 14 14" />
@@ -214,8 +214,8 @@ export function PaySheet({
                   className={cx(
                     "flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[box-shadow,background-color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
                     method === x.id
-                      ? "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
-                      : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] hover:bg-paper-2/70",
+                      ? "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)]"
+                      : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] hover:bg-ink/4",
                   )}
                 >
                   <input type="radio" name={`${id}-method`} value={x.id} checked={method === x.id} onChange={() => setMethod(x.id)} className="sr-only" />

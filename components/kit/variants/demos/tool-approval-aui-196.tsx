@@ -16,7 +16,7 @@ export default function Demo() {
     <div className="flex min-h-[480px] w-full flex-col items-center justify-center gap-4 p-5 sm:p-8">
       <div className="w-full max-w-[460px]">
         <div className="mb-4 flex items-end justify-end gap-2">
-          <p className="max-w-[85%] rounded-[12px] rounded-br-[4px] bg-ink px-3.5 py-2.5 text-pretty text-[13.5px] leading-snug text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]">
+          <p className="max-w-[85%] rounded-[12px] rounded-br-[4px] bg-ink px-3.5 py-2.5 text-pretty text-[13.5px] leading-snug text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.16)]">
             Set up the design review with Rani Putri from Studio Rani next week.
           </p>
           <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">

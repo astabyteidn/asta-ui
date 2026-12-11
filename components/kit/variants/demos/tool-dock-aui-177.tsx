@@ -45,19 +45,19 @@ export default function Demo() {
   const [tool, setTool] = useState("move");
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="relative flex h-[440px] w-full max-w-[680px] overflow-hidden rounded-[14px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative flex h-[440px] w-full max-w-[680px] overflow-hidden rounded-[14px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(color-mix(in_srgb,var(--color-ink)_12%,transparent)_1px,transparent_1px)] bg-[size:20px_20px]" />
         <div className="relative z-10 self-center pl-3">
           <ToolRail tools={TOOLS} value={tool} onChange={setTool} label="Canvas tools" />
         </div>
-        <div aria-hidden className="relative m-auto h-40 w-56 rounded-[10px] bg-paper p-5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_12px_32px_-16px_color-mix(in_srgb,var(--color-ink)_25%,transparent)] outline outline-1 outline-offset-4 outline-brand sm:h-48 sm:w-72">
+        <div aria-hidden className="relative m-auto h-40 w-56 rounded-[10px] bg-paper p-5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.06),0_12px_32px_-16px_rgb(0_0_0/0.25)] outline outline-1 outline-offset-4 outline-brand sm:h-48 sm:w-72">
           <span className="absolute -top-6 left-0 text-[11px] font-medium text-brand">Landing / Hero</span>
           <span className="absolute -bottom-6 right-0 rounded-[4px] bg-brand px-1 text-[10.5px] tabular-nums text-on-brand">288 × 192</span>
           <span className="block text-balance text-[15px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[17px]">Kirim invoice dalam 30 detik</span>
           <span className="mt-1.5 block text-[11.5px] leading-snug text-mute">Astabyte Billing untuk UMKM. Mulai Rp 99.000 / bulan.</span>
           <span className="absolute bottom-5 left-5 rounded-[6px] bg-brand px-2.5 py-1 text-[11.5px] font-medium text-on-brand">Coba gratis</span>
         </div>
-        <p className="absolute bottom-3 right-3 z-10 max-w-[calc(100%-88px)] truncate rounded-[8px] bg-paper px-2.5 py-1 text-[12px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" aria-live="polite">
+        <p className="absolute bottom-3 right-3 z-10 max-w-[calc(100%-88px)] truncate rounded-[8px] bg-paper px-2.5 py-1 text-[12px] text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" aria-live="polite">
           Tool: <span className="font-medium text-ink">{NAMES[tool]}</span> · press R, O, L or A
         </p>
       </div>

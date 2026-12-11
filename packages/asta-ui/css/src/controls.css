@@ -212,27 +212,30 @@
 .asta-api-keys-body {
   @apply mt-6;
 }
+.asta-api-keys-body:has(> .asta-api-keys-list > li) {
+  @apply @2xl:overflow-hidden @2xl:rounded-[14px] @2xl:bg-paper @2xl:shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
+}
 .asta-api-keys-head {
-  @apply hidden gap-4 px-3 pb-2 text-[12px] text-mute @2xl:grid;
+  @apply hidden gap-4 bg-paper-2 px-4 py-2.5 text-[12px] text-mute @2xl:grid;
   @apply @2xl:grid-cols-[minmax(0,1.3fr)_120px_minmax(0,1.4fr)_minmax(0,.7fr)_minmax(0,1fr)_64px];
 }
 .asta-api-keys-list {
-  @apply flex flex-col gap-2 @2xl:gap-0.5;
+  @apply flex flex-col gap-2 @2xl:gap-0;
 }
 .asta-api-keys-row {
-  @apply rounded-[12px] bg-paper-2 transition-colors duration-200 @2xl:rounded-[10px] @2xl:bg-transparent @2xl:hover:bg-paper-2/60;
+  @apply rounded-[12px] bg-paper-2 transition-colors duration-200 @2xl:rounded-none @2xl:bg-transparent @2xl:hover:bg-ink/3 @2xl:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
   &:has(> .asta-api-keys-confirm:not([hidden])) {
-    @apply @2xl:bg-paper-2;
+    @apply bg-ink/6 @2xl:bg-ink/6;
   }
 }
 .asta-api-keys-grid {
-  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 p-4 @2xl:min-h-[60px] @2xl:px-3 @2xl:py-2.5;
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 p-4 @2xl:min-h-[66px] @2xl:py-3;
   @apply @2xl:grid-cols-[minmax(0,1.3fr)_120px_minmax(0,1.4fr)_minmax(0,.7fr)_minmax(0,1fr)_64px];
 }
 .asta-api-keys-name {
   @apply min-w-0;
   & > p:first-child {
-    @apply line-clamp-2 break-words text-[13.5px] font-medium @2xl:line-clamp-1 @2xl:truncate;
+    @apply line-clamp-2 text-[14px] font-medium leading-snug;
   }
   & > p + p {
     @apply mt-0.5 text-[12px] text-mute;
@@ -288,7 +291,7 @@
   }
 }
 .asta-api-keys-confirm {
-  @apply flex flex-wrap items-center justify-between gap-3 px-4 pb-4 @2xl:px-3 @2xl:pb-3;
+  @apply flex flex-wrap items-center justify-between gap-3 px-4 pb-4;
   & > p {
     @apply text-[12.5px] text-ink-2;
   }
@@ -301,7 +304,7 @@
 }
 /* A revoked row becomes the undo strip until the window ends. */
 .asta-api-keys-undo {
-  @apply relative hidden min-h-[60px] items-center gap-3 overflow-hidden rounded-[10px] bg-paper-2 px-3 py-2;
+  @apply relative hidden min-h-[60px] items-center gap-3 overflow-hidden rounded-[12px] bg-paper-2 px-4 py-2 @2xl:rounded-none;
   & > p {
     @apply min-w-0 flex-1 text-[13px] text-ink-2;
   }
@@ -328,7 +331,7 @@
   @apply absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand/40;
 }
 .asta-api-keys-reveal {
-  @apply rounded-[12px] bg-[color-mix(in_srgb,var(--brand)_6%,var(--paper))] p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_35%,transparent)] sm:p-5;
+  @apply @2xl:m-2 @2xl:rounded-[10px] rounded-[12px] bg-[color-mix(in_srgb,var(--brand)_6%,var(--paper))] p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_35%,transparent)] sm:p-5;
   &[hidden] {
     @apply hidden;
   }
@@ -336,7 +339,7 @@
 .asta-api-keys-reveal-title {
   @apply flex flex-wrap items-center gap-2 text-[14px] font-medium;
   & > span:last-child {
-    @apply rounded-[5px] bg-brand px-1.5 text-[11px] font-medium leading-5 text-on-brand;
+    @apply rounded-md bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] px-2 text-[11px] font-medium leading-5 text-brand;
   }
 }
 .asta-api-keys-reveal-text {
@@ -351,7 +354,7 @@
     @apply h-10 bg-paper;
   }
 }
-/* The note under the secret. data-warn swaps it for the "not copied" line and the solid close button. */
+/* The note under the secret. data-warn swaps it for the "not copied" line. */
 .asta-api-keys-note {
   @apply mt-3 flex flex-wrap items-center justify-between gap-3;
   & > p {
@@ -369,14 +372,11 @@
   &[data-warn] [data-when="calm"] {
     @apply hidden;
   }
-  &[data-warn] > .asta-btn {
-    @apply bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--ink)_84%,var(--paper))] hover:text-paper;
-  }
 }
 .asta-api-keys-empty {
   @apply flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-12 text-center;
   & > span {
-    @apply grid h-11 w-11 place-items-center rounded-full bg-paper text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)] [&>svg]:h-5 [&>svg]:w-5;
+    @apply grid h-11 w-11 place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] text-brand [&>svg]:h-5 [&>svg]:w-5;
   }
   & > p:first-of-type {
     @apply mt-4 text-[14px] font-medium;
@@ -397,7 +397,7 @@
   @apply hidden;
 }
 .asta-api-keys-skeleton {
-  @apply grid h-[76px] grid-cols-[1fr_auto] items-center gap-4 rounded-[12px] bg-paper-2 px-4 @2xl:h-[60px] @2xl:bg-transparent @2xl:px-3;
+  @apply grid h-[76px] grid-cols-[1fr_auto] items-center gap-4 rounded-[12px] bg-paper-2 px-4 @2xl:h-[64px] @2xl:rounded-none @2xl:bg-transparent @2xl:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
   @apply @2xl:grid-cols-[minmax(0,1.3fr)_120px_minmax(0,1.4fr)_minmax(0,.7fr)_minmax(0,1fr)_64px];
   & > span {
     @apply hidden h-3 rounded-full bg-ink/8 @2xl:block;

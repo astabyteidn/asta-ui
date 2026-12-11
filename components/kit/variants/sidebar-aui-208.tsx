@@ -121,7 +121,7 @@ export function RailPanelSidebar({
           className={cx(
             "group/row flex h-8 w-full items-center gap-2 rounded-[7px] pr-2 text-left text-[13px] tracking-[-0.005em] outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
             depth ? "pl-8" : "pl-2",
-            on ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
+            on ? "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:text-ink",
           )}
         >
           {kids ? (
@@ -171,7 +171,7 @@ export function RailPanelSidebar({
                   onClick={() => pickApp(a.id)}
                   className={cx(
                     "relative grid h-10 w-10 place-items-center rounded-[9px] outline-none transition-[background-color,color,transform] duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 [&_svg]:h-[19px] [&_svg]:w-[19px]",
-                    on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_4px_10px_-4px_color-mix(in_srgb,var(--color-ink)_14%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink",
+                    on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),0_4px_10px_-4px_rgb(0_0_0/0.14),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:text-ink",
                   )}
                 >
                   {a.icon}
