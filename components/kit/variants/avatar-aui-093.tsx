@@ -122,7 +122,7 @@ export function AvatarUploader({ name, src, maxSize = 2 * 1024 * 1024, accept = 
         aria-describedby={`${uid}-hint`}
         className={cx("group/up relative h-24 w-24 shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-default", round)}
       >
-        <span className={cx("absolute inset-[6px] overflow-hidden bg-paper-2 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_6px_16px_-8px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]", round)}>
+        <span className={cx("absolute inset-[6px] overflow-hidden bg-paper-2 shadow-[0_1px_2px_rgb(0_0_0/0.1),0_6px_16px_-8px_rgb(0_0_0/0.3)]", round)}>
           {photo ? (
             <img key={photo} src={photo} alt="" width={84} height={84} loading="lazy" className="h-full w-full object-cover" style={{ animation: "aui093-img .45s cubic-bezier(.16,1,.3,1) both" }} />
           ) : (

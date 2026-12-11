@@ -55,7 +55,7 @@ const newId = () => `l${Date.now().toString(36)}${(seq++).toString(36)}`;
 const digits = (s: string) => s.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12);
 
 const FIELD =
-  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-2.5 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_20%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:h-9 sm:text-[13.5px]";
+  "h-10 w-full min-w-0 rounded-[8px] bg-paper px-2.5 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-[box-shadow] duration-150 placeholder:text-mute focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_20%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:h-9 sm:text-[13.5px]";
 const LABEL = "text-[12px] font-medium text-ink-2";
 
 /**
@@ -158,7 +158,7 @@ export function InvoiceEditor({
 
   if (state === "sent")
     return (
-      <div className={cx("aui228 flex w-full max-w-[720px] animate-[aui228-in_.4s_cubic-bezier(.16,1,.3,1)_both] flex-col items-center gap-3 rounded-[14px] bg-paper px-6 py-14 text-center shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+      <div className={cx("aui228 flex w-full max-w-[720px] animate-[aui228-in_.4s_cubic-bezier(.16,1,.3,1)_both] flex-col items-center gap-3 rounded-[14px] bg-paper px-6 py-14 text-center shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
         <style href="asta-aui228" precedence="asta">{KEYFRAMES}</style>
         <span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-brand)_12%,transparent),inset_0_1px_0_rgb(255_255_255/0.25)]">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -180,7 +180,7 @@ export function InvoiceEditor({
   const busy = state === "sending";
 
   return (
-    <form noValidate onSubmit={submit} aria-busy={busy || undefined} className={cx("aui228 w-full max-w-[720px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <form noValidate onSubmit={submit} aria-busy={busy || undefined} className={cx("aui228 w-full max-w-[720px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui228" precedence="asta">{KEYFRAMES}</style>
       <fieldset disabled={busy} className="contents">
         <div className="flex flex-wrap items-start justify-between gap-2 px-5 pt-5 sm:px-6 sm:pt-6">
@@ -311,7 +311,7 @@ export function InvoiceEditor({
               onClick={() => setTax((t) => !t)}
               className={cx("relative h-6 w-10 shrink-0 rounded-full outline-none transition-[background-color] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper", tax ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_18%,var(--color-paper))]")}
             >
-              <span className={cx("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_1px_2px_color-mix(in_srgb,var(--color-ink)_25%,transparent)] transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", tax && "translate-x-4")} />
+              <span className={cx("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", tax && "translate-x-4")} />
             </button>
             <span id={`${uid}-tax`} className="text-[13px] text-ink-2">
               Add {taxLabel}

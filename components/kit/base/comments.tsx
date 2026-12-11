@@ -7,6 +7,7 @@ import { Button } from "@/components/kit/base/button";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
+const SPRING = "linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938,1.077 20.4%,1.121 22.5%,1.149 25.5%,1.163,1.154 34.6%,1.017 52.2%,.993 62.5%,.998 85%,1)";
 
 export interface CommentAuthor {
   name: string;
@@ -116,25 +117,28 @@ function Like({ count, liked, pop, onToggle }: { count: number; liked: boolean; 
       aria-label={`Like, ${count}`}
       onClick={onToggle}
       className={cx(
-        "inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] tabular-nums outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/50",
-        liked ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "text-mute hover:bg-paper-2 hover:text-ink",
+        "relative inline-flex h-7 items-center gap-1.5 rounded-lg before:absolute before:inset-x-0 before:-inset-y-2 px-2 text-[12.5px] font-medium tabular-nums outline-none transition-[background-color,color,scale] duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50",
+        liked ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "text-mute hover:bg-ink/6 hover:text-ink",
       )}
     >
+      <span className="relative flex">
+      {pop && liked && <span aria-hidden className="absolute -inset-1.5 rounded-full border-[1.5px] border-brand opacity-0" style={{ animation: `kit-cm-burst .55s ${CURVE}` }} />}
       <svg
         key={liked ? "on" : "off"}
         viewBox="0 0 24 24"
-        className="h-3.5 w-3.5"
+        className="h-4 w-4"
         fill={liked ? "currentColor" : "none"}
         stroke="currentColor"
-        strokeWidth="2" strokeLinecap="round"
+        strokeWidth="1.75" strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
-        style={pop && liked ? { animation: `kit-cm-pop .45s ${CURVE}` } : undefined}
+        style={pop && liked ? { animation: `kit-cm-pop .6s ${SPRING}` } : undefined}
       >
         <path d="M12 20.5L4.56 11.65A4.5 4.5 0 1 1 12 6.69A4.5 4.5 0 1 1 19.44 11.65Z" />
       </svg>
+      </span>
       <span className="relative inline-flex overflow-hidden">
-        <span key={count} style={pop ? { animation: `kit-cm-roll .35s ${CURVE}` } : undefined}>
+        <span key={count} style={pop ? { animation: `${liked ? "kit-cm-roll" : "kit-cm-drop"} .35s ${CURVE}` } : undefined}>
           {count}
         </span>
       </span>
@@ -142,9 +146,12 @@ function Like({ count, liked, pop, onToggle }: { count: number; liked: boolean; 
   );
 }
 
+/** A reply hangs off its parent's line with a small rounded corner. */
+const ELBOW = "relative before:absolute before:-left-[28.5px] before:-top-4 before:h-8 before:w-5 before:rounded-bl-[10px] before:border-b before:border-l before:border-ink/12";
+
 /**
  * A discussion thread: avatar, name and time on each comment, replies one level deep, a like pill that
- * pops, and a composer that grows with its text. New comments slide in. ⌘/Ctrl + Enter posts and
+ * pops, and a composer that grows with its text. New comments rise in on a blue wash that fades. ⌘/Ctrl + Enter posts and
  * Escape closes a reply box.
  */
 export function Comments({ defaultComments, currentUser, title = "Discussion", onPost, className }: CommentsProps) {
@@ -177,16 +184,17 @@ export function Comments({ defaultComments, currentUser, title = "Discussion", o
     if (parent) replyButtons.current.get(parent)?.focus();
   };
 
-  const row = (c: CommentItem, parent: string) => (
-    <article key={c.id} className="flex gap-3" style={fresh.includes(c.id) ? { animation: `kit-cm-in .5s ${CURVE} both` } : undefined}>
+  const row = (c: CommentItem, parent: string, line?: boolean) => (
+    <article key={c.id} className={cx("relative flex gap-3", line && "after:absolute after:bottom-0 after:left-[15.5px] after:top-10 after:w-px after:bg-ink/12")} style={fresh.includes(c.id) ? { animation: `kit-cm-in .55s ${CURVE} both` } : undefined}>
+      {fresh.includes(c.id) && <span aria-hidden className="pointer-events-none absolute -inset-2 rounded-xl bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] opacity-0" style={{ animation: "kit-cm-wash 1.8s ease-out" }} />}
       <Avatar name={c.author.name} src={c.author.src} size="sm" />
-      <div className="min-w-0 flex-1">
+      <div className="relative min-w-0 flex-1">
         <header className="flex items-baseline gap-2">
-          <span className="text-[13.5px] font-medium text-ink">{c.author.name}</span>
-          <span className="text-[12px] text-mute">{c.time}</span>
+          <span className="text-[14px] font-medium tracking-[-0.01em] text-ink">{c.author.name}</span>
+          <span className="text-[12.5px] text-mute">{c.time}</span>
         </header>
         <p className="mt-0.5 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-ink-2">{c.body}</p>
-        <div className="-ml-2.5 mt-1.5 flex items-center gap-0.5">
+        <div className="-ml-2 mt-1 flex items-center gap-0.5">
           <Like count={c.likes ?? 0} liked={!!c.liked} pop={popped === c.id} onToggle={() => toggleLike(c.id)} />
           <button
             ref={(el) => {
@@ -194,7 +202,7 @@ export function Comments({ defaultComments, currentUser, title = "Discussion", o
             }}
             type="button"
             onClick={() => setReplyTo({ parent, mention: c.id === parent ? undefined : c.author.name.split(" ")[0] })}
-            className="inline-flex h-7 items-center rounded-full px-2.5 text-[12px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="relative inline-flex h-7 items-center rounded-lg before:absolute before:inset-x-0 before:-inset-y-2 px-2 text-[12.5px] font-medium text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             Reply
           </button>
@@ -206,27 +214,37 @@ export function Comments({ defaultComments, currentUser, title = "Discussion", o
   return (
     <section aria-label={title} className={cx("kit-cm w-full max-w-[560px]", className)}>
       <style href="asta-comments" precedence="asta">{`
-        @keyframes kit-cm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-        @keyframes kit-cm-pop { 0% { transform: scale(.6); } 55% { transform: scale(1.25); } 100% { transform: none; } }
+        @keyframes kit-cm-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        @keyframes kit-cm-wash { 0%, 40% { opacity: 1; } to { opacity: 0; } }
+        @keyframes kit-cm-pop { from { transform: scale(.55); } }
+        @keyframes kit-cm-burst { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.35); } }
+        @keyframes kit-cm-drop { from { opacity: 0; transform: translateY(-70%); } to { opacity: 1; transform: none; } }
         @keyframes kit-cm-roll { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .kit-cm, .kit-cm * { animation: none !important; transition-duration: 0s !important; } }
       `}</style>
 
-      <h3 className="mb-5 flex items-baseline gap-2 text-[15px] font-medium tracking-[-0.01em] text-ink">
+      <h3 className="mb-5 flex items-center gap-2 text-[16px] font-medium tracking-[-0.015em] text-ink">
         {title}
-        <span className="text-[12.5px] font-normal tabular-nums text-mute">{total}</span>
+        <span className="flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-md bg-ink/6 px-1.5 text-[12px] tabular-nums text-ink-2">
+          <span key={total} style={fresh.length ? { animation: `kit-cm-roll .35s ${CURVE}` } : undefined}>
+            {total}
+          </span>
+        </span>
       </h3>
 
       <div className="flex flex-col gap-6">
         {comments.map((c) => (
           <div key={c.id}>
-            {row(c, c.id)}
+            {row(c, c.id, !!c.replies?.length || replyTo?.parent === c.id)}
             {(!!c.replies?.length || replyTo?.parent === c.id) && (
               <div className="relative mt-4 flex flex-col gap-4 pl-11">
-                <span aria-hidden className="absolute bottom-1 left-4 top-0 w-px bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]" />
-                {c.replies?.map((r) => row(r, c.id))}
+                {c.replies?.map((r, i) => (
+                  <div key={r.id} className={cx(ELBOW, (i < c.replies!.length - 1 || replyTo?.parent === c.id) && "after:absolute after:-bottom-px after:-left-[28.5px] after:top-0 after:w-px after:bg-ink/12")}>
+                    {row(r, c.id)}
+                  </div>
+                ))}
                 {replyTo?.parent === c.id && (
-                  <div style={{ animation: `kit-cm-in .4s ${CURVE} both` }}>
+                  <div className={ELBOW} style={{ animation: `kit-cm-in .4s ${CURVE} both` }}>
                     <Composer
                       key={replyTo.mention ?? "reply"}
                       user={currentUser}
@@ -248,7 +266,7 @@ export function Comments({ defaultComments, currentUser, title = "Discussion", o
         ))}
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6 border-t border-ink/8 pt-5">
         <Composer user={currentUser} label="Comment" placeholder="Add a comment…" onSubmit={(body) => post(body)} />
       </div>
     </section>

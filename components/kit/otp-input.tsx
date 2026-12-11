@@ -4,15 +4,14 @@ import { Fragment, useId, useState, type ClipboardEvent, type SyntheticEvent } f
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const KEYFRAMES = `@keyframes asta-otp-drop { from { opacity: 0; transform: translateY(-7px) scale(.9) } }
+const KEYFRAMES = `@keyframes asta-otp-drop { from { opacity: 0; transform: translateY(-10px) scale(.6) } }
 @keyframes asta-otp-caret { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
-@keyframes asta-otp-wave-0 { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-7px) } }
-@keyframes asta-otp-wave-1 { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-7px) } }
+@keyframes asta-otp-wave { 0%, 100% { transform: none } 35% { transform: translateY(-8px) } 70% { transform: translateY(1.5px) } }
 @keyframes asta-otp-shake-0 { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-7px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(2px) } }
 @keyframes asta-otp-shake-1 { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-7px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(2px) } }`;
 
-// Two copies of each keyframe: switching the name restarts the animation without remounting the boxes
-// (a remount would replay every digit's drop-in too).
+// Two copies of the shake: switching the name restarts it without remounting the boxes (a remount would
+// replay every digit's drop-in too).
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
 export interface OtpInputProps {
@@ -61,7 +60,7 @@ export function OtpInput({
   const [inner, setInner] = useState(defaultValue);
   const code = (value ?? inner).slice(0, length);
   const [focused, setFocused] = useState(false);
-  const [wave, setWave] = useState(0);
+  const [wave, setWave] = useState(false);
   const [shake, setShake] = useState(0);
   const [prevError, setPrevError] = useState(Boolean(error));
 
@@ -78,7 +77,7 @@ export function OtpInput({
     if (value === undefined) setInner(next);
     onChange?.(next);
     if (next.length === length && code.length < length) {
-      setWave((w) => w + 1);
+      setWave(true);
       onComplete?.(next);
     }
   };
@@ -104,7 +103,7 @@ export function OtpInput({
       <style href="asta-otp-input" precedence="asta">{KEYFRAMES}</style>
       <div
         aria-hidden
-        className="flex items-center gap-2 motion-reduce:!animate-none"
+        className="flex items-center gap-1.5 sm:gap-2 motion-reduce:!animate-none"
         style={shake > 0 ? { animation: `asta-otp-shake-${shake % 2} .42s ${EASE} both` } : undefined}
       >
         {Array.from({ length }, (_, i) => {
@@ -115,7 +114,7 @@ export function OtpInput({
             : on
               ? "shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
               : full
-                ? "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-brand)_55%,transparent)]"
+                ? "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-brand)_60%,transparent)]"
                 : ch
                   ? "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
                   : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]";
@@ -124,21 +123,22 @@ export function OtpInput({
               {groupSize && i > 0 && i % groupSize === 0 && <span className="mx-0.5 h-[2px] w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_22%,transparent)]" />}
               <span
                 className="block motion-reduce:!animate-none"
-                style={wave > 0 ? { animation: `asta-otp-wave-${wave % 2} .55s ${EASE} ${i * 45}ms both` } : undefined}
+                style={wave && full && !error ? { animation: `asta-otp-wave .6s ${EASE} ${i * 50}ms both` } : undefined}
               >
                 <span
                   className={cx(
-                    "grid h-12 w-10 place-items-center rounded-[10px] bg-paper text-[22px] font-medium tabular-nums tracking-[-0.02em] transition-shadow duration-200 sm:h-14 sm:w-12 sm:text-[24px]",
-                    "text-ink",
+                    "grid h-12 w-10 place-items-center rounded-[10px] text-[22px] font-medium tabular-nums tracking-[-0.02em] text-ink transition-[background-color,box-shadow] duration-200 sm:h-14 sm:w-12 sm:text-[24px]",
+                    full && !error ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,var(--color-paper))]" : "bg-paper",
                     ring,
                   )}
+                  style={full && wave ? { transitionDelay: `${i * 50}ms` } : undefined}
                 >
                   {ch ? (
-                    <span key={`${i}-${ch}`} className="animate-[asta-otp-drop_.3s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none">
+                    <span key={`${i}-${ch}`} className="animate-[asta-otp-drop_.5s_linear(0,.009,.035_2.1%,.141_4.4%,.723_12.9%,.938,1.077_20.4%,1.121_22.5%,1.149_25.5%,1.163,1.154_34.6%,1.017_52.2%,.993_62.5%,.998_85%,1)_both] motion-reduce:animate-none">
                       {ch}
                     </span>
                   ) : on ? (
-                    <span className="h-6 w-[1.5px] rounded-full bg-ink animate-[asta-otp-caret_1.05s_steps(1)_infinite] motion-reduce:animate-none" />
+                    <span className="h-6 w-[1.5px] rounded-full bg-brand animate-[asta-otp-caret_1.05s_steps(1)_infinite] motion-reduce:animate-none" />
                   ) : null}
                 </span>
               </span>

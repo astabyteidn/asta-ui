@@ -256,7 +256,7 @@ export function AssignCombobox({ people = TEAM, value, defaultValue = ["lena", "
               disabled={!ids.length}
               onPointerDown={(e) => e.preventDefault()}
               onClick={() => set([])}
-              className="flex items-center gap-1.5 rounded-[6px] px-1.5 py-1 text-[11.5px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-[6px] px-1.5 py-1 text-[11.5px] text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
             >
               <span key={ids.length} className="inline-block font-mono tabular-nums text-ink-2" style={{ animation: `aui046-roll .35s ${EASE} both` }}>
                 {ids.length}

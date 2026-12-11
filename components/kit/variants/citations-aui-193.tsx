@@ -163,7 +163,7 @@ export function FootnoteAnswer({ text, sources, loading, notesLabel = "Sources",
           return (
             <li key={id} id={id} tabIndex={-1} className="relative flex gap-3 rounded-[8px] px-2.5 py-2 text-[13px] leading-[1.5] outline-none transition-[background-color] duration-150 hover:bg-paper/70 focus-visible:ring-2 focus-visible:ring-brand/50">
               {flash?.id === id && <span key={flash.n} aria-hidden className="pointer-events-none absolute inset-0 rounded-[8px] bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)]" style={{ animation: "aui193-flash 1.4s cubic-bezier(.16,1,.3,1) both" }} />}
-              <span className="relative mt-px grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-paper text-[11px] font-medium tabular-nums text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">{n}</span>
+              <span className="relative mt-px grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-paper text-[11px] font-medium tabular-nums text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">{n}</span>
               <span className="relative min-w-0 flex-1">
                 {s.url ? (
                   <a href={s.url} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-[color-mix(in_srgb,var(--color-ink)_25%,transparent)] underline-offset-2 outline-none hover:decoration-ink focus-visible:ring-2 focus-visible:ring-brand/50">

@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Button } from "@/components/kit/base/button";
 import { SettingsPanel, type Settings, type SettingsPanelHandle } from "@/components/kit/base/settings-panel";
 
 const INITIAL: Settings = {
@@ -21,13 +22,9 @@ export default function SettingsPanelDemo() {
       <div className="flex w-full max-w-[520px] items-center justify-between px-1">
         <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Settings</p>
         {/* A fake navigation: blocked (and the save bar shakes) while there are unsaved changes. */}
-        <button
-          type="button"
-          onClick={() => setNote(panel.current?.requestLeave() ? "Left the page" : "Save or reset first")}
-          className="rounded-lg px-2 py-1 text-[13px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
+        <Button size="sm" variant="ghost" className="-mr-2" onClick={() => setNote(panel.current?.requestLeave() ? "Left the page" : "Save or reset first")}>
           ← Back to dashboard
-        </button>
+        </Button>
       </div>
       <SettingsPanel ref={panel} initial={INITIAL} onSave={() => new Promise((r) => setTimeout(r, 900))} />
       <p className="h-4 text-[12.5px] text-mute" aria-live="polite">

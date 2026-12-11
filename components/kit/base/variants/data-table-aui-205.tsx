@@ -205,7 +205,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
   return (
     <div className={cx("aui205 flex w-full min-w-0 flex-col gap-3", className)}>
       <style href="asta-aui205" precedence="asta">{CSS}</style>
-      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="relative overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[3] w-10 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
         <div ref={scroller} className="overflow-x-auto overscroll-x-contain">
           <table role="grid" aria-label={label} aria-rowcount={data.length + 1} onKeyDown={onGridKey} className="w-full min-w-[520px] border-collapse text-[13.5px]">
@@ -219,7 +219,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
                     className={cx(
                       "whitespace-nowrap border-b border-line bg-paper-2 px-3 py-2.5 text-[12px] font-normal text-mute first:sticky first:left-0 first:z-[2] first:pl-4",
                       c.align === "right" ? "text-right" : "text-left",
-                      edge.l && "first:shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]",
+                      edge.l && "first:shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_rgb(0_0_0/0.25)]",
                     )}
                   >
                     {c.header}
@@ -251,7 +251,7 @@ export function EditableDataTable({ columns = SAMPLE_COLS, rows = SAMPLE_ROWS, o
                         className={cx(
                           "relative h-12 whitespace-nowrap border-b border-line bg-paper px-3 outline-none transition-[background-color] duration-150 group-hover/row:bg-[color-mix(in_srgb,var(--color-paper-2)_60%,var(--color-paper))]",
                           c === 0 && "sticky left-0 z-[1] pl-4",
-                          c === 0 && edge.l && "shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]",
+                          c === 0 && edge.l && "shadow-[1px_0_0_var(--color-line),6px_0_12px_-8px_rgb(0_0_0/0.25)]",
                           col.align === "right" ? "text-right tabular-nums" : "text-left",
                           col.readOnly ? "font-mono text-[12.5px] text-mute" : "cursor-cell text-ink",
                           changed && !isEdit && "!bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-paper))] font-medium",

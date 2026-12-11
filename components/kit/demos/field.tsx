@@ -12,7 +12,7 @@ const check = {
 };
 
 export default function FieldDemo() {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("maya@astabyte.com");
   const [username, setUsername] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
@@ -37,7 +37,11 @@ export default function FieldDemo() {
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-6 sm:p-10">
       <form onSubmit={submit} noValidate className="flex w-full max-w-sm flex-col gap-5">
-        <Field label="Email" required hint="We'll send a sign-in link here." error={errors.email}>
+        <div>
+          <p className="text-[17px] font-medium tracking-[-0.02em] text-ink">Create your account</p>
+          <p className="mt-1 text-[13.5px] text-mute">Free for 14 days. You don&apos;t need a card.</p>
+        </div>
+        <Field label="Email" required hint="We'll send a sign-in link here." error={errors.email} valid={!check.email(email)}>
           <input
             name="email"
             type="email"
@@ -52,10 +56,10 @@ export default function FieldDemo() {
             }}
             onBlur={() => blur("email", email)}
             placeholder="you@company.com"
-            className={fieldInputClass}
+            className={`${fieldInputClass} pr-9`}
           />
         </Field>
-        <Field label="Username" aside={`${username.length}/20`} hint="Letters, numbers and dashes." error={errors.username}>
+        <Field label="Username" aside={`${username.length}/20`} hint="Letters, numbers and dashes." error={errors.username} valid={!check.username(username)}>
           <input
             name="username"
             autoComplete="username"
@@ -70,14 +74,14 @@ export default function FieldDemo() {
             }}
             onBlur={() => blur("username", username)}
             placeholder="ada-lovelace"
-            className={fieldInputClass}
+            className={`${fieldInputClass} pr-9`}
           />
         </Field>
         <Field label="Company" aside="Optional">
           <input name="company" autoComplete="organization" placeholder="Astabyte" className={fieldInputClass} />
         </Field>
-        <Button type="submit" variant={done ? "outline" : "solid"} className="mt-1 w-full">
-          {done ? "✓ Looks good" : "Create account"}
+        <Button type="submit" variant={done ? "outline" : "accent"} className="mt-1 w-full">
+          {done ? "✓ Account created" : "Create account"}
         </Button>
       </form>
     </div>

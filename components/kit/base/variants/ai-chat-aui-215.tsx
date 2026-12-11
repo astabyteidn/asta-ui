@@ -159,7 +159,7 @@ export function InlineAssistant({ selection = SELECTION, actions = ACTIONS, onGe
         }
       }}
       className={cx(
-        "aui215 w-full max-w-[520px] overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]",
+        "aui215 w-full max-w-[520px] overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.05),0_20px_44px_-16px_rgb(0_0_0/0.28)]",
         className,
       )}
       style={{ animation: `aui215-in .25s ${EASE} both` }}
@@ -268,7 +268,7 @@ export function InlineAssistant({ selection = SELECTION, actions = ACTIONS, onGe
                 type="button"
                 disabled={busy}
                 onClick={() => go({ text: selection, prompt: a.prompt, action: a.id })}
-                className={cx("h-7 rounded-[7px] bg-paper-2 px-2.5 text-[12.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] disabled:opacity-45", FOCUS)}
+                className={cx("h-7 rounded-[7px] bg-paper-2 px-2.5 text-[12.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] disabled:opacity-45", FOCUS)}
                 style={{ animation: `aui215-in .35s ${EASE} ${60 + i * 35}ms both` } as CSSProperties}
               >
                 {a.label}

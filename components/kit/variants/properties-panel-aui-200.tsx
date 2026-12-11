@@ -100,7 +100,7 @@ function CopyButton({ label, value, onCopy }: { label: string; value: string; on
       type="button"
       onClick={copy}
       aria-label={state === "done" ? `${label} copied` : state === "fail" ? `Couldn't copy ${label}` : `Copy ${label}`}
-      className="relative grid size-7 shrink-0 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
+      className="relative grid size-7 shrink-0 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
     >
       <svg viewBox="0 0 24 24" className={cx("size-3.5 transition-[transform,opacity] duration-200", state !== "idle" && "scale-90 opacity-0")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <rect x="9.5" y="9.5" width="11" height="11" rx="2" />
@@ -136,7 +136,7 @@ export function ObjectDetails({ name = "brand-kit-v4.zip", meta = "application/z
     <aside
       aria-label={`Details for ${name}`}
       className={cx(
-        "w-full max-w-[380px] overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "w-full max-w-[380px] overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -174,7 +174,7 @@ export function ObjectDetails({ name = "brand-kit-v4.zip", meta = "application/z
                 aria-expanded={isOpen}
                 aria-controls={pid}
                 onClick={() => toggle(s.title)}
-                className="my-1 flex h-10 w-full items-center justify-between rounded-[8px] px-2 text-[12px] font-medium text-ink-2 outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="my-1 flex h-10 w-full items-center justify-between rounded-[8px] px-2 text-[12px] font-medium text-ink-2 outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 {s.title}
                 <svg viewBox="0 0 24 24" className={cx("size-4 text-mute transition-transform duration-300", isOpen && "rotate-180")} style={{ transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -187,7 +187,7 @@ export function ObjectDetails({ name = "brand-kit-v4.zip", meta = "application/z
                 {s.title === "Raw JSON" && raw !== undefined ? (
                   <div className="relative">
                     <pre className="max-h-56 overflow-auto overscroll-contain rounded-[10px] bg-paper-2 p-3 pr-10 font-mono text-[11.5px] leading-relaxed text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{JSON.stringify(raw, null, 2)}</pre>
-                    <div className="absolute right-1.5 top-1.5 rounded-[7px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
+                    <div className="absolute right-1.5 top-1.5 rounded-[7px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">
                       <CopyButton label="Raw JSON" value={JSON.stringify(raw, null, 2)} onCopy={onCopy} />
                     </div>
                   </div>

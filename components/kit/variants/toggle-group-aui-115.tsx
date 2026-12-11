@@ -105,8 +105,8 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
               className={cx(
                 "relative grid aspect-square w-full max-w-11 place-items-center rounded-full text-[13px] font-medium transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[.94]",
                 on
-                  ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
-                  : cx("hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]", d >= 5 ? "text-mute" : "text-ink-2"),
+                  ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_rgb(0_0_0/0.16),0_4px_12px_-4px_rgb(0_0_0/0.26)]"
+                  : cx("hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)]", d >= 5 ? "text-mute" : "text-ink-2"),
                 FOCUS,
               )}
               style={{ transitionTimingFunction: EASE }}
@@ -146,7 +146,7 @@ export function WeekdayToggle({ value, defaultValue = WEEKDAYS, onChange, label 
                 }}
                 className={cx(
                   "h-7 rounded-[6px] px-2.5 text-[12.5px] font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-150",
-                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] text-ink" : "text-mute hover:text-ink",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] text-ink" : "text-mute hover:text-ink",
                   FOCUS,
                 )}
               >

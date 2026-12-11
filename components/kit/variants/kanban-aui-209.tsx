@@ -160,7 +160,7 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
   const grid = { gridTemplateColumns: `repeat(${columns.length}, minmax(180px, 1fr))` };
 
   return (
-    <div ref={root} className={cx("asta-lanes relative w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <div ref={root} className={cx("asta-lanes relative w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 left-0 z-[2] w-8 bg-gradient-to-r from-paper to-transparent transition-opacity duration-200", edge.l ? "opacity-100" : "opacity-0")} />
       <span aria-hidden className={cx("pointer-events-none absolute inset-y-0 right-0 z-[2] w-12 bg-gradient-to-l from-paper to-transparent transition-opacity duration-200", edge.r ? "opacity-100" : "opacity-0")} />
       <style href="asta-swimlanes" precedence="asta">
@@ -191,7 +191,7 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
                   type="button"
                   aria-expanded={!isFolded}
                   onClick={() => setFolded((f) => (isFolded ? f.filter((x) => x !== l.id) : [...f, l.id]))}
-                  className="sticky left-4 z-[3] mb-2 flex h-8 items-center gap-2 rounded-[7px] bg-paper px-1.5 text-[13px] font-medium tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 sm:left-5"
+                  className="sticky left-4 z-[3] mb-2 flex h-8 items-center gap-2 rounded-[7px] bg-paper px-1.5 text-[13px] font-medium tracking-[-0.005em] text-ink outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 sm:left-5"
                 >
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-mute transition-transform duration-200 motion-reduce:transition-none" style={{ transform: isFolded ? "rotate(-90deg)" : "none" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="m6 9 6 6 6-6" />
@@ -241,7 +241,7 @@ export function SwimlaneBoard({ columns = COLS, lanes = LANES, defaultCards = CA
                               onKeyDown={(e) => onCardKey(e, k)}
                               className={cx(
                                 "cursor-grab select-none rounded-[8px] bg-paper p-3 outline-none transition-[opacity,transform,box-shadow] duration-150 hover:-translate-y-px active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-brand/50 motion-reduce:hover:translate-y-0",
-                                "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_8px_16px_-8px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+                                "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_rgb(0_0_0/0.08),0_8px_16px_-8px_rgb(0_0_0/0.22)]",
                                 dragging === k.id && "opacity-40",
                                 moved === k.id && "animate-[asta-lane-drop_.3s_cubic-bezier(.16,1,.3,1)]",
                               )}

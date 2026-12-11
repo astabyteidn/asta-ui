@@ -91,7 +91,7 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
         "aui174 group/fold relative overflow-hidden rounded-[14px] bg-paper transition-[box-shadow] duration-200",
         over
           ? "shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
-          : "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_16px_36px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--color-brand)]",
+          : "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_16px_36px_-14px_rgb(0_0_0/0.26)] has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--color-brand)]",
         className,
       )}
     >
@@ -114,7 +114,7 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
                   key={i}
                   aria-hidden
                   className={cx(
-                    "absolute top-0 h-[92px] w-[44%] max-w-[120px] overflow-hidden rounded-[6px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_8px_16px_-8px_color-mix(in_srgb,var(--color-ink)_30%,transparent)] transition-[transform] duration-500 will-change-transform",
+                    "absolute top-0 h-[92px] w-[44%] max-w-[120px] overflow-hidden rounded-[6px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.1),0_8px_16px_-8px_rgb(0_0_0/0.3)] transition-[transform] duration-500 will-change-transform",
                     "[transform:var(--rest)] group-hover/fold:[transform:var(--open)] group-has-[:focus-visible]/fold:[transform:var(--open)] group-data-[over=true]/fold:[transform:var(--open)]",
                     EASE,
                   )}
@@ -145,7 +145,7 @@ export function FolderCard({ name, count, size, updated, previews = [], people =
         </div>
         {over && (
           <span className="absolute inset-x-0 top-2 z-[2] flex justify-center">
-            <span className="truncate rounded-[7px] bg-paper px-2 py-0.5 text-[12px] font-medium text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">Drop to move into {name}</span>
+            <span className="truncate rounded-[7px] bg-paper px-2 py-0.5 text-[12px] font-medium text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">Drop to move into {name}</span>
           </span>
         )}
       </div>

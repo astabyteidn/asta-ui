@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { Badge } from "@/components/kit/badge";
+import { Button } from "@/components/kit/button";
 import { ClipboardButton } from "@/components/kit/copy-button";
+import { Field } from "@/components/kit/field";
+import { Input } from "@/components/kit/input";
+import { Switch } from "@/components/kit/switch";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
@@ -52,22 +57,18 @@ export interface SecuritySettingsProps {
 }
 
 const KEYFRAMES = `@keyframes kit-ss-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes kit-ss-next { from { opacity: 0; transform: translateX(28px) } }
 @keyframes kit-ss-pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .kit-ss, .kit-ss * { animation-duration: 0s !important; transition-duration: 0s !important } }`;
 
-const BTN =
-  "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium tracking-[-0.01em] outline-none transition-[background-color,color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45";
-const SOLID = `${BTN} h-8 px-3 text-[13px] bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.16),0_6px_14px_-8px_rgb(0_0_0/0.45)] hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] disabled:opacity-70`;
 const LINE = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]";
-const OUTLINE = `${BTN} h-8 px-3 text-[13px] bg-paper text-ink ${LINE} hover:bg-paper-2`;
-const GHOST = `${BTN} h-8 px-3 text-[13px] text-ink-2 hover:bg-paper-2 hover:text-ink`;
-const GHOST_XS = `${BTN} h-7 px-2.5 text-[12px] text-ink-2 hover:bg-ink/7 hover:text-ink`;
-const CARD = `rounded-[12px] bg-paper p-4 sm:p-5 ${LINE}`;
+const CARD =
+  "rounded-[14px] bg-paper p-4 sm:p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
+const TINT = "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand";
 const ROW = "flex flex-wrap items-center gap-x-3 gap-y-2 py-3";
 const TILE = "grid h-9 w-9 shrink-0 place-items-center rounded-[10px]";
 const PAD = "mt-3 sm:pl-[52px]";
 const SUB = "mt-0.5 text-[12px] text-mute";
-const FIELD = `h-11 w-full max-w-[220px] rounded-lg bg-paper px-3 text-center font-mono text-[18px] tracking-[0.3em] tabular-nums text-ink outline-none transition-shadow duration-200 placeholder:text-mute ${LINE} focus:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--color-ink)]`;
 
 const dateFmt = (d: Date, now: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", ...(d.getFullYear() !== now.getFullYear() && { year: "numeric" }) });
 function ago(d: Date, now: Date) {
@@ -81,9 +82,9 @@ function ago(d: Date, now: Date) {
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 const Icon = ({ d, className = "h-4 w-4" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden> <path d={d} /></svg>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden> <path d={d} /></svg>
 );
-const SHIELD = "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4";
+const SHIELD = "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z";
 const KEY = "M4 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M10.8 12.2l8.7-8.7M16.5 6.5l2.5 2.5M14 9l2 2";
 const LAPTOP = "M5 5h14v10H5zM2.5 19h19";
 const PHONE = "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2";
@@ -131,10 +132,15 @@ function qrPath(seed: string, n = 25) {
 }
 
 // Card head: icon, title, one line, and an action that wraps below on phones.
-function Head({ icon, title, id, desc, aside }: { icon: string; title: string; id: string; desc: ReactNode; aside?: ReactNode }) {
+function Head({ icon, lit, title, id, desc, aside }: { icon: string; /** Two-factor: draws the tick in the shield and fills the tile. */ lit?: boolean; title: string; id: string; desc: ReactNode; aside?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
-      <span aria-hidden className={cx(TILE, "bg-paper-2 text-ink-2")}> <Icon d={icon} className="h-[18px] w-[18px]" /></span>
+      <span aria-hidden className={cx(TILE, "transition-[background-color,color] duration-300", lit ? "bg-brand text-on-brand" : TINT)}>
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d={icon} />
+          {lit !== undefined && <path d="M8.8 12l2.3 2.3 4.3-4.6" pathLength={1} strokeDasharray="1" className="transition-[stroke-dashoffset,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]" style={{ strokeDashoffset: lit ? 0 : 1, opacity: lit ? 1 : 0, transitionDelay: lit ? "120ms" : "0ms" }} />}
+        </svg>
+      </span>
       <div className="min-w-[180px] flex-1">
         <h4 id={id} className="text-[14.5px] font-medium tracking-[-0.01em]">{title}</h4>
         <div id={`${id}-d`} className="mt-0.5 text-[12.5px] leading-relaxed text-mute">{desc}</div>
@@ -190,6 +196,8 @@ export function SecuritySettings({
   const [busy, setBusy] = useState<Record<string, boolean>>({});
   const [errs, setErrs] = useState<Record<string, string | undefined>>({});
   const [status, setStatus] = useState("");
+  // Sessions on their way out. Each fades and closes after the one above it.
+  const [gone, setGone] = useState<string[]>([]);
   const [focus, setFocus] = useState<{ key: string } | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const seen = useSyncExternalStore(noop, clientNow, () => null);
@@ -236,11 +244,11 @@ export function SecuritySettings({
   // Inline "are you sure" strip. Escape cancels.
   const confirm = (key: string, back: string, label: string, text: string, keep: string, go: string, onGo: () => void) => (
     <div className="w-full">
-      <div role="group" aria-label={label} onKeyDown={(e) => e.key === "Escape" && (e.preventDefault(), closeAsk(key, back))} className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-paper-2 p-3" style={rise(25)}>
+      <div role="group" aria-label={label} onKeyDown={(e) => e.key === "Escape" && (e.preventDefault(), closeAsk(key, back))} className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-ink/4 p-3 pl-4" style={rise(25)}>
         <p className="min-w-0 flex-1 basis-[200px] text-[12.5px] text-ink-2">{text}</p>
         <div className="flex gap-2">
-          <button type="button" data-ss-focus={`keep-${key}`} onClick={() => closeAsk(key, back)} className={GHOST}>{keep}</button>
-          <button type="button" onClick={onGo} disabled={busy[key]} aria-busy={busy[key]} className={SOLID}>{busy[key] ? "Working…" : go}</button>
+          <Button variant="ghost" size="sm" data-ss-focus={`keep-${key}`} onClick={() => closeAsk(key, back)}>{keep}</Button>
+          <Button variant="accent" size="sm" onClick={onGo} loading={busy[key]}>{go}</Button>
         </div>
       </div>
       <Fail text={errs[key]} className="mt-2" />
@@ -304,17 +312,24 @@ export function SecuritySettings({
     done(`${pk.name} removed.`, "add");
   };
 
-  const others = sessions.filter((s) => !s.current);
+  const others = sessions.filter((s) => !s.current && !gone.includes(s.id));
+  const leave = async (ids: string[]) => {
+    setGone(ids);
+    await wait(320 + ids.length * 70);
+    setSessions((all) => all.filter((x) => !ids.includes(x.id)));
+    setGone([]);
+  };
   const signOut = async (s: SecuritySession) => {
     const i = others.findIndex((x) => x.id === s.id);
     if (!(await run(`ses-${s.id}`, () => onSignOutSession?.(s.id), "Couldn't sign out that session. Try again."))) return;
     const next = others.filter((x) => x.id !== s.id)[Math.max(0, i - 1)];
-    setSessions((all) => all.filter((x) => x.id !== s.id));
+    await leave([s.id]);
     done(`Signed out of ${s.device}.`, next ? `ses-${next.id}` : "sessions");
   };
   const signOutOthers = async () => {
     if (!(await run("others", () => onSignOutOthers?.(), "Couldn't sign out the other sessions. Try again."))) return;
-    setSessions((all) => all.filter((x) => x.current));
+    setAsk(null);
+    await leave(others.map((x) => x.id));
     done(`Signed out of ${plural(others.length, "other session")}.`, "sessions");
   };
 
@@ -343,21 +358,17 @@ export function SecuritySettings({
       <div aria-busy="true" aria-label="Loading security settings" className="contents">
         {[96, 132, 188, 76].map((h, i) => (
           <div key={i} className={cx(CARD, "flex gap-4")} style={{ minHeight: h, animation: `kit-ss-pulse 1.6s ease-in-out ${i * 150}ms infinite` }}>
-            <span className={cx(TILE, "bg-ink/8")} />
-            <span className="mt-1 h-3 w-full max-w-[280px] rounded-full bg-ink/8" />
-          </div>
+            <span className={cx(TILE, "bg-ink/8")} /><span className="mt-1 h-3 w-full max-w-[280px] rounded-full bg-ink/8" /></div>
         ))}
       </div>,
     );
   if (error)
     return shell(
-      <div role="alert" className="flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-10 text-center">
-        <Icon d={WARN} className="h-5 w-5 text-ink" />
+      <div role="alert" className={cx(CARD, "flex flex-col items-center py-10 text-center sm:py-10")}>
+        <span className={cx("grid h-11 w-11 place-items-center rounded-[12px]", TINT)}><Icon d={WARN} className="h-5 w-5" /></span>
         <p className="mt-3 text-[14px] font-medium">{error}</p>
         <p className="mt-1 text-[12.5px] text-mute">Your settings are unchanged. Only this page didn&apos;t load.</p>
-        {onRetry && (
-          <button type="button" onClick={onRetry} className={cx(OUTLINE, "mt-4")}>Try again</button>
-        )}
+        {onRetry && <Button variant="outline" size="sm" onClick={onRetry} className="mt-4">Try again</Button>}
       </div>,
     );
 
@@ -367,30 +378,37 @@ export function SecuritySettings({
       <section aria-labelledby={`${id}-tf`} className={CARD}>
         <Head
           icon={SHIELD}
+          lit={on}
           id={`${id}-tf`}
           title="Two-factor authentication"
           desc={
             <span className="inline-flex flex-wrap items-center gap-x-2">
               <span className={cx("inline-flex items-center gap-1.5 font-medium", on ? "text-ink" : "text-ink-2")}>
-                <span aria-hidden className={cx("h-2 w-2 rounded-full", on ? "bg-brand" : "shadow-[inset_0_0_0_1.5px_currentColor]")} />
-                {on ? "On" : "Off"}
-              </span>
+                <span aria-hidden className={cx("h-2 w-2 rounded-full", on ? "bg-brand" : "shadow-[inset_0_0_0_1.5px_currentColor]")} />{on ? "On" : "Off"}</span>
               {on ? "Sign in asks for a code from your authenticator app." : "Ask for a code from an app at every sign in."}
             </span>
           }
           aside={
             tf === "off" ? (
-              <button type="button" data-ss-focus="tf" onClick={start} disabled={busy.start} aria-busy={busy.start} className={SOLID}>{busy.start ? "Starting…" : "Turn on"}</button>
+              <Button variant="accent" size="sm" data-ss-focus="tf" onClick={start} loading={busy.start}>Turn on</Button>
             ) : tf === "on" ? (
-              <button type="button" data-ss-focus="tf" aria-expanded={ask === "tf"} onClick={() => (ask === "tf" ? closeAsk("tf") : openAsk("tf"))} className={OUTLINE}>Turn off</button>
+              <Button variant="outline" size="sm" data-ss-focus="tf" aria-expanded={ask === "tf"} onClick={() => (ask === "tf" ? closeAsk("tf") : openAsk("tf"))}>Turn off</Button>
             ) : null
           }
         />
         <Fail text={errs.start} className={PAD} />
         {tf === "on" && ask === "tf" && confirm("tf", "tf", "Confirm turning off two-factor", "Sign in will only ask for your password. Recovery codes stop working.", "Keep it on", "Turn off", disable)}
 
-        {tf === "setup" && (
-          <form onSubmit={verify} noValidate onKeyDown={(e) => e.key === "Escape" && (e.preventDefault(), cancelSetup())} className="mt-4 rounded-[12px] bg-paper-2 p-4 sm:p-5" style={rise(3)}>
+        {(tf === "setup" || tf === "codes") && (
+          <div className="mt-4 overflow-hidden rounded-[12px] bg-paper-2 p-4 sm:p-5" style={rise(3)}>
+            <div className="mb-4 flex items-center gap-3 text-[12.5px] text-mute">
+              Step {tf === "setup" ? 1 : 2} of 2
+              <span aria-hidden className="flex flex-1 gap-1">
+                {[1, 2].map((n) => (
+                  <span key={n} className="h-1 flex-1 overflow-hidden rounded-full bg-ink/10"><span className="block h-full origin-left rounded-full bg-brand transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)]" style={{ transform: `scaleX(${n <= (tf === "setup" ? 1 : 2) ? 1 : 0})` }} /></span>))}</span>
+            </div>
+            {tf === "setup" ? (
+          <form onSubmit={verify} noValidate onKeyDown={(e) => e.key === "Escape" && (e.preventDefault(), cancelSetup())}>
             <div className="grid gap-5 @min-[560px]:grid-cols-[auto_1fr] @min-[560px]:items-center">
               <svg viewBox="-2 -2 29 29" role="img" aria-label="QR code for your authenticator app" shapeRendering="crispEdges" className="h-36 w-36 rounded-[10px] bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]"><path d={qr} fill="currentColor" /></svg>
               <div className="min-w-0">
@@ -402,28 +420,18 @@ export function SecuritySettings({
                 </div>
               </div>
             </div>
-            <div className="mt-5 flex flex-col gap-1.5">
-              <label htmlFor={`${id}-code`} className="text-[13px] font-medium">2. Enter the 6-digit code</label>
-              <input id={`${id}-code`} data-ss-focus="code" name="code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" placeholder="123456" value={code} aria-invalid={!!codeErr} aria-describedby={`${id}-code-msg`} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} className={FIELD} />
-              <p id={`${id}-code-msg`} className={cx("flex min-h-4 items-center gap-1.5 text-[12px]", codeErr ? "font-medium text-ink" : "text-mute")}>
-                {codeErr && <Icon d={WARN} className="h-3.5 w-3.5 shrink-0" />}
-                {codeErr ?? "The code changes every 30 seconds."}
-              </p>
-            </div>
+            <Field label="2. Enter the 6-digit code" hint="The code changes every 30 seconds." error={codeErr} className="mt-5 max-w-[240px]">
+              <Input data-ss-focus="code" name="code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" placeholder="123456" value={code} state={codeErr ? "error" : "default"} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputClassName="font-mono tracking-[0.3em] tabular-nums" />
+            </Field>
             <Fail text={errs.verify} className="mt-3" />
             <div className="mt-4 flex justify-end gap-2">
-              <button type="button" onClick={cancelSetup} className={GHOST}>Cancel</button>
-              <button type="submit" disabled={busy.verify} aria-busy={busy.verify} className={SOLID}>{busy.verify ? "Checking…" : "Verify code"}</button>
+              <Button variant="ghost" size="sm" onClick={cancelSetup}>Cancel</Button>
+              <Button type="submit" variant="accent" size="sm" loading={busy.verify}>Verify code</Button>
             </div>
           </form>
-        )}
-
-        {tf === "codes" && (
-          <div className="mt-4 rounded-[12px] bg-brand/6 p-4 ring-1 ring-inset ring-brand/35 sm:p-5" style={rise(4)}>
-            <p className="flex items-center gap-1.5 text-[14px] font-medium">
-              <Icon d={WARN} className="h-4 w-4 shrink-0" />
-              Save your recovery codes. They&apos;re shown only once.
-            </p>
+            ) : (
+          <div style={{ animation: `kit-ss-next .45s ${CURVE}` }}>
+            <p className="text-[14px] font-medium">Save your recovery codes. They&apos;re shown only once.</p>
             <p className="mt-1 text-[12.5px] text-ink-2">Lost your phone? Each code signs you in once. Keep them in a password manager.</p>
             <ul aria-label="Recovery codes" className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 rounded-lg bg-paper p-3 font-mono text-[13px] tabular-nums @min-[560px]:grid-cols-5">
               {codes.map((c) => (
@@ -432,12 +440,11 @@ export function SecuritySettings({
             </ul>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <ClipboardButton data-ss-focus="codes" value={codes.join("\n")} label="Copy all" variant="outline" size="sm" className="bg-paper" />
-              <button type="button" onClick={() => onDownloadCodes(codes)} className={cx(OUTLINE, "h-7 px-2.5 text-[12.5px]")}>
-                <Icon d="M12 4v11M7 10l5 5 5-5M5 20h14" className="h-3.5 w-3.5" />
-                Download codes
-              </button>
-              <button type="button" onClick={doneCodes} className={cx(SOLID, "ml-auto")}>I&apos;ve saved them</button>
+              <Button variant="outline" size="xs" iconLeft={<Icon d="M12 4v11M7 10l5 5 5-5M5 20h14" />} onClick={() => onDownloadCodes(codes)}>Download codes</Button>
+              <Button variant="accent" size="sm" onClick={doneCodes} className="ml-auto">I&apos;ve saved them</Button>
             </div>
+          </div>
+            )}
           </div>
         )}
       </section>
@@ -449,15 +456,12 @@ export function SecuritySettings({
           title="Passkeys"
           desc="Sign in with your fingerprint, face or device PIN instead of a password."
           aside={
-            <button type="button" data-ss-focus="add" onClick={addPasskey} disabled={busy.add} aria-busy={busy.add} className={cx(OUTLINE, "disabled:opacity-70")}>
-              {!busy.add && <Icon d="M12 5v14M5 12h14" className="h-3.5 w-3.5" />}
-              {busy.add ? "Waiting for your device…" : "Add passkey"}
-            </button>
+            <Button variant="outline" size="sm" data-ss-focus="add" onClick={addPasskey} loading={busy.add} iconLeft={<Icon d="M12 5v14M5 12h14" />}>Add passkey</Button>
           }
         />
         <Fail text={errs.add} className={PAD} />
         {passkeys.length === 0 ? (
-          <p className="mt-4 rounded-[10px] bg-paper-2 px-4 py-3 text-[12.5px] text-mute">No passkeys yet. Add one from the device you use most.</p>
+          <p className="mt-4 rounded-[10px] bg-ink/4 px-4 py-3 text-[12.5px] text-mute">No passkeys yet. Add one from the device you use most.</p>
         ) : (
           <ul aria-label="Your passkeys" className={cx("mt-2 divide-y divide-ink/8", !ready && "invisible")}>
             {passkeys.map((pk) => {
@@ -468,7 +472,7 @@ export function SecuritySettings({
                     <p title={pk.name} className="truncate text-[13.5px] font-medium">{pk.name}</p>
                     <p className={SUB}>Added {dateFmt(pk.created, clock)} · {pk.lastUsed ? `Last used ${ago(pk.lastUsed, clock).replace("Active now", "just now")}` : "Not used yet"}</p>
                   </div>
-                  <button type="button" data-ss-focus={k} aria-label={`Remove ${pk.name}`} aria-expanded={ask === k} onClick={() => (ask === k ? closeAsk(k) : openAsk(k))} className={GHOST_XS}>Remove</button>
+                  <Button variant="ghost" size="sm" data-ss-focus={k} aria-label={`Remove ${pk.name}`} aria-expanded={ask === k} onClick={() => (ask === k ? closeAsk(k) : openAsk(k))}>Remove</Button>
                   {ask === k && confirm(k, k, `Confirm removing ${pk.name}`, "You won't be able to sign in with this passkey any more.", "Keep passkey", "Remove passkey", () => removePasskey(pk))}
                 </li>
               );
@@ -483,31 +487,35 @@ export function SecuritySettings({
         <ul aria-label="Active sessions" className={cx("mt-2 divide-y divide-ink/8", !ready && "invisible")}>
           {sessions.map((s) => {
             const k = `ses-${s.id}`;
+            const out = gone.indexOf(s.id);
             return (
-              <li key={s.id} className={cx(ROW, "transition-opacity", busy[k] && "opacity-60")}>
-                <span aria-hidden className={cx(TILE, "mr-1 hidden text-mute sm:grid")}> <Icon d={s.kind === "phone" ? PHONE : LAPTOP} className="h-[18px] w-[18px]" /></span>
+              // perf-ok: a signed-out row closes its height once, like an accordion
+              <li key={s.id} className="grid transition-[grid-template-rows,opacity,translate] duration-300 ease-[cubic-bezier(.16,1,.3,1)]" style={{ gridTemplateRows: out < 0 ? "1fr" : "0fr", opacity: out < 0 ? 1 : 0, translate: out < 0 ? "0" : "24px 0", transitionDelay: `${Math.max(0, out) * 70}ms` }}>
+                <div className={cx("min-h-0", out >= 0 && "overflow-hidden")}>
+                <div className={ROW}>
+                <span aria-hidden className={cx(TILE, "mr-1 hidden bg-ink/5 text-ink-2 sm:grid")}> <Icon d={s.kind === "phone" ? PHONE : LAPTOP} className="h-[18px] w-[18px]" /></span>
                 <div className="min-w-0 flex-1">
                   <p className="flex min-w-0 items-center gap-2">
                     <span title={`${s.device} · ${s.browser}`} className="truncate text-[13.5px] font-medium">{s.device} <span className="font-normal text-ink-2">· {s.browser}</span></span>
-                    {s.current && <span className="shrink-0 rounded-[5px] bg-brand px-1.5 text-[11px] font-medium leading-5 text-on-brand">This device</span>}
+                    {s.current && <Badge variant="soft" tone="accent" size="sm" className="shrink-0">This device</Badge>}
                   </p>
                   <p className={cx(SUB, "truncate")}>{s.city} · <span className="tabular-nums">{s.current ? "Active now" : ago(s.lastActive, clock)}</span></p>
                 </div>
-                {!s.current && (
-                  <button type="button" data-ss-focus={k} aria-label={`Sign out of ${s.device}, ${s.browser}, ${s.city}`} onClick={() => signOut(s)} disabled={busy[k]} aria-busy={busy[k]} className={GHOST_XS}>{busy[k] ? "Signing out…" : "Sign out"}</button>
-                )}
+                {!s.current && <Button variant="ghost" size="sm" data-ss-focus={k} aria-label={`Sign out of ${s.device}, ${s.browser}, ${s.city}`} onClick={() => signOut(s)} loading={busy[k]}>Sign out</Button>}
                 <Fail text={errs[k]} className="sm:pl-[52px]" />
+                </div>
+                </div>
               </li>
             );
           })}
         </ul>
-        <div className="mt-2 border-t border-ink/8 pt-4">
+        <div className="border-t border-ink/8 pt-4">
           {ask === "others" ? (
             confirm("others", "others", "Confirm signing out other sessions", `${plural(others.length, "session")} will need to sign in again. This one stays signed in.`, "Cancel", "Sign out all", signOutOthers)
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-[12.5px] text-mute">{others.length ? plural(others.length, "other session") : "Only this device is signed in."}</p>
-              <button type="button" data-ss-focus="others" onClick={() => openAsk("others")} disabled={!others.length} className={OUTLINE}>Sign out all other sessions</button>
+              <Button variant="outline" size="sm" data-ss-focus="others" onClick={() => openAsk("others")} disabled={!others.length}>Sign out all other sessions</Button>
             </div>
           )}
         </div>
@@ -522,9 +530,7 @@ export function SecuritySettings({
           aside={
             <>
               <span aria-hidden className="w-6 text-right text-[12.5px] text-ink-2">{alerts ? "On" : "Off"}</span>
-              <button type="button" role="switch" aria-checked={alerts} aria-labelledby={`${id}-al`} aria-describedby={`${id}-al-d`} disabled={busy.alerts} onClick={toggleAlerts} className="relative h-6 w-10 shrink-0 rounded-full bg-ink/20 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60 aria-checked:bg-brand">
-                <span aria-hidden className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.2)] transition-transform duration-300" style={{ transform: alerts ? "translateX(16px)" : "none", transitionTimingFunction: CURVE }} />
-              </button>
+              <Switch checked={alerts} onCheckedChange={toggleAlerts} disabled={busy.alerts} aria-label="Login alerts" />
             </>
           }
         />

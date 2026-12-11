@@ -4,7 +4,10 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const KEYFRAMES = `@keyframes asta-ws-in { from { opacity: 0; transform: translateY(-4px) scale(.97) } }
+const KEYFRAMES = `@keyframes asta-ws-in { from { opacity: 0; transform: scale(.94) } }
+@keyframes asta-ws-rise { from { opacity: 0; transform: translateY(100%) } }
+@keyframes asta-ws-leave { to { opacity: 0; transform: translateY(-100%) } }
+@keyframes asta-ws-tick { from { stroke-dashoffset: 1 } }
 @media (prefers-reduced-motion: reduce) { .asta-ws-pop { animation: none !important } }`;
 
 export interface Workspace {
@@ -40,18 +43,31 @@ function Logo({ ws, size }: { ws: Workspace; size: "sm" | "md" }) {
 }
 
 const Check = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m4 12 5.5 5.5L20 7" />
+  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} className="asta-ws-pop animate-[asta-ws-tick_.3s_cubic-bezier(.16,1,.3,1)_.08s_both] [stroke-dasharray:1]" />
   </svg>
+);
+
+/** What the trigger shows: the mark, the name and the plan. Two of them stack while one rolls into the other. */
+const Face = ({ ws, className, hidden }: { ws: Workspace; className?: string; hidden?: boolean }) => (
+  <span aria-hidden={hidden} className={cx("flex min-w-0 items-center gap-2.5 [grid-area:1/1]", className)}>
+    <Logo ws={ws} size="sm" />
+    <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink">{ws.name}</span>
+    {ws.plan && <span className="shrink-0 rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] px-1.5 py-0.5 text-[11px] font-medium text-brand">{ws.plan}</span>}
+  </span>
 );
 
 /**
  * The account and workspace picker at the top of an app sidebar. The menu drops in from the trigger, ↑ ↓ move,
- * Enter picks, Escape or a click outside closes it, and the current workspace carries a check.
+ * Enter picks, Escape or a click outside closes it, and the current workspace carries a check. Pick another one
+ * and its mark and name roll into the trigger.
  */
 export function WorkspaceSwitcher({ workspaces, value, defaultValue, onChange, onCreate, createLabel = "New workspace", account, footer, className }: WorkspaceSwitcherProps) {
   const [inner, setInner] = useState(defaultValue ?? workspaces[0]?.id);
   const current = workspaces.find((w) => w.id === (value ?? inner)) ?? workspaces[0];
+  // The workspace that just left the trigger, so it can roll out while the new one rolls in.
+  const [face, setFace] = useState<{ id?: string; from?: Workspace }>({ id: current?.id });
+  if (current && face.id !== current.id) setFace({ id: current.id, from: workspaces.find((w) => w.id === face.id) });
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -119,16 +135,17 @@ export function WorkspaceSwitcher({ workspaces, value, defaultValue, onChange, o
           }
         }}
         className={cx(
-          "group/ws flex w-full cursor-pointer items-center gap-2.5 rounded-[9px] px-2 py-1.5 text-left outline-none transition-colors duration-150",
-          "hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] focus-visible:shadow-[0_0_0_2px_var(--color-brand)]",
-          open && "bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+          "group/ws flex w-full cursor-pointer items-center gap-2.5 rounded-[9px] px-2 py-1.5 text-left outline-none transition-[background-color,transform] duration-150 active:scale-[.985] [@media(pointer:coarse)]:min-h-11",
+          "hover:bg-ink/6 focus-visible:shadow-[0_0_0_2px_var(--color-brand)]",
+          open && "bg-ink/6",
         )}
       >
-        <Logo ws={current} size="sm" />
-        <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink">{current.name}</span>
-        {current.plan && <span className="shrink-0 rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] px-1.5 py-0.5 text-[11px] font-medium text-brand">{current.plan}</span>}
-        <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m6 9 6 6 6-6" />
+        <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] overflow-hidden">
+          {face.from && <Face key={`out-${face.id}`} ws={face.from} hidden className="animate-[asta-ws-leave_.22s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:hidden" />}
+          <Face key={current.id} ws={current} className={face.from && "asta-ws-pop animate-[asta-ws-rise_.4s_cubic-bezier(.16,1,.3,1)_both]"} />
+        </span>
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m8 9.5 4-4 4 4M8 14.5l4 4 4-4" />
         </svg>
       </button>
 
@@ -136,8 +153,8 @@ export function WorkspaceSwitcher({ workspaces, value, defaultValue, onChange, o
         <div
           className={cx(
             "asta-ws-pop absolute left-0 right-0 top-full z-30 mt-1.5 min-w-[240px] origin-top rounded-[12px] bg-paper p-1.5",
-            "animate-[asta-ws-in_.2s_cubic-bezier(.16,1,.3,1)_both]",
-            "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.28),0_4px_10px_-6px_rgb(0_0_0/0.12)]",
+            "animate-[asta-ws-in_.18s_cubic-bezier(.16,1,.3,1)_both]",
+            "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.15)]",
           )}
         >
           {account && (
@@ -164,12 +181,12 @@ export function WorkspaceSwitcher({ workspaces, value, defaultValue, onChange, o
                 aria-selected={w.id === current.id}
                 onPointerMove={() => setActive(i)}
                 onClick={() => choose(i)}
-                className={cx("flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 transition-colors duration-100", active === i && "bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}
+                className={cx("flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5", active === i && "bg-ink/8")}
               >
                 <Logo ws={w} size="md" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5">
-                    <span className="truncate text-[13px] font-medium text-ink">{w.name}</span>
+                    <span className="truncate text-[13.5px] font-medium text-ink">{w.name}</span>
                     {w.plan && <span className="shrink-0 text-[11px] text-mute">{w.plan}</span>}
                   </span>
                   {w.meta && <span className="block truncate text-[12px] text-mute">{w.meta}</span>}
@@ -184,7 +201,7 @@ export function WorkspaceSwitcher({ workspaces, value, defaultValue, onChange, o
                 aria-selected={false}
                 onPointerMove={() => setActive(workspaces.length)}
                 onClick={() => choose(workspaces.length)}
-                className={cx("mt-1 flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-[13px] text-ink-2 transition-colors duration-100", active === workspaces.length && "bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] text-ink")}
+                className={cx("mt-1 flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-[13px] text-ink-2", active === workspaces.length && "bg-ink/8 text-ink")}
               >
                 <span className="grid h-8 w-8 place-items-center rounded-[8px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

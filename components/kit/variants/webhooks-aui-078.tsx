@@ -74,8 +74,8 @@ function Check({ checked, mixed }: { checked: boolean; mixed?: boolean }) {
       className={cx(
         "flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,box-shadow] duration-150",
         checked || mixed
-          ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]"
-          : "bg-paper shadow-[inset_0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
+          ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]"
+          : "bg-paper shadow-[inset_0_1px_1px_rgb(0_0_0/0.06),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_22%,transparent)]",
       )}
     >
       {mixed ? <span className="h-[1.5px] w-2 rounded bg-current" /> : checked && <Icon d="m4 8.5 2.5 2.5L12 5.5" className="h-3 w-3" />}
@@ -84,7 +84,7 @@ function Check({ checked, mixed }: { checked: boolean; mixed?: boolean }) {
 }
 
 const FIELD =
-  "h-10 w-full rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_1px_1px_color-mix(in_srgb,var(--color-ink)_4%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute hover:shadow-[inset_0_1px_1px_color-mix(in_srgb,var(--color-ink)_4%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] focus-visible:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[13.5px]";
+  "h-10 w-full rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_1px_1px_rgb(0_0_0/0.04),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-[box-shadow] duration-150 placeholder:text-mute hover:shadow-[inset_0_1px_1px_rgb(0_0_0/0.04),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] focus-visible:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] sm:text-[13.5px]";
 
 /**
  * aui-078 · Add one webhook endpoint in two steps. Enter an https URL (checked on blur and on submit), pick
@@ -162,7 +162,7 @@ export function WebhookEndpointForm({ groups = GROUPS, onCreate, onTest, onClose
     }
   };
 
-  const shell = cx("aui078 w-full max-w-[500px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className);
+  const shell = cx("aui078 w-full max-w-[500px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className);
 
   if (secret) {
     const ok = typeof test === "object" && test.status !== null && test.status < 300;

@@ -85,7 +85,7 @@ export function LoadingOverlay({ loading, label = "Loading", delay = 250, minDur
           <div
             data-rise
             role="status"
-            className="flex max-w-[288px] flex-col items-center rounded-[12px] bg-paper px-5 py-4 text-center shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] animate-[aui098-rise_.4s_cubic-bezier(.16,1,.3,1)_both]"
+            className="flex max-w-[288px] flex-col items-center rounded-[12px] bg-paper px-5 py-4 text-center shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_18px_40px_-14px_rgb(0_0_0/0.26)] animate-[aui098-rise_.4s_cubic-bezier(.16,1,.3,1)_both]"
           >
             {/* Two arcs: the outer one turns, the inner one breathes against it. */}
             <span className="relative size-7 text-ink" aria-hidden>

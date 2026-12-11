@@ -8,7 +8,7 @@ import { Button } from "@/components/kit/base/button";
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
-const KEY = "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]";
+const KEY = "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]";
 const WELL = "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 const CSS = `@keyframes aui185-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .aui185 * { animation: none !important; transition: none !important } }`;
@@ -136,7 +136,7 @@ export function PhoneVerifyField({
       </label>
       <div
         className={cx(
-          "mt-2 flex h-11 items-center rounded-[9px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-shadow duration-200",
+          "mt-2 flex h-11 items-center rounded-[9px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-shadow duration-200",
           message && "!shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
           "focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
           (disabled || state === "sending") && "opacity-60",

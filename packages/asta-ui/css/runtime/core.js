@@ -71,75 +71,118 @@
 
   const TONE = {
     success: { color: "var(--brand)", on: "var(--on-brand)", path: "M4.5 8.5l2.2 2.2L11.5 5.5" },
-    error: { color: "var(--ink)", on: "var(--paper)", path: "M8 4.5v4M8 11h.01" },
+    error: { color: "color-mix(in srgb, var(--ink) 14%, transparent)", on: "var(--ink)", path: "M8 4.5v4M8 11h.01" },
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-  // The stack sits bottom right, toasts tucked behind each other. Hover or focus fans it out and pauses every
-  // timer. Swipe a toast sideways to dismiss it. At most three show; the rest wait behind.
+  // The pile sits bottom right, toasts tucked behind each other. Hover, focus or a tap opens it (a tap keeps it
+  // open) and pauses every timer, and so does a hidden tab. Escape or a press outside closes it. Swipe a toast
+  // sideways to dismiss it. Three show when closed, five when open; the rest wait behind.
   const MAX = 3;
+  const OPEN_MAX = 5;
   const GAP = 8;
   let fanned = false;
   let list = null;
+  let bar = null;
+  let cover = null;
 
   function stack() {
     if (list?.isConnected) return list;
+    fanned = false;
     const section = document.createElement("section");
     section.id = "asta-toasts";
     section.setAttribute("aria-label", "Notifications");
-    section.className = "fixed bottom-4 left-4 right-4 z-40 sm:left-auto sm:w-[340px]";
+    section.className = "fixed bottom-4 left-4 right-4 z-[60] sm:left-auto sm:w-[350px]";
     list = document.createElement("ol");
     list.setAttribute("aria-live", "polite");
     list.className = "relative";
-    section.append(list);
-    section.addEventListener("pointerenter", () => fan(true));
-    section.addEventListener("pointerleave", () => fan(false));
-    section.addEventListener("focusin", () => fan(true));
+    // Covers the gaps while open, so moving between toasts never closes the pile.
+    cover = document.createElement("div");
+    cover.className = "absolute inset-x-0 bottom-0";
+    cover.hidden = true;
+    const small = "asta-btn asta-btn-outline asta-btn-sm";
+    bar = document.createElement("div");
+    bar.className = "asta-toast-bar absolute bottom-0 right-0 flex gap-1.5";
+    bar.innerHTML = `<button type="button" class="${small}">Show less</button><button type="button" class="${small}">Clear all</button>`;
+    bar.inert = true;
+    bar.children[0].addEventListener("click", () => fan(false));
+    bar.children[1].addEventListener("click", () => {
+      live().forEach((li, i) => setTimeout(() => leave(li, "right"), Math.min(i, OPEN_MAX) * 40));
+      fan(false);
+    });
+    section.append(cover, list, bar);
+    section.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && fan(true));
+    section.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !section.contains(document.activeElement) && fan(false));
+    section.addEventListener("focusin", (e) => e.target.matches(":focus-visible") && fan(true));
     section.addEventListener("focusout", (e) => section.contains(e.relatedTarget) || fan(false));
     document.body.append(section);
     return list;
   }
 
-  const live = () => (list ? [...list.children].filter((li) => !li.dataset.leaving).reverse() : []); // newest first
+  // On document and once: htmx can swap the whole body, and the pile is then built again.
+  document.addEventListener("pointerdown", (e) => e.target.closest?.("#asta-toasts") || fan(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || !fanned) return;
+    const li = document.activeElement?.closest("#asta-toasts li");
+    if (li) leave(li, "down");
+    else fan(false);
+  });
+  document.addEventListener("visibilitychange", () => live().forEach((li) => (document.hidden ? pause(li) : run(li))));
+
+  const live = () => (list ? [...list.children].filter((li) => !li.dataset.leaving) : []); // newest first, so Tab goes front to back
 
   function fan(on) {
-    if (fanned === on) return;
+    if (fanned === on || (on && !live().length)) return;
+    if (on) for (const li of live()) pause(li);
     fanned = on;
-    for (const li of live()) on ? pause(li) : run(li);
+    if (!on) for (const li of live()) run(li);
     layout();
   }
 
   function place(li, dx = 0) {
-    const ty = !li._shown ? 24 : li.dataset.leaving === "down" ? 16 : li._y;
-    li.style.transform = `translate3d(${dx}px, ${ty}px, 0) scale(${li._scale})`;
+    const ty = !li._shown ? 32 : li.dataset.leaving === "down" ? li._y + 12 : li._y;
+    li.style.transform = `translate3d(${dx}px, ${ty}px, 0) scale(${li._shown ? li._scale : 0.96})`;
   }
 
   function layout() {
     const items = live();
     const front = items[0]?.firstElementChild.offsetHeight;
+    const limit = fanned ? OPEN_MAX : MAX;
     let above = 0;
+    let tall = 0;
     items.forEach((li, i) => {
       const tucked = !fanned && i > 0;
-      li._y = i === 0 ? 0 : fanned ? -above : -i * 12;
+      li._y = i === 0 ? 0 : fanned ? -above : -i * 11;
       li._scale = tucked ? 1 - i * 0.05 : 1;
       above += li.firstElementChild.offsetHeight + GAP;
+      if (i < limit) tall = above;
       li.style.zIndex = String(100 - i);
       li.style.height = tucked ? `${front}px` : "";
       li.firstElementChild.style.opacity = tucked ? "0" : "";
-      const off = !li._shown || i >= MAX;
+      const off = !li._shown || i >= limit;
       li.style.opacity = off ? "0" : "";
       li.style.pointerEvents = off ? "none" : "";
+      li.inert = off || tucked;
       place(li);
     });
+    if (!items.length) fanned = false;
+    const many = fanned && items.length > 1;
+    cover.hidden = !fanned;
+    cover.style.height = `${tall + (many ? 40 : 0)}px`;
+    bar.inert = !many;
+    bar.style.opacity = many ? "1" : "0";
+    bar.style.transform = `translate3d(0, ${many ? -tall : -24}px, 0)`;
   }
 
   function run(li) {
-    if (fanned || li.dataset.leaving) return;
+    clearTimeout(li._timer);
+    if (fanned || document.hidden || li.dataset.leaving) return;
     li._start = Date.now();
     li._timer = setTimeout(() => leave(li, "down"), li._left);
   }
   function pause(li) {
     clearTimeout(li._timer);
+    if (fanned || !li._start) return;
     li._left = Math.max(800, li._left - (Date.now() - li._start));
   }
 
@@ -148,15 +191,14 @@
     const tone = TONE[t.tone];
     const li = document.createElement("li");
     li.className =
-      "asta-toast absolute bottom-0 left-0 right-0 origin-bottom touch-pan-y select-none overflow-hidden rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_12px_30px_-14px_rgb(0_0_0/0.35)]";
-    li.setAttribute("role", t.tone === "error" ? "alert" : "status");
+      "asta-toast absolute bottom-0 left-0 right-0 origin-bottom touch-pan-y select-none overflow-hidden rounded-xl bg-paper shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_16px_36px_-14px_rgb(0_0_0/0.38)]";
     const a = t.action;
     const safe = (u) => /^(https?:\/\/|\/(?!\/)|\.{0,2}\/|\?|#)/i.test(String(u ?? ""));
     const action = a?.label
       ? a.href && safe(a.href)
-        ? `<a href="${esc(a.href)}" data-asta-toast-action class="flex h-7 shrink-0 items-center rounded-lg bg-ink px-2.5 text-[12px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50">${esc(a.label)}</a>`
-        : `<button type="button" data-asta-toast-action class="h-7 shrink-0 rounded-lg bg-ink px-2.5 text-[12px] font-medium text-paper outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-brand/50">${esc(a.label)}</button>`
-      : `<button type="button" data-asta-toast-close aria-label="Dismiss" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"><svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"/></svg></button>`;
+        ? `<a href="${esc(a.href)}" data-asta-toast-action class="flex h-7 shrink-0 items-center rounded-lg bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] px-2.5 text-[12px] font-medium text-brand outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--brand)_20%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50">${esc(a.label)}</a>`
+        : `<button type="button" data-asta-toast-action class="h-7 shrink-0 rounded-lg bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] px-2.5 text-[12px] font-medium text-brand outline-none transition-colors hover:bg-[color-mix(in_srgb,var(--brand)_20%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50">${esc(a.label)}</button>`
+      : `<button type="button" data-asta-toast-close aria-label="Dismiss" class="-my-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"><svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"/></svg></button>`;
     li.innerHTML = `<div class="flex items-start gap-3 p-3.5 pr-3 transition-opacity">${
       tone
         ? `<span class="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style="background:${tone.color};color:${tone.on}"><svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${tone.path}"/></svg></span>`
@@ -168,7 +210,7 @@
     li._left = t.duration || 4000;
     li._scale = 1;
     li._y = 0;
-    stack().append(li);
+    stack().prepend(li);
     layout();
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -205,8 +247,11 @@
       const v = Math.abs(dx) / Math.max(1, Date.now() - drag.t);
       drag = null;
       li.style.transition = "";
-      if (Math.abs(dx) > 90 || v > 0.6) leave(li, dx < 0 ? "left" : "right");
-      else layout();
+      if (Math.abs(dx) > 90 || (Math.abs(dx) > 12 && v > 0.6)) leave(li, dx < 0 ? "left" : "right");
+      else {
+        layout();
+        if (!cancel && Math.abs(dx) < 6) fan(true);
+      }
     };
     li.addEventListener("pointerup", (e) => drop(e, false));
     li.addEventListener("pointercancel", (e) => drop(e, true));
@@ -215,12 +260,15 @@
   function leave(li, dir = "down") {
     if (!li || li.dataset.leaving) return;
     clearTimeout(li._timer);
+    // A keyboard user keeps their place: focus moves to the next toast.
+    if (li.contains(document.activeElement)) live().find((x) => x !== li && !x.inert)?.querySelector("button, a")?.focus();
     li.dataset.leaving = dir;
+    li.inert = true;
     li.style.opacity = "0";
     li.style.pointerEvents = "none";
     place(li, dir === "left" ? -380 : dir === "right" ? 380 : 0);
     layout();
-    setTimeout(() => li.remove(), reduce() ? 0 : 260);
+    setTimeout(() => li.remove(), reduce() ? 0 : 200);
   }
 
   // htmx hands a non-object HX-Trigger value over as { value }, so a list of toasts arrives wrapped.

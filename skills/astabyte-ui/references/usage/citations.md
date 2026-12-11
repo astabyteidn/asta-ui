@@ -102,7 +102,7 @@ export default function CitationsDemo() {
   return (
     <div className="flex min-h-[520px] w-full justify-center p-4 py-10 sm:p-10">
       <div className="flex w-full max-w-[640px] flex-col gap-5">
-        <p className="self-end rounded-xl bg-paper-2 px-3.5 py-2.5 text-[14px] text-ink">How did self-serve revenue do in Q3?</p>
+        <p className="self-end rounded-[14px] rounded-br-[5px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] px-3.5 py-2.5 text-[14px] text-ink">How did self-serve revenue do in Q3?</p>
         <Citations text={ANSWER} sources={SOURCES} loading={loading} />
         <div className="flex items-center justify-between gap-3">
           <p className="text-[12.5px] text-mute">Hover a number to preview it. Hover a source to find it in the text.</p>

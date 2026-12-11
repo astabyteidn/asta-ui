@@ -15,7 +15,7 @@ import { createPortal } from "react-dom";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const KEYFRAMES = `@keyframes asta-ctx-in { from { opacity: 0; transform: translate(var(--asta-ctx-dx, 0), var(--asta-ctx-dy, 0)) scale(.95) } }
+const KEYFRAMES = `@keyframes asta-ctx-in { from { opacity: 0; transform: translate(var(--asta-ctx-dx, 0), var(--asta-ctx-dy, 0)) scale(.92) } }
 @keyframes asta-ctx-out { to { opacity: 0; transform: scale(.98) } }`;
 
 export interface ContextMenuItem {
@@ -44,7 +44,7 @@ export interface ContextMenuProps {
   /** Long-press time on touch, in ms. */
   longPress?: number;
   onOpenChange?: (open: boolean) => void;
-  /** Classes for the target area. */
+  /** Classes for the target area. It carries `data-state="open"` while its menu is up. */
   className?: string;
   /** Classes for the menu panel. */
   menuClassName?: string;
@@ -253,9 +253,9 @@ function Panel({ uid, items, label, at, bounds, focusFirst, closing, onExited, o
       }}
       className={cx(
         "fixed left-0 top-0 z-50 min-w-[220px] max-w-[calc(100vw-16px)] select-none rounded-xl bg-paper p-1.5 text-ink outline-none",
-        "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_14px_36px_-14px_rgb(0_0_0/0.3),0_4px_10px_-6px_rgb(0_0_0/0.12)]",
-        sub ? "animate-[asta-ctx-in_.2s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[asta-ctx-in_.22s_cubic-bezier(.16,1,.3,1)_both]",
-        "data-[state=closed]:pointer-events-none data-[state=closed]:animate-[asta-ctx-out_.12s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:![animation-duration:1ms]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.4),0_4px_10px_-6px_rgb(0_0_0/0.15)]",
+        "animate-[asta-ctx-in_.18s_cubic-bezier(.16,1,.3,1)_both]",
+        "data-[state=closed]:pointer-events-none data-[state=closed]:animate-[asta-ctx-out_.1s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:![animation-duration:1ms]",
         className,
       )}
     >
@@ -284,13 +284,13 @@ function Panel({ uid, items, label, at, bounds, focusFirst, closing, onExited, o
             onPointerMove={(e) => onItemMove(i, e)}
             onClick={(e) => pick(i, e.detail === 0)}
             className={cx(
-              "group/item flex h-8 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] outline-none transition-colors duration-150",
-              it.disabled ? "cursor-not-allowed text-mute opacity-50" : "cursor-pointer text-ink data-[highlighted]:bg-paper-2",
+              "group/item flex h-9 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13.5px] outline-none [@media(pointer:coarse)]:h-11",
+              it.disabled ? "cursor-not-allowed text-mute opacity-50" : "cursor-pointer text-ink data-[highlighted]:bg-ink/8",
             )}
           >
-            {it.icon && <span className="inline-flex h-4 w-4 shrink-0 text-mute transition-colors group-data-[highlighted]/item:text-ink [&_svg]:h-4 [&_svg]:w-4">{it.icon}</span>}
+            {it.icon && <span className="inline-flex h-4 w-4 shrink-0 text-mute group-data-[highlighted]/item:text-brand [&_svg]:h-4 [&_svg]:w-4">{it.icon}</span>}
             <span className="flex-1 truncate">{it.label}</span>
-            {it.shortcut && !it.items && <kbd className="font-sans text-[11.5px] tracking-wide text-mute">{it.shortcut}</kbd>}
+            {it.shortcut && !it.items && <kbd className="font-sans text-[12px] tracking-wide text-mute">{it.shortcut}</kbd>}
             {it.items && (
               <svg viewBox="0 0 24 24" className="-mr-1 h-3.5 w-3.5 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="m9 6 6 6-6 6" />
@@ -459,6 +459,7 @@ export function ContextMenu({ items, children, label, contained = false, disable
     <div
       ref={wrap}
       tabIndex={0}
+      data-state={open ? "open" : "closed"}
       onContextMenu={onContextMenu}
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}

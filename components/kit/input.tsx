@@ -129,7 +129,7 @@ export function PasswordInput(props: Omit<InputProps, "type" | "iconRight">) {
           onClick={() => setShow((v) => !v)}
           aria-label={show ? "Hide password" : "Show password"}
           aria-pressed={show}
-          className="-mr-1 grid h-7 w-7 place-items-center rounded-lg text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="-mr-1 grid h-7 w-7 place-items-center rounded-lg text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <svg viewBox="0 0 24 24" className="!h-4 !w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M2.75 12C4.6 7.9 8 5.5 12 5.5s7.4 2.4 9.25 6.5C19.4 16.1 16 18.5 12 18.5S4.6 16.1 2.75 12Z" />

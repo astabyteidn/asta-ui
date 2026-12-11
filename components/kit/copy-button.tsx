@@ -42,7 +42,7 @@ async function writeText(text: string) {
 }
 
 const VARIANT = {
-  ghost: "text-mute hover:bg-paper-2 hover:text-ink",
+  ghost: "text-mute hover:bg-ink/6 hover:text-ink",
   outline: "text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:text-ink hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
   soft: "bg-paper-2 text-ink-2 hover:text-ink",
 };

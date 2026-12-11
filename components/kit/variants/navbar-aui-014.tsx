@@ -234,7 +234,7 @@ export function AutoHideNavbar({
                     href={l.href}
                     style={{ transitionDelay: swap ? `${n * 30}ms` : `${120 + n * 40}ms` }}
                     className={cx(
-                      "flex h-8 items-center rounded-lg px-2.5 text-[14px] font-medium text-ink/70 transition-[color,background-color,opacity,transform] duration-500 hover:bg-paper-2 hover:text-ink",
+                      "flex h-8 items-center rounded-lg px-2.5 text-[14px] font-medium text-ink/70 transition-[color,background-color,opacity,transform] duration-500 hover:bg-ink/6 hover:text-ink",
                       TW_EASE,
                       FOCUS,
                       swap ? "-translate-y-2 opacity-0" : "translate-y-0 opacity-100",
@@ -286,7 +286,7 @@ export function AutoHideNavbar({
             aria-expanded={sheet}
             aria-controls={id}
             onClick={() => setSheet((v) => !v)}
-            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-paper-2 @min-[640px]:hidden", FOCUS)}
+            className={cx("relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-ink/6 @min-[640px]:hidden", FOCUS)}
           >
             <span className={cx("absolute h-[1.5px] w-[18px] rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "rotate-45" : "-translate-y-1")} />
             <span className={cx("absolute h-[1.5px] w-[18px] rounded-full bg-ink transition-transform duration-500", TW_EASE, sheet ? "-rotate-45" : "translate-y-1")} />

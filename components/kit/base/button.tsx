@@ -15,17 +15,17 @@ const BASE =
   "disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45";
 
 // Tactile, like a key: a lit top edge, a faint top-down sheen, an inner ring and a two-layer drop.
-const LIFT = "bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]";
+const LIFT = "bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_rgb(0_0_0/0.16),0_4px_12px_-4px_rgb(0_0_0/0.26)]";
 
 const VARIANT: Record<ButtonVariant, string> = {
   solid: `bg-ink text-paper ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`,
   accent: `bg-brand text-on-brand ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]`,
   danger: `bg-ink text-paper ${LIFT} hover:bg-[color-mix(in_srgb,var(--color-ink)_86%,var(--color-paper))]`,
   outline:
-    "bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] " +
-    "hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
+    "bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.09)] " +
+    "hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_18%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.08),0_4px_12px_-4px_rgb(0_0_0/0.12)]",
   soft: "bg-paper-2 text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,var(--color-paper-2))]",
-  ghost: "text-ink-2 hover:bg-paper-2 hover:text-ink",
+  ghost: "text-ink-2 hover:bg-ink/6 hover:text-ink",
   // Underline grows from the left on hover.
   link:
     "!h-auto !px-0 text-ink bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat " +

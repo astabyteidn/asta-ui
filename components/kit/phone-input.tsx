@@ -4,9 +4,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, 
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-const KEYFRAMES = `@keyframes asta-phone-in { from { opacity: 0; transform: translateY(-4px) scale(.98) } }
-@keyframes asta-phone-ok { from { opacity: 0; transform: scale(.4) } }
-@media (prefers-reduced-motion: reduce) { .asta-phone-a { animation: none !important } }`;
+const KEYFRAMES = `@keyframes asta-phone-in { from { opacity: 0; transform: translateY(-6px) scale(.97) } }
+@keyframes asta-phone-out { to { opacity: 0; transform: scale(.98) } }
+@keyframes asta-phone-roll { from { opacity: 0; transform: translateY(100%) } }
+@keyframes asta-phone-unroll { to { opacity: 0; transform: translateY(-100%) } }`;
 
 export interface PhoneCountry {
   /** ISO 3166 code, e.g. "ID". */
@@ -74,10 +75,43 @@ export interface PhoneInputProps {
   className?: string;
 }
 
+/** Text that rolls up to its new value. */
+function Roll({ text }: { text: string }) {
+  const [s, setS] = useState({ text, was: "" });
+  if (s.text !== text) setS({ text, was: s.text });
+  return (
+    <span className="relative inline-block overflow-hidden align-bottom">
+      {s.was && (
+        <span key={`${s.was}-${text}`} aria-hidden className="absolute left-0 top-0 animate-[asta-phone-unroll_.3s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:hidden">
+          {s.was}
+        </span>
+      )}
+      <span key={text} className={cx("inline-block motion-reduce:!animate-none", s.was && "animate-[asta-phone-roll_.45s_cubic-bezier(.16,1,.3,1)_both]")}>
+        {text}
+      </span>
+    </span>
+  );
+}
+
+/** A check that draws itself. */
+function Check({ on, className }: { on: boolean; className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path
+        d="m4 12.5 5.5 5.5L20 7"
+        pathLength={1}
+        strokeDasharray="1 2"
+        strokeDashoffset={on ? 0 : 1.1}
+        className={cx("transition-[stroke-dashoffset] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", on ? "duration-500" : "duration-100")}
+      />
+    </svg>
+  );
+}
+
 /**
  * A phone number field with a country picker. The number formats itself as you type and the caret stays put.
- * Paste a full number with its +code and the country switches to match. A check pops in once the number is
- * complete. The picker filters as you type and works with the arrow keys.
+ * Paste a full number with its +code and the country switches to match. The code rolls over
+ * when the country changes and a check draws itself once the number is complete. The picker filters as you type and works with the arrow keys.
  */
 export function PhoneInput({
   countries = PHONE_COUNTRIES,
@@ -95,6 +129,8 @@ export function PhoneInput({
   const [country, setCountry] = useState(() => countries.find((c) => c.code === defaultCountry) ?? countries[0]);
   const [digits, setDigits] = useState(() => defaultValue.replace(/\D/g, "").slice(0, slots(country.mask)));
   const [open, setOpen] = useState(false);
+  // Stays true through the picker's short exit.
+  const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
   const [hi, setHi] = useState(0);
   // Set on blur when the number is unfinished, cleared as soon as it is complete (or empty) again.
@@ -169,7 +205,6 @@ export function PhoneInput({
     setCountry(c);
     setDigits(d);
     setOpen(false);
-    setQuery("");
     emit(d, c);
     input.current?.focus();
   };
@@ -216,12 +251,18 @@ export function PhoneInput({
           aria-label={`Country: ${country.name} +${country.dial}`}
           onClick={() => {
             setHi(Math.max(0, countries.indexOf(country)));
-            setOpen((o) => !o);
+            setQuery("");
+            setMounted(true);
+            setOpen(!open || !mounted);
           }}
-          className="flex h-full shrink-0 items-center gap-1.5 rounded-l-lg pl-3 pr-2 text-[13.5px] text-ink outline-none transition-colors hover:bg-paper-2 focus-visible:bg-paper-2"
+          className="flex h-full shrink-0 items-center gap-1.5 rounded-l-lg pl-3 pr-2 text-[13.5px] text-ink outline-none transition-colors hover:bg-ink/6 focus-visible:bg-ink/6"
         >
-          <span className="rounded-[4px] bg-paper-2 px-1 font-mono text-[10.5px] font-medium leading-[18px] text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">{country.code}</span>
-          <span className="tabular-nums text-ink-2">+{country.dial}</span>
+          <span className="font-medium">
+            <Roll text={country.code} />
+          </span>
+          <span className="tabular-nums text-mute">
+            <Roll text={`+${country.dial}`} />
+          </span>
           <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-mute transition-transform duration-200", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -244,15 +285,20 @@ export function PhoneInput({
           className="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] sm:text-[14px] tabular-nums text-ink outline-none placeholder:text-mute"
         />
         <span className="flex w-9 shrink-0 justify-center text-brand">
-          {valid && (
-            <svg viewBox="0 0 24 24" className="asta-phone-a h-4 w-4 animate-[asta-phone-ok_.35s_cubic-bezier(.16,1,.3,1)_both]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Complete number">
-              <path d="m5 12.5 4.5 4.5L19 7.5" />
-            </svg>
-          )}
+          <Check on={valid} className="h-4 w-4" />
+          {valid && <span className="sr-only">Complete number</span>}
         </span>
       </div>
-      {open && (
-        <div className="asta-phone-a absolute left-0 top-full z-50 mt-1.5 flex w-full max-w-[320px] origin-top-left animate-[asta-phone-in_.18s_cubic-bezier(.16,1,.3,1)_both] flex-col rounded-[11px] bg-paper p-1 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_14px_34px_-12px_rgb(0_0_0/0.28)]">
+      {mounted && (
+        <div
+          inert={!open}
+          onAnimationEnd={(e) => e.target === e.currentTarget && !open && setMounted(false)}
+          className={cx(
+            "absolute left-0 top-full z-50 mt-1.5 flex w-full max-w-[320px] origin-top-left flex-col rounded-xl bg-paper p-1 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_14px_34px_-12px_rgb(0_0_0/0.28)]",
+            open ? "animate-[asta-phone-in_.2s_cubic-bezier(.16,1,.3,1)_both]" : "animate-[asta-phone-out_.1s_cubic-bezier(.16,1,.3,1)_both]",
+            "motion-reduce:[animation-duration:1ms]",
+          )}
+        >
           <input
             ref={search}
             type="search"
@@ -270,7 +316,7 @@ export function PhoneInput({
             aria-activedescendant={results[hi] ? `${id}-opt-${hi}` : undefined}
             aria-label="Search countries"
             placeholder="Search country or code…"
-            className="mb-1 h-9 w-full rounded-[7px] bg-paper-2 px-2.5 text-[16px] sm:text-[13px] text-ink outline-none placeholder:text-mute [&::-webkit-search-cancel-button]:hidden"
+            className="mb-1 h-9 w-full rounded-lg bg-paper-2 px-2.5 text-[16px] sm:text-[13px] text-ink outline-none placeholder:text-mute [&::-webkit-search-cancel-button]:hidden"
           />
           <div id={listId} role="listbox" aria-label="Countries" className="max-h-[220px] overflow-y-auto overscroll-contain">
             {results.length === 0 && <p className="px-2.5 py-3 text-[12.5px] text-mute">No country matches “{query}”</p>}
@@ -282,16 +328,12 @@ export function PhoneInput({
                 aria-selected={c.code === country.code}
                 onPointerMove={() => hi !== i && setHi(i)}
                 onClick={() => pick(c)}
-                className={cx("flex h-8 cursor-default items-center gap-2.5 rounded-[7px] px-2 text-[13px]", hi === i ? "bg-paper-2 text-ink" : "text-ink-2")}
+                className={cx("flex h-9 cursor-default items-center gap-2 rounded-lg px-2.5 text-[13.5px]", hi === i ? "bg-ink/6 text-ink" : "text-ink-2")}
               >
-                <span className="w-6 font-mono text-[10.5px] text-mute">{c.code}</span>
+                <span className="w-7 text-[12.5px] text-mute">{c.code}</span>
                 <span className="flex-1 truncate">{c.name}</span>
                 <span className="tabular-nums text-mute">+{c.dial}</span>
-                {c.code === country.code && (
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m4 12 5.5 5.5L20 7" />
-                  </svg>
-                )}
+                <Check on={c.code === country.code} className="h-3.5 w-3.5 text-brand" />
               </div>
             ))}
           </div>

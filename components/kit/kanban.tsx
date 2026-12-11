@@ -2,10 +2,12 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Avatar } from "@/components/kit/avatar";
+import { Badge } from "@/components/kit/badge";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
 const CURVE = "cubic-bezier(.16,1,.3,1)";
+const SPRING = "linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938,1.077 20.4%,1.121 22.5%,1.149 25.5%,1.163,1.154 34.6%,1.017 52.2%,.993 62.5%,.998 85%,1)";
 const GAP = 8; // matches gap-2 on the lists
 
 export interface KanbanColumn {
@@ -101,10 +103,10 @@ function gapTop(d: Drag, g: ColGeo) {
 function CardBody({ card }: { card: KanbanCard }) {
   return (
     <>
-      <p className="text-[13.5px] leading-snug text-ink">{card.title}</p>
+      <p className="text-[14px] font-medium leading-snug tracking-[-0.01em] text-ink">{card.title}</p>
       {(card.tag || card.assignee || card.due) && (
-        <div className="mt-3 flex items-center gap-2 text-[11.5px] text-mute">
-          {card.tag && <span className="rounded-md bg-paper-2 px-1.5 leading-5">{card.tag}</span>}
+        <div className="mt-3 flex min-h-6 items-center gap-2 text-[12.5px] text-mute">
+          {card.tag && <Badge size="sm">{card.tag}</Badge>}
           {card.due && <span className="tabular-nums">{card.due}</span>}
           {card.assignee && <Avatar name={card.assignee} size="xs" className="ml-auto" />}
         </div>
@@ -113,11 +115,25 @@ function CardBody({ card }: { card: KanbanCard }) {
   );
 }
 
+/** A column's count. It rolls up when a card comes in and down when one leaves. */
+function Count({ n }: { n: number }) {
+  const [last, setLast] = useState({ n, up: true });
+  if (last.n !== n) setLast({ n, up: n > last.n });
+  return (
+    <span className="flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-md bg-ink/6 px-1.5 text-[12px] font-medium tabular-nums text-ink-2">
+      <span key={n} style={{ ["--kit-kb-y" as string]: last.up ? "80%" : "-80%", animation: `kit-kb-count .4s ${CURVE}` }}>
+        {n}
+      </span>
+    </span>
+  );
+}
+
 const cardCls =
-  "rounded-[10px] bg-paper p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)]";
+  "rounded-[10px] bg-paper p-3 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.06)]";
 
 /**
- * A board with columns of cards. Drag a card with the pointer and the gap opens where it will land.
+ * A board with columns of cards. Drag a card with the pointer: it tilts up off the board and a blue outline
+ * shows where it will land.
  * With the keyboard: focus a card, press Space to pick it up, arrows to move it, Space to drop and
  * Escape to cancel. Counts follow along and every move is announced.
  */
@@ -376,13 +392,13 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
   return (
     <div className={cx("w-full overflow-x-auto", className)}>
       <style href="asta-kanban" precedence="asta">{`
-        @keyframes kit-kb-lift { to { transform: rotate(1.5deg) scale(1.03); } }
-        @keyframes kit-kb-land { from { transform: rotate(1.5deg) scale(1.03); } }
+        @keyframes kit-kb-lift { to { transform: rotate(3deg) scale(1.04); } }
+        @keyframes kit-kb-land { from { transform: rotate(3deg) scale(1.04); } }
         @keyframes kit-kb-fade { from { opacity: 0; } }
         @keyframes kit-kb-out { to { opacity: 0; } }
-        @keyframes kit-kb-count { from { opacity: 0; transform: translateY(4px); } }
-        .kit-kb-float { position: relative; animation: kit-kb-lift .22s ${CURVE} both; }
-        .kit-kb-float::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 18px 36px -14px rgb(0 0 0 / .28); animation: kit-kb-fade .22s ${CURVE} both; }
+        @keyframes kit-kb-count { from { opacity: 0; transform: translateY(var(--kit-kb-y, 80%)); } }
+        .kit-kb-float { position: relative; animation: kit-kb-lift .22s ${CURVE} both; animation: kit-kb-lift .6s ${SPRING} both; }
+        .kit-kb-float::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1.5px var(--color-brand), 0 26px 44px -18px rgb(0 0 0 / .55); animation: kit-kb-fade .22s ${CURVE} both; }
         .kit-kb-float[data-dropping] { animation: kit-kb-land .26s ${CURVE} both; }
         .kit-kb-float[data-dropping]::after { animation: kit-kb-out .26s ${CURVE} both; }
         @media (prefers-reduced-motion: reduce) { .kit-kb, .kit-kb * { animation: none !important; transition-duration: 0s !important; } .kit-kb-float::after { opacity: 0; } }
@@ -400,12 +416,10 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
           const g = drag?.geo.find((c) => c.id === col.id);
           const count = list.length - (drag?.from === col.id ? 1 : 0) + (drag?.target.col === col.id ? 1 : 0);
           return (
-            <section key={col.id} aria-label={col.title} className="flex min-h-[340px] flex-col rounded-xl bg-paper-2 p-2">
+            <section key={col.id} aria-label={col.title} className={cx("flex min-h-[340px] flex-col rounded-[14px] p-2 transition-colors duration-200", drag?.target.col === col.id && !drag.dropping ? "bg-[color-mix(in_srgb,var(--color-brand)_7%,var(--color-paper-2))]" : "bg-paper-2")}>
               <header className="flex items-center gap-2 px-1.5 pb-2.5 pt-1">
-                <h4 className="text-[13px] font-medium text-ink">{col.title}</h4>
-                <span key={count} className="text-[12px] tabular-nums text-mute" style={{ animation: `kit-kb-count .4s ${CURVE}` }}>
-                  {count}
-                </span>
+                <h4 className="text-[14px] font-medium tracking-[-0.01em] text-ink">{col.title}</h4>
+                <Count n={count} />
               </header>
               <ul
                 ref={(el) => {
@@ -418,12 +432,13 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
                     key={`gap-${col.id}`}
                     aria-hidden
                     className={cx(
-                      "pointer-events-none absolute inset-x-0 top-0 rounded-[10px] bg-[color-mix(in_srgb,var(--color-brand)_5%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_28%,transparent)] transition-transform duration-300",
+                      "pointer-events-none absolute inset-x-0 top-0 rounded-[10px] border-[1.5px] border-dashed border-brand/70 bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] transition-transform duration-300",
                       EASE,
                     )}
                     style={{ height: drag.h, transform: `translateY(${gapTop(drag, g)}px)`, animation: `kit-kb-fade .25s ${CURVE}` }}
                   />
                 )}
+                {count === 0 && <li className="pointer-events-none absolute inset-x-0 top-0 rounded-[10px] border border-dashed border-ink/15 px-3 py-5 text-center text-[13px] text-mute">No cards here yet</li>}
                 {list.map((card) => {
                   const held = picked?.id === card.id;
                   const hidden = drag?.id === card.id;
@@ -450,11 +465,11 @@ export function Kanban({ columns, defaultCards, onChange, className }: KanbanPro
                       onBlur={() => onBlur(card.id)}
                       className={cx(
                         cardCls,
-                        "relative cursor-grab touch-none select-none outline-none focus-visible:ring-2 focus-visible:ring-brand/50",
+                        "relative cursor-grab touch-none select-none outline-none hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50",
                         drag && "transition-transform duration-300",
                         EASE,
                         hidden && "opacity-0",
-                        held && "z-10 scale-[1.02] !shadow-[inset_0_0_0_1.5px_var(--color-brand),0_14px_30px_-14px_rgb(0_0_0/0.3)] transition-[scale,box-shadow] duration-300",
+                        held && "z-10 -rotate-1 scale-[1.03] !shadow-[0_0_0_1.5px_var(--color-brand),0_22px_40px_-18px_rgb(0_0_0/0.5)] transition-[scale,rotate,box-shadow] duration-300",
                       )}
                       style={dy ? { transform: `translateY(${dy}px)` } : undefined}
                     >

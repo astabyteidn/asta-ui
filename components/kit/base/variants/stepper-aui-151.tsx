@@ -114,7 +114,7 @@ export function VerticalStepper({
                 className={cx(
                   "relative z-[1] grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12.5px] font-medium tabular-nums transition-[background-color,color,box-shadow] duration-300",
                   done && "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]",
-                  open && "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_6px_-2px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]",
+                  open && "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_6px_-2px_rgb(0_0_0/0.3)]",
                   !done && !open && "bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
                 )}
               >

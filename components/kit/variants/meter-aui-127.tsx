@@ -94,7 +94,7 @@ export function SeatBlockMeter({ label = "Seats", total, holders = [], pending =
                 loading
                   ? "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"
                   : holder
-                    ? "animate-[aui127-pop_.4s_cubic-bezier(.16,1,.3,1)_both] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.2),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]"
+                    ? "animate-[aui127-pop_.4s_cubic-bezier(.16,1,.3,1)_both] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.2),0_1px_2px_rgb(0_0_0/0.16)]"
                     : invited
                       ? "animate-[aui127-pop_.4s_cubic-bezier(.16,1,.3,1)_both] text-ink-2 shadow-[inset_0_0_0_1.5px_var(--color-ink)] [background:repeating-linear-gradient(135deg,color-mix(in_srgb,var(--color-ink)_14%,transparent)_0_2px,transparent_2px_6px)]"
                       : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]",

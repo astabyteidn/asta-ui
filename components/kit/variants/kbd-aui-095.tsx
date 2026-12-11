@@ -110,7 +110,7 @@ export function ShortcutSheet({ groups = GROUPS, title = "Keyboard shortcuts", p
     .filter((g) => g.items.length);
 
   return (
-    <section aria-labelledby={`${id}-t`} className={cx("aui095 w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${id}-t`} className={cx("aui095 w-full max-w-[680px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui095" precedence="asta">
         {CSS}
       </style>
@@ -140,7 +140,7 @@ export function ShortcutSheet({ groups = GROUPS, title = "Keyboard shortcuts", p
               }}
               data-os={p}
               className={cx(
-                "h-7 rounded-[7px] px-3 text-[12.5px] font-medium text-mute transition-[background-color,color,box-shadow] duration-150 hover:text-ink aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
+                "h-7 rounded-[7px] px-3 text-[12.5px] font-medium text-mute transition-[background-color,color,box-shadow] duration-150 hover:text-ink aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]",
                 FOCUS,
               )}
             >
@@ -182,7 +182,7 @@ export function ShortcutSheet({ groups = GROUPS, title = "Keyboard shortcuts", p
               <h3 className="mb-1 text-[12px] font-medium text-mute">{g.title}</h3>
               <dl>
                 {g.items.map((it, i) => (
-                  <div key={it.label} className="-mx-2 flex min-h-11 items-center justify-between gap-3 rounded-[8px] px-2 py-1.5 transition-[background-color] duration-150 hover:bg-paper-2/70" style={rise(i)}>
+                  <div key={it.label} className="-mx-2 flex min-h-11 items-center justify-between gap-3 rounded-[8px] px-2 py-1.5 transition-[background-color] duration-150 hover:bg-ink/4" style={rise(i)}>
                     <dt className="min-w-0 text-[13.5px] text-ink-2">{it.label}</dt>
                     <dd className="flex shrink-0 items-center gap-1" aria-label={speak(it.keys)}>
                       {it.keys.map((chord, ci) => (

@@ -9,7 +9,7 @@
  * A field with an error: wrap its asta-input in <div class="asta-sign-in-shake">. */
 .asta-sign-in {
   @apply relative w-full max-w-[400px] overflow-hidden rounded-[14px] bg-paper px-6 pt-7 text-ink sm:px-7;
-  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--ink)_24%,transparent)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_16px_40px_-18px_rgb(0_0_0/0.24)];
   /* One brand moment: a soft brand wash behind the mark. */
   @apply bg-[linear-gradient(color-mix(in_srgb,var(--brand)_13%,var(--paper)),var(--paper)_176px)];
 }
@@ -70,7 +70,7 @@
   }
 }
 .asta-sign-in-reveal {
-  @apply flex h-8 w-8 items-center justify-center rounded-lg text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply flex h-8 w-8 items-center justify-center rounded-lg text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
   & > svg {
     @apply h-4 w-4;
   }
@@ -107,7 +107,7 @@
  * A finished step adds asta-onboarding-step-done. */
 .asta-onboarding {
   @apply relative w-full max-w-[440px] overflow-hidden rounded-[14px] bg-paper text-ink;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-onboarding-done {
   @apply flex flex-col items-center px-8 py-12 text-center animate-[asta-rise_.5s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none;
@@ -134,7 +134,7 @@
   @apply flex items-baseline justify-between gap-4;
 }
 .asta-onboarding-title {
-  @apply text-[15px] font-medium tracking-[-0.01em] text-ink;
+  @apply text-[16px] font-medium tracking-[-0.015em] text-ink;
 }
 .asta-onboarding-count {
   @apply text-[12.5px] tabular-nums text-mute;
@@ -149,9 +149,15 @@
   @apply px-2 pb-2;
 }
 .asta-onboarding-step {
-  @apply rounded-[10px] transition-colors duration-300;
+  @apply relative rounded-[10px] transition-colors duration-300;
   &:has(> [aria-expanded="true"]) {
-    @apply bg-paper-2;
+    @apply bg-ink/4;
+  }
+  &:not(:last-child)::before {
+    @apply absolute -bottom-2 left-[21.25px] top-[38px] w-[1.5px] bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] content-[''];
+  }
+  &.asta-onboarding-step-done:not(:last-child)::before {
+    @apply bg-brand;
   }
 }
 .asta-onboarding-toggle {
@@ -182,7 +188,7 @@
   @apply absolute inset-0 scale-100 rounded-full opacity-100 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)];
   @apply shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--ink)_22%,transparent)];
   [aria-expanded="true"] & {
-    @apply shadow-[inset_0_0_0_1.5px_var(--ink)];
+    @apply shadow-[inset_0_0_0_1.5px_var(--brand)];
   }
   .asta-onboarding-step-done & {
     @apply scale-75 opacity-0;
@@ -236,17 +242,17 @@
   @apply hover:text-ink has-[:checked]:text-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50;
 }
 .asta-plans-saving {
-  @apply rounded-[4px] bg-brand px-1.5 text-[10.5px] leading-[18px] text-on-brand;
+  @apply rounded-[4px] bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] px-1.5 text-[11px] leading-[18px] text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))];
 }
 .asta-plans-grid {
-  @apply grid w-full gap-3 @min-[540px]:grid-cols-3;
+  @apply grid w-full rounded-[18px] bg-paper-2 p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_7%,transparent)] @min-[540px]:my-2 @min-[540px]:grid-cols-3;
 }
 .asta-plans-card {
-  @apply relative flex flex-col rounded-xl p-4 @min-[700px]:p-5 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)];
-  @apply bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent)];
+  @apply relative flex flex-col rounded-[12px] p-4 text-ink @min-[700px]:p-5;
 }
 .asta-plans-card-featured {
-  @apply bg-ink text-paper shadow-[0_24px_50px_-24px_rgb(0_0_0/0.5)] @min-[540px]:-translate-y-2;
+  @apply z-10 bg-paper bg-[image:linear-gradient(color-mix(in_srgb,var(--brand)_9%,transparent),transparent_55%)] @min-[540px]:-my-4 @min-[540px]:py-8 @min-[700px]:py-9;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1.5px_var(--brand),0_1px_2px_rgb(0_0_0/0.08),0_24px_48px_-20px_rgb(0_0_0/0.35)];
 }
 .asta-plans-card-head {
   @apply flex items-center justify-between gap-2;
@@ -258,10 +264,7 @@
   @apply rounded-[5px] bg-brand px-2 py-0.5 text-[11px] font-medium text-on-brand;
 }
 .asta-plans-desc {
-  @apply mt-1 text-[12.5px] leading-snug text-mute;
-  .asta-plans-card-featured & {
-    @apply text-paper/60;
-  }
+  @apply mt-1 text-[13px] leading-snug text-mute @min-[540px]:min-h-9 @min-[700px]:min-h-0;
 }
 .asta-plans-price {
   @apply mt-5 flex items-end gap-1;
@@ -270,10 +273,10 @@
   @apply flex items-start font-medium leading-none tracking-[-0.04em];
 }
 .asta-plans-currency {
-  @apply mr-0.5 mt-1 text-[20px];
+  @apply mr-0.5 mt-1 text-[20px] text-mute;
 }
 .asta-plans-number {
-  @apply inline-flex text-[40px] tabular-nums;
+  @apply inline-flex text-[44px] tabular-nums;
 }
 .asta-plans-digits {
   @apply inline-flex;
@@ -288,39 +291,24 @@
   }
 }
 .asta-plans-per {
-  @apply pb-1 text-[12px] text-mute;
-  .asta-plans-card-featured & {
-    @apply text-paper/55;
-  }
+  @apply pb-1 text-[12.5px] text-mute;
 }
 .asta-plans-note {
-  @apply mt-1.5 h-4 text-[11.5px] text-mute;
-  .asta-plans-card-featured & {
-    @apply text-paper/55;
-  }
+  @apply mt-2 min-h-[18px] text-[12.5px] leading-[18px] text-mute;
 }
 .asta-plans-note-none {
   @apply invisible;
 }
 .asta-plans-cta {
   @apply mt-5 w-full;
-  .asta-plans-card-featured & {
-    @apply shadow-none;
-  }
 }
 .asta-plans-features {
-  @apply mt-5 flex flex-col gap-2;
+  @apply mt-5 flex flex-col gap-2.5 pt-5 shadow-[0_-1px_0_color-mix(in_srgb,var(--ink)_8%,transparent)];
 }
 .asta-plans-feature {
-  @apply flex gap-2 text-[13px] leading-snug text-ink-2;
+  @apply flex gap-2 text-[13.5px] leading-snug text-ink-2;
   & > svg {
-    @apply mt-[3px] h-3.5 w-3.5 shrink-0 text-ink;
-  }
-  .asta-plans-card-featured & {
-    @apply text-paper/85;
-    & > svg {
-      @apply text-brand;
-    }
+    @apply mt-[3px] h-3.5 w-3.5 shrink-0 text-brand;
   }
 }
 
@@ -332,35 +320,41 @@
  * <li data-role="assistant" class="asta-ai-chat-reply">…</li>. Add asta-ai-chat-in to messages that arrive live. */
 .asta-ai-chat {
   @apply flex h-[540px] w-full flex-col overflow-hidden rounded-[14px] bg-paper text-ink;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-ai-chat-header {
-  @apply flex items-center gap-2.5 px-5 pb-3 pt-4;
+  @apply flex items-center gap-2.5 px-5 pb-3.5 pt-4 shadow-[0_1px_0_color-mix(in_srgb,var(--ink)_8%,transparent)];
 }
 .asta-ai-chat-title {
-  @apply text-[14px] font-medium tracking-[-0.01em] text-ink;
+  @apply text-[15px] font-medium tracking-[-0.01em] text-ink;
 }
 .asta-ai-chat-mark {
-  @apply grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] text-brand;
+  @apply grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--brand)_13%,transparent)] text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))];
   & > svg {
     @apply h-3.5 w-3.5;
   }
 }
 .asta-ai-chat-log {
-  @apply relative min-h-0 flex-1 overflow-y-auto px-5 [scrollbar-width:thin];
+  @apply relative min-h-0 flex-1 overflow-y-auto px-5 pt-3 [scrollbar-width:thin];
 }
 .asta-ai-chat-empty {
   @apply flex h-full flex-col items-center justify-center pb-6 text-center animate-[asta-blk-in_.5s_cubic-bezier(.16,1,.3,1)];
+}
+.asta-ai-chat-empty > .asta-ai-chat-mark {
+  @apply mb-4 h-12 w-12 rounded-[14px];
+  & > svg {
+    @apply h-6 w-6;
+  }
 }
 .asta-ai-chat-greeting {
   @apply text-[22px] font-medium tracking-[-0.03em] text-ink;
 }
 .asta-ai-chat-suggestions {
-  @apply mt-6 flex max-w-[440px] flex-wrap justify-center gap-2;
+  @apply mt-6 grid w-full max-w-[420px] gap-2;
 }
 .asta-ai-chat-suggest {
-  @apply rounded-lg bg-paper-2 px-3 py-2 text-left text-[13px] leading-snug text-ink-2 outline-none transition-[color,background-color,transform] duration-300;
-  @apply animate-[asta-blk-in_.5s_cubic-bezier(.16,1,.3,1)_80ms_both] hover:-translate-y-px hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply flex items-center justify-between gap-3 rounded-[10px] px-3.5 py-3 text-left text-[14px] leading-snug text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent)] transition-[background-color,box-shadow] duration-200 after:text-mute after:transition-transform after:duration-200 after:content-["→"];
+  @apply animate-[asta-blk-in_.5s_cubic-bezier(.16,1,.3,1)_80ms_both] hover:bg-[color-mix(in_srgb,var(--brand)_7%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_35%,transparent)] hover:after:translate-x-0.5 focus-visible:ring-2 focus-visible:ring-brand/50;
   &:nth-child(2) {
     animation-delay: 130ms;
   }
@@ -381,7 +375,7 @@
   @apply flex justify-end;
 }
 .asta-ai-chat-bubble {
-  @apply max-w-[80%] whitespace-pre-wrap rounded-xl bg-paper-2 px-3.5 py-2.5 text-[14px] leading-relaxed text-ink;
+  @apply max-w-[80%] whitespace-pre-wrap rounded-[14px] rounded-br-[5px] bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] px-3.5 py-2.5 text-[14px] leading-relaxed text-ink;
 }
 .asta-ai-chat-reply {
   @apply flex gap-3;
@@ -403,7 +397,7 @@
   }
 }
 .asta-ai-chat-copy {
-  @apply grid h-7 w-7 place-items-center rounded-md text-mute outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply grid h-7 w-7 place-items-center rounded-md text-mute outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50;
   & > svg {
     @apply h-3.5 w-3.5;
   }
@@ -492,10 +486,10 @@
   @apply min-w-0;
 }
 .asta-checkout-legend {
-  @apply mb-4 flex items-center gap-2.5 text-[14px] font-medium tracking-[-0.01em] text-ink;
+  @apply mb-4 flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-ink;
 }
 .asta-checkout-num {
-  @apply grid h-5 w-5 place-items-center rounded-md bg-paper-2 text-[11px] tabular-nums text-ink-2;
+  @apply grid h-5 w-5 place-items-center rounded-md bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] text-[11.5px] tabular-nums text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))];
 }
 .asta-checkout-fields {
   @apply grid gap-3;
@@ -508,7 +502,7 @@
 }
 .asta-checkout-option {
   @apply relative flex cursor-pointer items-start justify-between gap-3 rounded-[10px] p-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent)] transition-shadow duration-300;
-  @apply hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_26%,transparent)] has-[:checked]:shadow-[inset_0_0_0_1.5px_var(--brand)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50;
+  @apply hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_26%,transparent)] has-[:checked]:bg-[color-mix(in_srgb,var(--brand)_7%,transparent)] has-[:checked]:shadow-[inset_0_0_0_1.5px_var(--brand)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50;
 }
 .asta-checkout-option-label {
   @apply block text-[13.5px] text-ink;
@@ -571,7 +565,7 @@
   @apply -ml-1 mt-1 inline-flex items-center gap-1;
 }
 .asta-checkout-qty-btn {
-  @apply grid h-6 w-6 place-items-center rounded-md text-ink-2 outline-none transition-colors duration-200 hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35 disabled:hover:bg-transparent;
+  @apply grid h-6 w-6 place-items-center rounded-md text-ink-2 outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35 disabled:hover:bg-transparent;
   & > svg {
     @apply h-3 w-3;
   }
@@ -607,7 +601,7 @@
 .asta-checkout-totals {
   @apply mt-3 grid gap-2;
   & > div {
-    @apply flex items-baseline justify-between gap-4 text-[13px];
+    @apply flex items-baseline justify-between gap-4 text-[13.5px];
   }
   & dt {
     @apply text-mute;
@@ -623,7 +617,7 @@
   }
 }
 .asta-checkout-totals > .asta-checkout-total {
-  @apply mt-3 pt-1;
+  @apply mt-3 pt-4 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_8%,transparent)];
   & dt {
     @apply text-[14px] font-medium text-ink;
   }
@@ -638,25 +632,25 @@
  *   <div data-asta-props-body class="asta-prop-content"><div class="asta-prop-row"><span class="asta-prop-label">Size</span><div class="asta-prop-cells">
  *   <label data-asta-prop-scrub class="asta-prop-number">…</label></div></div></div></details></div></form> */
 .asta-properties {
-  @apply w-full overflow-hidden rounded-[12px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_12px_32px_-16px_rgb(0_0_0/0.22)];
+  @apply w-full overflow-hidden rounded-[12px] bg-paper text-ink shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-properties-header {
-  @apply flex h-11 items-center gap-2 px-3.5;
+  @apply flex h-12 items-center gap-2 px-3.5 shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
 }
 .asta-properties-kind {
-  @apply rounded-[5px] bg-[color-mix(in_srgb,var(--ink)_7%,transparent)] px-1.5 py-0.5 text-[11px] text-ink-2;
+  @apply rounded-[5px] bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))];
 }
 .asta-properties-title {
-  @apply min-w-0 flex-1 truncate text-[13px] font-medium text-ink;
+  @apply min-w-0 flex-1 truncate text-[13.5px] font-medium tracking-[-0.01em] text-ink;
 }
-.asta-properties-body {
-  @apply pb-1.5;
+.asta-properties-body > * + * {
+  @apply shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
 }
 .asta-prop-section {
-  @apply relative px-3.5 pt-2.5;
+  @apply relative px-3.5 py-1.5;
 }
 .asta-prop-summary {
-  @apply flex h-7 w-max cursor-pointer list-none items-center gap-1 rounded-[4px] text-[11.5px] font-medium text-ink outline-none focus-visible:shadow-[0_0_0_2px_var(--brand)];
+  @apply flex h-8 w-max cursor-pointer list-none items-center gap-1.5 rounded-[5px] text-[12.5px] font-medium text-ink outline-none focus-visible:shadow-[0_0_0_2px_var(--brand)];
   & > svg {
     @apply h-3 w-3 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   }
@@ -665,7 +659,7 @@
   }
 }
 .asta-prop-action {
-  @apply absolute right-3.5 top-2.5 flex h-7 items-center;
+  @apply absolute right-3.5 top-1.5 flex h-8 items-center;
 }
 .asta-prop-content {
   @apply space-y-1.5 pb-2 pt-1;
@@ -677,7 +671,7 @@
   }
 }
 .asta-prop-label {
-  @apply truncate text-[11.5px] text-mute;
+  @apply truncate text-[12px] text-mute;
 }
 .asta-prop-cells {
   @apply grid grid-cols-2 gap-1.5;
@@ -693,7 +687,7 @@
 }
 .asta-prop-number,
 .asta-prop-color {
-  @apply flex h-7 min-w-0 items-center rounded-[6px] bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] text-[12px] text-ink transition-[background-color,box-shadow] duration-150;
+  @apply flex h-8 min-w-0 items-center rounded-[7px] bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] text-[12px] text-ink transition-[background-color,box-shadow] duration-150;
   @apply hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] focus-within:bg-paper focus-within:shadow-[inset_0_0_0_1.5px_var(--brand)];
   &:has(:disabled) {
     @apply pointer-events-none opacity-45;
@@ -706,7 +700,7 @@
   @apply grid h-full w-6 shrink-0 cursor-ew-resize touch-none select-none place-items-center text-[11px] text-mute [&>svg]:h-3.5 [&>svg]:w-3.5;
 }
 .asta-prop-input {
-  @apply h-full min-w-0 flex-1 bg-transparent pr-1.5 font-mono text-[16px] sm:text-[11.5px] tabular-nums outline-none;
+  @apply h-full min-w-0 flex-1 bg-transparent pr-1.5 text-[16px] sm:text-[12.5px] tabular-nums outline-none;
 }
 .asta-prop-unit {
   @apply shrink-0 pr-2 text-[11px] text-mute;
@@ -718,7 +712,7 @@
   }
 }
 .asta-prop-hex {
-  @apply h-full min-w-0 flex-1 bg-transparent px-2 font-mono text-[16px] sm:text-[11.5px] uppercase outline-none;
+  @apply h-full min-w-0 flex-1 bg-transparent px-2 font-mono text-[16px] sm:text-[12px] uppercase outline-none;
 }
 
 /* ---- Settings panel ----
@@ -727,8 +721,8 @@
  *   <div data-asta-settings-bar class="asta-settings-savebar">…</div></form>
  * Autosave: data-autosave hx-trigger="change" on the form and no save bar. */
 .asta-settings-panel {
-  @apply relative w-full max-w-[520px] overflow-hidden rounded-xl bg-paper text-ink;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_18px_40px_-24px_rgb(0_0_0/0.3)];
+  @apply relative w-full max-w-[520px] overflow-hidden rounded-[14px] bg-paper text-ink;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-settings-body {
   @apply max-h-[440px] overflow-y-auto px-5 pb-24 pt-5 sm:px-6 [&>section+section]:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
@@ -740,15 +734,15 @@
   @apply pointer-events-none absolute inset-x-3 bottom-3;
 }
 .asta-settings-toast {
-  @apply flex items-center gap-2 rounded-[10px] bg-ink py-2 pl-4 pr-2 text-paper shadow-[0_12px_30px_-10px_rgb(0_0_0/0.5)];
+  @apply flex items-center gap-2 rounded-[12px] bg-paper py-2 pl-4 pr-2 text-ink shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35)];
 }
 .asta-settings-status {
-  @apply flex min-w-0 flex-1 items-center gap-2 text-[13.5px];
+  @apply flex min-w-0 flex-1 items-center gap-2 text-[13.5px] font-medium;
 }
 .asta-settings-saved-msg {
   @apply flex items-center gap-2;
   & > svg {
-    @apply h-4 w-4 shrink-0 text-paper;
+    @apply h-4 w-4 shrink-0 text-brand;
   }
 }
 .asta-settings-unsaved-msg {
@@ -764,13 +758,13 @@
   @apply flex items-center gap-2;
 }
 .asta-settings-reset {
-  @apply text-paper/70 hover:bg-paper/10 hover:text-paper;
+  @apply text-ink-2 hover:bg-ink/6 hover:text-ink;
 }
 .asta-settings-section {
-  @apply py-5 first:pt-0;
+  @apply py-6 first:pt-0;
 }
 .asta-settings-heading {
-  @apply mb-3 text-[12px] font-medium uppercase tracking-[0.06em] text-mute;
+  @apply mb-4 text-[15px] font-medium tracking-[-0.01em] text-ink;
   &:has(+ .asta-settings-desc) {
     @apply mb-1;
   }
@@ -791,7 +785,7 @@
   }
 }
 .asta-settings-row-label {
-  @apply block text-[14px] text-ink;
+  @apply block text-[14px] font-medium text-ink;
 }
 .asta-settings-row-desc {
   @apply mt-0.5 text-[12.5px] leading-snug text-mute;
@@ -804,13 +798,25 @@
   @apply hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_26%,transparent)] has-[:checked]:!shadow-[inset_0_0_0_2px_var(--brand)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50;
 }
 .asta-settings-swatch {
-  @apply h-10 w-full rounded-lg bg-[#fcfcfb] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)];
+  @apply relative h-14 w-full overflow-hidden rounded-[7px] bg-[#ececea] shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
+  &::before {
+    @apply absolute inset-x-2 bottom-0 top-2 rounded-t-md bg-white content-[''];
+  }
+  &::after {
+    @apply absolute bottom-2 left-3.5 h-2 w-1/4 rounded-[3px] bg-brand content-[''];
+  }
 }
 .asta-settings-swatch-dark {
-  @apply bg-[#151516];
+  @apply bg-[#101113];
+  &::before {
+    @apply bg-[#1d1e21];
+  }
 }
 .asta-settings-swatch-system {
-  @apply bg-[linear-gradient(135deg,#fcfcfb_50%,#151516_50%)];
+  @apply bg-[linear-gradient(115deg,#ececea_50%,#101113_50%)];
+  &::before {
+    @apply bg-[linear-gradient(115deg,#ffffff_50%,#1d1e21_50%)];
+  }
 }
 .asta-settings-theme-label {
   @apply flex w-full items-center justify-between px-0.5 text-[13px] text-ink;
@@ -839,8 +845,14 @@
 .asta-team-count {
   @apply text-[12.5px] tabular-nums text-mute;
 }
+.asta-team-members > ul {
+  @apply overflow-hidden rounded-[12px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent)];
+  & > li + li {
+    @apply shadow-[inset_0_1px_0_color-mix(in_srgb,var(--ink)_7%,transparent)];
+  }
+}
 .asta-team-invite {
-  @apply mt-5 rounded-[12px] bg-paper-2 p-3;
+  @apply mt-4 rounded-[12px] bg-paper-2 p-2.5 pb-3;
 }
 .asta-team-invite-row {
   @apply flex flex-col gap-2 sm:flex-row sm:items-start;
@@ -861,13 +873,13 @@
   @apply text-ink;
 }
 .asta-team-heading {
-  @apply mb-1 mt-7 px-1 text-[12px] font-medium text-mute;
+  @apply mb-2 mt-7 text-[13px] font-medium text-ink;
 }
 .asta-team-member {
   @apply relative;
 }
 .asta-team-removed {
-  @apply relative flex h-[60px] items-center gap-3 overflow-hidden rounded-[10px] bg-paper-2 px-3 transition-opacity duration-300 animate-[asta-blk-in_.35s_cubic-bezier(.16,1,.3,1)] data-[gone]:opacity-0;
+  @apply relative flex h-[64px] items-center gap-3 overflow-hidden bg-[color-mix(in_srgb,var(--brand)_7%,transparent)] px-4 transition-opacity duration-300 animate-[asta-blk-in_.35s_cubic-bezier(.16,1,.3,1)] data-[gone]:opacity-0;
 }
 .asta-team-removed-text {
   @apply min-w-0 flex-1 truncate text-[13px] text-ink-2;
@@ -879,10 +891,10 @@
   @apply text-brand hover:text-brand;
 }
 .asta-team-timer {
-  @apply absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand/40;
+  @apply absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand;
 }
 .asta-team-row {
-  @apply flex h-[60px] items-center gap-3 rounded-[10px] px-1 transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--paper-2)_55%,transparent)] sm:px-3;
+  @apply flex h-[64px] items-center gap-3 px-3 transition-colors duration-150 hover:bg-ink/4 sm:px-4;
 }
 .asta-team-avatar {
   @apply shrink-0 @max-[400px]:hidden;
@@ -891,13 +903,13 @@
   @apply min-w-0 flex-1;
 }
 .asta-team-name {
-  @apply flex items-center gap-2 truncate text-[13.5px] text-ink;
+  @apply flex items-center gap-2 truncate text-[14px] font-medium tracking-[-0.01em] text-ink;
   & > span:first-child {
     @apply truncate;
   }
 }
 .asta-team-you {
-  @apply shrink-0 rounded-md bg-paper-2 px-1.5 text-[11px] leading-5 text-mute;
+  @apply shrink-0 rounded-[5px] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] px-1.5 text-[11.5px] leading-[18px] tracking-normal text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))];
 }
 .asta-team-email {
   @apply truncate text-[12.5px] text-mute;
@@ -906,23 +918,23 @@
   @apply w-[112px] shrink-0 @max-[400px]:w-[96px];
 }
 .asta-team-remove {
-  @apply grid h-8 w-8 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-30;
+  @apply grid h-8 w-8 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-30;
   & > svg {
     @apply h-4 w-4;
   }
 }
 .asta-team-invitee {
-  @apply flex h-[52px] items-center gap-3 px-1 sm:px-3;
+  @apply flex h-[60px] items-center gap-3 px-3 sm:px-4;
 }
 .asta-team-envelope {
-  @apply grid h-8 w-8 shrink-0 place-items-center rounded-full text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] @max-[400px]:hidden;
+  @apply grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-[color-mix(in_srgb,var(--brand)_55%,transparent)] text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))] @max-[400px]:hidden;
   & > svg {
     @apply h-3.5 w-3.5;
   }
 }
 .asta-team-invitee-email {
-  @apply truncate text-[13.5px] text-ink;
+  @apply truncate text-[14px] font-medium tracking-[-0.01em] text-ink;
 }
 .asta-team-invitee-meta {
-  @apply truncate text-[12px] text-mute;
+  @apply truncate text-[12.5px] text-mute;
 }

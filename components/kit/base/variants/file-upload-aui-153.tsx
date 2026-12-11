@@ -154,7 +154,7 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
       }}
       onDrop={drop}
       className={cx(
-        "aui153 relative w-full rounded-[14px] bg-paper transition-[box-shadow] duration-200 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] has-[textarea:focus-visible]:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui153 relative w-full rounded-[14px] bg-paper transition-[box-shadow] duration-200 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] has-[textarea:focus-visible]:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         disabled && "opacity-50",
         className,
       )}
@@ -172,7 +172,7 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
                 className={cx("flex h-12 max-w-full items-center gap-2.5 rounded-[10px] py-1.5 pl-1.5 pr-1.5 sm:max-w-[248px]", err ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}
                 style={{ animation: "aui153-chip .3s cubic-bezier(.16,1,.3,1) both" }}
               >
-                <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-paper text-[9.5px] font-semibold tracking-[0.04em] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
+                <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-paper text-[9.5px] font-semibold tracking-[0.04em] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">
                   {up ? (
                     <svg viewBox="0 0 36 36" className="h-7 w-7 -rotate-90" aria-hidden>
                       <circle cx="18" cy="18" r="14" fill="none" strokeWidth="3" className="stroke-[color-mix(in_srgb,var(--color-ink)_10%,transparent)]" />
@@ -189,7 +189,7 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
                   </span>
                 </span>
                 {err && (
-                  <button type="button" onClick={() => retry(it)} className="h-7 shrink-0 rounded-[6px] px-2 text-[12px] font-medium text-brand outline-none hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50">
+                  <button type="button" onClick={() => retry(it)} className="h-7 shrink-0 rounded-[6px] px-2 text-[12px] font-medium text-brand outline-none hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50">
                     Retry
                   </button>
                 )}
@@ -235,7 +235,7 @@ export function AttachComposer({ onUpload, onSend, accept, maxSize = 10 * 1024 *
             disabled={disabled || items.length >= maxFiles}
             onClick={() => picker.current?.click()}
             aria-label="Attach files"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M15.36 8.64L8.29 15.71A1.88 1.88 0 0 0 10.94 18.36L18.01 11.29A3.75 3.75 0 0 0 12.71 5.99L3.16 15.54" />

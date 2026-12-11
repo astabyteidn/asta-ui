@@ -364,7 +364,7 @@ export default function App() {
                 actions={(rows) =>
                   rows.length > 0 ? (
                     <span className="text-[12.5px] tabular-nums text-mute">
-                      {rows.length} selected · {fmtMoney.format(rows.reduce((n, c) => n + c.mrr, 0))} MRR
+                      {fmtMoney.format(rows.reduce((n, c) => n + c.mrr, 0))} MRR
                     </span>
                   ) : null
                 }

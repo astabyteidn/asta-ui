@@ -21,6 +21,7 @@ export type AnnouncementBarVariant = "ink" | "brand" | "subtle";
 export interface AnnouncementBarProps {
   /** One message stays put. Two or more take turns, sliding up. */
   messages: AnnouncementMessage[];
+  /** `subtle` is a soft brand tint, `brand` the full colour, `ink` the strongest. Default subtle. */
   variant?: AnnouncementBarVariant;
   /** Time each message stays, in ms. Hover or focus pauses it. */
   interval?: number;
@@ -51,19 +52,19 @@ const readFlag = (key?: string) => {
 const SURFACE: Record<AnnouncementBarVariant, { bar: string; badge: string; link: string; close: string }> = {
   ink: { bar: "bg-ink text-paper", badge: "bg-brand text-on-brand", link: "text-paper", close: "text-paper/60 hover:text-paper hover:bg-paper/10" },
   brand: { bar: "bg-brand text-on-brand", badge: "bg-on-brand/15 text-on-brand", link: "text-on-brand", close: "text-on-brand/70 hover:text-on-brand hover:bg-on-brand/10" },
-  subtle: { bar: "bg-paper-2 text-ink", badge: "bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-brand", link: "text-brand", close: "text-mute hover:text-ink hover:bg-paper" },
+  subtle: { bar: "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-ink", badge: "bg-brand text-on-brand", link: "text-brand", close: "text-ink-2 hover:text-ink hover:bg-ink/8" },
 };
 
 function Message({ m, tone, tabbable }: { m: AnnouncementMessage; tone: (typeof SURFACE)[AnnouncementBarVariant]; tabbable: boolean }) {
   return (
-    <p className="flex min-w-0 items-center justify-center gap-2.5 text-[13px] leading-snug">
-      {m.badge && <span className={cx("shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-medium", tone.badge)}>{m.badge}</span>}
-      <span className="min-w-0 truncate">{m.text}</span>
+    <p className="text-balance text-center text-[13.5px] leading-snug">
+      {m.badge && <span className={cx("mr-2 inline-block rounded-md px-1.5 py-0.5 text-[11.5px] font-medium leading-none", tone.badge)}>{m.badge}</span>}
+      {m.text}{" "}
       {m.href && (
         <a
           href={m.href}
           tabIndex={tabbable ? undefined : -1}
-          className={cx("group/link inline-flex shrink-0 items-center gap-1 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/60", tone.link)}
+          className={cx("group/link ml-1 inline-flex items-center gap-1 whitespace-nowrap rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand/60", tone.link)}
         >
           {m.linkLabel ?? "Learn more"}
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover/link:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -81,7 +82,7 @@ function Message({ m, tone, tabbable }: { m: AnnouncementMessage; tone: (typeof 
  * messages and they take turns, the old one sliding up as the next rises in. Hovering or focusing pauses it,
  * and reduced motion stops the rotation. Closing slides it up and fades it out, then it unmounts.
  */
-export function AnnouncementBar({ messages, variant = "ink", interval = 5000, dismissible = true, open, onDismiss, onExited, storageKey, label = "Announcement", className }: AnnouncementBarProps) {
+export function AnnouncementBar({ messages, variant = "subtle", interval = 5000, dismissible = true, open, onDismiss, onExited, storageKey, label = "Announcement", className }: AnnouncementBarProps) {
   // A remembered dismissal. The server renders the bar, the client hides it on hydration if it was closed before.
   const remembered = useSyncExternalStore(noop, () => readFlag(storageKey), () => false);
   const [inner, setInner] = useState(true);
@@ -160,8 +161,8 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
         onExited?.();
       }}
       className={cx(
-        "relative flex min-h-10 w-full items-center gap-2 px-3 sm:px-4",
-        "data-[state=closed]:pointer-events-none data-[state=closed]:animate-[asta-announce-out_.32s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:![animation-duration:1ms]",
+        "relative flex min-h-10 w-full items-center gap-2 px-2 sm:px-4",
+        "data-[state=closed]:pointer-events-none data-[state=closed]:animate-[asta-announce-out_.2s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:![animation-duration:1ms]",
         tone.bar,
         className,
       )}
@@ -177,8 +178,9 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
           <Message m={messages[0]} tone={tone} tabbable />
         </div>
       ) : (
+        // Every message shares one grid cell, so the bar is as tall as the longest one and never jumps.
         // Live only while still, so a rotating bar doesn't talk over the page.
-        <div className="relative h-10 min-w-0 flex-1 overflow-hidden" aria-live={rotating ? "off" : "polite"}>
+        <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] overflow-hidden" aria-live={rotating ? "off" : "polite"}>
           {messages.map((m, i) => {
             const isCur = i === index;
             const isPrev = i === prev && !isCur;
@@ -187,9 +189,9 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
                 key={i}
                 aria-hidden={!isCur}
                 className={cx(
-                  "absolute inset-0 flex items-center justify-center",
-                  isCur && prev !== null && !calm && "animate-[asta-announce-in_.6s_cubic-bezier(.16,1,.3,1)_both]",
-                  isPrev && !calm && "animate-[asta-announce-out_.6s_cubic-bezier(.16,1,.3,1)_both]",
+                  "flex items-center justify-center py-2.5 [grid-area:1/1]",
+                  isCur && prev !== null && !calm && "animate-[asta-announce-in_.55s_cubic-bezier(.16,1,.3,1)_both]",
+                  isPrev && !calm && "animate-[asta-announce-out_.4s_cubic-bezier(.16,1,.3,1)_both]",
                   !isCur && (isPrev && !calm ? "pointer-events-none" : "invisible opacity-0"),
                 )}
               >
@@ -205,7 +207,7 @@ export function AnnouncementBar({ messages, variant = "ink", interval = 5000, di
           type="button"
           aria-label="Dismiss announcement"
           onClick={dismiss}
-          className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-md outline-none transition-[background-color,color,transform] duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-brand/60", tone.close)}
+          className={cx("relative grid h-7 w-7 shrink-0 place-items-center rounded-md outline-none after:absolute after:-inset-2 transition-[background-color,color,transform] duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-brand/60", tone.close)}
         >
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m5 5 14 14" />

@@ -21,7 +21,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="flex w-full max-w-[640px] overflow-hidden max-sm:flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="flex w-full max-w-[640px] overflow-hidden max-sm:flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <aside className="flex min-h-[440px] w-[248px] shrink-0 flex-col bg-paper-2 p-3 shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)] max-sm:min-h-[400px] max-sm:w-full max-sm:shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
           <div className="flex items-center gap-2 px-2 py-1.5">
             <span aria-hidden className="grid h-6 w-6 place-items-center rounded-[6px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[11px] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">
@@ -36,7 +36,7 @@ export default function Demo() {
                 href="#"
                 onClick={(e) => e.preventDefault()}
                 aria-current={i === 2 ? "page" : undefined}
-                className="rounded-[7px] px-2 py-1.5 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:bg-paper aria-[current=page]:font-medium aria-[current=page]:text-ink aria-[current=page]:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                className="rounded-[7px] px-2 py-1.5 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-[current=page]:bg-paper aria-[current=page]:font-medium aria-[current=page]:text-ink aria-[current=page]:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
               >
                 {n}
               </a>

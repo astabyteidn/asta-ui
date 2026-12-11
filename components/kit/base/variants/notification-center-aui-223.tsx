@@ -131,11 +131,11 @@ export function ActionableNotifications({ items = ITEMS, onAction, title = "Noti
   const tab = (on: boolean) =>
     cx(
       "inline-flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-      on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink",
+      on ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink",
     );
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui223 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui223 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-notification-center-aui-223" precedence="asta">
         {CSS}
       </style>
@@ -178,7 +178,7 @@ export function ActionableNotifications({ items = ITEMS, onAction, title = "Noti
             const result = done[n.id];
             const err = errors[n.id];
             return (
-              <li key={n.id} className="relative flex gap-3 rounded-[10px] px-3 py-3.5 transition-[background-color] duration-150 hover:bg-paper-2/70" style={{ animation: `aui223-in .35s ${EASE} both` }}>
+              <li key={n.id} className="relative flex gap-3 rounded-[10px] px-3 py-3.5 transition-[background-color] duration-150 hover:bg-ink/4" style={{ animation: `aui223-in .35s ${EASE} both` }}>
                 <span aria-hidden className={cx("grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-medium transition-[background-color,color] duration-200", result ? "bg-paper-2 text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]" : "bg-ink text-paper")}>
                   {initials(n.from)}
                 </span>

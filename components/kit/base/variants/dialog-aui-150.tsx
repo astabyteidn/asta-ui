@@ -127,7 +127,7 @@ export function StepDialog({ open, onOpenChange, steps, onFinish, finishLabel = 
       }}
       className={cx(
         "asta-sd fixed inset-0 m-auto h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[480px] overflow-y-auto overflow-x-hidden overscroll-contain rounded-[14px] bg-paper p-0 text-ink",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_32px_64px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_32px_64px_-20px_rgb(0_0_0/0.36)]",
         "backdrop:bg-[color-mix(in_srgb,var(--color-ink)_32%,transparent)]",
         className,
       )}
@@ -139,7 +139,7 @@ export function StepDialog({ open, onOpenChange, steps, onFinish, finishLabel = 
         type="button"
         aria-label="Close"
         onClick={close}
-        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
+        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-[8px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50"
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
           <path d="m7 7 10 10M17 7 7 17" />

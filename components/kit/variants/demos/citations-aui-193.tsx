@@ -15,7 +15,7 @@ const TEXT = `Self-serve revenue grew 23% last quarter, and annual plans drove m
 The biggest single lever was checkout. Showing the plan picker before sign-up cut mobile drop-off by nine points [3]. Annual buyers also came through that path more often [1, 3].`;
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 export default function Demo() {
   const [loading, setLoading] = useState(true);

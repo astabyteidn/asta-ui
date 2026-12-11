@@ -49,7 +49,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <section className="w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-5 sm:p-6">
+      <section className="w-full max-w-[520px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] p-5 sm:p-6">
         <header className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Members</h3>
@@ -74,7 +74,7 @@ export default function Demo() {
 
         <ul className="mt-3 flex flex-col">
           {MEMBERS.map((m) => (
-            <li key={m.email} className="flex h-[52px] items-center gap-3 rounded-[10px] px-2 transition-[background-color] duration-150 hover:bg-paper-2/70">
+            <li key={m.email} className="flex h-[52px] items-center gap-3 rounded-[10px] px-2 transition-[background-color] duration-150 hover:bg-ink/4">
               <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                 {initials(m.name)}
               </span>
@@ -127,7 +127,7 @@ export default function Demo() {
                   aria-describedby="sd-emails-e"
                   onChange={(e) => setRaw(e.target.value)}
                   onBlur={() => raw && validEmails()}
-                  className={`${field} mt-1.5 resize-none py-2.5 ${emailError ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)]"}`}
+                  className={`${field} mt-1.5 resize-none py-2.5 ${emailError ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_1px_2px_rgb(0_0_0/0.05),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)]"}`}
                 />
                 <p id="sd-emails-e" className="mt-1.5 min-h-[18px] text-[12.5px]">
                   {emailError ? <span className="text-ink">{emailError}</span> : <span className="text-mute">{emails.length ? `${emails.length} found` : ""}</span>}
@@ -155,7 +155,7 @@ export default function Demo() {
                       tabIndex={on ? 0 : -1}
                       onClick={() => setRole(r.id)}
                       onKeyDown={(e) => onRoleKey(e, i)}
-                      className={`flex w-full items-center gap-3 rounded-[9px] px-3.5 py-3 text-left outline-none transition-[box-shadow,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60"}`}
+                      className={`flex w-full items-center gap-3 rounded-[9px] px-3.5 py-3 text-left outline-none transition-[box-shadow,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50 ${on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60"}`}
                     >
                       <span aria-hidden className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${on ? "bg-brand" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]"}`}>
                         {on && <span className="h-1.5 w-1.5 rounded-full bg-paper" />}
@@ -188,7 +188,7 @@ export default function Demo() {
                 <label htmlFor="sd-note" className="mt-4 block text-[13px] font-medium text-ink">
                   Note in the email <span className="font-normal text-mute">· optional</span>
                 </label>
-                <input id="sd-note" name="note" type="text" autoComplete="off" placeholder="Welcome aboard, see you at standup" value={note} onChange={(e) => setNote(e.target.value)} className={`${field} mt-1.5 h-10 shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)]`} />
+                <input id="sd-note" name="note" type="text" autoComplete="off" placeholder="Welcome aboard, see you at standup" value={note} onChange={(e) => setNote(e.target.value)} className={`${field} mt-1.5 h-10 shadow-[inset_0_1px_2px_rgb(0_0_0/0.05),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)]`} />
               </>
             ),
           },

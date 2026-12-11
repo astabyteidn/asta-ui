@@ -66,7 +66,9 @@ const THREAD: CommentItem[] = [
 export default function CommentsDemo() {
   return (
     <div className="flex min-h-[480px] w-full items-center justify-center p-4 sm:p-8">
-      <Comments defaultComments={THREAD} currentUser={{ name: "Rani Pratama" }} />
+      <div className="w-full max-w-[600px] rounded-2xl bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] sm:p-6">
+        <Comments className="!max-w-none" defaultComments={THREAD} currentUser={{ name: "Rani Pratama" }} />
+      </div>
     </div>
   );
 }

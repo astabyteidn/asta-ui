@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type ReactNode } from "react";
+import { Avatar } from "@/components/kit/avatar";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -55,6 +56,8 @@ export interface PromptComposerProps {
 const KEYFRAMES = `@keyframes asta-pc-orbit { from { transform: translate(-50%, -50%) rotate(0turn) } to { transform: translate(-50%, -50%) rotate(1turn) } }
 @keyframes asta-pc-fade { from { opacity: 0 } }
 @keyframes asta-pc-chip { from { opacity: 0; transform: scale(.92) } }
+@keyframes asta-pc-file { from { opacity: 0; transform: translateY(10px) scale(.86) } }
+@keyframes asta-pc-menu { from { opacity: 0; transform: translateY(5px) scale(.98) } }
 .asta-pc-ring { -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude }
 .asta-pc-field:focus { outline: none }
 @media (prefers-reduced-motion: reduce) {
@@ -63,6 +66,7 @@ const KEYFRAMES = `@keyframes asta-pc-orbit { from { transform: translate(-50%, 
 }`;
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
+const SPRING = "linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938,1.077 20.4%,1.121 22.5%,1.149 25.5%,1.163,1.154 34.6%,1.017 52.2%,.993 62.5%,.998 85%,1)";
 const GLYPH: Record<string, string> = {
   file: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5",
   doc: "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5M9 13h6M9 16.5h4",
@@ -70,10 +74,10 @@ const GLYPH: Record<string, string> = {
   command: "M4.5 7l5 5-5 5M12 17.5h7.5",
 };
 const svg = (d: string, cls = "h-3.5 w-3.5") =>
-  `<svg viewBox="0 0 24 24" class="${cls} shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  `<svg viewBox="0 0 24 24" class="${cls} shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 function Icon({ d, className = "h-4 w-4" }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={cx("shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className={cx("shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={d} />
     </svg>
   );
@@ -81,8 +85,8 @@ function Icon({ d, className = "h-4 w-4" }: { d: string; className?: string }) {
 
 // Token chips live inside the contenteditable field, so they are plain DOM. Classes kept here for Tailwind.
 const CHIP = "mx-px inline-flex items-center gap-1 whitespace-nowrap rounded-[5px] px-1.5 align-baseline text-[0.93em] font-medium leading-[1.5] [animation:asta-pc-chip_.2s_cubic-bezier(.16,1,.3,1)]";
-const CHIP_MENTION = "bg-[color-mix(in_srgb,var(--color-brand)_11%,transparent)] text-brand";
-const CHIP_COMMAND = "bg-ink text-paper";
+const CHIP_MENTION = "bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]";
+const CHIP_COMMAND = "bg-brand text-on-brand";
 const GROUPS: { type: ComposerMention["type"]; label: string }[] = [
   { type: "file", label: "Files" },
   { type: "person", label: "People" },
@@ -90,13 +94,6 @@ const GROUPS: { type: ComposerMention["type"]; label: string }[] = [
 ];
 
 const size = (n: number) => (n < 1024 ? `${n} B` : n < 1024 ** 2 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 ** 2).toFixed(1)} MB`);
-const initials = (s: string) =>
-  s
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
 type Menu = { kind: "@" | "/"; query: string; x: number };
 type Item = { kind: "@"; item: ComposerMention } | { kind: "/"; item: ComposerCommand };
@@ -393,8 +390,8 @@ export function PromptComposer({
           role="listbox"
           aria-label={menu.kind === "@" ? "Mention" : "Commands"}
           onPointerDown={(e) => e.preventDefault()}
-          className="absolute bottom-full z-50 mb-2 max-h-[280px] w-[320px] max-w-full overflow-y-auto overscroll-contain rounded-xl bg-paper p-1.5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-12px_rgb(0_0_0/0.25),0_4px_10px_-6px_rgb(0_0_0/0.1)] [scrollbar-width:thin]"
-          style={{ left: menu.x, animation: `asta-pc-fade .12s ${EASE}` }}
+          className="absolute bottom-full z-50 mb-2 max-h-[280px] w-[320px] max-w-full overflow-y-auto origin-bottom-left overscroll-contain rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-12px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.15)] [scrollbar-width:thin]"
+          style={{ left: menu.x, animation: `asta-pc-menu .16s ${EASE}` }}
         >
           {items.length === 0 && <p className="px-2.5 py-5 text-center text-[12.5px] text-mute">Nothing matches “{menu.query}”</p>}
           {items.map((it, i) => {
@@ -404,7 +401,7 @@ export function PromptComposer({
             return (
               <div key={`${it.kind}${it.item.id}`} role="presentation">
                 {head && (
-                  <p role="presentation" className="px-2.5 pt-2 pb-1 font-mono text-[10.5px] uppercase tracking-wider text-mute">
+                  <p role="presentation" className="px-2.5 pt-2 pb-1 text-[12px] text-mute">
                     {group}
                   </p>
                 )}
@@ -414,15 +411,15 @@ export function PromptComposer({
                   aria-selected={i === act}
                   onPointerMove={() => i !== act && setActive(i)}
                   onClick={() => insert(it)}
-                  className={cx("flex h-9 cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] transition-colors duration-100", i === act ? "bg-paper-2 text-ink" : "text-ink-2")}
+                  className={cx("flex h-9 cursor-pointer select-none items-center gap-2.5 rounded-lg px-2 text-[13.5px] pointer-coarse:h-11", i === act ? "bg-[color-mix(in_srgb,var(--color-brand)_11%,transparent)] text-ink" : "text-ink-2")}
                 >
                   {person ? (
-                    <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ink text-[9px] font-semibold text-paper">
-                      {initials(it.item.label)}
+                    <span aria-hidden className="flex shrink-0">
+                      <Avatar name={it.item.label} size="xs" />
                     </span>
                   ) : (
-                    <span aria-hidden className={cx("grid h-5 w-5 shrink-0 place-items-center rounded-[5px]", it.kind === "/" ? "bg-ink text-paper" : "bg-paper-2 text-ink-2")}>
-                      <Icon d={GLYPH[it.kind === "/" ? "command" : it.item.type]} className="h-3 w-3" />
+                    <span aria-hidden className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-md", it.kind === "/" ? "bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]" : "bg-ink/6 text-ink-2")}>
+                      <Icon d={GLYPH[it.kind === "/" ? "command" : it.item.type]} className="h-3.5 w-3.5" />
                     </span>
                   )}
                   <span className="min-w-0 flex-1 truncate font-medium">
@@ -452,8 +449,8 @@ export function PromptComposer({
         onDrop={onDrop}
         className={cx(
           "relative flex flex-col rounded-[14px] bg-paper transition-shadow duration-200",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.18)]",
-          !running && "focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
+          "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.22)]",
+          !running && "focus-within:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_16%,transparent),0_12px_32px_-14px_rgb(0_0_0/0.22)]",
           drag && "shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
           disabled && "opacity-50",
         )}
@@ -473,8 +470,8 @@ export function PromptComposer({
         {files.length > 0 && (
           <ul aria-label="Attached files" className="flex flex-wrap gap-1.5 px-3 pt-3">
             {files.map(({ id, file }) => (
-              <li key={id} className="flex h-9 max-w-full items-center gap-2 rounded-lg bg-paper-2 pl-2 pr-1 text-[12.5px]" style={{ animation: `asta-pc-chip .22s ${EASE}` }}>
-                <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-paper text-ink-2">
+              <li key={id} className="flex h-9 max-w-full items-center gap-2 rounded-[9px] bg-ink/5 pl-1.5 pr-1 text-[12.5px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]" style={{ animation: `asta-pc-file .55s ${SPRING}` }}>
+                <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]">
                   <Icon d={GLYPH.file} className="h-3.5 w-3.5" />
                 </span>
                 <span className="min-w-0 truncate font-medium text-ink sm:max-w-[180px]">{file.name}</span>
@@ -487,7 +484,7 @@ export function PromptComposer({
                     setStatus(`Removed ${file.name}.`);
                     ed.current?.focus();
                   }}
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-ink/8 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   <Icon d="M6 6l12 12M18 6 6 18" className="h-3 w-3" />
                 </button>
@@ -549,36 +546,33 @@ export function PromptComposer({
             aria-label="Attach files"
             title="Attach files"
             onClick={() => picker.current?.click()}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-ink-2 outline-none transition-colors duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink-2 outline-none pointer-coarse:h-11 pointer-coarse:w-11 transition-colors duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45"
           >
             <Icon d="M19 11.5l-7.4 7.4a4.5 4.5 0 0 1-6.4-6.4L13 4.7a3 3 0 0 1 4.2 4.2l-7.7 7.7a1.5 1.5 0 0 1-2.1-2.1l7-7" />
           </button>
           {model}
           <span className="ml-auto" />
-          {running ? (
-            <button
-              key="stop"
-              type="button"
-              onClick={onStop}
-              aria-label="Stop the agent"
-              className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-ink pl-2.5 pr-3 text-[13px] font-medium text-paper outline-none transition-transform duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-              style={{ animation: `asta-pc-chip .22s ${EASE}` }}
-            >
-              <span aria-hidden className="h-2.5 w-2.5 rounded-[2px] bg-current" />
-              Stop
-            </button>
-          ) : (
-            <button
-              key="send"
-              type="submit"
-              disabled={!canSend || disabled}
-              aria-label="Send message"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-on-brand outline-none transition-[opacity,transform] duration-150 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-              style={{ animation: `asta-pc-chip .22s ${EASE}` }}
-            >
-              <Icon d="M12 20V5M6 11l6-6 6 6" />
-            </button>
-          )}
+          {/* One button: the arrow flies out and a stop square turns in while the agent works. */}
+          <button
+            type={running ? "button" : "submit"}
+            onClick={(e) => {
+              if (!running) return;
+              e.preventDefault();
+              onStop?.();
+            }}
+            disabled={!running && (!canSend || disabled)}
+            aria-label={running ? "Stop the agent" : "Send message"}
+            className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-[9px] bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2)] outline-none transition-[opacity,transform] duration-150 active:scale-95 disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper pointer-coarse:h-11 pointer-coarse:w-11"
+          >
+            <span className={cx("col-start-1 row-start-1 flex transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]", running && "-translate-y-4 opacity-0")}>
+              <Icon d="M12 20V5M6 11l6-6 6 6" className="h-[18px] w-[18px]" />
+            </span>
+            <span
+              aria-hidden
+              className={cx("col-start-1 row-start-1 h-3 w-3 rounded-[3px] bg-current", !running && "rotate-90 scale-50 opacity-0")}
+              style={{ transition: running ? `transform .5s ${SPRING}, opacity .15s` : "transform .15s, opacity .1s" }}
+            />
+          </button>
         </div>
       </form>
 

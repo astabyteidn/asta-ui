@@ -62,9 +62,9 @@ export function FilterChipGroup({ options, value, defaultValue = [], onChange, l
     cx(
       "inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[.97] [&_svg]:shrink-0",
       on
-        ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_4px_12px_-4px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]"
+        ? "bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.12),transparent)] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.22),0_1px_2px_rgb(0_0_0/0.16),0_4px_12px_-4px_rgb(0_0_0/0.26)]"
         : cx(
-            "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:text-ink",
+            "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06)] hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] hover:text-ink",
             empty ? "text-mute" : "text-ink-2",
           ),
       FOCUS,
@@ -98,13 +98,13 @@ export function FilterChipGroup({ options, value, defaultValue = [], onChange, l
             type="button"
             aria-expanded={more}
             onClick={() => setMore((m) => !m)}
-            className={cx("inline-flex h-8 items-center gap-1 rounded-[8px] px-2.5 text-[13px] font-medium text-ink-2 transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", FOCUS)}
+            className={cx("inline-flex h-8 items-center gap-1 rounded-[8px] px-2.5 text-[13px] font-medium text-ink-2 transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink", FOCUS)}
           >
             {more ? "Show less" : `+${hidden} more`}
           </button>
         )}
         {picked.length > 1 && (
-          <button type="button" onClick={() => set([])} className={cx("ml-auto inline-flex h-8 items-center rounded-[8px] px-2 text-[12.5px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", FOCUS)}>
+          <button type="button" onClick={() => set([])} className={cx("ml-auto inline-flex h-8 items-center rounded-[8px] px-2 text-[12.5px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink", FOCUS)}>
             Clear {picked.length}
           </button>
         )}

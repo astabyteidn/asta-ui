@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/kit/avatar";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 const KEYFRAMES = `@keyframes asta-tm-left { to { transform: translateX(-50%) } }
 @keyframes asta-tm-right { from { transform: translateX(-50%) } to { transform: none } }
-.asta-tm-root[data-paused] .asta-tm-track, .asta-tm-row:hover .asta-tm-track, .asta-tm-row:focus-within .asta-tm-track { animation-play-state: paused }
-@media (prefers-reduced-motion: reduce) { .asta-tm-marquee { display: none !important } .asta-tm-still { display: grid !important } }`;
+@keyframes asta-tm-in { from { opacity: 0; transform: translateY(14px) scale(.98) } }
+.asta-tm-root[data-paused] .asta-tm-track { animation-play-state: paused }
+.asta-tm-card { transition: opacity .35s cubic-bezier(.16,1,.3,1) }
+@media (hover: hover) { .asta-tm-row:hover .asta-tm-card:not(:hover), .asta-tm-still:hover .asta-tm-card:not(:hover) { opacity: .5 } }
+@media (prefers-reduced-motion: reduce) { .asta-tm-marquee { display: none !important } .asta-tm-still { display: grid !important } .asta-tm-cell { animation: none !important } }`;
 
 export interface Testimonial {
   quote: string;
@@ -30,9 +33,9 @@ export interface TestimonialsProps {
   className?: string;
 }
 
-function Card({ t, className }: { t: Testimonial; className?: string }) {
+function Card({ t }: { t: Testimonial }) {
   return (
-    <figure className={cx("flex flex-col justify-between gap-5 rounded-[12px] bg-paper-2 p-5", className)}>
+    <figure className="asta-tm-card flex h-full flex-col justify-between gap-6 rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
       <div className="flex flex-col gap-3">
         {t.rating ? (
           <span className="flex gap-0.5 text-brand" role="img" aria-label={`${t.rating} out of 5`}>
@@ -43,22 +46,50 @@ function Card({ t, className }: { t: Testimonial; className?: string }) {
             ))}
           </span>
         ) : null}
-        <blockquote className="text-[14px] leading-relaxed text-ink">“{t.quote}”</blockquote>
+        <blockquote className="text-[15px] leading-relaxed tracking-[-0.01em] text-ink">“{t.quote}”</blockquote>
       </div>
       <figcaption className="flex items-center gap-3">
         <Avatar name={t.name} src={t.avatar} size="sm" />
         <span className="min-w-0">
-          <span className="block truncate text-[13px] font-medium">{t.name}</span>
-          {t.title && <span className="block truncate text-[12px] text-mute">{t.title}</span>}
+          <span className="block truncate text-[13.5px] font-medium">{t.name}</span>
+          {t.title && <span className="block truncate text-[12.5px] text-mute">{t.title}</span>}
         </span>
       </figcaption>
     </figure>
   );
 }
 
+/** One drifting row. Under the pointer it eases to a stop instead of freezing, and eases back up after. */
+function Row({ animation, children }: { animation: string; children: ReactNode }) {
+  const track = useRef<HTMLUListElement>(null);
+  const raf = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
+  const glide = (to: number) => {
+    const a = track.current?.getAnimations()[0];
+    if (!a) return;
+    cancelAnimationFrame(raf.current);
+    const step = () => {
+      const next = a.playbackRate + (to - a.playbackRate) * 0.1;
+      const there = Math.abs(to - next) < 0.02;
+      a.playbackRate = there ? to : next;
+      if (!there) raf.current = requestAnimationFrame(step);
+    };
+    step();
+  };
+
+  return (
+    <div className="asta-tm-row -my-6 overflow-hidden py-6" onPointerEnter={() => glide(0)} onPointerLeave={() => glide(1)}>
+      <ul ref={track} className="asta-tm-track flex w-max will-change-transform" style={{ animation }}>
+        {children}
+      </ul>
+    </div>
+  );
+}
+
 /**
- * Customer quotes. The marquee runs two rows in opposite directions with soft faded edges; hovering or focusing a row
- * stops it so it can be read, and it rests whenever it is off screen or the tab is hidden. The grid variant, and
+ * Customer quotes. The marquee runs two rows in opposite directions with soft faded edges. Hovering a row eases
+ * it to a stop and dims the other cards, and it rests whenever it is off screen or the tab is hidden. The grid variant, and
  * anyone who prefers reduced motion, gets the same cards standing still.
  */
 export function Testimonials({ items, variant = "marquee", speed = 60, label = "What customers say", className }: TestimonialsProps) {
@@ -87,7 +118,9 @@ export function Testimonials({ items, variant = "marquee", speed = 60, label = "
   const grid = (
     <div className={cx("asta-tm-still grid gap-3 @min-[560px]:grid-cols-2 @min-[860px]:grid-cols-3", variant === "marquee" && "hidden")}>
       {items.map((t, i) => (
-        <Card key={t.name + i} t={t} />
+        <div key={t.name + i} className="asta-tm-cell" style={variant === "grid" ? { animation: `asta-tm-in .6s cubic-bezier(.16,1,.3,1) ${Math.min(i, 8) * 45}ms both` } : undefined}>
+          <Card t={t} />
+        </div>
       ))}
     </div>
   );
@@ -96,23 +129,18 @@ export function Testimonials({ items, variant = "marquee", speed = 60, label = "
     <section ref={root} aria-label={label} data-paused={paused || undefined} className={cx("asta-tm-root @container w-full", className)}>
       <style href="asta-testimonials" precedence="asta">{KEYFRAMES}</style>
       {variant === "marquee" && (
-        <div className="asta-tm-marquee flex flex-col gap-3 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <div className="asta-tm-marquee -my-6 flex flex-col gap-3 py-6 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
           {rows.map((row, r) => (
-            <div key={r} className="asta-tm-row overflow-hidden">
-              {/* Two copies side by side; the track slides by one copy and starts over without a seam. */}
-              <ul
-                className="asta-tm-track flex w-max will-change-transform"
-                style={{ animation: `${r ? "asta-tm-right" : "asta-tm-left"} ${speed}s linear infinite` }}
-              >
-                {[0, 1].map((copy) =>
-                  row.map((t, i) => (
-                    <li key={`${copy}-${i}`} aria-hidden={copy === 1 || undefined} className="w-[300px] shrink-0 pr-3 sm:w-[340px]">
-                      <Card t={t} className="h-full" />
-                    </li>
-                  )),
-                )}
-              </ul>
-            </div>
+            // Two copies side by side; the track slides by one copy and starts over without a seam.
+            <Row key={r} animation={`${r ? "asta-tm-right" : "asta-tm-left"} ${speed}s linear infinite`}>
+              {[0, 1].map((copy) =>
+                row.map((t, i) => (
+                  <li key={`${copy}-${i}`} aria-hidden={copy === 1 || undefined} className="w-[300px] shrink-0 pr-3 sm:w-[340px]">
+                    <Card t={t} />
+                  </li>
+                )),
+              )}
+            </Row>
           ))}
         </div>
       )}

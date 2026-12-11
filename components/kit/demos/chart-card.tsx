@@ -28,7 +28,7 @@ export default function ChartCardDemo() {
 
   return (
     <div className="flex min-h-[640px] w-full items-center justify-center p-3 sm:p-6">
-      <div className="grid w-full max-w-[960px] gap-3 md:grid-cols-2">
+      <div className="grid w-full max-w-[960px] gap-4 md:grid-cols-2">
         <ChartCard
           className="md:col-span-2"
           title="Revenue"

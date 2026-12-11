@@ -85,7 +85,7 @@ export default function KbdDemo() {
         <Row label="In a menu">
           <ul className="w-full min-w-[260px] rounded-xl bg-paper p-1.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_8px_24px_-12px_rgb(0_0_0/0.2)]">
             {SHORTCUTS.map((s) => (
-              <li key={s.label} className="flex h-9 items-center justify-between gap-6 rounded-[10px] px-2.5 text-[13px] text-ink-2 hover:bg-paper-2">
+              <li key={s.label} className="flex h-9 items-center justify-between gap-6 rounded-[10px] px-2.5 text-[13px] text-ink-2 hover:bg-ink/6">
                 {s.label}
                 <KbdCombo keys={s.keys} size="sm" />
               </li>

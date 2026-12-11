@@ -125,7 +125,7 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
   };
 
   const iconBtn =
-    "grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_4px_10px_-4px_rgb(0_0_0/0.25),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform,opacity,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand disabled:pointer-events-none disabled:opacity-0";
+    "grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.14),0_4px_10px_-4px_rgb(0_0_0/0.25),inset_0_1px_0_var(--color-highlight)] outline-none transition-[transform,opacity,background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand disabled:pointer-events-none disabled:opacity-0";
 
   return (
     <div className={cx("aui154 w-full", className)}>
@@ -151,11 +151,11 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
           return (
             <li
               key={im.id}
-              className={cx("group/tile relative aspect-square overflow-hidden rounded-[10px] bg-paper-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[10px] after:shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]", i === 0 && "col-span-2 row-span-2", err && "ring-2 ring-ink")}
+              className={cx("group/tile relative aspect-square overflow-hidden rounded-[10px] bg-paper-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.06)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[10px] after:shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]", i === 0 && "col-span-2 row-span-2", err && "ring-2 ring-ink")}
               style={{ animation: "aui154-tile .35s cubic-bezier(.16,1,.3,1) both" }}
             >
               <img src={im.src} alt={im.name} width={320} height={320} loading="lazy" decoding="async" className={cx("h-full w-full object-cover transition-opacity duration-300", (up || err) && "opacity-55")} />
-              {i === 0 && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]">
+              {i === 0 && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11.5px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.14)]">
                   <svg viewBox="0 0 16 16" className="h-3 w-3 text-brand" fill="currentColor" aria-hidden>
                     <path d="M8 1.8 9.9 5.6l4.2.6-3 2.9.7 4.2L8 11.3l-3.8 2 .7-4.2-3-2.9 4.2-.6z" />
                   </svg>
@@ -190,7 +190,7 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
                 <button
                   type="button"
                   onClick={() => move(i, 0)}
-                  className="absolute inset-x-1.5 bottom-1.5 h-7 rounded-[7px] bg-paper text-[11.5px] font-medium text-ink opacity-0 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_14%,transparent),inset_0_1px_0_var(--color-highlight)] outline-none transition-opacity duration-150 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand group-hover/tile:opacity-100 [@media(hover:none)]:hidden"
+                  className="absolute inset-x-1.5 bottom-1.5 h-7 rounded-[7px] bg-paper text-[11.5px] font-medium text-ink opacity-0 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.14),inset_0_1px_0_var(--color-highlight)] outline-none transition-opacity duration-150 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand group-hover/tile:opacity-100 [@media(hover:none)]:hidden"
                 >
                   Make cover
                 </button>
@@ -214,10 +214,10 @@ export function ImageGridUpload({ defaultImages = [], onUpload, onChange, max = 
               className={cx(
                 "flex w-full flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed text-center outline-none transition-[background-color,border-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
                 images.length === 0 ? "min-h-[180px] px-6" : "aspect-square px-2",
-                over ? "border-brand bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] text-brand" : "border-[color-mix(in_srgb,var(--color-ink)_20%,transparent)] bg-paper-2/50 text-ink-2 hover:border-[color-mix(in_srgb,var(--color-ink)_36%,transparent)] hover:bg-paper-2 hover:text-ink",
+                over ? "border-brand bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] text-brand" : "border-[color-mix(in_srgb,var(--color-ink)_20%,transparent)] bg-paper-2/50 text-ink-2 hover:border-[color-mix(in_srgb,var(--color-ink)_36%,transparent)] hover:bg-ink/6 hover:text-ink",
               )}
             >
-              <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
+              <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="M12 4v16" />
                   <path d="M4 12h16" />

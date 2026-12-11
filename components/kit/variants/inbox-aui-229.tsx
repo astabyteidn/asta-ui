@@ -94,7 +94,7 @@ export function NotificationInbox({ notifications = NOTES, onOpen, title = "Noti
       aria-labelledby={`${uid}-t`}
       className={cx(
         "asta-notif flex w-full max-w-[420px] flex-col overflow-hidden rounded-[14px] bg-paper",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -127,7 +127,7 @@ export function NotificationInbox({ notifications = NOTES, onOpen, title = "Noti
               tabIndex={on ? 0 : -1}
               onClick={() => setTab(t.id)}
               onKeyDown={(e) => onTabKey(e, i)}
-              className={cx("flex h-8 items-center justify-center gap-1.5 rounded-[7px] px-2 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", on ? "text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink")}
+              className={cx("flex h-8 items-center justify-center gap-1.5 rounded-[7px] px-2 text-[12.5px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", on ? "text-ink bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink")}
             >
               {t.label}
               {t.count > 0 && <span className={cx("min-w-[18px] rounded-[5px] px-1 text-center text-[11px] tabular-nums", on && t.id === "unread" ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand" : "text-mute")}>{t.count}</span>}
@@ -151,7 +151,7 @@ export function NotificationInbox({ notifications = NOTES, onOpen, title = "Noti
                         setRead(n.id, true);
                         onOpen?.({ ...n, read: true });
                       }}
-                      className="flex w-full gap-3 px-5 py-3 pr-12 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50"
+                      className="flex w-full gap-3 px-5 py-3 pr-12 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:bg-ink/4 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50"
                     >
                       <span className="relative mt-0.5 shrink-0">
                         <span aria-hidden className={cx("flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-medium", n.actor ? "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]" : "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]")}>
@@ -174,7 +174,7 @@ export function NotificationInbox({ notifications = NOTES, onOpen, title = "Noti
                       type="button"
                       onClick={() => setRead(n.id, !n.read)}
                       aria-label={n.read ? `Mark as unread: ${n.actor ?? "notice"}` : `Mark as read: ${n.actor ?? "notice"}`}
-                      className="absolute right-3 top-2.5 flex h-7 w-7 items-center justify-center rounded-[7px] text-mute opacity-0 outline-none transition-[opacity,background-color,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 group-hover/n:opacity-100 [@media(hover:none)]:opacity-100"
+                      className="absolute right-3 top-2.5 flex h-7 w-7 items-center justify-center rounded-[7px] text-mute opacity-0 outline-none transition-[opacity,background-color,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50 group-hover/n:opacity-100 [@media(hover:none)]:opacity-100"
                     >
                       <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         {n.read ? <path d="M2.5 4h11v8.5h-11zM2.5 4.5 8 9l5.5-4.5" /> : <path d="m3.5 8.5 3 3 6-7" />}

@@ -32,10 +32,10 @@ export interface InspectorPanelProps {
 }
 
 const iconBtn =
-  "flex size-8 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40";
+  "flex size-8 items-center justify-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40";
 
 const kbd =
-  "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),inset_0_1px_0_var(--color-highlight)]";
+  "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[5px] bg-paper px-1 font-sans text-[11px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_1px_rgb(0_0_0/0.1),inset_0_1px_0_var(--color-highlight)]";
 
 const Svg = ({ d }: { d: string }) => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
@@ -95,7 +95,7 @@ export function InspectorPanel({ open, onOpenChange, title, subtitle, itemKey, o
       onKeyDown={onKey}
       className={cx(
         "aui157 absolute inset-y-2 right-2 z-20 flex w-[min(360px,calc(100%-16px))] flex-col overflow-hidden rounded-[12px] bg-paper",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_24px_48px_-18px_color-mix(in_srgb,var(--color-ink)_30%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_24px_48px_-18px_rgb(0_0_0/0.3)]",
         open ? "animate-[aui157-in_.42s_cubic-bezier(.16,1,.3,1)_both]" : "pointer-events-none animate-[aui157-out_.22s_cubic-bezier(.16,1,.3,1)_both]",
         className,
       )}

@@ -223,7 +223,7 @@ export function RangeDatePicker({
                   className={cx(
                     "relative mx-auto flex h-8 w-8 items-center justify-center rounded-[8px] text-[13px] tabular-nums outline-none transition-colors duration-150",
                     "focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:text-mute disabled:opacity-40",
-                    isStart || isEnd ? "font-medium text-on-brand" : inBand ? "text-ink" : "text-ink hover:bg-paper-2",
+                    isStart || isEnd ? "font-medium text-on-brand" : inBand ? "text-ink" : "text-ink hover:bg-ink/6",
                     ghostEnd && "shadow-[inset_0_0_0_1.5px_var(--color-brand)]",
                   )}
                 >
@@ -304,7 +304,7 @@ export function RangeDatePicker({
               aria-label={d === 1 ? "Next month" : "Previous month"}
               disabled={d === -1 && !canBack}
               onClick={() => flip(d)}
-              className="flex h-8 w-8 items-center justify-center rounded-[8px] text-ink-2 outline-none transition-[background-color,transform] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90 disabled:pointer-events-none disabled:opacity-30"
+              className="flex h-8 w-8 items-center justify-center rounded-[8px] text-ink-2 outline-none transition-[background-color,transform] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-90 disabled:pointer-events-none disabled:opacity-30"
             >
               <Arrow dir={d} />
             </button>
@@ -347,7 +347,7 @@ export function RangeDatePicker({
             set({ start: null, end: null });
             setMode("start");
           }}
-          className="h-7 shrink-0 rounded-[7px] px-2.5 text-[12px] font-medium text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35"
+          className="h-7 shrink-0 rounded-[7px] px-2.5 text-[12px] font-medium text-ink-2 outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-35"
         >
           Clear
         </button>

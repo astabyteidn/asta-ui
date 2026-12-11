@@ -176,7 +176,7 @@ export function StrengthPassword({
           onClick={() => setShown((s) => !s)}
           aria-pressed={shown}
           aria-controls={inputId}
-          className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,transform] duration-200 hover:bg-paper-2 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="h-8 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color,transform] duration-200 hover:bg-ink/6 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           {shown ? "Hide" : "Show"}
         </button>

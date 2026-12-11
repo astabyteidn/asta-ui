@@ -70,7 +70,7 @@
 | [Cookie consent](https://ui.astabyte.com/cookie-consent) `cookie-consent` | Molecules | Ask once, with a switch per category. | Radix + Base UI |
 | [Model picker](https://ui.astabyte.com/model-picker) `model-picker` | Molecules | Pick a model by speed, smarts and context. | — |
 | [Citations](https://ui.astabyte.com/citations) `citations` | Molecules | Numbered sources you can preview inline. | — |
-| [Tool approval](https://ui.astabyte.com/tool-approval) `tool-approval` | Molecules | Ask before an agent runs a tool. | — |
+| [Tool approval](https://ui.astabyte.com/tool-approval) `tool-approval` | Molecules | Ask before an agent runs a tool. | Radix + Base UI |
 | [Agent plan](https://ui.astabyte.com/agent-plan) `agent-plan` | Molecules | An agent's steps as they run. | — |
 | [Navbar](https://ui.astabyte.com/navbar) `navbar` | Organisms | A site header with a morphing mega menu. | Radix + Base UI |
 | [Sign-in card](https://ui.astabyte.com/sign-in) `sign-in` | Organisms | Email, password and social sign-in. | Radix + Base UI |
@@ -79,7 +79,7 @@
 | [Command palette](https://ui.astabyte.com/command-palette) `command-palette` | Organisms | Search and run anything from the keyboard. | Radix + Base UI |
 | [Settings panel](https://ui.astabyte.com/settings-panel) `settings-panel` | Organisms | Settings with a save bar that appears on change. | Radix + Base UI |
 | [Footer](https://ui.astabyte.com/footer) `footer` | Organisms | Link columns, a newsletter field and a wordmark. | Radix + Base UI |
-| [Data table](https://ui.astabyte.com/data-table) `data-table` | Organisms | Sort, search, select and page. | — |
+| [Data table](https://ui.astabyte.com/data-table) `data-table` | Organisms | Sort, search, select and page. | Radix + Base UI |
 | [Sidebar](https://ui.astabyte.com/sidebar) `sidebar` | Organisms | An app sidebar with groups and a workspace menu. | Radix + Base UI |
 | [Kanban board](https://ui.astabyte.com/kanban) `kanban` | Organisms | Drag cards across columns, keys too. | Radix + Base UI |
 | [Onboarding checklist](https://ui.astabyte.com/onboarding) `onboarding` | Organisms | A setup checklist that opens the next step. | Radix + Base UI |
@@ -95,19 +95,19 @@
 | [File manager](https://ui.astabyte.com/file-manager) `file-manager` | Organisms | Folders, files and storage. | Radix + Base UI |
 | [Billing](https://ui.astabyte.com/billing) `billing` | Organisms | Plan, usage, card and past invoices. | Radix + Base UI |
 | [Testimonials](https://ui.astabyte.com/testimonials) `testimonials` | Organisms | Customer quotes as a marquee or a grid. | Radix + Base UI |
-| [Prompt composer](https://ui.astabyte.com/prompt-composer) `prompt-composer` | Organisms | A message field with @ mentions and / commands. | — |
+| [Prompt composer](https://ui.astabyte.com/prompt-composer) `prompt-composer` | Organisms | A message field with @ mentions and / commands. | Radix + Base UI |
 | [Trace waterfall](https://ui.astabyte.com/trace-waterfall) `trace-waterfall` | Organisms | Every step of an agent run on one time axis. | — |
-| [API keys](https://ui.astabyte.com/api-keys) `api-keys` | Organisms | Create, scope and revoke API keys. | — |
+| [API keys](https://ui.astabyte.com/api-keys) `api-keys` | Organisms | Create, scope and revoke API keys. | Radix + Base UI |
 | [Usage overview](https://ui.astabyte.com/usage-overview) `usage-overview` | Organisms | Metered usage with a forecast, daily chart and alerts. | Radix + Base UI |
 | [Audit log](https://ui.astabyte.com/audit-log) `audit-log` | Organisms | Workspace activity grouped by day, with filters, diffs and CSV export. | Radix + Base UI |
-| [Roles and permissions](https://ui.astabyte.com/roles-permissions) `roles-permissions` | Organisms | Set what each workspace role can do in one matrix. | — |
-| [Security settings](https://ui.astabyte.com/security-settings) `security-settings` | Organisms | Two-factor, passkeys, sessions and login alerts. | — |
-| [Webhooks](https://ui.astabyte.com/webhooks) `webhooks` | Organisms | Add, test and retry webhook endpoints. | — |
+| [Roles and permissions](https://ui.astabyte.com/roles-permissions) `roles-permissions` | Organisms | Set what each workspace role can do in one matrix. | Radix + Base UI |
+| [Security settings](https://ui.astabyte.com/security-settings) `security-settings` | Organisms | Two-factor, passkeys, sessions and login alerts. | Radix + Base UI |
+| [Webhooks](https://ui.astabyte.com/webhooks) `webhooks` | Organisms | Add, test and retry webhook endpoints. | Radix + Base UI |
 | [Feature flags](https://ui.astabyte.com/feature-flags) `feature-flags` | Organisms | Switch flags per environment, set rollouts and targeting rules. | Radix + Base UI |
-| [Integrations](https://ui.astabyte.com/integrations) `integrations` | Organisms | Search, filter and connect apps. | — |
+| [Integrations](https://ui.astabyte.com/integrations) `integrations` | Organisms | Search, filter and connect apps. | Radix + Base UI |
 | [Status page](https://ui.astabyte.com/status-page) `status-page` | Organisms | A public status page with uptime by day, incidents and email updates. | Radix + Base UI |
-| [What's new](https://ui.astabyte.com/whats-new) `whats-new` | Organisms | A changelog feed with tags, unread marks and a header popover. | — |
-| [Cancel subscription](https://ui.astabyte.com/cancel-flow) `cancel-flow` | Organisms | A cancel flow with a reason, one fair offer and a clear way out. | — |
+| [What's new](https://ui.astabyte.com/whats-new) `whats-new` | Organisms | A changelog feed with tags, unread marks and a header popover. | Radix + Base UI |
+| [Cancel subscription](https://ui.astabyte.com/cancel-flow) `cancel-flow` | Organisms | A cancel flow with a reason, one fair offer and a clear way out. | Radix + Base UI |
 
 ## Motion lab
 

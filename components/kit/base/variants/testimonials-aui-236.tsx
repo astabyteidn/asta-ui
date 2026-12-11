@@ -132,7 +132,7 @@ export function TestimonialWall({ reviews = REVIEWS, average, total, initial = 6
                 }}
                 className={cx(
                   "h-8 shrink-0 whitespace-nowrap rounded-[8px] px-3 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-150",
-                  seg === s ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink",
+                  seg === s ? "bg-paper text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "text-mute hover:text-ink",
                   FOCUS,
                 )}
               >
@@ -147,7 +147,7 @@ export function TestimonialWall({ reviews = REVIEWS, average, total, initial = 6
         <ul key={seg} className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           {shown.map((r, i) => (
             <li key={r.id} className="mb-4 break-inside-avoid" style={{ animation: `aui236-in .5s ${EASE} ${Math.min(i, 8) * 45}ms both` }}>
-              <figure className="flex flex-col gap-4 rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+              <figure className="flex flex-col gap-4 rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
                 <div className="flex items-center justify-between gap-2">
                   {r.rating ? <Stars value={r.rating} /> : <span />}
                   {r.source && <span className="rounded-[6px] bg-paper-2 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">{r.source}</span>}

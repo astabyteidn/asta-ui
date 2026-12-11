@@ -103,7 +103,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
     <section
       aria-labelledby={`${id}-t`}
       className={cx(
-        "aui240 w-full max-w-[640px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "aui240 w-full max-w-[640px] rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -122,7 +122,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                className="rounded-[7px] px-2.5 py-1 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                className="rounded-[7px] px-2.5 py-1 text-[12px] font-medium capitalize text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
               >
                 {f} <span className="ml-0.5 tabular-nums text-mute">{counts[f]}</span>
               </button>
@@ -132,7 +132,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
             type="button"
             aria-pressed={byDuration}
             onClick={() => setByDuration((b) => !b)}
-            className="h-7 rounded-[7px] bg-paper px-2.5 text-[12px] font-medium text-ink-2 outline-none shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,color,transform] duration-150 hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_24%,transparent)]"
+            className="h-7 rounded-[7px] bg-paper px-2.5 text-[12px] font-medium text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06)] transition-[background-color,color,transform] duration-150 hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_24%,transparent)]"
           >
             {byDuration ? "↓ Slowest first" : "Sort by duration"}
           </button>
@@ -165,7 +165,7 @@ export function TraceList({ traces = TRACES, title = "Recent traces", slowAfter 
                   aria-expanded={isOpen}
                   aria-controls={pid}
                   onClick={() => toggle(t.id)}
-                  className="grid w-full grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2/70 sm:px-6 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:grid-cols-[64px_minmax(0,1fr)_140px_auto]"
+                  className="grid w-full grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:bg-ink/4 sm:px-6 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:grid-cols-[64px_minmax(0,1fr)_140px_auto]"
                 >
                   <span className={cx("inline-flex items-center gap-1.5 text-[12px] font-medium", err ? "text-ink" : "text-mute")}>
                     <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", err ? "bg-ink shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]" : "bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]")} />

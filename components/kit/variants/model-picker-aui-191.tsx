@@ -112,7 +112,7 @@ export function ModelModeSwitch({ modes = MODES, value, defaultValue, onChange, 
         {/* The thumb. Every segment is the same width, so a translate by its own width lands on the next one. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-[3px] left-[3px] top-[3px] rounded-[7px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-transform duration-[380ms]"
+          className="pointer-events-none absolute bottom-[3px] left-[3px] top-[3px] rounded-[7px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] transition-transform duration-[380ms]"
           style={{ width: `calc((100% - 6px) / ${modes.length})`, transform: `translateX(${index * 100}%)`, transitionTimingFunction: EASE }}
         />
         {modes.map((m, k) => {

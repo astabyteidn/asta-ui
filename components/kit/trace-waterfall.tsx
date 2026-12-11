@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/kit/badge";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -43,7 +44,7 @@ export interface TraceWaterfallProps {
   className?: string;
 }
 
-const KEYFRAMES = `@keyframes asta-tw-grow { from { transform: translateX(var(--x)) scaleX(0) } }
+const KEYFRAMES = `@keyframes asta-tw-grow { from { transform: var(--from) } }
 @keyframes asta-tw-run { 50% { opacity: .45 } }
 @keyframes asta-tw-in { from { opacity: 0; transform: translateY(6px) } }
 @media (prefers-reduced-motion: reduce) { .asta-tw, .asta-tw * { animation: none !important; transition-duration: 0s !important } }`;
@@ -52,7 +53,7 @@ const EASE = "cubic-bezier(.16,1,.3,1)";
 const KINDS: Record<SpanKind, { label: string; fill: string; path: string }> = {
   agent: { label: "Agent", fill: "bg-[color-mix(in_srgb,var(--color-ink)_22%,var(--color-paper))]", path: "M7.5 8h9a3 3 0 0 1 3 3v5.5a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-5.5a3 3 0 0 1 3-3ZM12 8V5.5M10.75 4.25a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0-2.5 0M9.5 12.5V14M14.5 12.5V14M2.5 12.5v3M21.5 12.5v3" },
   llm: { label: "LLM call", fill: "bg-brand", path: "M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7ZM19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" },
-  tool: { label: "Tool call", fill: "bg-ink", path: "M13 9l-8.5 8.5a1.4 1.4 0 0 0 2 2L15 11M10.5 6.5 14 3l6.5 6.5L17 13Z" },
+  tool: { label: "Tool call", fill: "bg-[color-mix(in_srgb,var(--color-ink)_52%,var(--color-paper))]", path: "M13 9l-8.5 8.5a1.4 1.4 0 0 0 2 2L15 11M10.5 6.5 14 3l6.5 6.5L17 13Z" },
   retrieval: { label: "Retrieval", fill: "bg-[color-mix(in_srgb,var(--color-brand)_42%,var(--color-paper))]", path: "M5 6a7 2.5 0 1 0 14 0a7 2.5 0 1 0-14 0M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" },
 };
 const STEPS = [10, 20, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 30000, 60000];
@@ -66,7 +67,7 @@ const num = (n: number) => n.toLocaleString("en-US");
 
 function Glyph({ d, className }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={d} />
     </svg>
   );
@@ -76,8 +77,8 @@ const WARN = "M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a
 function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11.5px] text-mute">{label}</dt>
-      <dd className="mt-0.5 truncate text-[13px] tabular-nums text-ink">{children}</dd>
+      <dt className="text-[12px] text-mute">{label}</dt>
+      <dd className="mt-0.5 truncate text-[13.5px] tabular-nums text-ink">{children}</dd>
     </div>
   );
 }
@@ -202,20 +203,19 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
   };
 
   const tabbable = focusId && rows.some((r) => r.s.id === focusId) ? focusId : rows[0]?.s.id;
-  const head = "sticky top-0 z-20 bg-paper font-mono text-[10.5px] uppercase tracking-wider text-mute";
+  const head = "sticky top-0 z-20 bg-paper text-[12px] text-mute shadow-[0_1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)]";
 
   return (
-    <div ref={root} className={cx("asta-tw flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)]", className)}>
+    <div ref={root} className={cx("asta-tw flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-trace-waterfall" precedence="asta">{KEYFRAMES}</style>
 
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-4 pb-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-2">
-          <h3 className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{title}</h3>
+          <h3 className="truncate text-[15px] font-medium tracking-[-0.015em] text-ink">{title}</h3>
           {running && (
-            <span className="flex items-center gap-1.5 rounded-[5px] bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] px-1.5 py-0.5 text-[11.5px] font-medium text-brand">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" style={{ animation: `asta-tw-run 1.2s ${EASE} infinite ${onScreen ? "running" : "paused"}` }} />
+            <Badge size="sm" tone="accent" pulse={onScreen} dot>
               Live
-            </span>
+            </Badge>
           )}
         </div>
         <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] tabular-nums text-mute">
@@ -265,7 +265,7 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
             <span role="columnheader" className="relative h-full">
               <span className="sr-only">Timeline, 0 to {ms(axis)}</span>
               {ticks.map((t) => (
-                <span key={t} aria-hidden className={cx("absolute top-1/2 -translate-y-1/2 normal-case tracking-normal", t === 0 ? "" : t === axis ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${(t / axis) * 100}%` }}>
+                <span key={t} aria-hidden className={cx("absolute top-1/2 -translate-y-1/2 text-[11.5px] tabular-nums", t === 0 ? "" : t === axis ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${(t / axis) * 100}%` }}>
                   {tick(t)}
                 </span>
               ))}
@@ -304,7 +304,7 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
                 const w = Math.max(dur / axis, 0.004);
                 const on = sel === s.id;
                 const err = s.status === "error";
-                const bg = on ? "bg-[color-mix(in_srgb,var(--color-brand)_7%,var(--color-paper))]" : "bg-paper group-hover/row:bg-paper-2";
+                const bg = on ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))]" : "bg-paper group-hover/row:bg-[color-mix(in_srgb,var(--color-ink)_4%,var(--color-paper))]";
                 return (
                   <div
                     key={s.id}
@@ -320,7 +320,11 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
                     className={cx(GRID, "group/row h-10 cursor-pointer text-[13px] outline-none transition-colors duration-150 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_srgb,var(--color-brand)_55%,transparent)]", bg)}
                     style={{ animation: `asta-tw-in .35s ${EASE} both` }}
                   >
-                    <span role="gridcell" className={cx("left-0 z-10 flex h-full min-w-0 sm:sticky items-center gap-1.5 pr-3 transition-colors duration-150", bg)} style={{ paddingLeft: 16 + r.depth * 18 }}>
+                    <span role="gridcell" className={cx("relative left-0 z-10 flex h-full min-w-0 sm:sticky items-center gap-1.5 pr-3 transition-colors duration-150", bg)} style={{ paddingLeft: 16 + r.depth * 18 }}>
+                      {on && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-r-full bg-brand" />}
+                      {Array.from({ length: r.depth }, (_, d) => (
+                        <span key={d} aria-hidden className="absolute inset-y-0 w-px bg-[color-mix(in_srgb,var(--color-ink)_9%,transparent)]" style={{ left: 22 + d * 18 }} />
+                      ))}
                       {r.hasKids ? (
                         <button
                           type="button"
@@ -332,19 +336,19 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
                           }}
                           className="-ml-1 grid h-5 w-5 shrink-0 place-items-center rounded text-mute hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
                         >
-                          <Glyph d="m6 4 4 4-4 4" className={cx("h-3 w-3 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", !folded.has(s.id) && "rotate-90")} />
+                          <Glyph d="m9 6 6 6-6 6" className={cx("h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", !folded.has(s.id) && "rotate-90")} />
                         </button>
                       ) : (
                         <span className="w-4 shrink-0" />
                       )}
-                      <span className={cx("grid h-5 w-5 shrink-0 place-items-center rounded-[5px]", s.kind === "llm" ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand" : "bg-paper-2 text-ink-2")} title={kind.label}>
-                        <Glyph d={kind.path} className="h-3 w-3" />
+                      <span className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-md", s.kind === "llm" ? "bg-[color-mix(in_srgb,var(--color-brand)_13%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]" : "bg-ink/6 text-ink-2")} title={kind.label}>
+                        <Glyph d={kind.path} />
                       </span>
                       <span className={cx("min-w-0 truncate", s.kind === "agent" ? "font-medium text-ink" : "text-ink-2")}>{s.name}</span>
                       <span className="sr-only">, {kind.label}</span>
                       {err && (
-                        <span title="Error" className="grid h-5 w-5 shrink-0 place-items-center rounded-[5px] bg-ink text-paper">
-                          <Glyph d={WARN} className="h-3 w-3" />
+                        <span title="Error" className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)] text-ink">
+                          <Glyph d={WARN} />
                           <span className="sr-only">, Error</span>
                         </span>
                       )}
@@ -353,17 +357,18 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
                       {ticks.slice(1, -1).map((t) => (
                         <span key={t} aria-hidden className="absolute inset-y-0 w-px bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)]" style={{ left: `${(t / axis) * 100}%` }} />
                       ))}
-                      <span className="absolute inset-x-0 top-1/2 -mt-[5px] h-2.5">
+                      <span className="absolute inset-x-0 top-1/2 -mt-[7px] h-3.5">
                         <span
-                          className={cx("absolute inset-0 origin-left rounded-[2px]", kind.fill, err && "opacity-60")}
+                          className={cx("absolute inset-0 origin-left rounded-[4px]", kind.fill, err && "bg-[repeating-linear-gradient(135deg,transparent_0_4px,color-mix(in_srgb,var(--color-paper)_65%,transparent)_4px_7px)]")}
                           style={
                             {
-                              "--x": `${x * 100}%`,
-                              transform: `translateX(var(--x)) scaleX(${w})`,
-                              transition: `transform .45s ${EASE}`,
+                              // Live bars stretch with the clock on a transform. Finished ones keep their round corners.
+                              ...(live
+                                ? { "--from": `translateX(${x * 100}%) scaleX(0)`, transform: `translateX(${x * 100}%) scaleX(${w})`, transition: `transform .45s ${EASE}` }
+                                : { "--from": "scaleX(0)", left: `${x * 100}%`, right: "auto", width: `max(4px, ${w * 100}%)` }),
                               animation: run
                                 ? `asta-tw-grow .6s ${EASE} both, asta-tw-run 1.2s ${EASE} .6s infinite ${onScreen ? "running" : "paused"}`
-                                : `asta-tw-grow .7s ${EASE} ${Math.round(x * 500)}ms both`,
+                                : `asta-tw-grow .7s ${EASE} ${live ? 0 : 120 + k * 60}ms both`,
                             } as CSSProperties
                           }
                         />
@@ -379,7 +384,7 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
                       {s.cost !== undefined ? usd(s.cost) : <span className="text-mute">–</span>}
                     </span>
                     <span role="gridcell" className="pr-4 text-right text-[12.5px] tabular-nums text-ink sm:pr-5">
-                      {run ? <span className="font-medium text-brand">Running</span> : ms(dur)}
+                      {run ? <span className="font-medium text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]">Running</span> : ms(dur)}
                     </span>
                   </div>
                 );
@@ -396,16 +401,16 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
       </div>
 
       {current && (
-        <section key={current.id} aria-labelledby={`${uid}-d`} className="flex flex-col gap-4 bg-paper-2 px-4 py-4 sm:px-5" style={{ animation: `asta-tw-in .3s ${EASE}` }}>
+        <section key={current.id} aria-labelledby={`${uid}-d`} className="flex flex-col gap-4 bg-paper-2 px-4 py-4 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] sm:px-5" style={{ animation: `asta-tw-in .3s ${EASE}` }}>
           <div className="flex items-start gap-2.5">
-            <span className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-md", current.kind === "llm" ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand" : "bg-paper text-ink-2")}>
-              <Glyph d={KINDS[current.kind].path} />
+            <span className={cx("grid h-9 w-9 shrink-0 place-items-center rounded-[9px]", current.kind === "llm" ? "bg-[color-mix(in_srgb,var(--color-brand)_13%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]" : "bg-ink/6 text-ink-2")}>
+              <Glyph d={KINDS[current.kind].path} className="h-[18px] w-[18px]" />
             </span>
             <div className="min-w-0 flex-1">
-              <h4 id={`${uid}-d`} className="truncate text-[14px] font-medium text-ink">
+              <h4 id={`${uid}-d`} className="truncate text-[15px] font-medium tracking-[-0.01em] text-ink">
                 {current.name}
               </h4>
-              <p className="text-[12px] text-mute">
+              <p className="text-[12.5px] text-mute">
                 {KINDS[current.kind].label}
                 {current.model && ` · ${current.model}`}
               </p>
@@ -417,7 +422,7 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
                 choose(null);
                 focusRow(current.id);
               }}
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink pointer-coarse:h-11 pointer-coarse:w-11 focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               <Glyph d="M6 6l12 12M18 6 6 18" />
             </button>
@@ -452,8 +457,8 @@ export function TraceWaterfall({ spans, title = "Agent run", live = false, start
           <div className="grid gap-3 md:grid-cols-2">
             {(["input", "output"] as const).map((f) => (
               <div key={f} className="min-w-0">
-                <p className="mb-1.5 font-mono text-[10.5px] uppercase tracking-wider text-mute">{f}</p>
-                <pre className="max-h-40 overflow-auto overscroll-contain whitespace-pre-wrap break-words rounded-lg bg-paper p-3 font-mono text-[12px] leading-relaxed text-ink-2 [scrollbar-width:thin]">
+                <p className="mb-1.5 text-[12.5px] font-medium text-ink">{f === "input" ? "Input" : "Output"}</p>
+                <pre className="max-h-40 overflow-auto overscroll-contain whitespace-pre-wrap break-words rounded-lg bg-paper p-3 font-mono text-[12px] leading-relaxed text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_7%,transparent)] [scrollbar-width:thin]">
                   {current[f] || (f === "output" && current.duration === undefined ? "Waiting for output…" : "Nothing recorded.")}
                 </pre>
               </div>

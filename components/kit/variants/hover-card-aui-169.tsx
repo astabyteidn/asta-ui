@@ -123,14 +123,14 @@ export function LinkPreviewCard({ href, children, preview, openDelay = 450, clos
             tabIndex={-1}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            className="block overflow-hidden rounded-[12px] bg-paper p-1.5 text-left no-underline shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]"
+            className="block overflow-hidden rounded-[12px] bg-paper p-1.5 text-left no-underline shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_20px_44px_-16px_rgb(0_0_0/0.28)]"
           >
             {preview.image ? (
               <img src={preview.image.src} width={preview.image.width} height={preview.image.height} alt={preview.image.alt ?? ""} loading="lazy" decoding="async" className="block aspect-[1.91/1] w-full rounded-[8px] bg-paper-2 object-cover" />
             ) : (
               // No cover: a quiet tile with the site's initial on a dot grid.
               <span aria-hidden className="relative flex aspect-[2.6/1] w-full items-center justify-center rounded-[8px] bg-paper-2 bg-[radial-gradient(color-mix(in_srgb,var(--color-ink)_12%,transparent)_1px,transparent_1px)] bg-[length:12px_12px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-paper text-[16px] font-medium tracking-[-0.02em] text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_6px_16px_-6px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-paper text-[16px] font-medium tracking-[-0.02em] text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_6px_16px_-6px_rgb(0_0_0/0.28)]">
                   {domain.charAt(0).toUpperCase()}
                 </span>
               </span>

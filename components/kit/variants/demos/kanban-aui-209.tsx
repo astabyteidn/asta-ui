@@ -24,7 +24,7 @@ export default function Demo() {
             <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Sprint 24 · Astabyte Canvas</h3>
             <p className="text-[13px] text-mute">7 cards across 3 people</p>
           </div>
-          <p className="rounded-[6px] bg-paper px-2 py-1 text-[12px] tabular-nums text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">Ends Fri, 12 Dec</p>
+          <p className="rounded-[6px] bg-paper px-2 py-1 text-[12px] tabular-nums text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">Ends Fri, 12 Dec</p>
         </div>
         <SwimlaneBoard
           columns={[

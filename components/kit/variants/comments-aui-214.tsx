@@ -146,7 +146,7 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["ğŸ‘", "ğŸ
                 <button
                   type="button"
                   onClick={() => setUnfolded((u) => [...u, b.fold])}
-                  className="inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-paper-2 px-2.5 text-[12px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[color,background-color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-[7px] bg-paper-2 px-2.5 text-[12px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[color,background-color,box-shadow] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   Show {b.events.length - 1} more changes
                   <span className="font-normal text-mute">by {people.join(", ")}</span>
@@ -161,7 +161,7 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["ğŸ‘", "ğŸ
               <span aria-hidden className={cx("relative z-[1] grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-medium", c.author === currentUser ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-brand shadow-[0_0_0_3px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_20%,transparent)]" : "bg-paper-2 text-ink-2 shadow-[0_0_0_3px_var(--color-paper),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]")}>
                 {initials(c.author)}
               </span>
-              <article className="min-w-0 flex-1 rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_7%,transparent),0_8px_20px_-14px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]">
+              <article className="min-w-0 flex-1 rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.07),0_8px_20px_-14px_rgb(0_0_0/0.18)]">
                 <header className="flex items-center justify-between gap-2 px-4 pt-3 text-[12.5px]">
                   <p className="min-w-0 truncate">
                     <span className="font-medium text-ink">{c.author === currentUser ? "You" : c.author}</span> <span className="tabular-nums text-mute">commented Â· {c.time}</span>
@@ -197,7 +197,7 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["ğŸ‘", "ğŸ
                     {emojis
                       .filter((em) => !(c.reactions?.[em] ?? []).length)
                       .map((em) => (
-                        <button key={em} type="button" onClick={() => react(c.id, em)} aria-label={`React with ${em}`} className="grid h-7 w-7 place-items-center rounded-[7px] text-[13px] opacity-55 grayscale outline-none transition-[opacity,background-color,filter] duration-150 hover:bg-paper-2 hover:opacity-100 hover:grayscale-[0] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50">
+                        <button key={em} type="button" onClick={() => react(c.id, em)} aria-label={`React with ${em}`} className="grid h-7 w-7 place-items-center rounded-[7px] text-[13px] opacity-55 grayscale outline-none transition-[opacity,background-color,filter] duration-150 hover:bg-ink/6 hover:opacity-100 hover:grayscale-[0] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50">
                           <span aria-hidden>{em}</span>
                         </button>
                       ))}
@@ -213,7 +213,7 @@ export function IssueActivity({ defaultItems, currentUser, emojis = ["ğŸ‘", "ğŸ
         <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-[11px] font-medium text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_20%,transparent)]">
           {initials(currentUser)}
         </span>
-        <div className="min-w-0 flex-1 rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 has-[textarea:focus-visible]:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
+        <div className="min-w-0 flex-1 rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.06)] transition-[box-shadow] duration-150 has-[textarea:focus-visible]:shadow-[0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]">
           <label htmlFor={`${uid}-c`} className="sr-only">
             Add a comment
           </label>

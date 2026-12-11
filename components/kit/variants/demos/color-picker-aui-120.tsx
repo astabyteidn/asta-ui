@@ -16,7 +16,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[480px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="w-full max-w-[480px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div className="flex items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
           <div className="min-w-0">
             <h3 className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">Labels</h3>
@@ -30,7 +30,7 @@ export default function Demo() {
         </div>
         <ul className="mt-1 px-3 sm:px-4">
           {labels.map((l, i) => (
-            <li key={l.name} className="flex min-h-12 items-center justify-between gap-3 rounded-[10px] px-2 transition-[background-color] duration-150 hover:bg-paper-2/70 sm:px-4">
+            <li key={l.name} className="flex min-h-12 items-center justify-between gap-3 rounded-[10px] px-2 transition-[background-color] duration-150 hover:bg-ink/4 sm:px-4">
               <LabelColorPicker
                 label={l.name}
                 value={l.color}

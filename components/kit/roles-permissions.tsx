@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type InputHTMLAttributes, type SelectHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
+import { Field } from "@/components/kit/field";
+import { Input } from "@/components/kit/input";
+import { Select } from "@/components/kit/select";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
@@ -59,22 +63,15 @@ const KEYFRAMES = `@keyframes kit-rp-in { from { opacity: 0; transform: translat
 @keyframes kit-rp-pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .kit-rp, .kit-rp * { animation-duration: 0s !important; transition-duration: 0s !important } }`;
 
-const BTN =
-  "inline-flex shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium tracking-[-0.01em] outline-none transition-[background-color,color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45";
-const SM = `${BTN} h-8 px-3 text-[13px]`;
-const SOLID = `${SM} bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.16),0_6px_14px_-8px_rgb(0_0_0/0.45)] hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`;
-const GHOST = `${SM} text-ink-2 hover:bg-paper-2 hover:text-ink`;
-const LINE = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]";
+const CARD =
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
+const POP = "bg-paper text-ink-2 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_8px_20px_-8px_rgb(0_0_0/0.35)]";
 const RING = "outline-none focus-visible:ring-2 focus-visible:ring-brand/50";
-const LBL = "text-[13px] font-medium";
-const FIELD = `h-10 w-full rounded-lg bg-paper px-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute sm:text-[14px] ${LINE} hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] focus:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--color-ink)]`;
 const BOX =
-  "peer col-start-1 row-start-1 h-[18px] w-[18px] cursor-pointer appearance-none rounded-[6px] bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] outline-none transition-[background-color,box-shadow] duration-150 checked:bg-brand checked:shadow-none indeterminate:bg-brand indeterminate:shadow-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper aria-disabled:cursor-not-allowed aria-disabled:checked:bg-[color-mix(in_srgb,var(--color-ink)_45%,var(--color-paper))]";
+  "peer col-start-1 row-start-1 h-[18px] w-[18px] cursor-pointer appearance-none rounded-[6px] bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_22%,transparent)] outline-none transition-[background-color,box-shadow] duration-150 [transition-delay:var(--rp-d,0s)] checked:bg-brand checked:shadow-none indeterminate:bg-brand indeterminate:shadow-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
 
 const Icon = ({ d, className = "h-4 w-4" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d={d} />
-  </svg>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
 );
 const PLUS = "M12 5v14M5 12h14";
 const WARN = "M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01";
@@ -83,26 +80,18 @@ const CHECK = "M5 12.5l4.5 4.5L19 7.5";
 const X = "M6 6l12 12M18 6 6 18";
 
 /** Locked boxes stay focusable (aria-disabled). */
-function Box({ checked, mixed, locked, onToggle, ...rest }: { checked: boolean; mixed?: boolean; locked?: boolean; onToggle: () => void } & Omit<InputHTMLAttributes<HTMLInputElement>, "checked" | "onChange">) {
+function Box({ checked, mixed, locked, delay = 0, onToggle, ...rest }: { checked: boolean; mixed?: boolean; locked?: boolean; delay?: number; onToggle: () => void } & Omit<InputHTMLAttributes<HTMLInputElement>, "checked" | "onChange">) {
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (ref.current) ref.current.indeterminate = !!mixed;
   }, [mixed]);
   return (
-    <span className="relative grid h-[18px] w-[18px] shrink-0 place-items-center">
+    <span className="relative grid h-[18px] w-[18px] shrink-0 place-items-center" style={{ "--rp-d": `${delay}ms` } as CSSProperties}>
       <input ref={ref} type="checkbox" checked={checked} aria-disabled={locked || undefined} onChange={() => !locked && onToggle()} className={BOX} {...rest} />
-      <Icon d={CHECK} className="pointer-events-none col-start-1 row-start-1 h-3 w-3 scale-50 text-on-brand opacity-0 transition-[opacity,scale] duration-200 peer-checked:scale-100 peer-checked:opacity-100 peer-indeterminate:opacity-0" />
-      <span aria-hidden className="pointer-events-none col-start-1 row-start-1 h-0.5 w-2 rounded-full bg-on-brand opacity-0 peer-indeterminate:opacity-100" />
-    </span>
+      <svg viewBox="0 0 24 24" className="pointer-events-none relative col-start-1 row-start-1 h-3 w-3 text-on-brand opacity-0 transition-[stroke-dashoffset,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] [stroke-dasharray:1] [stroke-dashoffset:1] [transition-delay:var(--rp-d,0s)] peer-checked:opacity-100 peer-checked:[stroke-dashoffset:0] peer-indeterminate:opacity-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path pathLength={1} d={CHECK} /></svg><span aria-hidden className="pointer-events-none col-start-1 row-start-1 h-0.5 w-2 rounded-full bg-on-brand opacity-0 peer-indeterminate:opacity-100" /></span>
   );
 }
 
-const Select = ({ className, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) => (
-  <span className={cx("relative block", className)}>
-    <select {...rest} className={cx(FIELD, "cursor-pointer appearance-none pr-9")} />
-    <Icon d="M6 9.5l6 6 6-6" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" />
-  </span>
-);
 const Chevron = ({ open }: { open: boolean }) => <Icon d="M9.5 6l6 6-6 6" className={cx("size-3.5 shrink-0 text-mute transition-transform", open && "rotate-90")} />;
 
 let seq = 0;
@@ -135,6 +124,8 @@ export function RolesPermissions({
   const [collapsed, setCollapsed] = useState<string[]>([]);
   const [phase, setPhase] = useState<Phase>("idle");
   const [status, setStatus] = useState("");
+  // The last group toggled at once, as "role:group". Its ticks land one after the other.
+  const [wave, setWave] = useState("");
   const [active, setActive] = useState({ r: 0, c: 0 });
   const [picked, setPicked] = useState(defaultRoles.find((r) => !r.locked)?.id ?? defaultRoles[0]?.id ?? "");
   const [adding, setAdding] = useState(false);
@@ -157,7 +148,8 @@ export function RolesPermissions({
     // First visible target wins: wide and narrow layouts differ.
     const sel = focusRef.current.split(",").map((k) => `[data-rp-focus="${k}"]`).join(",");
     const all = [...(root.current?.querySelectorAll<HTMLElement>(sel) ?? [])];
-    all.find((n) => n.getClientRects().length > 0)?.focus();
+    const to = all.find((n) => n.getClientRects().length > 0);
+    (to?.tagName === "DIV" ? to.querySelector("button") : to)?.focus();
     focusRef.current = null;
   }, [focusTick]);
 
@@ -185,6 +177,7 @@ export function RolesPermissions({
     edit(() => setGrants((g) => ({ ...g, [r.id]: on ? [...new Set([...(g[r.id] ?? []), ...ids])] : (g[r.id] ?? []).filter((x) => !ids.includes(x)) })));
   const toggle = (r: WorkspaceRole, p: RolePermission) => {
     const on = !has(r, p.id);
+    setWave("");
     setMany(r, [p.id], on);
     setStatus(`${p.label} ${on ? "allowed" : "removed"} for ${r.name}.`);
   };
@@ -194,6 +187,7 @@ export function RolesPermissions({
   };
   const toggleGroup = (r: WorkspaceRole, g: PermissionGroup) => {
     const on = !groupState(r, g).all;
+    setWave(`${r.id}:${g.id}`);
     setMany(r, g.permissions.map((p) => p.id), on);
     setStatus(`${on ? "All" : "No"} ${g.label} permissions for ${r.name}.`);
   };
@@ -291,6 +285,7 @@ export function RolesPermissions({
     root.current?.querySelector<HTMLElement>(`[data-rp-r="${r}"][data-rp-c="${c}"]`)?.focus();
   };
 
+  const delayOf = (r: WorkspaceRole, g: PermissionGroup, p: RolePermission) => (wave === `${r.id}:${g.id}` ? (g.permissions.indexOf(p) + 1) * 45 : 0);
   const meta = (r: WorkspaceRole) => (!savedSets.has(r.id) ? "New, not saved" : r.members != null ? `${r.members} ${r.members === 1 ? "person" : "people"}` : r.custom ? "Custom" : "Built in");
   const busy = phase === "saving";
   const [barIcon, barText] = phase === "saved" ? [CHECK, "Changes saved"] : phase === "failed" ? [WARN, "Couldn't save. Your changes are still here."] : ["", `${changes} unsaved ${changes === 1 ? "change" : "changes"}`];
@@ -299,13 +294,11 @@ export function RolesPermissions({
   const tipId = `${id}-lock`;
 
   const tip = (
-    <span aria-hidden className="pointer-events-none absolute left-full top-1/2 z-40 ml-2 -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[12px] font-normal text-paper opacity-0 transition-[opacity,translate] duration-150 ease-[cubic-bezier(.16,1,.3,1)] group-hover/tip:translate-x-0 group-hover/tip:opacity-100 group-has-[:focus-visible]/tip:translate-x-0 group-has-[:focus-visible]/tip:opacity-100">
-      {lockedHint}
-    </span>
+    <span aria-hidden className={cx("pointer-events-none absolute left-full top-1/2 z-40 ml-2 -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-md px-2 py-1 text-[12px] font-normal opacity-0 transition-[opacity,translate] duration-150 ease-[cubic-bezier(.16,1,.3,1)] group-hover/tip:translate-x-0 group-hover/tip:opacity-100 group-has-[:focus-visible]/tip:translate-x-0 group-has-[:focus-visible]/tip:opacity-100", POP)}>{lockedHint}</span>
   );
   // One matrix cell. Locked roles get the tooltip and point their box at its text.
-  const boxCell = (r: WorkspaceRole, ri: number, ci: number, box: { checked: boolean; mixed?: boolean; onToggle: () => void; "aria-label": string }, mark?: boolean) => (
-    <td key={r.id} className={cx("relative border-b border-line px-2 py-2 text-center", mark && "bg-brand/6")}>
+  const boxCell = (r: WorkspaceRole, ri: number, ci: number, box: { checked: boolean; mixed?: boolean; delay?: number; onToggle: () => void; "aria-label": string }, mark?: boolean) => (
+    <td key={r.id} className={cx("relative border-b border-ink/7 px-2 py-2 text-center", mark && "bg-brand/6")}>
       <span className="group/tip relative inline-grid">
         <Box {...cell(ri, ci + 1)} {...box} locked={r.locked} aria-describedby={r.locked ? tipId : undefined} />
         {r.locked && tip}
@@ -316,32 +309,24 @@ export function RolesPermissions({
 
   const lockBadge = (r: WorkspaceRole) => (
     <span className="group/tip relative inline-flex">
-      <button type="button" aria-label={`${r.name} is locked`} aria-describedby={tipId} className={`grid h-5 w-5 cursor-default place-items-center rounded text-mute ${RING}`}>
-        <Icon d={LOCK} className="h-3.5 w-3.5" />
-      </button>
+      <button type="button" aria-label={`${r.name} is locked`} aria-describedby={tipId} className={`grid h-5 w-5 cursor-default place-items-center rounded text-mute ${RING}`}><Icon d={LOCK} className="h-3.5 w-3.5" /></button>
       {tip}
     </span>
   );
 
   // Wide: the matrix, with a sticky header row and first column.
   const matrix = (
-    <div className={cx("hidden max-h-[560px] overflow-auto overscroll-contain rounded-[12px] @min-[600px]:block", LINE)}>
-      <table role="grid" aria-label={title} onKeyDown={onGridKey} className="w-full border-separate border-spacing-0 text-[13px]">
+    <div className={cx("hidden overflow-x-auto overscroll-x-contain @min-[600px]:block", CARD)}>
+      <table role="grid" aria-label={title} onKeyDown={onGridKey} className="w-full border-separate border-spacing-0 text-[13px] [&>tbody>tr:last-child>*]:border-b-0">
         <thead>
           <tr>
-            <th scope="col" className="sticky left-0 top-0 z-30 min-w-[220px] border-b border-line bg-paper px-4 py-3 text-left text-[12px] font-normal text-mute">Permission</th>
+            <th scope="col" className="sticky left-0 z-30 min-w-[220px] rounded-tl-[14px] border-b border-ink/7 bg-paper px-4 py-3 text-left text-[12px] font-normal text-mute">Permission</th>
             {roles.map((r) => (
-              <th key={r.id} scope="col" className={cx("sticky top-0 min-w-[112px] border-b border-line bg-paper px-2 py-2.5 font-normal", r.locked ? "z-[25]" : "z-20")} style={{ animation: savedSets.has(r.id) ? undefined : `kit-rp-in .3s ${CURVE}` }}>
+              <th key={r.id} scope="col" className={cx("relative min-w-[104px] border-b border-ink/7 px-2 py-2.5 font-normal", r.locked && "z-20")} style={{ animation: savedSets.has(r.id) ? undefined : `kit-rp-in .3s ${CURVE}` }}>
                 <span className="flex items-center justify-center gap-1">
                   {r.locked && lockBadge(r)}
-                  <span data-rp-focus={`role-${r.id}`} tabIndex={-1} title={r.description ?? r.name} className={`max-w-[120px] truncate rounded text-[13px] font-medium text-ink ${RING}`}>
-                    {r.name}
-                  </span>
-                  {r.custom && (
-                    <button type="button" aria-label={`Remove ${r.name} role`} onClick={() => removeRole(r)} disabled={busy} className={`grid h-5 w-5 place-items-center rounded text-mute transition-colors hover:bg-ink/7 hover:text-ink disabled:opacity-45 ${RING}`}>
-                      <Icon d={X} className="h-3 w-3" />
-                    </button>
-                  )}
+                  <span data-rp-focus={`role-${r.id}`} tabIndex={-1} title={r.description ?? r.name} className={`max-w-[120px] truncate rounded text-[13px] font-medium text-ink ${RING}`}>{r.name}</span>
+                  {r.custom && <button type="button" aria-label={`Remove ${r.name} role`} onClick={() => removeRole(r)} disabled={busy} className={`grid h-5 w-5 place-items-center rounded text-mute transition-colors hover:bg-ink/7 hover:text-ink disabled:opacity-45 ${RING}`}><Icon d={X} className="h-3 w-3" /></button>}
                 </span>
                 <span className="mt-0.5 block text-[11.5px] text-mute">{meta(r)}</span>
               </th>
@@ -354,7 +339,7 @@ export function RolesPermissions({
               const open = !collapsed.includes(g.id);
               return (
                 <tr key={g.id} className="bg-paper-2">
-                  <th scope="row" className="sticky left-0 z-10 border-b border-line bg-paper-2 px-2 py-1.5 text-left font-medium">
+                  <th scope="row" className="sticky left-0 z-10 border-b border-ink/7 bg-paper-2 px-2 py-1.5 text-left font-medium">
                     <button type="button" {...cell(ri, 0)} aria-expanded={open} onClick={() => toggleCollapse(g)} className={`flex w-full items-center gap-2 rounded-md px-2 py-1 text-[13px] hover:bg-ink/5 ${RING}`}>
                       <Chevron open={open} />
                       {g.label}
@@ -370,11 +355,11 @@ export function RolesPermissions({
             }
             return (
               <tr key={p.id}>
-                <th scope="row" className="sticky left-0 z-10 border-b border-line bg-paper py-2 pl-10 pr-4 text-left font-normal">
+                <th scope="row" className="sticky left-0 z-10 border-b border-ink/7 bg-paper py-2 pl-10 pr-4 text-left font-normal">
                   <span className="block text-[13px] text-ink">{p.label}</span>
                   {p.hint && <span className="block text-[12px] text-mute">{p.hint}</span>}
                 </th>
-                {roles.map((r, ci) => boxCell(r, ri, ci, { checked: has(r, p.id), onToggle: () => toggle(r, p), "aria-label": `${p.label} for ${r.name}` }, dirty(r, p.id)))}
+                {roles.map((r, ci) => boxCell(r, ri, ci, { checked: has(r, p.id), delay: delayOf(r, g, p), onToggle: () => toggle(r, p), "aria-label": `${p.label} for ${r.name}` }, dirty(r, p.id)))}
               </tr>
             );
           })}
@@ -386,10 +371,9 @@ export function RolesPermissions({
   // Narrow: pick a role, then one list.
   const list = pickedRole && (
     <div className="@min-[600px]:hidden">
-      <label htmlFor={`${id}-pick`} className={LBL}>Role</label>
-      <Select id={`${id}-pick`} data-rp-focus="pick" name="role" value={pickedRole.id} onChange={(e) => setPicked(e.target.value)} className="mt-1.5">
-        {roles.map((r) => <option key={r.id} value={r.id}>{`${r.name} · ${meta(r)}`}</option>)}
-      </Select>
+      <div data-rp-focus="pick">
+        <Select label="Role" name="role" value={pickedRole.id} onChange={setPicked} options={roles.map((r) => ({ value: r.id, label: r.name, hint: meta(r) }))} />
+      </div>
       {pickedRole.locked ? (
         <p className="mt-3 flex items-center gap-2 rounded-lg bg-paper-2 px-3 py-2 text-[13px] text-ink-2">
           <Icon d={LOCK} className="h-4 w-4 shrink-0" />
@@ -397,10 +381,7 @@ export function RolesPermissions({
         </p>
       ) : (
         pickedRole.custom && (
-          <button type="button" onClick={() => removeRole(pickedRole)} disabled={busy} className={cx(GHOST, "mt-2 -ml-3")}>
-            <Icon d={X} className="h-3.5 w-3.5" />
-            Remove {pickedRole.name} role
-          </button>
+          <Button variant="ghost" size="sm" onClick={() => removeRole(pickedRole)} disabled={busy} iconLeft={<Icon d={X} />} className="mt-2 -ml-3">Remove {pickedRole.name} role</Button>
         )
       )}
       <div className="mt-4 flex flex-col gap-2">
@@ -408,27 +389,25 @@ export function RolesPermissions({
           const open = !collapsed.includes(g.id);
           const s = groupState(pickedRole, g);
           return (
-            <section key={g.id} aria-label={g.label} className={cx("overflow-hidden rounded-[12px]", LINE)}>
+            <section key={g.id} aria-label={g.label} className={cx("overflow-hidden", CARD)}>
               <div className="flex items-center gap-2 bg-paper-2 py-1.5 pl-1.5 pr-4">
                 <button type="button" aria-expanded={open} onClick={() => toggleCollapse(g)} className={`flex min-h-10 flex-1 items-center gap-2 rounded-md px-2 text-left text-[14px] font-medium ${RING}`}>
                   <Chevron open={open} />
                   {g.label}
-                  <span className="text-[12.5px] font-normal text-mute">
-                    {s.n} of {g.permissions.length}
-                  </span>
+                  <span className="text-[12.5px] font-normal text-mute">{s.n} of {g.permissions.length}</span>
                 </button>
                 <Box checked={s.all} mixed={s.mixed} locked={pickedRole.locked} onToggle={() => toggleGroup(pickedRole, g)} aria-label={`All ${g.label} permissions for ${pickedRole.name}`} />
               </div>
               {open && (
                 <ul>
                   {g.permissions.map((p) => (
-                    <li key={p.id} className="border-t border-line">
+                    <li key={p.id} className="border-t border-ink/7">
                       <label className={cx("flex min-h-12 cursor-pointer items-center gap-3 py-2.5 pl-10 pr-4", dirty(pickedRole, p.id) && "bg-brand/6")}>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[14px] text-ink">{p.label}</span>
                           {p.hint && <span className="block text-[12px] text-mute">{p.hint}</span>}
                         </span>
-                        <Box checked={has(pickedRole, p.id)} locked={pickedRole.locked} onToggle={() => toggle(pickedRole, p)} />
+                        <Box checked={has(pickedRole, p.id)} delay={delayOf(pickedRole, g, p)} locked={pickedRole.locked} onToggle={() => toggle(pickedRole, p)} />
                       </label>
                     </li>
                   ))}
@@ -452,57 +431,42 @@ export function RolesPermissions({
           <h3 className="text-[17px] font-medium tracking-[-0.02em]">{title}</h3>
           {description && <p className="mt-1 text-[13px] leading-relaxed text-mute">{description}</p>}
         </div>
-        <button type="button" data-rp-focus="add" aria-expanded={adding} aria-controls={`${id}-form`} onClick={openAdd} disabled={loading || !!error || busy} className={SOLID}>
-          <Icon d={PLUS} className="h-3.5 w-3.5" />
-          Add role
-        </button>
+        <Button variant="outline" size="sm" iconLeft={<Icon d={PLUS} />} data-rp-focus="add" aria-expanded={adding} aria-controls={`${id}-form`} onClick={openAdd} disabled={loading || !!error || busy}>Add role</Button>
       </header>
 
       {adding && (
         <form id={`${id}-form`} onSubmit={addRole} noValidate onKeyDown={(e) => e.key === "Escape" && (e.preventDefault(), closeAdd())} className="mt-5 rounded-[12px] bg-paper-2 p-4 sm:p-5" style={{ animation: `kit-rp-in .3s ${CURVE}` }}>
           <div className="grid gap-5 @min-[600px]:grid-cols-[1fr_220px]">
+            <Field label="Role name" hint="People see this name when you invite them." error={nameError}>
+              <Input data-rp-focus="name" name="roleName" autoComplete="off" maxLength={40} placeholder="e.g. Finance" state={nameError ? "error" : "default"} value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} onBlur={() => nameError && setNameError(checkName(form.name.trim()))} />
+            </Field>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={`${id}-name`} className={LBL}>Role name</label>
-              <input id={`${id}-name`} data-rp-focus="name" name="roleName" type="text" autoComplete="off" maxLength={40} placeholder="e.g. Finance" value={form.name} aria-invalid={!!nameError} aria-describedby={`${id}-name-msg`} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} onBlur={() => nameError && setNameError(checkName(form.name.trim()))} className={FIELD} />
-              <p id={`${id}-name-msg`} className={cx("flex min-h-4 items-center gap-1.5 text-[12px]", nameError ? "font-medium text-ink" : "text-mute")}>
-                {nameError && <Icon d={WARN} className="h-3.5 w-3.5 shrink-0" />}
-                {nameError || "People see this name when you invite them."}
-              </p>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor={`${id}-copy`} className={LBL}>Copy permissions from</label>
-              <Select id={`${id}-copy`} name="copyFrom" value={form.copy} onChange={(e) => setForm((f) => ({ ...f, copy: e.target.value }))}>
-                <option value="">None</option>
-                {roles.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
-              </Select>
+              <span aria-hidden className="text-[13px] font-medium">Copy permissions from</span>
+              <Select label="Copy permissions from" name="copyFrom" value={form.copy || "none"} onChange={(v) => setForm((f) => ({ ...f, copy: v === "none" ? "" : v }))} options={[{ value: "none", label: "None" }, ...roles.map((r) => ({ value: r.id, label: r.name }))]} />
             </div>
           </div>
           <div className="mt-5 flex justify-end gap-2">
-            <button type="button" onClick={closeAdd} className={GHOST}>Cancel</button>
-            <button type="submit" className={SOLID}>Add role</button>
+            <Button variant="ghost" size="sm" onClick={closeAdd}>Cancel</Button>
+            <Button type="submit" variant="accent" size="sm">Add role</Button>
           </div>
         </form>
       )}
 
       <div className="mt-6">
         {loading ? (
-          <div aria-busy="true" aria-label="Loading roles" className={cx("overflow-hidden rounded-[12px]", LINE)}>
-            <div className="h-14 border-b border-line" />
+          <div aria-busy="true" aria-label="Loading roles" className={cx("overflow-hidden", CARD)}>
+            <div className="h-14 border-b border-ink/7" />
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <div key={i} className={cx("flex h-11 items-center gap-4 px-4", i % 3 === 0 && "bg-paper-2")} style={{ animation: `kit-rp-pulse 1.6s ease-in-out ${i * 120}ms infinite` }}>
-                <span className={cx("h-3 rounded-full bg-ink/8", i % 3 === 0 ? "w-20" : "w-40")} />
-                <span className="ml-auto h-[18px] w-[18px] rounded-[6px] bg-ink/8" />
-              </div>
+                <span className={cx("h-3 rounded-full bg-ink/8", i % 3 === 0 ? "w-20" : "w-40")} /><span className="ml-auto h-[18px] w-[18px] rounded-[6px] bg-ink/8" /></div>
             ))}
           </div>
         ) : error ? (
           <div role="alert" className="flex flex-col items-center rounded-[12px] bg-paper-2 px-6 py-10 text-center">
-            <Icon d={WARN} className="h-5 w-5 text-ink" />
+            <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand"><Icon d={WARN} className="h-5 w-5" /></span>
             <p className="mt-3 text-[14px] font-medium">{error}</p>
             <p className="mt-1 text-[12.5px] text-mute">Everyone keeps their current access.</p>
-            {onRetry && (
-              <button type="button" onClick={onRetry} className={cx(GHOST, "mt-4 bg-paper", LINE)}>Try again</button>
-            )}
+            {onRetry && <Button variant="outline" size="sm" onClick={onRetry} className="mt-4">Try again</Button>}
           </div>
         ) : !groups.length || !roles.length ? (
           <div className="rounded-[12px] bg-paper-2 px-6 py-12 text-center">
@@ -518,15 +482,15 @@ export function RolesPermissions({
       </div>
 
       {visible && (
-        <div role="region" aria-label="Unsaved changes" className="sticky bottom-3 z-40 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-ink px-4 py-2.5 text-paper shadow-[0_12px_28px_-12px_rgb(0_0_0/0.5)]" style={{ animation: `kit-rp-bar .35s ${CURVE}` }}>
+        <div role="region" aria-label="Unsaved changes" className={cx("sticky bottom-3 z-40 mt-4 flex min-h-[52px] flex-wrap items-center justify-between gap-3 rounded-[12px] py-2 pl-4 pr-2 !text-ink", POP)} style={{ animation: `kit-rp-bar .35s ${CURVE}` }}>
           <p className="flex min-w-0 items-center gap-2 text-[13px]">
-            {barIcon ? <Icon d={barIcon} className="h-4 w-4 shrink-0" /> : <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-brand" />}
+            {barIcon ? <Icon d={barIcon} className={cx("h-4 w-4 shrink-0", barIcon === CHECK && "text-brand")} /> : <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-brand" />}
             {barText}
           </p>
           {phase !== "saved" && (
             <div className="flex gap-2">
-              <button type="button" onClick={discard} disabled={busy} className={`${SM} text-paper/85 hover:bg-paper/10 hover:text-paper focus-visible:ring-offset-ink`}>Discard</button>
-              <button type="button" onClick={save} disabled={busy} aria-busy={busy || undefined} className={`${SM} bg-paper text-ink hover:bg-paper-2 focus-visible:ring-offset-ink disabled:opacity-70`}> {busy ? "Saving…" : phase === "failed" ? "Try again" : "Save changes"}</button>
+              <Button variant="ghost" size="sm" onClick={discard} disabled={busy}>Discard</Button>
+              <Button variant="accent" size="sm" onClick={save} loading={busy}>{phase === "failed" ? "Try again" : "Save changes"}</Button>
             </div>
           )}
         </div>

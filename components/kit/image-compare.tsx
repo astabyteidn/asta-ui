@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -28,6 +28,8 @@ export interface ImageCompareProps {
 
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
 const EASE = "cubic-bezier(.16,1,.3,1)";
+/** The hint: a swing left, a swing right, back home. [offset in percent, when in ms] */
+const HINT = [[-7, 500], [5, 1050], [0, 1500]] as const;
 
 function Fill({ src, alt }: { src: string | ReactNode; alt?: string }) {
   if (typeof src !== "string") return <>{src}</>;
@@ -38,15 +40,44 @@ function Fill({ src, alt }: { src: string | ReactNode; alt?: string }) {
  * A before/after slider. Drag anywhere on the frame, or focus the handle and use the arrows, Home and End.
  * Nothing is clipped with clip-path: the before layer sits in a window that slides with the handle while
  * the picture inside slides the other way, so only transforms move. Vertical swipes still scroll the page.
+ * The first time it comes into view the handle swings once, so people see that it moves.
  */
 export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel = "After", beforeAlt, afterAlt, value, defaultValue = 50, onValueChange, step = 2, label = "Comparison position", className }: ImageCompareProps) {
   const [inner, setInner] = useState(defaultValue);
   const pos = clamp(value ?? inner);
   const [dragging, setDragging] = useState(false);
+  const [hint, setHint] = useState(0);
+  const at = clamp(pos + hint); // where things are drawn. The slider's own value stays at pos.
   const frame = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLDivElement>(null);
 
+  const stopHint = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        timers = HINT.map(([by, ms]) => setTimeout(() => setHint(by), ms));
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    stopHint.current = () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+      setHint(0);
+    };
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+
   const set = (n: number) => {
+    stopHint.current?.();
     const v = Math.round(clamp(n) * 10) / 10;
     if (v === pos) return;
     if (value === undefined) setInner(v);
@@ -107,7 +138,7 @@ export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel
   };
 
   // While dragging, follow the pointer exactly. Otherwise glide (clicks and arrow keys).
-  const glide = dragging ? undefined : `transform .45s ${EASE}`;
+  const glide = dragging ? undefined : `transform ${hint ? ".6s" : ".5s"} ${EASE}`;
 
   return (
     <div
@@ -126,18 +157,18 @@ export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel
       </div>
 
       {/* The window: its right edge sits on the handle. The picture inside is pushed back by the same amount. */}
-      <div className="absolute inset-0 overflow-hidden motion-reduce:!transition-none" style={{ transform: `translateX(${pos - 100}%)`, transition: glide }}>
-        <div className="absolute inset-0 motion-reduce:!transition-none" style={{ transform: `translateX(${100 - pos}%)`, transition: glide }}>
+      <div className="absolute inset-0 overflow-hidden motion-reduce:!transition-none" style={{ transform: `translateX(${at - 100}%)`, transition: glide }}>
+        <div className="absolute inset-0 motion-reduce:!transition-none" style={{ transform: `translateX(${100 - at}%)`, transition: glide }}>
           <Fill src={before} alt={beforeAlt} />
         </div>
       </div>
 
-      <span className={cx("pointer-events-none absolute left-3 top-3 rounded-md bg-paper/80 px-2 py-1 text-[11.5px] font-medium text-ink backdrop-blur transition-opacity duration-300", pos < 18 && "opacity-0")}>{beforeLabel}</span>
-      <span className={cx("pointer-events-none absolute right-3 top-3 rounded-md bg-paper/80 px-2 py-1 text-[11.5px] font-medium text-ink backdrop-blur transition-opacity duration-300", pos > 82 && "opacity-0")}>{afterLabel}</span>
+      <span className={cx("pointer-events-none absolute left-3 top-3 rounded-lg bg-paper px-2.5 py-1 text-[12.5px] font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0/0.18)] transition-opacity duration-300", pos < 18 && "opacity-0")}>{beforeLabel}</span>
+      <span className={cx("pointer-events-none absolute right-3 top-3 rounded-lg bg-paper px-2.5 py-1 text-[12.5px] font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0/0.18)] transition-opacity duration-300", pos > 82 && "opacity-0")}>{afterLabel}</span>
 
       {/* Full-width track that slides; the line and knob sit on its left edge. */}
-      <div className="pointer-events-none absolute inset-0 motion-reduce:!transition-none" style={{ transform: `translateX(${pos}%)`, transition: glide }}>
-        <div className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-paper shadow-[0_0_0_0.5px_rgb(0_0_0/0.12)]" />
+      <div className="pointer-events-none absolute inset-0 motion-reduce:!transition-none" style={{ transform: `translateX(${at}%)`, transition: glide }}>
+        <div className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_6px_rgb(0_0_0/0.28)]" />
         <div
           ref={handle}
           role="slider"
@@ -150,24 +181,25 @@ export function ImageCompare({ before, after, beforeLabel = "Before", afterLabel
           aria-orientation="horizontal"
           onKeyDown={onKey}
           className={cx(
-            "pointer-events-auto absolute left-0 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink outline-none",
-            "shadow-[0_6px_18px_-6px_rgb(0_0_0/0.4),0_0_0_1px_rgb(0_0_0/0.06)] focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+            "pointer-events-auto absolute left-0 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand text-on-brand outline-none pointer-coarse:h-11 pointer-coarse:w-11",
+            "shadow-[0_0_0_2.5px_white,0_8px_20px_-4px_rgb(0_0_0/0.5)] transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(.16,1,.3,1)]",
+            "focus-visible:shadow-[0_0_0_2.5px_white,0_0_0_5.5px_color-mix(in_srgb,var(--color-brand)_70%,transparent),0_8px_20px_-4px_rgb(0_0_0/0.5)]",
+            dragging && "scale-110",
           )}
         >
           <svg
             viewBox="0 0 24 24"
-            className={cx("h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", dragging ? "scale-90" : "group-hover/compare:scale-110")}
+            className="h-6 w-6"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.04"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden
           >
-            <path d="M20 8H5" />
-            <path d="M8.5 4.5 5 8l3.5 3.5" />
-            <path d="M4 16h15" />
-            <path d="m15.5 12.5 3.5 3.5-3.5 3.5" />
+            {/* The two arrows spread apart when you point at the frame. */}
+            <path d="m8.5 8-4 4 4 4" className={cx("transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover/compare:-translate-x-px", dragging && "-translate-x-px")} />
+            <path d="m15.5 8 4 4-4 4" className={cx("transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover/compare:translate-x-px", dragging && "translate-x-px")} />
           </svg>
         </div>
       </div>

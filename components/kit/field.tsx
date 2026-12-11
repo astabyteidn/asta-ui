@@ -11,6 +11,8 @@ export interface FieldProps {
   /** An error message. Each time it changes to a new message the field shakes once. */
   error?: ReactNode;
   required?: boolean;
+  /** Draws a tick at the end of the input. Leave room for it, e.g. `pr-9`. */
+  valid?: boolean;
   /** Shown on the right of the label, e.g. "Optional" or a character count. */
   aside?: ReactNode;
   className?: string;
@@ -19,7 +21,7 @@ export interface FieldProps {
 }
 
 /** Label, hint and error around any input, wired up for screen readers. */
-export function Field({ label, hint, error, required, aside, className, children }: FieldProps) {
+export function Field({ label, hint, error, required, valid, aside, className, children }: FieldProps) {
   const id = useId();
   const wrap = useRef<HTMLDivElement>(null);
   const last = useRef<ReactNode>(null);
@@ -60,10 +62,23 @@ export function Field({ label, hint, error, required, aside, className, children
         </label>
         {aside && <span className="text-[12px] tabular-nums text-mute">{aside}</span>}
       </div>
-      <div ref={wrap}>{input}</div>
+      <div ref={wrap} className="relative">
+        {input}
+        {valid !== undefined && (
+          <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path
+              d="m4 12.5 5.5 5.5L20 7"
+              pathLength={1}
+              strokeDasharray="1 2"
+              strokeDashoffset={valid && !error ? 0 : 1.1}
+              className={cx("transition-[stroke-dashoffset] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none", valid && !error ? "duration-500" : "duration-150")}
+            />
+          </svg>
+        )}
+      </div>
       <div className="grid text-[12.5px] leading-snug">
         {error ? (
-          <p id={`${id}-error`} role="alert" className="flex items-start gap-1.5 text-ink animate-[kit-field-in_.3s_cubic-bezier(.16,1,.3,1)_both]">
+          <p id={`${id}-error`} role="alert" className="flex items-start gap-1.5 text-ink animate-[kit-field-in_.35s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none">
             <svg viewBox="0 0 24 24" className="mt-px h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <circle cx="12" cy="12" r="9" />
               <path d="M12 7.5v5" />
@@ -72,12 +87,12 @@ export function Field({ label, hint, error, required, aside, className, children
             {error}
           </p>
         ) : hint ? (
-          <p id={`${id}-hint`} className="text-mute">
+          <p id={`${id}-hint`} className="text-mute animate-[kit-field-in_.35s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:!animate-none">
             {hint}
           </p>
         ) : null}
       </div>
-      <style href="asta-field" precedence="asta">{`@keyframes kit-field-in { from { opacity: 0; transform: translateY(-3px) } to { opacity: 1; transform: none } }`}</style>
+      <style href="asta-field" precedence="asta">{`@keyframes kit-field-in { from { opacity: 0; transform: translateY(-8px) } }`}</style>
     </div>
   );
 }

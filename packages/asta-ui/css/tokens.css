@@ -40,11 +40,11 @@
 }
 
 .dark {
-  --paper: #0b0b0c;
-  --paper-2: #151516;
+  --paper: #171719;
+  --paper-2: #0e0e10;
   --ink: #f2f2f0;
   --ink-2: #cfcfcc;
-  --mute: #828285;
+  --mute: #8a8a8d;
   --signal: #f2f2f0;
   --brand: #8aa4ff;
   --on-signal: #0b0b0c;
@@ -134,7 +134,7 @@
 @keyframes asta-mb-shine-2 { from { transform: translateX(-120%) skewX(-20deg) } to { transform: translateX(340%) skewX(-20deg) } }
 @keyframes asta-mb-drain { from { transform: scaleX(1) } to { transform: scaleX(0) } }
 @keyframes asta-mb-pop { 0% { transform: scale(0.4); opacity: 0 } 60% { transform: scale(1.15) } 100% { transform: scale(1); opacity: 1 } }
-@keyframes asta-otp-drop { from { opacity: 0; transform: translateY(-7px) scale(0.9) } }
+@keyframes asta-otp-drop { from { opacity: 0; transform: translateY(-10px) scale(0.6) } }
 @keyframes asta-otp-caret { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
 @keyframes asta-otp-wave { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-7px) } }
 @keyframes asta-otp-shake { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-7px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(2px) } }

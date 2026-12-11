@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Badge } from "@/components/kit/badge";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -45,14 +46,15 @@ export interface ModelPickerProps {
   className?: string;
 }
 
-const KEYFRAMES = `@keyframes asta-mp-in { from { opacity: 0; transform: translateY(var(--asta-mp-y, -4px)) scale(.97) } }
+const KEYFRAMES = `@keyframes asta-mp-in { from { opacity: 0; transform: translateY(var(--asta-mp-y, -4px)) scale(.95) } }
+@keyframes asta-mp-rise { from { opacity: 0; transform: translateY(100%) } }
+@keyframes asta-mp-leave { to { opacity: 0; transform: translateY(-100%) } }
+@keyframes asta-mp-tick { from { stroke-dashoffset: 1 } }
 @media (prefers-reduced-motion: reduce) { .asta-mp, .asta-mp * { animation: none !important; transition-duration: 0s !important } }`;
 
 const ROW = 56;
-const BAR = 22;
-const EASE = "cubic-bezier(.16,1,.3,1)";
 
-const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 const SPEED = "M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6Z";
 const SMART = "M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7ZM19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z";
 
@@ -62,16 +64,29 @@ function Dots({ n, label }: { n: number; label: string }) {
     <span className="flex items-center gap-[3px]">
       <span className="sr-only">{`${label} ${v} of 5.`}</span>
       {[0, 1, 2, 3, 4].map((i) => (
-        <span key={i} aria-hidden className={cx("h-[5px] w-[5px] rounded-full", i < v ? "bg-ink" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]")} />
+        <span key={i} aria-hidden className={cx("h-[5px] w-[5px] rounded-full", i < v ? "bg-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]")} />
       ))}
     </span>
   );
 }
 
+/** The model's name and tag in the trigger. */
+const Face = ({ m, className }: { m?: ModelOption; className?: string }) => (
+  <span className={cx("flex min-w-0 items-center gap-2", className)}>
+    <span className="min-w-0 truncate font-medium">{m?.label ?? "Choose a model"}</span>
+    {m?.tag && (
+      <Badge size="sm" className="shrink-0">
+        {m.tag}
+      </Badge>
+    )}
+  </span>
+);
+
 /**
  * A select for AI models. The list is grouped by family and every row shows a one-line hint, speed and
  * intelligence dots, the context size and a New badge. Search filters as you type. Arrows, Home/End,
- * Enter and Escape work, and without search, typing jumps to a model. The selection mark slides between rows.
+ * Enter and Escape work, and without search, typing jumps to a model. The check draws as the
+ * list opens, and the name in the trigger rolls over when you pick another model.
  */
 export function ModelPicker({
   models,
@@ -96,14 +111,14 @@ export function ModelPicker({
   const trigger = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const hl = useRef<HTMLSpanElement>(null);
-  const bar = useRef<HTMLSpanElement>(null);
   const pop = useRef<HTMLDivElement>(null);
-  const placed = useRef(false);
   const typed = useRef({ text: "", at: 0 });
   const uid = useId();
 
   const selected = models.find((m) => m.value === current);
+  // The model that just left the trigger, so its name can roll out while the new one rolls in.
+  const [face, setFace] = useState<{ value: string; from?: ModelOption }>({ value: current });
+  if (face.value !== current) setFace({ value: current, from: models.find((m) => m.value === face.value) });
   const q = query.trim().toLowerCase();
   const shown = useMemo(
     () => (q ? models.filter((m) => `${m.label} ${m.group ?? ""} ${m.hint ?? ""} ${m.tag ?? ""}`.toLowerCase().includes(q)) : models),
@@ -133,7 +148,6 @@ export function ModelPicker({
 
   const show = (seed = "") => {
     if (disabled) return;
-    placed.current = false;
     setQuery(seed);
     setActive(seed ? -1 : models.findIndex((m) => m.value === current));
     setOpen(true);
@@ -160,27 +174,18 @@ export function ModelPicker({
     const el = pop.current;
     if (!open || !el) return;
     el.style.translate = "";
+    // The entrance is still scaling it from the centre, so take the width from layout.
     const r = el.getBoundingClientRect();
-    const dx = r.left < 16 ? 16 - r.left : r.right > window.innerWidth - 16 ? window.innerWidth - 16 - r.right : 0;
+    const left = r.left + (r.width - el.offsetWidth) / 2;
+    const over = left + el.offsetWidth - (window.innerWidth - 16);
+    const dx = left < 16 ? 16 - left : over > 0 ? -over : 0;
     if (dx) el.style.translate = `${Math.round(dx)}px 0`;
   }, [open]);
 
-  // Slide the hover highlight and the selection bar to their rows. Measured when they change, never per frame.
-  useLayoutEffect(() => {
-    const box = list.current;
-    if (!open || !box || !hl.current || !bar.current) return;
-    const row = (i: number) => (i < 0 ? null : box.querySelector<HTMLElement>(`[data-i="${i}"]`));
-    const a = row(act);
-    const s = row(shown.findIndex((m) => m.value === current));
-    const first = !placed.current;
-    for (const el of [hl.current, bar.current]) el.style.transition = first ? "none" : `transform ${el === bar.current ? 300 : 200}ms ${EASE}, opacity 200ms ${EASE}`;
-    hl.current.style.opacity = a ? "1" : "0";
-    if (a) hl.current.style.transform = `translateY(${a.offsetTop}px)`;
-    bar.current.style.opacity = s ? "1" : "0";
-    if (s) bar.current.style.transform = `translateY(${s.offsetTop + (ROW - BAR) / 2}px)`;
-    placed.current = true;
-    a?.scrollIntoView({ block: "nearest" });
-  }, [open, act, shown, current]);
+  // Keep the active row in view.
+  useEffect(() => {
+    if (open) list.current?.querySelector(`[data-i="${act}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [open, act]);
 
   useEffect(() => {
     if (!open) return;
@@ -244,7 +249,7 @@ export function ModelPicker({
           "flex items-center gap-2 text-left outline-none transition-[background-color,box-shadow,color] duration-200",
           "focus-visible:ring-2 focus-visible:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-45",
           chip
-            ? "h-8 max-w-[220px] rounded-md px-2 text-[13px] text-ink-2 hover:bg-paper-2 hover:text-ink aria-expanded:bg-paper-2 aria-expanded:text-ink"
+            ? "h-8 max-w-[220px] rounded-md px-2 text-[13px] text-ink-2 hover:bg-ink/6 hover:text-ink aria-expanded:bg-ink/6 aria-expanded:text-ink"
             : "h-10 w-full rounded-lg bg-paper px-3 text-[14px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] aria-expanded:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
         )}
       >
@@ -252,10 +257,10 @@ export function ModelPicker({
           <path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" />
           <path d="M19 16.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z" />
         </svg>
-        <span className="min-w-0 truncate font-medium">{selected?.label ?? "Choose a model"}</span>
-        {selected?.tag && (
-          <span className="shrink-0 rounded-[5px] bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] px-1.5 py-px text-[11px] font-medium text-ink-2">{selected.tag}</span>
-        )}
+        <span className="grid min-w-0 grid-cols-[minmax(0,auto)] overflow-hidden [&>*]:[grid-area:1/1]">
+          {face.from && <Face key={`out-${face.value}`} m={face.from} className="animate-[asta-mp-leave_.22s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:hidden" />}
+          <Face key={current} m={selected} className={face.from && "animate-[asta-mp-rise_.4s_cubic-bezier(.16,1,.3,1)_both]"} />
+        </span>
         <svg {...icon} className={cx("ml-auto h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-180")}>
           <path d={side === "top" ? "M6 14.5l6-6 6 6" : "M6 9.5l6 6 6-6"} />
         </svg>
@@ -266,8 +271,8 @@ export function ModelPicker({
         <div
           ref={pop}
           className={cx(
-            "absolute z-50 flex w-[372px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-xl bg-paper",
-            "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-12px_rgb(0_0_0/0.25),0_4px_10px_-6px_rgb(0_0_0/0.1)]",
+            "absolute z-50 flex w-full min-w-[min(372px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl bg-paper",
+            "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.4),0_4px_10px_-6px_rgb(0_0_0/0.15)]",
             "animate-[asta-mp-in_.18s_cubic-bezier(.16,1,.3,1)_both]",
             side === "top" ? "bottom-full mb-1.5 origin-bottom [--asta-mp-y:4px]" : "top-full mt-1.5 origin-top",
             align === "end" ? "right-0" : "left-0",
@@ -310,13 +315,10 @@ export function ModelPicker({
             onPointerDown={(e) => searchable && e.preventDefault()}
             className="relative max-h-[min(360px,60vh)] overflow-y-auto overscroll-contain p-1.5 outline-none [scrollbar-width:thin]"
           >
-            {/* The hover highlight and the selection bar slide on transform. */}
-            <span ref={hl} aria-hidden className="pointer-events-none absolute inset-x-1.5 top-0 rounded-lg bg-paper-2 opacity-0" style={{ height: ROW }} />
-            <span ref={bar} aria-hidden className="pointer-events-none absolute left-1.5 top-0 z-[1] w-[3px] rounded-full bg-brand opacity-0" style={{ height: BAR }} />
             {groups.map((g) => (
               <div key={g.name || "_"} role="group" aria-labelledby={g.name ? `${uid}-g-${g.name}` : undefined} aria-label={g.name ? undefined : label}>
                 {g.name && (
-                  <p id={`${uid}-g-${g.name}`} className="relative px-3.5 pt-2.5 pb-1 font-mono text-[10.5px] uppercase tracking-wider text-mute">
+                  <p id={`${uid}-g-${g.name}`} className="px-2.5 pb-1 pt-2 text-[12px] font-medium text-mute">
                     {g.name}
                   </p>
                 )}
@@ -332,15 +334,23 @@ export function ModelPicker({
                       aria-disabled={m.disabled || undefined}
                       onPointerMove={() => !m.disabled && act !== i && setActive(i)}
                       onClick={() => pick(m)}
-                      className={cx("relative flex select-none items-center gap-3 rounded-lg pl-3.5 pr-2.5", m.disabled ? "cursor-not-allowed" : "cursor-pointer")}
+                      className={cx(
+                        "flex select-none items-center gap-3 rounded-lg px-2.5",
+                        m.disabled ? "cursor-not-allowed" : "cursor-pointer",
+                        on ? (act === i ? "bg-[color-mix(in_srgb,var(--color-brand)_16%,transparent)]" : "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)]") : act === i && "bg-ink/8",
+                      )}
                       style={{ height: ROW }}
                     >
                       <span className={cx("min-w-0 flex-1", m.disabled && "opacity-55")}>
                         <span className="flex items-center gap-1.5">
-                          <span className={cx("truncate text-[13.5px] font-medium", on ? "text-ink" : "text-ink-2")}>{m.label}</span>
-                          {m.isNew && <span className="shrink-0 rounded-[5px] bg-brand px-1.5 text-[10px] font-semibold leading-[16px] text-on-brand">New</span>}
+                          <span className={cx("truncate text-[14px] font-medium", on ? "text-brand" : "text-ink")}>{m.label}</span>
+                          {m.isNew && (
+                            <Badge size="sm" tone="accent" className="shrink-0">
+                              New
+                            </Badge>
+                          )}
                         </span>
-                        <span className="mt-0.5 block truncate text-[12px] text-mute">{m.disabled ? (m.disabledReason ?? "Not available") : m.hint}</span>
+                        <span className="mt-0.5 block truncate text-[12.5px] text-mute">{m.disabled ? (m.disabledReason ?? "Not available") : m.hint}</span>
                       </span>
                       <span className={cx("flex shrink-0 flex-col items-end gap-1.5", m.disabled && "opacity-55")}>
                         <span className="flex items-center gap-1.5" title="Speed">
@@ -356,16 +366,12 @@ export function ModelPicker({
                           <Dots n={m.intelligence} label="Intelligence" />
                         </span>
                       </span>
-                      <span className={cx("w-9 shrink-0 text-right font-mono text-[11px] tabular-nums text-mute", m.disabled && "opacity-55")} title="Context window">
+                      <span className={cx("w-9 shrink-0 text-right text-[12px] tabular-nums text-mute", m.disabled && "opacity-55")} title="Context window">
                         {m.context && <span className="sr-only">Context window </span>}
                         {m.context}
                       </span>
-                      <svg
-                        {...icon}
-                        strokeWidth={3}
-                        className={cx("h-3.5 w-3.5 shrink-0 text-brand transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)]", on ? "scale-100 opacity-100" : "scale-75 opacity-0")}
-                      >
-                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      <svg {...icon} strokeWidth={2.25} className="h-4 w-4 shrink-0 text-brand">
+                        {on && <path d="m5 12.5 4.5 4.5L19 7.5" pathLength={1} className="animate-[asta-mp-tick_.3s_cubic-bezier(.16,1,.3,1)_.1s_both] [stroke-dasharray:1]" />}
                       </svg>
                     </div>
                   );
@@ -379,7 +385,7 @@ export function ModelPicker({
               </div>
             )}
           </div>
-          <div className="hidden items-center gap-3 bg-paper-2 px-3.5 py-2 text-[11.5px] text-mute sm:flex">
+          <div className="hidden items-center gap-3 px-4 py-2.5 text-[12px] text-mute shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] sm:flex">
             <span className="flex items-center gap-1.5">
               <svg {...icon} className="h-3 w-3">
                 <path d={SPEED} />

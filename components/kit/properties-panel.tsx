@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { Badge } from "@/components/kit/badge";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -8,7 +9,7 @@ const KEYFRAMES = `@keyframes asta-prop-in { from { opacity: 0; transform: trans
 @media (prefers-reduced-motion: reduce) { .asta-prop-body { animation: none !important } }`;
 
 const FIELD =
-  "h-7 rounded-[6px] bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] text-[12px] text-ink transition-[background-color,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-within:bg-paper focus-within:shadow-[inset_0_0_0_1.5px_var(--color-brand)]";
+  "h-8 rounded-[7px] bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] text-[12.5px] pointer-coarse:h-11 text-ink transition-[background-color,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-within:bg-paper focus-within:shadow-[inset_0_0_0_1.5px_var(--color-brand)]";
 
 /* Panel + sections + rows */
 
@@ -29,16 +30,20 @@ export interface PropertiesPanelProps {
  */
 export function PropertiesPanel({ title, kind, actions, children, className }: PropertiesPanelProps) {
   return (
-    <div className={cx("w-full overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-16px_rgb(0_0_0/0.22)]", className)}>
+    <div className={cx("w-full overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-properties-panel" precedence="asta">{KEYFRAMES}</style>
       {(title || kind || actions) && (
-        <div className="flex h-11 items-center gap-2 px-3.5">
-          {kind && <span className="rounded-[5px] bg-[color-mix(in_srgb,var(--color-ink)_7%,transparent)] px-1.5 py-0.5 text-[11px] text-ink-2">{kind}</span>}
-          <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">{title}</span>
+        <div className="flex h-12 items-center gap-2 px-3.5 shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
+          {kind && (
+            <Badge size="sm" tone="accent">
+              {kind}
+            </Badge>
+          )}
+          <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium tracking-[-0.01em] text-ink">{title}</span>
           {actions}
         </div>
       )}
-      <div className="pb-1.5">{children}</div>
+      <div className="[&>section+section]:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">{children}</div>
     </div>
   );
 }
@@ -55,10 +60,10 @@ export function PropSection({ title, action, defaultOpen = true, children }: Pro
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   return (
-    <section className="px-3.5 pt-2.5">
-      <div className="flex h-7 items-center justify-between">
-        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="group/sec flex cursor-pointer items-center gap-1 rounded-[4px] text-[11.5px] font-medium text-ink outline-none focus-visible:shadow-[0_0_0_2px_var(--color-brand)]">
-          <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-mute transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <section className="px-3.5 py-1.5">
+      <div className="flex h-8 items-center justify-between pointer-coarse:h-11">
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="group/sec -ml-1 flex h-full flex-1 cursor-pointer items-center gap-1.5 rounded-[5px] text-[12.5px] font-medium text-ink outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand)]">
+          <svg viewBox="0 0 24 24" className={cx("h-3 w-3 text-mute transition-[transform,color] group-hover/sec:text-ink duration-200 ease-[cubic-bezier(.16,1,.3,1)]", open && "rotate-90")} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m9 6 6 6-6 6" />
           </svg>
           {title}
@@ -66,7 +71,7 @@ export function PropSection({ title, action, defaultOpen = true, children }: Pro
         {action}
       </div>
       {open && (
-        <div id={id} className="asta-prop-body animate-[asta-prop-in_.22s_cubic-bezier(.16,1,.3,1)_both] space-y-1.5 pb-2 pt-1">
+        <div id={id} className="asta-prop-body animate-[asta-prop-in_.22s_cubic-bezier(.16,1,.3,1)_both] space-y-1.5 pb-2 pt-0.5">
           {children}
         </div>
       )}
@@ -87,7 +92,7 @@ const COLS = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-co
 export function PropRow({ label, cols = 2, children }: PropRowProps) {
   return (
     <div className={cx("grid items-center gap-2", label ? "grid-cols-[64px_1fr]" : "grid-cols-1")}>
-      {label && <span className="truncate text-[11.5px] text-mute">{label}</span>}
+      {label && <span className="truncate text-[12px] text-mute">{label}</span>}
       <div className={cx("grid gap-1.5", COLS[cols])}>{children}</div>
     </div>
   );
@@ -162,14 +167,37 @@ export function ScrubInput({ label, name, value, onChange, step = 1, min, max, p
     }
   };
 
+  // With both ends known, the field fills behind the number like a slider. It grows out of zero when the range crosses it.
+  const ranged = min !== undefined && max !== undefined && max > min;
+  const at = (v: number) => (ranged ? Math.min(1, Math.max(0, (v - min) / (max - min))) : 0);
+  const zero = at(0);
+  const now = at(value);
+
   return (
-    <label className={cx(FIELD, "flex min-w-0 items-center", disabled && "pointer-events-none opacity-45", scrubbing && "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand)]")}>
+    <label
+      className={cx(
+        FIELD,
+        "relative flex min-w-0 items-center overflow-hidden",
+        disabled && "pointer-events-none opacity-45",
+        scrubbing && "shadow-[inset_0_0_0_1.5px_var(--color-brand)]",
+      )}
+    >
+      {ranged && (
+        <span
+          aria-hidden
+          className={cx("pointer-events-none absolute inset-0 origin-left bg-brand transition-opacity duration-200", scrubbing ? "opacity-28" : "opacity-12")}
+          style={{ transform: `translateX(${Math.min(zero, now) * 100}%) scaleX(${Math.abs(now - zero)})` }}
+        />
+      )}
       <span
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
-        className="grid h-full w-6 shrink-0 cursor-ew-resize touch-none select-none place-items-center text-[11px] text-mute [&>svg]:h-3.5 [&>svg]:w-3.5"
+        className={cx(
+          "relative grid h-full w-7 shrink-0 cursor-ew-resize touch-none select-none place-items-center text-[11.5px] transition-colors duration-150 [&>svg]:h-3.5 [&>svg]:w-3.5",
+          scrubbing ? "font-medium text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]" : "text-mute hover:text-ink",
+        )}
       >
         {label}
       </span>
@@ -184,9 +212,9 @@ export function ScrubInput({ label, name, value, onChange, step = 1, min, max, p
         onFocus={(e) => e.target.select()}
         onBlur={commit}
         onKeyDown={onKey}
-        className="h-full min-w-0 flex-1 bg-transparent pr-1.5 font-mono text-[16px] sm:text-[11.5px] tabular-nums outline-none"
+        className="relative h-full min-w-0 flex-1 bg-transparent pr-1.5 text-[16px] sm:text-[12.5px] tabular-nums outline-none"
       />
-      {unit && <span className="shrink-0 pr-2 text-[11px] text-mute">{unit}</span>}
+      {unit && <span className="relative shrink-0 pr-2 text-[11.5px] text-mute">{unit}</span>}
     </label>
   );
 }
@@ -219,7 +247,7 @@ export function ColorField({ value, onChange, name = "Colour", disabled }: Color
   };
   return (
     <div className={cx(FIELD, "flex min-w-0 items-center", disabled && "pointer-events-none opacity-45")}>
-      <label className="relative ml-1 h-5 w-5 shrink-0 cursor-pointer overflow-hidden rounded-[4px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_15%,transparent)]" style={{ background: value }}>
+      <label className="relative ml-1.5 h-5 w-5 shrink-0 cursor-pointer overflow-hidden rounded-[4px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_15%,transparent)]" style={{ background: value }}>
         <input type="color" aria-label={`${name} picker`} disabled={disabled} value={norm(value) ?? "#000000"} onChange={(e) => onChange(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0" />
       </label>
       <input
@@ -238,7 +266,7 @@ export function ColorField({ value, onChange, name = "Colour", disabled }: Color
         }}
         spellCheck={false}
         autoComplete="off"
-        className="h-full min-w-0 flex-1 bg-transparent px-2 font-mono text-[16px] sm:text-[11.5px] uppercase outline-none"
+        className="h-full min-w-0 flex-1 bg-transparent px-2 font-mono text-[16px] sm:text-[12px] uppercase outline-none"
       />
     </div>
   );

@@ -26,11 +26,11 @@ const STATUS: Record<AvatarStatus, string> = {
 
 // Fallback fills: the name picks one, so the same person always gets the same colour.
 const FILLS = [
-  "bg-ink text-paper",
   "bg-brand text-on-brand",
-  "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]",
-  "bg-[color-mix(in_srgb,var(--color-brand)_14%,var(--color-paper))] text-brand",
-  "bg-[color-mix(in_srgb,var(--color-ink)_70%,var(--color-paper))] text-paper",
+  "bg-[color-mix(in_srgb,var(--color-brand)_16%,var(--color-paper))] text-brand",
+  "bg-[color-mix(in_srgb,var(--color-ink)_12%,var(--color-paper))] text-ink",
+  "bg-[color-mix(in_srgb,var(--color-brand)_32%,var(--color-paper))] text-ink",
+  "bg-[color-mix(in_srgb,var(--color-ink)_22%,var(--color-paper))] text-ink",
 ];
 
 export const initials = (name: string) =>

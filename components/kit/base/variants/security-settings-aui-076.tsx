@@ -8,10 +8,10 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 const HAIR = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]";
 const KEY =
-  "aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]";
+  "aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]";
 const BADGE = "inline-flex items-center gap-1 whitespace-nowrap rounded-[6px] px-1.5 py-0.5 text-[11.5px] font-medium";
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-brand/50";
 const CSS = `
@@ -203,7 +203,7 @@ export function SignInActivity({ events = EVENTS, title = "Sign-in activity", on
             <ol className="mt-4 space-y-2 text-[13px] text-ink-2">
               {["Sign out every session except this one", "Ask for a new password on next sign-in", "Block the device that wasn't you"].map((s, i) => (
                 <li key={s} className="flex items-center gap-2.5">
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-[11px] font-medium tabular-nums text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-[11px] font-medium tabular-nums text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.08)]">
                     {i + 1}
                   </span>
                   {s}
@@ -240,7 +240,7 @@ export function SignInActivity({ events = EVENTS, title = "Sign-in activity", on
                   return (
                     <li
                       key={e.id}
-                      className={cx("relative flex gap-3 rounded-[10px] px-3 py-3 transition-[background-color] duration-150", ask ? "bg-paper-2/70" : "hover:bg-paper-2/70")}
+                      className={cx("relative flex gap-3 rounded-[10px] px-3 py-3 transition-[background-color] duration-150", ask ? "bg-paper-2/70" : "hover:bg-ink/4")}
                       style={rise(i)}
                     >
                       <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-[8px]", ask ? "bg-ink text-paper" : cx("bg-paper-2 text-mute", HAIR))}>

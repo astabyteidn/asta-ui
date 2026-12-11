@@ -2,13 +2,17 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Avatar } from "@/components/kit/avatar";
+import { Badge } from "@/components/kit/badge";
 import { Button } from "@/components/kit/button";
+import { SegmentedControl } from "@/components/kit/segmented-control";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
 const KEYFRAMES = `@keyframes asta-inbox-in { from { opacity: 0; transform: translateY(6px) } }
 @keyframes asta-inbox-bar { from { opacity: 0; transform: translateY(100%) } }
+@keyframes asta-inbox-count { to { transform: scaleX(0) } }
+@keyframes asta-inbox-tick { from { stroke-dashoffset: 1 } }
 @keyframes asta-inbox-star { 0% { transform: scale(1) } 40% { transform: scale(1.35) rotate(-12deg) } 100% { transform: scale(1) } }
 @media (prefers-reduced-motion: reduce) { .asta-inbox-a { animation: none !important; transition: none !important } }`;
 
@@ -40,9 +44,17 @@ export interface InboxProps {
 }
 
 type Filter = "all" | "unread" | "starred";
+const FILTERS = [
+  { value: "all", label: "All" },
+  { value: "unread", label: "Unread" },
+  { value: "starred", label: "Starred" },
+];
+const UNDO_MS = 5000;
+const TINT = "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)]";
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const Icon = ({ d, className = "h-4 w-4", fill }: { d: string; className?: string; fill?: boolean }) => (
-  <svg viewBox="0 0 24 24" className={className} fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
@@ -69,6 +81,7 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
   const btns = useRef(new Map<string, HTMLButtonElement>());
   const flip = useRef<Map<string, number> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const leaving = useRef(new Set<string>());
 
   const q = query.trim().toLowerCase();
   const shown = list.filter(
@@ -84,7 +97,7 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
     const m = flip.current;
     if (!m) return;
     flip.current = null;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduced()) return;
     rows.current.forEach((el, id) => {
       const old = m.get(id);
       if (old === undefined) return el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: EASE });
@@ -108,7 +121,8 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
     if (focus) btns.current.get(id)?.focus();
   };
 
-  const archive = (id: string) => {
+  const drop = (id: string) => {
+    leaving.current.delete(id);
     const index = list.findIndex((m) => m.id === id);
     if (index < 0) return;
     // A pending archive is final once another one starts.
@@ -125,7 +139,20 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
     timer.current = setTimeout(() => {
       onArchive?.(id);
       setUndo(null);
-    }, 5000);
+    }, UNDO_MS);
+  };
+  const dropRef = useRef(drop);
+  useEffect(() => {
+    dropRef.current = drop;
+  });
+  // The row slides out first, then leaves the list and the rest close the gap.
+  const archive = (id: string) => {
+    if (leaving.current.has(id)) return;
+    const el = rows.current.get(id);
+    if (!el || reduced()) return drop(id);
+    leaving.current.add(id);
+    const out = el.animate([{ transform: "none", opacity: 1 }, { transform: "translateX(-40%)", opacity: 0 }], { duration: 200, easing: EASE, fill: "forwards" });
+    out.onfinish = () => dropRef.current(id);
   };
   const restore = () => {
     if (!undo) return;
@@ -159,7 +186,7 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
     else if (open && e.key === "u") patch(open.id, { unread: !open.unread });
   };
 
-  const ghost = "flex h-8 w-8 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50";
+  const ghost = "flex h-8 w-8 items-center justify-center rounded-md text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink pointer-coarse:h-11 pointer-coarse:w-11 focus-visible:ring-2 focus-visible:ring-brand/50";
 
   return (
     <div
@@ -167,28 +194,34 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
       onKeyDown={onKey}
       style={{ height }}
       className={cx(
-        "group/inbox @container relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
+        "group/inbox @container relative w-full overflow-hidden rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
       <style href="asta-inbox" precedence="asta">{KEYFRAMES}</style>
-      <div className="flex h-full @min-[640px]:grid @min-[640px]:grid-cols-[minmax(260px,340px)_1fr]">
+      <div className="flex h-full @min-[640px]:grid @min-[640px]:grid-cols-[minmax(260px,320px)_1fr] @min-[640px]:grid-rows-[minmax(0,1fr)]">
         {/* List */}
         <section
           aria-label="Messages"
           className={cx(
-            "asta-inbox-a absolute inset-0 flex flex-col bg-paper transition-transform duration-500 @min-[640px]:static",
-            "@min-[640px]:shadow-[1px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+            "asta-inbox-a absolute inset-0 flex min-h-0 flex-col bg-paper transition-transform duration-500 @min-[640px]:relative @min-[640px]:inset-auto",
+            "@min-[640px]:shadow-[inset_-1px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
             "group-data-[view=message]/inbox:-translate-x-[30%] @min-[640px]:group-data-[view=message]/inbox:translate-x-0",
           )}
           style={{ transitionTimingFunction: EASE }}
         >
           <div className="flex flex-col gap-2.5 p-3 pb-2">
-            <div className="flex items-center justify-between px-1">
+            <div className="flex h-6 items-center justify-between px-1">
               <h2 className="text-[15px] font-medium tracking-[-0.01em]">Inbox</h2>
-              <span className="text-[12px] tabular-nums text-mute">{unread} unread</span>
+              {unread > 0 ? (
+                <Badge size="sm" tone="accent" className="tabular-nums">
+                  {unread} unread
+                </Badge>
+              ) : (
+                <span className="text-[12px] text-mute">All read</span>
+              )}
             </div>
-            <label className="flex h-9 items-center gap-2 rounded-lg bg-paper-2 px-2.5 text-mute focus-within:shadow-[inset_0_0_0_1px_var(--color-brand)]">
+            <label className="flex h-9 items-center gap-2 rounded-lg bg-paper-2 px-2.5 text-mute transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] pointer-coarse:h-11">
               <Icon d="M4.5 10.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15l5 5" className="h-3.5 w-3.5 shrink-0" />
               <input
                 type="search"
@@ -201,23 +234,7 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
                 className="h-full min-w-0 flex-1 bg-transparent text-[16px] sm:text-[13px] text-ink outline-none placeholder:text-mute [&::-webkit-search-cancel-button]:hidden"
               />
             </label>
-            <div role="radiogroup" aria-label="Show" className="flex gap-1">
-              {(["all", "unread", "starred"] as const).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  role="radio"
-                  aria-checked={filter === f}
-                  onClick={() => setFilter(f)}
-                  className={cx(
-                    "h-7 rounded-md px-2.5 text-[12px] font-medium capitalize outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/50",
-                    filter === f ? "bg-ink text-paper" : "text-mute hover:bg-paper-2 hover:text-ink",
-                  )}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl segments={FILTERS} value={filter} onChange={(v) => setFilter(v as Filter)} size="sm" full label="Show" />
           </div>
           <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-14">
             {shown.length === 0 && <li className="px-3 py-10 text-center text-[13px] text-mute">{q ? `Nothing matches “${query}”` : filter === "all" ? "Inbox zero. Nice." : `No ${filter} messages`}</li>}
@@ -241,22 +258,35 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
                     aria-current={active || undefined}
                     onClick={() => select(m.id)}
                     className={cx(
-                      "flex w-full gap-3 rounded-[10px] px-2.5 py-2.5 pr-9 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50",
-                      active ? "bg-paper-2" : "hover:bg-paper-2/60",
+                      "flex w-full gap-2.5 rounded-[10px] py-2.5 pl-1.5 pr-3 text-left outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50",
+                      active ? TINT : "hover:bg-ink/4",
                     )}
                   >
-                    <span className="relative">
-                      <Avatar name={m.from} size="sm" />
-                      {m.unread && <span className="absolute -left-1 top-0 h-2 w-2 rounded-full bg-brand ring-2 ring-paper" aria-label="Unread" />}
+                    {/* The unread dot has its own gutter, so it never sits on the avatar. */}
+                    <span className="flex w-2 shrink-0 justify-center pt-3">
+                      <span className={cx("h-2 w-2 rounded-full bg-brand transition-[transform,opacity] duration-200 ease-out", m.unread ? "scale-100 opacity-100" : "scale-50 opacity-0")} />
+                      {m.unread && <span className="sr-only">Unread</span>}
                     </span>
+                    <Avatar name={m.from} size="sm" />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2">
-                        <span className={cx("truncate text-[13px]", m.unread ? "font-semibold" : "font-medium text-ink-2")}>{m.from}</span>
-                        <span className="shrink-0 text-[11px] tabular-nums text-mute">{m.time}</span>
+                        <span className={cx("truncate text-[13.5px] tracking-[-0.01em]", m.unread ? "font-semibold" : "font-medium text-ink-2")}>{m.from}</span>
+                        <span className="shrink-0 text-[11.5px] tabular-nums text-mute">{m.time}</span>
                       </span>
-                      <span className={cx("block truncate text-[12.5px]", m.unread ? "text-ink" : "text-ink-2")}>{m.subject}</span>
-                      <span className="block truncate text-[12px] text-mute">{m.preview}</span>
+                      <span className={cx("mt-0.5 block truncate text-[13px]", m.unread ? "text-ink" : "text-ink-2")}>{m.subject}</span>
+                      <span className="block truncate pr-6 text-[12.5px] text-mute group-focus-within/row:pr-14 group-hover/row:pr-14">{m.preview}</span>
                     </span>
+                  </button>
+                  <span className="absolute bottom-1.5 right-1.5 flex">
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label={`Archive ${m.subject}`}
+                    title="Archive"
+                    onClick={() => archive(m.id)}
+                    className="flex h-7 w-7 items-center justify-center rounded-md text-mute opacity-0 outline-none transition-[opacity,color,background-color] duration-150 hover:bg-ink/6 hover:text-ink group-focus-within/row:opacity-100 group-hover/row:opacity-100 pointer-coarse:hidden"
+                  >
+                    <Icon d={ARCHIVE} className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
@@ -264,24 +294,33 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
                     aria-pressed={!!m.starred}
                     onClick={() => patch(m.id, { starred: !m.starred })}
                     className={cx(
-                      "absolute bottom-2 right-1.5 flex h-7 w-7 items-center justify-center rounded-md outline-none transition-[opacity,color] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50",
-                      m.starred ? "text-brand" : "text-mute opacity-0 hover:text-ink group-hover/row:opacity-100 max-[640px]:opacity-100",
+                      "flex h-7 w-7 items-center justify-center rounded-md outline-none transition-[opacity,color,background-color] duration-150 hover:bg-ink/6 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand/50",
+                      m.starred ? "text-brand" : "text-mute opacity-0 hover:text-ink group-hover/row:opacity-100 pointer-coarse:opacity-100",
                     )}
                   >
                     <span key={String(!!m.starred)} className={cx("flex", m.starred && "asta-inbox-a animate-[asta-inbox-star_.4s_cubic-bezier(.16,1,.3,1)]")}>
                       <Icon d={STAR} className="h-3.5 w-3.5" fill={m.starred} />
                     </span>
                   </button>
+                  </span>
                 </li>
               );
             })}
           </ul>
           {undo && (
-            <div role="status" className="asta-inbox-a absolute inset-x-3 bottom-3 flex animate-[asta-inbox-bar_.4s_cubic-bezier(.16,1,.3,1)_both] items-center justify-between gap-3 rounded-[10px] bg-ink px-3.5 py-2.5 text-[12.5px] text-paper shadow-[0_12px_28px_-12px_rgb(0_0_0/0.5)]">
-              <span className="truncate">Archived “{undo.msg.subject}”</span>
-              <button type="button" onClick={restore} className="shrink-0 rounded px-1 font-medium text-paper underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-paper/60">
+            <div
+              key={undo.msg.id}
+              role="status"
+              className="asta-inbox-a absolute inset-x-3 bottom-3 flex animate-[asta-inbox-bar_.35s_cubic-bezier(.16,1,.3,1)_both] items-center justify-between gap-3 overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--color-ink)_5%,var(--color-paper))] py-2 pl-3.5 pr-2 text-[13px] shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_12px_32px_-10px_rgb(0_0_0/0.35)]"
+            >
+              <span className="truncate text-ink-2">
+                Archived <span className="text-ink">{undo.msg.subject}</span>
+              </span>
+              <Button size="xs" variant="outline" onClick={restore}>
                 Undo
-              </button>
+              </Button>
+              {/* Runs out with the chance to undo. */}
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand" style={{ animation: `asta-inbox-count ${UNDO_MS}ms linear forwards` }} />
             </div>
           )}
         </section>
@@ -290,14 +329,14 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
         <section
           aria-label="Message"
           className={cx(
-            "asta-inbox-a absolute inset-0 flex min-w-0 flex-col bg-paper transition-transform duration-500 @min-[640px]:static",
+            "asta-inbox-a absolute inset-0 flex min-h-0 min-w-0 flex-col bg-paper transition-transform duration-500 @min-[640px]:static",
             "translate-x-full group-data-[view=message]/inbox:translate-x-0 @min-[640px]:translate-x-0",
           )}
           style={{ transitionTimingFunction: EASE }}
         >
           {open ? (
             <div key={open.id} className="asta-inbox-a flex min-h-0 flex-1 animate-[asta-inbox-in_.35s_cubic-bezier(.16,1,.3,1)_both] flex-col">
-              <div className="flex items-center gap-1 px-3 py-2.5">
+              <div className="flex items-center gap-1 px-3 py-2 shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--color-ink)_7%,transparent)]">
                 <button type="button" onClick={() => setView("list")} aria-label="Back to inbox" className={cx(ghost, "@min-[640px]:hidden")}>
                   <Icon d="M14.5 6l-6 6 6 6" />
                 </button>
@@ -313,27 +352,31 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
                   </button>
                 </div>
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 @min-[640px]:px-7">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 @min-[640px]:px-7 @min-[640px]:py-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-[18px] font-medium leading-snug tracking-[-0.02em]">{open.subject}</h3>
-                  {open.label && <span className="rounded-md bg-paper-2 px-1.5 py-0.5 text-[11px] text-mute">{open.label}</span>}
+                  <h3 className="text-[20px] font-medium leading-snug tracking-[-0.02em]">{open.subject}</h3>
+                  {open.label && (
+                    <Badge size="sm" variant="outline">
+                      {open.label}
+                    </Badge>
+                  )}
                 </div>
                 <div className="mt-4 flex items-center gap-3">
                   <Avatar name={open.from} size="md" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13.5px] font-medium">{open.from}</p>
-                    <p className="truncate text-[12px] text-mute">{open.email}</p>
+                    <p className="truncate text-[14px] font-medium tracking-[-0.01em]">{open.from}</p>
+                    <p className="truncate text-[12.5px] text-mute">{open.email}</p>
                   </div>
-                  <span className="shrink-0 text-[12px] text-mute">{open.time}</span>
+                  <span className="shrink-0 text-[12.5px] tabular-nums text-mute">{open.time}</span>
                 </div>
-                <div className="mt-5 flex max-w-[60ch] flex-col gap-3 text-[13.5px] leading-relaxed text-ink-2">
+                <div className="mt-6 flex max-w-[62ch] flex-col gap-3.5 text-[14.5px] leading-[1.65] text-ink-2">
                   {open.body.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
                 </div>
               </div>
               <form
-                className="m-3 mt-0 flex flex-col gap-2 rounded-xl bg-paper-2 p-2.5"
+                className="m-3 mt-0 flex flex-col gap-1 rounded-[10px] bg-paper p-2 pl-2.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (!reply.trim()) return;
@@ -352,13 +395,18 @@ export function Inbox({ messages, onArchive, onReply, height = 560, className }:
                   rows={2}
                   placeholder={`Reply to ${open.from.split(" ")[0]}…`}
                   aria-label="Reply"
-                  className="w-full resize-none bg-transparent px-1.5 text-[16px] sm:text-[13px] leading-relaxed text-ink outline-none placeholder:text-mute"
+                  className="w-full resize-none bg-transparent px-1 pt-1 text-[16px] sm:text-[14px] leading-relaxed text-ink outline-none placeholder:text-mute"
                 />
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate px-1.5 text-[11.5px] text-mute" aria-live="polite">
-                    {sent ? `Reply sent to ${sent}` : "⌘ Enter to send"}
+                  <span className="flex min-w-0 items-center gap-1.5 px-1 text-[12px] text-mute" aria-live="polite">
+                    {sent && (
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="m4 12.5 5.5 5.5L20 7" pathLength={1} strokeDasharray={1} className="asta-inbox-a animate-[asta-inbox-tick_.4s_cubic-bezier(.16,1,.3,1)_both]" />
+                      </svg>
+                    )}
+                    <span className={cx("truncate", sent && "text-ink-2")}>{sent ? `Reply sent to ${sent}` : "⌘ Enter to send"}</span>
                   </span>
-                  <Button type="submit" size="xs" variant="accent" disabled={!reply.trim()}>
+                  <Button type="submit" size="sm" variant="accent" disabled={!reply.trim()}>
                     Send
                   </Button>
                 </div>

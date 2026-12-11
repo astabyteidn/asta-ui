@@ -72,7 +72,7 @@ const THEMES: { v: AccountTheme; label: string; d: string }[] = [
 ];
 
 const ITEM =
-  "flex h-9 w-full cursor-pointer select-none items-center gap-2.5 rounded-[8px] px-2.5 text-left text-[13.5px] text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2 [&>svg]:text-mute";
+  "flex h-9 w-full cursor-pointer select-none items-center gap-2.5 rounded-[8px] px-2.5 text-left text-[13.5px] text-ink outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:bg-ink/6 [&>svg]:text-mute";
 
 function Avatar({ name, size }: { name: string; size: number }) {
   return (
@@ -199,7 +199,7 @@ export function AccountMenu({
           }
         }}
         className={cx(
-          "inline-flex items-center gap-2.5 rounded-[10px] text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2 aria-expanded:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+          "inline-flex items-center gap-2.5 rounded-[10px] text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-ink/6 aria-expanded:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
           compact ? "h-11 w-11 justify-center sm:h-9 sm:w-9" : "h-11 py-1 pl-1.5 pr-2.5",
         )}
       >
@@ -226,7 +226,7 @@ export function AccountMenu({
           aria-label="Account"
           onKeyDown={onKey}
           className={cx(
-            "absolute top-full z-30 mt-2 w-[280px] max-w-[calc(100vw-40px)] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]",
+            "absolute top-full z-30 mt-2 w-[280px] max-w-[calc(100vw-40px)] rounded-[12px] bg-paper p-1.5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_18px_40px_-14px_rgb(0_0_0/0.26)]",
             align === "end" ? "right-0" : "left-0",
           )}
           style={{ animation: "aui142-in .2s cubic-bezier(.16,1,.3,1) both", transformOrigin: align === "end" ? "top right" : "top left" }}
@@ -298,7 +298,7 @@ export function AccountMenu({
                   title={t.label}
                   tabIndex={-1}
                   onClick={() => setTheme(t.v)}
-                  className="grid h-7 w-8 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                  className="grid h-7 w-8 place-items-center rounded-[6px] text-mute outline-none transition-[background-color,color,box-shadow] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-checked:bg-paper aria-checked:text-ink aria-checked:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
                 >
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d={t.d} />

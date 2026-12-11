@@ -122,10 +122,10 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
     onMute?.(g.id, next);
   };
 
-  const small = "h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40 disabled:pointer-events-none";
+  const small = "h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40 disabled:pointer-events-none";
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui224 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui224 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-notification-center-aui-224" precedence="asta">
         {CSS}
       </style>
@@ -153,7 +153,7 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
           const people = [...new Set(g.entries.map((e) => e.actor))];
           const panel = `${uid}-${g.id}`;
           return (
-            <li key={g.id} className={cx("rounded-[10px] transition-[background-color] duration-150", unread > 0 ? "bg-[color-mix(in_srgb,var(--color-brand)_4%,transparent)]" : "hover:bg-paper-2/70")}>
+            <li key={g.id} className={cx("rounded-[10px] transition-[background-color] duration-150", unread > 0 ? "bg-[color-mix(in_srgb,var(--color-brand)_4%,transparent)]" : "hover:bg-ink/4")}>
               <div className="flex items-start gap-3 px-3 py-3.5">
                 {/* Up to three faces, the newest on top. */}
                 <span aria-hidden className="relative mt-0.5 flex h-9 w-12 shrink-0">
@@ -211,7 +211,7 @@ export function GroupedNotificationFeed({ groups = GROUPS, onRead, onMute, onOpe
                                   setRead((r) => (r.includes(e.id) ? r : [...r, e.id]));
                                   onOpen?.(g.id, e.id);
                                 }}
-                                className="flex w-full items-start gap-2 rounded-[8px] px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50"
+                                className="flex w-full items-start gap-2 rounded-[8px] px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow] duration-150 hover:bg-paper hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50"
                               >
                                 <span className="min-w-0 flex-1">
                                   <span className="flex items-center gap-1.5 text-[12px] tabular-nums text-mute">

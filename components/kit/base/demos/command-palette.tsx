@@ -2,24 +2,44 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Avatar } from "@/components/kit/base/avatar";
 import { Button } from "@/components/kit/base/button";
 import { CommandPalette, type Command } from "@/components/kit/base/command-palette";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
-const DOC = "M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5";
-const CLOCK = "M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M12 7.5V12l3 2";
+const DOC = icon("M6 3.5h8l4.5 4.5v12.5H6ZM14 3.5V8h4.5");
+
+const PAGES: Record<string, [title: string, meta: string][]> = {
+  Projects: [
+    ["Autumn campaign", "Edited 12 minutes ago"],
+    ["Poster series", "Edited yesterday"],
+    ["Brand guide", "Edited on Monday"],
+  ],
+  Invoices: [
+    ["November", "$480, paid"],
+    ["October", "$480, paid"],
+    ["September", "$420, paid"],
+  ],
+  Team: [
+    ["Maya Lindqvist", "Design lead"],
+    ["Jonah Reyes", "Engineer"],
+    ["Priya Nair", "Research"],
+  ],
+};
 
 export default function CommandPaletteDemo() {
   const [open, setOpen] = useState(false);
-  const [last, setLast] = useState("");
+  const [page, setPage] = useState("Projects");
+  const [made, setMade] = useState(0);
+  const [note, setNote] = useState("");
   const root = useRef<HTMLDivElement>(null);
   const inside = useRef(false);
 
-  // ⌘J / Ctrl+J opens it, but only while the pointer or focus is inside this demo.
+  // ⌘J or Ctrl+J opens it, but only while the pointer or focus is inside this demo.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const here = inside.current || root.current?.contains(document.activeElement);
@@ -32,47 +52,71 @@ export default function CommandPaletteDemo() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const go = (label: string) => () => setLast(label);
+  const visit = (name: string) => () => {
+    setPage(name);
+    setNote("");
+  };
   const commands: Command[] = [
-    { id: "r1", group: "Recent", label: "Pricing page", icon: icon(CLOCK), onSelect: go("Pricing page") },
-    { id: "r2", group: "Recent", label: "Invite teammates", icon: icon(CLOCK), onSelect: go("Invite teammates") },
-    { id: "p1", group: "Pages", label: "Dashboard", icon: icon(DOC), shortcut: "G D", onSelect: go("Dashboard") },
-    { id: "p2", group: "Pages", label: "Projects", icon: icon(DOC), shortcut: "G P", onSelect: go("Projects") },
-    { id: "p3", group: "Pages", label: "Billing and invoices", icon: icon(DOC), keywords: "payment plan", onSelect: go("Billing and invoices") },
-    { id: "p4", group: "Pages", label: "Team settings", icon: icon(DOC), keywords: "members", onSelect: go("Team settings") },
-    { id: "a1", group: "Actions", label: "Create new project", icon: icon("M12 5v14M5 12h14"), shortcut: "⌘N", onSelect: go("Create new project") },
-    { id: "a2", group: "Actions", label: "Copy current link", icon: icon("M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"), shortcut: "⌘⇧C", onSelect: go("Copy current link") },
-    { id: "a3", group: "Actions", label: "Switch theme", icon: icon("M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"), keywords: "dark light mode", onSelect: go("Switch theme") },
-    { id: "a4", group: "Actions", label: "Log out", icon: icon("M10 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h4M10 12h10M16 8l4 4-4 4"), onSelect: go("Log out") },
+    { id: "p1", group: "Go to", label: "Projects", icon: DOC, shortcut: "G P", onSelect: visit("Projects") },
+    { id: "p2", group: "Go to", label: "Invoices", icon: DOC, shortcut: "G I", keywords: "billing payment", onSelect: visit("Invoices") },
+    { id: "p3", group: "Go to", label: "Team", icon: DOC, shortcut: "G T", keywords: "members people", onSelect: visit("Team") },
+    {
+      id: "a1",
+      group: "Actions",
+      label: "New project",
+      icon: icon("M12 5v14M5 12h14"),
+      shortcut: "⌘N",
+      keywords: "create add",
+      onSelect: () => {
+        visit("Projects")();
+        setMade((n) => n + 1);
+      },
+    },
+    { id: "a2", group: "Actions", label: "Copy link to this page", icon: icon("M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"), shortcut: "⌘⇧C", onSelect: () => setNote("Link copied") },
+    ...PAGES.Team.map(([name, role], i) => ({ id: `t${i}`, group: "People", label: name, hint: role, icon: <Avatar name={name} size="xs" />, onSelect: visit("Team") })),
   ];
+  const rows = page === "Projects" ? [...Array.from({ length: made }, (_, i) => [`Untitled ${made - i}`, "Just now"]), ...PAGES.Projects].slice(0, 5) : PAGES[page];
 
   return (
     <div
       ref={root}
       onPointerEnter={() => (inside.current = true)}
       onPointerLeave={() => (inside.current = false)}
-      className="relative flex min-h-[420px] w-full flex-col items-center justify-center gap-4 overflow-hidden p-4 sm:p-8"
+      className="relative flex min-h-[500px] w-full items-start justify-center overflow-hidden p-4 sm:p-8"
     >
-      <Button
-        variant="outline"
-        kbd="⌘J"
-        onClick={() => setOpen(true)}
-        className="w-full max-w-[300px] !justify-between font-normal text-mute"
-        iconLeft={icon("M4.5 10.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15l5 5")}
-      >
-        <span className="mr-auto">Search or run a command…</span>
-      </Button>
-      <p className="text-[13px] text-mute" aria-live="polite">
-        {last ? (
-          <>
-            Ran <span className="text-ink">{last}</span>
-          </>
-        ) : (
-          "Click it, or hover here and press ⌘J."
-        )}
-      </p>
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
+        <header className="flex items-center gap-4 border-b border-ink/8 p-3 pl-5">
+          <span className="text-[15px] font-medium tracking-[-0.02em] text-ink max-sm:hidden">Astabyte</span>
+          <Button
+            variant="outline"
+            kbd="⌘J"
+            onClick={() => setOpen(true)}
+            className="ml-auto w-full font-normal sm:max-w-[320px] [&>span]:w-full"
+            iconLeft={icon("M4.5 10.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15l5 5")}
+          >
+            <span className="mr-auto text-mute">Search or run a command</span>
+          </Button>
+        </header>
+        <div className="p-5">
+          <p className="flex items-baseline justify-between text-[17px] font-medium tracking-[-0.02em] text-ink">
+            {page}
+            <span role="status" className="text-[13px] font-normal tracking-normal text-brand">
+              {note}
+            </span>
+          </p>
+          <ul className="mt-2">
+            {rows.map(([title, meta]) => (
+              <li key={title} className="flex items-center gap-3 border-b border-ink/8 py-3 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] last:border-0 motion-reduce:transition-none starting:translate-y-1 starting:opacity-0">
+                {page === "Team" ? <Avatar name={title} size="sm" /> : <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink/6 text-mute [&_svg]:h-4 [&_svg]:w-4">{DOC}</span>}
+                <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{title}</span>
+                <span className="shrink-0 text-[13px] tabular-nums text-mute">{meta}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-      <CommandPalette open={open} onOpenChange={setOpen} commands={commands} groups={["Recent", "Pages", "Actions"]} contained />
+      <CommandPalette open={open} onOpenChange={setOpen} commands={commands} groups={["Go to", "Actions", "People"]} placeholder="Search pages, actions and people" contained />
     </div>
   );
 }

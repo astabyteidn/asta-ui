@@ -31,7 +31,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[560px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6">
+      <div className="w-full max-w-[560px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Product photos</p>
@@ -68,7 +68,7 @@ export default function Demo() {
                   setPhotos((ps) => [...ps, next]);
                   setSay(`${next.angle} added`);
                 }}
-                className="group flex h-full w-full flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_18%,transparent)] text-[12px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2/70 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="group flex h-full w-full flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--color-ink)_18%,transparent)] text-[12px] font-medium text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-ink/4 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <span aria-hidden className="grid h-8 w-8 place-items-center rounded-[8px] bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-transform duration-200 group-active:scale-[0.94]">
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

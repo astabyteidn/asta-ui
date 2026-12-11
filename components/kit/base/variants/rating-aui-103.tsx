@@ -78,7 +78,7 @@ export function SatisfactionRating({
   };
 
   const card =
-    "w-full max-w-[440px] rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+    "w-full max-w-[440px] rounded-[14px] bg-paper p-5 sm:p-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
   if (state === "sent") {
     return (
@@ -129,7 +129,7 @@ export function SatisfactionRating({
                 key={label}
                 className={cx(
                   "group relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[9px] px-1 py-2.5 transition-[background-color,box-shadow] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/50",
-                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60",
+                  on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-paper/60",
                 )}
               >
                 <input type="radio" name={`${uid}-score`} value={s} checked={on} onChange={() => pick(s)} className="sr-only" />
@@ -163,7 +163,7 @@ export function SatisfactionRating({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder={score <= 3 ? "e.g. I waited 20 minutes for a reply" : "e.g. Rani fixed my DNS in one go"}
-            className="mt-2 block w-full resize-none rounded-[10px] bg-paper px-3 py-2.5 text-[16px] leading-relaxed text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[13.5px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),inset_0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]"
+            className="mt-2 block w-full resize-none rounded-[10px] bg-paper px-3 py-2.5 text-[16px] leading-relaxed text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-mute sm:text-[13.5px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),inset_0_1px_2px_rgb(0_0_0/0.05)] focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]"
           />
           <div className="mt-1.5 flex justify-between gap-3 text-[12px] text-mute">
             <span role={state === "error" ? "alert" : undefined} className={state === "error" ? "text-ink" : ""}>

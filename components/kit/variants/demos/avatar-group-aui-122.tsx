@@ -24,7 +24,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-start justify-center p-5 pt-10 sm:p-8 sm:pt-14">
-      <div className="w-full max-w-[600px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="w-full max-w-[600px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div className="flex items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
           <div className="min-w-0">
             <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Sprint 48</h3>
@@ -34,7 +34,7 @@ export default function Demo() {
         </div>
         <ul className="mt-3 px-2 pb-2 sm:px-3">
           {TASKS.map((t) => (
-            <li key={t.id} className="flex min-h-[60px] items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-paper-2/70">
+            <li key={t.id} className="flex min-h-[60px] items-center gap-3 rounded-[10px] px-3 py-2.5 transition-[background-color] duration-150 hover:bg-ink/4">
               <div className="min-w-0 flex-1">
                 <p className="text-pretty text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-ink">{t.title}</p>
                 <p className="mt-1 flex items-center gap-2 text-[12px] text-mute">

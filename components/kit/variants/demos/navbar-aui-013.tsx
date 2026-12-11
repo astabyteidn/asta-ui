@@ -60,7 +60,7 @@ export default function Demo() {
               <a href="#" onClick={(e) => e.preventDefault()} className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13.5px] font-medium text-on-brand transition-transform duration-300 hover:-translate-y-px active:scale-[.97]">
                 Read the quick start
               </a>
-              <button type="button" onClick={() => setCopied(true)} className={`inline-flex h-9 items-center gap-2 rounded-lg bg-paper px-3 font-mono text-[12.5px] text-ink transition-colors hover:bg-paper-2 ${RING}`}>
+              <button type="button" onClick={() => setCopied(true)} className={`inline-flex h-9 items-center gap-2 rounded-lg bg-paper px-3 font-mono text-[12.5px] text-ink transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper))] ${RING}`}>
                 <span className="text-mute">$</span> pnpm add asta-ui
                 <span className="font-sans text-[11.5px] text-mute">{copied ? "Copied" : "Copy"}</span>
               </button>
@@ -75,7 +75,7 @@ export default function Demo() {
               <ul className="mt-1">
                 {RESULTS.map((r) => (
                   <li key={r.label}>
-                    <button type="button" onClick={() => setSearch(false)} className="flex w-full items-center rounded-[8px] px-3 py-2 text-left text-[13.5px] text-ink hover:bg-paper-2 focus-visible:bg-paper-2 focus-visible:outline-none">
+                    <button type="button" onClick={() => setSearch(false)} className="flex w-full items-center rounded-[8px] px-3 py-2 text-left text-[13.5px] text-ink hover:bg-ink/6 focus-visible:bg-ink/6 focus-visible:outline-none">
                       {r.label}
                       <span className="ml-auto text-[12px] text-mute">{r.where}</span>
                     </button>

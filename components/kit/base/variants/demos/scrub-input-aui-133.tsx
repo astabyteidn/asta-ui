@@ -13,10 +13,10 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="grid w-full max-w-[640px] grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:grid-cols-[minmax(0,1fr)_268px]">
+      <div className="grid w-full max-w-[640px] grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] sm:grid-cols-[minmax(0,1fr)_268px]">
         {/* The canvas: the card follows every field. */}
         <div className="relative grid min-h-[240px] place-items-center overflow-hidden bg-paper-2 bg-[image:radial-gradient(color-mix(in_srgb,var(--color-ink)_10%,transparent)_1px,transparent_1px)] bg-[length:16px_16px] p-6">
-          <span className="absolute left-3 top-3 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]">100%</span>
+          <span className="absolute left-3 top-3 rounded-[6px] bg-paper px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08)]">100%</span>
           <div
             className="w-[188px] bg-ink bg-[image:linear-gradient(150deg,rgb(255_255_255/0.14),transparent_55%)] p-4 text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_2px_4px_rgb(0_0_0/0.12),0_20px_40px_-18px_rgb(0_0_0/0.5)]"
             style={{ opacity: opacity / 100, borderRadius: radius, transform: `scale(${scale}) rotate(${tilt}deg)` }}

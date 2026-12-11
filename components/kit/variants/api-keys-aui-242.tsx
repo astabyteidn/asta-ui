@@ -105,7 +105,7 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
   const count = (e: "live" | "test") => keys.filter((k) => k.env === e).length;
 
   return (
-    <section aria-labelledby={`${uid}-t`} className={cx("aui242 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-t`} className={cx("aui242 w-full rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-api-keys-aui-242" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-end justify-between gap-3 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
         <div>
@@ -133,7 +133,7 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
                   setEnv(e);
                   setOpen(null);
                 }}
-                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-selected:bg-paper aria-selected:text-ink aria-selected:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]"
+                className="h-7 rounded-[7px] px-2.5 text-[12.5px] font-medium text-mute outline-none transition-[background-color,color] duration-150 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-selected:bg-paper aria-selected:text-ink aria-selected:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]"
               >
                 {e === "live" ? "Live" : "Test"} <span className="ml-0.5 tabular-nums text-mute">{count(e)}</span>
               </button>
@@ -180,7 +180,7 @@ export function ApiKeyUsage({ keys = KEYS, days = DAYS, loading, warnAt = 0.85, 
                   aria-expanded={isOpen}
                   aria-controls={`${uid}-${k.id}`}
                   onClick={() => setOpen(isOpen ? null : k.id)}
-                  className="grid w-full grid-cols-[minmax(0,1fr)_92px] items-center gap-x-4 gap-y-3 px-5 py-3.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:grid-cols-[minmax(0,1.4fr)_92px_minmax(0,1fr)_64px_24px] sm:px-6"
+                  className="grid w-full grid-cols-[minmax(0,1fr)_92px] items-center gap-x-4 gap-y-3 px-5 py-3.5 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:bg-ink/4 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/50 sm:grid-cols-[minmax(0,1.4fr)_92px_minmax(0,1fr)_64px_24px] sm:px-6"
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{k.name}</span>

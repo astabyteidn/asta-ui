@@ -40,7 +40,7 @@ const SHELL: Record<SplitTone, string> = {
     "text-on-brand bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-brand)_78%,white)_0%,var(--color-brand)_55%,color-mix(in_srgb,var(--color-brand)_86%,black)_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_0_0_1px_color-mix(in_srgb,var(--color-brand)_78%,black),0_2px_4px_-1px_color-mix(in_srgb,var(--color-brand)_45%,transparent),0_6px_14px_-6px_color-mix(in_srgb,var(--color-brand)_50%,transparent)]",
   dark: "text-paper bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-ink)_72%,var(--color-paper))_0%,var(--color-ink)_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_1px_var(--color-ink),0_2px_4px_-1px_rgb(0_0_0/0.35)]",
   outline:
-    "text-ink bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-paper-2)_70%,var(--color-paper))_100%)] shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+    "text-ink bg-[linear-gradient(180deg,var(--color-paper)_0%,color-mix(in_srgb,var(--color-paper-2)_70%,var(--color-paper))_100%)] shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent),0_1px_2px_rgb(0_0_0/0.06)]",
 };
 
 const SEG =
@@ -155,7 +155,7 @@ export function SplitButton({ children, icon, items, onAction, onSelect, tone = 
               onSelect?.(it.id);
               close();
             }}
-            className="flex w-full items-start gap-2.5 rounded-[7px] px-2.5 py-2 text-left outline-none transition-[background-color] duration-100 hover:bg-paper-2 focus-visible:bg-paper-2 disabled:opacity-50 [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-mute"
+            className="flex w-full items-start gap-2.5 rounded-[7px] px-2.5 py-2 text-left outline-none transition-[background-color] duration-100 hover:bg-ink/6 focus-visible:bg-ink/6 disabled:opacity-50 [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-mute"
           >
             {it.icon}
             <span className="min-w-0">

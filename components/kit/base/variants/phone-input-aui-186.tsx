@@ -47,7 +47,7 @@ const SAMPLE: PhoneEntry[] = [
 
 const slots = (mask: string) => mask.split("").filter((c) => c === "#").length;
 const field =
-  "h-11 w-full rounded-[8px] bg-paper text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-shadow duration-200 focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:h-9 sm:text-[13.5px]";
+  "h-11 w-full rounded-[8px] bg-paper text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-shadow duration-200 focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] sm:h-9 sm:text-[13.5px]";
 const select = `${field} appearance-none pl-2.5 pr-7`;
 
 /** A native select with a chevron drawn in the ink colour. */

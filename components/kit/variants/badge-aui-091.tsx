@@ -93,7 +93,7 @@ export function StatusDotBadge({
           (status === "operational"
             ? "bg-[color-mix(in_srgb,var(--color-brand)_9%,transparent)] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
             : status === "outage"
-              ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]"
+              ? "bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.18)]"
               : "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"),
         appearance === "plain" && "text-ink",
         className,

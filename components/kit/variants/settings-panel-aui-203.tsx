@@ -77,7 +77,7 @@ function Box({ state, locked }: { state: boolean | "mixed"; locked?: boolean }) 
           ? locked
             ? "bg-[color-mix(in_srgb,var(--color-ink)_30%,var(--color-paper))] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]"
             : "bg-brand bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]"
-          : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_5%,transparent)]",
+          : "bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_1px_rgb(0_0_0/0.05)]",
       )}
     >
       {state === "mixed" ? (
@@ -155,7 +155,7 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
   const word = { idle: "Changes save on their own", saving: "Saving…", saved: "Saved", error: "Couldn't save that change. It was put back, try again." }[status];
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui203 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui203 w-full overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-settings-panel-aui-203" precedence="asta">
         {CSS}
       </style>
@@ -206,7 +206,7 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
                     aria-checked={st}
                     aria-label={`${c.label} for every event`}
                     onClick={() => toggleColumn(c.id)}
-                    className="mx-auto flex flex-col items-center gap-1.5 rounded-[8px] px-2 py-1.5 text-[12px] font-medium text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50"
+                    className="mx-auto flex flex-col items-center gap-1.5 rounded-[8px] px-2 py-1.5 text-[12px] font-medium text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50"
                   >
                     {c.label}
                     <Box state={st} />
@@ -224,7 +224,7 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
               </th>
             </tr>
             {g.events.map((ev) => (
-              <tr key={ev.id} className="transition-[background-color] duration-150 hover:bg-paper-2/60">
+              <tr key={ev.id} className="transition-[background-color] duration-150 hover:bg-ink/4">
                 <th scope="row" className="px-5 py-2.5 font-normal sm:px-6">
                   <span className="block text-[13.5px] font-medium tracking-[-0.005em] text-ink">{ev.label}</span>
                   {ev.description && <span className="mt-0.5 block text-[12px] leading-snug text-mute">{ev.description}</span>}
@@ -242,7 +242,7 @@ export function NotificationMatrix({ channels = CHANNELS, groups = GROUPS, defau
                         aria-label={`${ev.label} by ${c.label}${lock ? ", required" : ""}`}
                         title={lock ? "Required so you never miss a failed payment" : undefined}
                         onClick={() => toggle(ev, c.id)}
-                        className={cx("relative mx-auto grid h-9 w-9 place-items-center rounded-[8px] outline-none transition-[background-color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", lock ? "cursor-not-allowed" : "hover:bg-paper-2")}
+                        className={cx("relative mx-auto grid h-9 w-9 place-items-center rounded-[8px] outline-none transition-[background-color] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50", lock ? "cursor-not-allowed" : "hover:bg-ink/6")}
                       >
                         <Box state={on || lock} locked={lock} />
                         {lock && (

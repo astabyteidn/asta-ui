@@ -23,7 +23,7 @@
 }
 .asta-thinking-head {
   @apply -mx-1.5 flex min-w-0 max-w-full cursor-pointer flex-wrap list-none items-center gap-x-1.5 gap-y-0.5 self-start rounded-md px-1.5 py-1 font-medium outline-none transition-colors duration-200;
-  @apply hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 [&::-webkit-details-marker]:hidden;
+  @apply hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50 [&::-webkit-details-marker]:hidden;
   span& {
     @apply mx-0 cursor-default px-0 hover:bg-transparent;
   }
@@ -93,7 +93,7 @@
  * data-warn on the button and the breakdown near the limit. Segments and legend dots take their fill from their position. */
 .asta-context-meter {
   @apply inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-[12.5px] tabular-nums text-mute outline-none transition-colors duration-200;
-  @apply hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2;
+  @apply hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-ink/6;
   &[data-warn] {
     @apply font-medium text-ink;
   }
@@ -221,19 +221,19 @@
  * data-status: pending | running | done | skipped | failed. The icon is drawn from it. Add <span class="asta-agent-plan-badge">Failed</span>
  * after the name for skipped and failed steps, open the running step's <details>, and data-failed on the section after a failure. */
 .asta-agent-plan {
-  @apply flex w-full flex-col rounded-[14px] bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)];
+  @apply flex w-full flex-col rounded-[14px] bg-paper text-ink shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
 }
 .asta-agent-plan-head {
   @apply flex flex-col px-4 pb-3 pt-4;
 }
 .asta-agent-plan-state {
-  @apply flex items-center gap-1.5 text-[12px] tabular-nums text-mute;
+  @apply flex items-center gap-1.5 text-[12.5px] tabular-nums text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))];
   [data-failed] & {
     @apply font-medium text-ink;
   }
 }
 .asta-agent-plan-title {
-  @apply mt-0.5 text-[14.5px] font-medium leading-snug tracking-[-0.01em];
+  @apply mt-0.5 text-[15px] font-medium leading-snug tracking-[-0.015em];
 }
 .asta-agent-plan-progress {
   @apply mt-3 flex items-center gap-3 text-[12px] tabular-nums text-mute;
@@ -242,7 +242,7 @@
   }
 }
 .asta-agent-plan-track {
-  @apply relative h-1 flex-1 overflow-hidden rounded-full bg-paper-2;
+  @apply relative h-1 flex-1 overflow-hidden rounded-full bg-ink/8;
   & > span {
     @apply absolute inset-0 origin-left scale-x-[var(--value,0)] bg-brand transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
     [data-failed] & {
@@ -258,11 +258,18 @@
   &:not(:last-child) {
     @apply after:pointer-events-none after:absolute after:bottom-[-6px] after:left-[17px] after:top-[30px] after:w-px after:bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] after:content-[''];
   }
+  &[data-status="done"]:not(:last-child) {
+    @apply after:bg-[color-mix(in_srgb,var(--brand)_55%,transparent)];
+  }
 }
 .asta-agent-plan-row {
-  @apply flex min-h-10 w-full list-none items-center gap-2.5 rounded-lg px-2 py-2 outline-none [&::-webkit-details-marker]:hidden;
+  @apply flex min-h-10 w-full list-none items-center gap-2.5 rounded-[10px] px-2 py-2 outline-none [&::-webkit-details-marker]:hidden;
+  .asta-agent-plan-step[data-status="running"] > &,
+  .asta-agent-plan-step[data-status="running"] > details > & {
+    @apply bg-[color-mix(in_srgb,var(--brand)_8%,transparent)];
+  }
   summary& {
-    @apply cursor-pointer transition-colors duration-200 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50;
+    @apply cursor-pointer transition-colors duration-200 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50;
   }
 }
 .asta-agent-plan-name {
@@ -306,10 +313,7 @@
   @apply flex flex-col gap-1.5 pb-2 pl-[38px] pr-2;
 }
 .asta-agent-plan-detail {
-  @apply truncate text-[12px] leading-relaxed text-mute;
-  [data-status="running"] & {
-    @apply font-mono;
-  }
+  @apply truncate text-[12.5px] leading-relaxed text-mute;
   [data-status="failed"] & {
     @apply whitespace-normal text-ink;
   }
@@ -336,7 +340,7 @@
  *   <div class="asta-tool-approval-queue">
  *     <div class="asta-tool-approval-card" role="group" tabindex="0" aria-label="Approve run_sql" data-tool="run_sql" data-id="c1">
  *       <div class="asta-tool-approval-head"><span class="asta-tool-approval-icon"><svg/></span><div class="asta-tool-approval-meta">
- *         <p class="asta-tool-approval-source">Wants to use a tool · Postgres</p><p class="asta-tool-approval-tool">run_sql</p></div>
+ *         <p class="asta-tool-approval-tool">run_sql</p><p class="asta-tool-approval-source">Wants to run · Postgres</p></div>
  *         <span class="asta-tool-approval-count">1 of 3</span></div>
  *       <p class="asta-tool-approval-summary">…</p>  then <pre class="asta-tool-approval-code">, .asta-tool-approval-diff or <dl class="asta-tool-approval-args">
  *       <div class="asta-tool-approval-foot"><p class="asta-tool-approval-risk" data-risk="read|write|destructive"><svg/>Read only</p>
@@ -383,7 +387,7 @@
 }
 .asta-tool-approval-card {
   @apply relative flex flex-col gap-3 rounded-[14px] bg-paper p-4 outline-none;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_10px_28px_-16px_rgb(0_0_0/0.25),0_1px_2px_rgb(0_0_0/0.04)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)];
   @apply focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_16%,transparent)];
   .asta-tool-approval-queue > &:not(:first-child) {
     @apply hidden;
@@ -393,22 +397,22 @@
   @apply flex items-start gap-3;
 }
 .asta-tool-approval-icon {
-  @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-paper-2 text-ink [&>svg]:h-4 [&>svg]:w-4;
+  @apply grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--brand)_13%,transparent)] text-[color-mix(in_srgb,var(--brand)_80%,var(--ink))] [&>svg]:h-5 [&>svg]:w-5;
 }
 .asta-tool-approval-meta {
   @apply min-w-0 flex-1;
 }
 .asta-tool-approval-source {
-  @apply truncate text-[12px] text-mute;
+  @apply truncate text-[12.5px] text-mute;
 }
 .asta-tool-approval-tool {
-  @apply truncate font-mono text-[13.5px] font-medium;
+  @apply truncate text-[15px] font-medium tracking-[-0.01em];
 }
 .asta-tool-approval-count {
-  @apply shrink-0 rounded-md bg-paper-2 px-1.5 py-0.5 text-[11.5px] tabular-nums text-mute;
+  @apply shrink-0 text-[12.5px] tabular-nums text-mute;
 }
 .asta-tool-approval-summary {
-  @apply text-[13.5px] leading-snug text-ink-2;
+  @apply text-[14px] leading-snug text-ink;
 }
 .asta-tool-approval-code {
   @apply overflow-x-auto rounded-lg bg-paper-2 px-3 py-2.5 font-mono text-[12px] leading-[1.6] text-ink [scrollbar-width:thin];
@@ -428,7 +432,7 @@
     @apply flex min-w-max whitespace-pre pr-3 text-ink before:w-6 before:shrink-0 before:select-none before:text-center before:text-mute before:content-['_'];
   }
   & > div[data-sign="+"] {
-    @apply bg-[color-mix(in_srgb,var(--brand)_9%,transparent)] before:text-brand before:content-['+'];
+    @apply bg-[color-mix(in_srgb,var(--brand)_16%,transparent)] before:text-brand before:content-['+'];
   }
   & > div[data-sign="-"] {
     @apply text-mute line-through decoration-[color-mix(in_srgb,var(--ink)_25%,transparent)] before:content-['−'];
@@ -459,22 +463,22 @@
   }
 }
 .asta-tool-approval-deny {
-  @apply inline-flex h-8 items-center rounded-md px-3 text-[13px] font-medium text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)];
-  @apply transition-[background-color,color,transform] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50;
+  @apply inline-flex h-8 items-center rounded-md px-3 text-[13px] font-medium text-ink-2 outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_11%,transparent),inset_0_1px_0_var(--highlight),0_1px_2px_rgb(0_0_0/0.06)];
+  @apply transition-[background-color,color,transform] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50;
 }
 .asta-tool-approval-split {
   @apply flex;
 }
 .asta-tool-approval-allow,
 .asta-tool-approval-more {
-  @apply inline-flex h-8 items-center bg-ink text-[13px] font-medium text-paper outline-none transition-[background-color,transform] duration-150;
-  @apply hover:bg-[color-mix(in_srgb,var(--ink)_86%,var(--paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  @apply inline-flex h-8 items-center bg-brand text-[13px] font-medium text-on-brand outline-none transition-[background-color,transform] duration-150;
+  @apply hover:bg-[color-mix(in_srgb,var(--brand)_88%,black)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
 }
 .asta-tool-approval-allow {
   @apply rounded-l-md pl-3 pr-2.5;
 }
 .asta-tool-approval-more {
-  @apply w-7 justify-center rounded-r-md shadow-[inset_1px_0_0_color-mix(in_srgb,var(--paper)_22%,transparent)] [&>svg]:h-3.5 [&>svg]:w-3.5;
+  @apply w-7 justify-center rounded-r-md shadow-[inset_1px_0_0_color-mix(in_srgb,var(--on-brand)_25%,transparent)] [&>svg]:h-3.5 [&>svg]:w-3.5;
   & > svg {
     @apply transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
   }

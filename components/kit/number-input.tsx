@@ -23,7 +23,7 @@ export interface NumberInputProps {
 /** One digit as a vertical strip of 0–9 that rolls to its new position. */
 function Digit({ d }: { d: number }) {
   return (
-    <span className="relative inline-block h-[1.25em] w-[0.62em] overflow-hidden">
+    <span className="relative inline-block h-[1.25em] w-[0.62em] overflow-hidden transition-[opacity,translate] duration-300 ease-[cubic-bezier(.16,1,.3,1)] [mask-image:linear-gradient(transparent,black_22%,black_78%,transparent)] starting:-translate-x-1 starting:opacity-0 motion-reduce:transition-none">
       <span
         className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
         style={{ transform: `translateY(${-d * 1.25}em)` }}
@@ -126,11 +126,12 @@ export function NumberInput({ value, defaultValue = 0, onChange, min = 0, max = 
         onLostPointerCapture={stop}
         onContextMenu={(e) => e.preventDefault()}
         className={cx(
-          "flex shrink-0 select-none items-center justify-center rounded-md text-ink-2 outline-none transition-[background-color,transform,opacity] duration-150 [touch-action:manipulation] hover:bg-paper-2 hover:text-ink active:scale-90 disabled:opacity-30 disabled:hover:bg-transparent",
-          big ? "h-8 w-8" : "h-6 w-6",
+          "group/key relative flex shrink-0 select-none items-center justify-center bg-paper text-ink-2 outline-none transition-[background-color,color,box-shadow,scale,opacity] duration-150 [touch-action:manipulation] pointer-coarse:after:absolute pointer-coarse:after:-inset-2",
+          "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_3px_rgb(0_0_0/0.14)] hover:text-brand active:scale-[.93] active:bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] active:text-brand active:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-brand)_30%,transparent)] disabled:bg-transparent disabled:text-mute disabled:opacity-40 disabled:shadow-none disabled:active:scale-100 motion-reduce:transition-none",
+          big ? "h-10 w-10 rounded-lg" : "h-[26px] w-[26px] rounded-[5px]",
         )}
       >
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           {dir === 1 ? <path d="M12 5v14M5 12h14" /> : <path d="M5 12h14" />}
         </svg>
       </button>
@@ -140,8 +141,8 @@ export function NumberInput({ value, defaultValue = 0, onChange, min = 0, max = 
   return (
     <div
       className={cx(
-        "inline-flex items-center gap-1 bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]",
-        big ? "h-12 rounded-[10px] px-2" : "h-8 rounded-full px-1",
+        "inline-flex items-center gap-1 bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]",
+        big ? "h-12 rounded-xl p-1" : "h-8 rounded-lg p-[3px]",
         className,
       )}
     >
@@ -155,7 +156,7 @@ export function NumberInput({ value, defaultValue = 0, onChange, min = 0, max = 
         aria-valuemax={max}
         onKeyDown={onKey}
         className={cx(
-          "flex min-w-[3.5em] items-center justify-center gap-1.5 rounded-lg px-1 font-medium tabular-nums tracking-[-0.02em] text-ink outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-brand/50",
+          "flex h-full min-w-[3.25em] items-center justify-center gap-1.5 rounded-md px-1 font-medium tabular-nums tracking-[-0.02em] text-ink outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-brand/50",
           big ? "text-[20px]" : "text-[14px]",
           bump === "max" && "-translate-y-0.5",
           bump === "min" && "translate-y-0.5",

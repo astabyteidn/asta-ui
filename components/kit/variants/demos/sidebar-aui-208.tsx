@@ -85,7 +85,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[560px] w-full items-center justify-center p-3 sm:p-8">
-      <div className="flex h-[520px] w-full max-w-[880px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="flex h-[520px] w-full max-w-[880px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <RailPanelSidebar
           className="shrink-0"
           apps={APPS}
@@ -100,12 +100,12 @@ export default function Demo() {
           onPanelOpenChange={setOpen}
           logo={<span className="grid h-8 w-8 place-items-center rounded-[8px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] text-[13px] font-semibold text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.2)]">A</span>}
           railFooter={
-            <button type="button" aria-label="Account, Rani Putri" className="mt-1 grid h-8 w-8 place-items-center rounded-full bg-paper text-[11px] font-medium text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] outline-none transition-transform duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50">
+            <button type="button" aria-label="Account, Rani Putri" className="mt-1 grid h-8 w-8 place-items-center rounded-full bg-paper text-[11px] font-medium text-ink-2 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.08)] outline-none transition-transform duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50">
               RP
             </button>
           }
           panelAction={
-            <button type="button" aria-label={`New in ${a.label}`} className="grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink-2 shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] outline-none transition-[color,transform] duration-150 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50">
+            <button type="button" aria-label={`New in ${a.label}`} className="grid h-7 w-7 place-items-center rounded-[7px] bg-paper text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[color,transform] duration-150 hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 <path d="M12 4v16" />
                 <path d="M4 12h16" />

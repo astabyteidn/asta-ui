@@ -31,7 +31,7 @@ const CSS = `
 `;
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const FIELD =
-  "block rounded-[8px] bg-transparent px-2 -mx-2 text-ink outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-mute hover:bg-paper-2/70 focus:bg-paper focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]";
+  "block rounded-[8px] bg-transparent px-2 -mx-2 text-ink outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-mute hover:bg-ink/4 focus:bg-paper focus:shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]";
 
 /**
  * aui-124 · A page title and description that save themselves. Type, pause, and it saves, with the state in words
@@ -139,7 +139,7 @@ export function InlineTitleEditor({
   };
 
   return (
-    <header className={cx("aui124 w-full rounded-[14px] bg-paper px-5 py-5 sm:px-7 sm:py-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <header className={cx("aui124 w-full rounded-[14px] bg-paper px-5 py-5 sm:px-7 sm:py-6 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-inline-edit-aui-124" precedence="asta">
         {CSS}
       </style>

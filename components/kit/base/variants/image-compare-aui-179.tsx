@@ -8,7 +8,7 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 const KEY =
-  "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]";
+  "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]";
 
 export interface ComparePreset {
   id: string;
@@ -137,7 +137,7 @@ export function HoldCompare({
           }}
           onKeyUp={(e) => (e.key === " " || e.key === "Enter") && setHolding(false)}
           onBlur={() => setHolding(false)}
-          className="select-none aria-pressed:bg-paper-2"
+          className="select-none aria-pressed:bg-ink/8"
           iconLeft={
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <rect x="2" y="3" width="12" height="10" rx="2" />

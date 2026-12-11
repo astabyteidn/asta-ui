@@ -202,7 +202,7 @@ export function SuggestTagInput({
                 "group flex h-7 items-center gap-1 rounded-[7px] px-2 text-[12.5px] outline-none transition-[background-color,box-shadow,transform,color] duration-200 hover:-translate-y-px active:scale-[.96] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-40",
                 hit
                   ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_35%,transparent)]"
-                  : "text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-paper-2 hover:text-ink",
+                  : "text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent)] hover:bg-ink/6 hover:text-ink",
               )}
               style={{ animation: `aui049-sug .45s ${EASE} ${Math.min(i, 6) * 40}ms both` }}
             >

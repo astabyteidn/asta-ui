@@ -17,7 +17,7 @@ export default function Demo() {
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
       <form
         onSubmit={(e) => e.preventDefault()}
-        className="w-full max-w-[460px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] sm:p-6"
+        className="w-full max-w-[460px] rounded-[14px] bg-paper p-5 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] sm:p-6"
       >
         <div className="flex items-start gap-3">
           <span aria-hidden className={`grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-paper-2 text-[12px] font-medium text-ink ${WELL}`}>
@@ -38,7 +38,7 @@ export default function Demo() {
           autoComplete="organization"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1.5 h-10 w-full rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_22%,transparent)] sm:text-[14px]"
+          className="mt-1.5 h-10 w-full rounded-[8px] bg-paper px-3 text-[16px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.05)] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_22%,transparent)] sm:text-[14px]"
         />
         <p className="mt-1.5 text-[12px] text-mute">
           Billing contact: <span className="text-ink-2">Nadia Lestari</span> · <span className="tabular-nums">Rp 1.490.000</span>/mo

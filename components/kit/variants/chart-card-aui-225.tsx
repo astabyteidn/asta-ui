@@ -99,11 +99,11 @@ export function MetricTabsChart({ title = "Overview", metrics = SAMPLE, labels =
 
   if (!m)
     return (
-      <div className={cx("rounded-[14px] bg-paper p-6 text-center text-[13px] text-mute shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>No metrics yet. Connect a source to see this chart.</div>
+      <div className={cx("rounded-[14px] bg-paper p-6 text-center text-[13px] text-mute shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>No metrics yet. Connect a source to see this chart.</div>
     );
 
   return (
-    <section aria-label={title} className={cx("aui225 flex min-w-0 flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-label={title} className={cx("aui225 flex min-w-0 flex-col rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui225" precedence="asta">{CSS}</style>
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
         <h3 className="text-balance text-[15px] font-medium tracking-[-0.015em] text-ink">{title}</h3>
@@ -129,7 +129,7 @@ export function MetricTabsChart({ title = "Overview", metrics = SAMPLE, labels =
               onClick={() => pick(i)}
               className={cx(
                 "@container relative min-w-0 rounded-[9px] px-3 py-2.5 text-left outline-none transition-[background-color,box-shadow] duration-200 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-brand/50 sm:px-3.5 sm:py-3",
-                on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-[color-mix(in_srgb,var(--color-paper)_55%,transparent)]",
+                on ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]" : "hover:bg-[color-mix(in_srgb,var(--color-paper)_55%,transparent)]",
               )}
             >
                             <span className={cx("flex items-center gap-1.5 truncate text-[12px] transition-[color] duration-200", on ? "text-ink-2" : "text-mute")}>

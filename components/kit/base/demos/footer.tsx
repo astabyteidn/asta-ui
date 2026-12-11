@@ -16,10 +16,14 @@ export default function FooterDemo() {
         className="w-full max-w-[880px]"
         brand={
           <>
-            <span className="h-4 w-4 rounded-full bg-brand" /> Astabyte
+            <svg viewBox="0 0 20 20" className="h-5 w-5 text-brand" aria-hidden>
+              <circle cx="7.5" cy="10" r="5.5" fill="currentColor" />
+              <circle cx="12.5" cy="10" r="5.5" fill="currentColor" fillOpacity="0.5" />
+            </svg>
+            Astabyte
           </>
         }
-        tagline="Revenue analytics for teams that ship. One short letter a month."
+        tagline="Clear numbers for small teams. One short letter a month, and no more."
         columns={COLUMNS}
         wordmark="Astabyte"
         legal={

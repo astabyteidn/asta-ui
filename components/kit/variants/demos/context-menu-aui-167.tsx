@@ -47,7 +47,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[480px] w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-[600px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] p-5 sm:p-6">
+      <div className="w-full max-w-[600px] rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] p-5 sm:p-6">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
             <p className="text-[15px] font-medium tracking-[-0.015em] text-ink">Marketing files</p>
@@ -87,7 +87,7 @@ export default function Demo() {
               >
                 <div className="flex h-full select-none flex-col gap-4 rounded-[10px] bg-paper-2 p-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,var(--color-paper-2))]">
                   <div className="flex items-start justify-between">
-                    <span className="grid h-9 w-9 place-items-center rounded-[8px] bg-paper font-mono text-[10px] font-medium tracking-[0.02em] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
+                    <span className="grid h-9 w-9 place-items-center rounded-[8px] bg-paper font-mono text-[10px] font-medium tracking-[0.02em] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">
                       {f.kind.slice(0, 3).toUpperCase()}
                     </span>
                     {f.starred && (

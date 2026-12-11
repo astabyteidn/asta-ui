@@ -88,6 +88,7 @@ export function CancelFlow({
 
 import { useState } from "react";
 import { CancelFlow, type CancelPlan } from "@/components/astabyte/cancel-flow";
+import { SegmentedControl } from "@/components/astabyte/segmented-control";
 
 const PLAN: CancelPlan = { name: "Astabyte Pro", price: 96, seats: 8, accessUntil: "Jan 4, 2027" };
 
@@ -116,22 +117,16 @@ export default function CancelFlowDemo() {
         onKeep={() => setRun((n) => n + 1)}
         className="max-w-[560px]"
       />
-      <div role="group" aria-label="Preview state" className="flex flex-wrap justify-center gap-1 rounded-lg bg-paper-2 p-1">
-        {VIEWS.map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={view === v}
-            onClick={() => {
-              setView(v);
-              setRun((n) => n + 1);
-            }}
-            className="h-7 rounded-md px-2.5 text-[12.5px] text-mute outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
-          >
-            {v}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        size="sm"
+        label="Preview state"
+        segments={VIEWS.map((v) => ({ value: v, label: v }))}
+        value={view}
+        onChange={(v) => {
+          setView(v as typeof view);
+          setRun((n) => n + 1);
+        }}
+      />
     </div>
   );
 }

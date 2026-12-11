@@ -85,7 +85,7 @@ export default function ScrubInputDemo() {
                 type="button"
                 aria-pressed={locked}
                 onClick={() => setLocked((l) => !l)}
-                className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[12px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:text-brand"
+                className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[12px] text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-pressed:text-brand"
               >
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   {locked ? <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" /> : <path d="M11 6.3l1-1a4 4 0 0 1 5.7 5.7l-1 1M13 17.7l-1 1A4 4 0 0 1 6.3 13l1-1M4 4l16 16" />}

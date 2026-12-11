@@ -35,7 +35,7 @@ export interface DataTableProps<T> {
   filter?: (row: T, query: string) => boolean;
   /** Rows per page. 0 shows everything. */
   pageSize?: number;
-  /** Right side of the toolbar. Gets the selected rows. */
+  /** Right side of the toolbar, or of the selection bar once rows are selected. Gets the selected rows. */
   actions?: (selected: T[]) => ReactNode;
   /** Shown when there is no data at all. */
   empty?: ReactNode;
@@ -71,6 +71,8 @@ export function DataTable({
 ```tsx
 "use client";
 
+import { Badge, type BadgeTone } from "@/components/astabyte/badge";
+import { Button } from "@/components/astabyte/button";
 import { DataTable, type DataTableColumn } from "@/components/astabyte/data-table";
 
 type Status = "Paid" | "Pending" | "Overdue" | "Draft";
@@ -114,12 +116,7 @@ const INVOICES: Invoice[] = Array.from({ length: 23 }, (_, i) => {
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-const DOT: Record<Status, string> = {
-  Paid: "bg-brand",
-  Pending: "bg-[color-mix(in_srgb,var(--color-brand)_40%,transparent)]",
-  Overdue: "bg-ink",
-  Draft: "bg-[color-mix(in_srgb,var(--color-ink)_25%,transparent)]",
-};
+const TONE: Record<Status, BadgeTone> = { Paid: "accent", Pending: "neutral", Overdue: "danger", Draft: "neutral" };
 
 const columns: DataTableColumn<Invoice>[] = [
   { key: "id", header: "Invoice", sortable: true, cell: (r) => <span className="font-medium tabular-nums text-ink">{r.id}</span> },
@@ -129,8 +126,8 @@ const columns: DataTableColumn<Invoice>[] = [
     sortable: true,
     cell: (r) => (
       <div className="flex flex-col">
-        <span className="text-ink">{r.client}</span>
-        <span className="text-[12px] text-mute">{r.email}</span>
+        <span className="font-medium text-ink">{r.client}</span>
+        <span className="text-[12.5px] text-mute">{r.email}</span>
       </div>
     ),
   },
@@ -140,27 +137,21 @@ const columns: DataTableColumn<Invoice>[] = [
     header: "Status",
     sortable: true,
     cell: (r) => (
-      <span className="inline-flex items-center gap-1.5 text-ink-2">
-        <span className={`h-1.5 w-1.5 rounded-full ${DOT[r.status]}`} />
+      <Badge size="sm" tone={TONE[r.status]} variant={r.status === "Draft" ? "outline" : "soft"} dot={r.status === "Overdue"}>
         {r.status}
-      </span>
+      </Badge>
     ),
   },
   { key: "amount", header: "Amount", sortable: true, align: "right", cell: (r) => <span className="text-ink">{money.format(r.amount)}</span> },
 ];
 
-const btn =
-  "inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium outline-none transition-[background-color,transform] duration-200 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50";
-
 export default function DataTableDemo() {
   return (
-    <div className="flex min-h-[420px] w-full items-center justify-center p-6 sm:p-10">
+    <div className="flex min-h-[420px] w-full items-center justify-center p-4 sm:p-10">
       <div className="flex w-full max-w-3xl flex-col gap-4">
-        <div className="flex items-end justify-between gap-4 px-1">
-          <div>
-            <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Invoices</p>
-            <p className="mt-0.5 text-[13px] text-mute">Last 30 days · {money.format(INVOICES.reduce((s, r) => s + r.amount, 0))} billed</p>
-          </div>
+        <div className="px-1">
+          <p className="text-[17px] font-medium tracking-[-0.02em] text-ink">Invoices</p>
+          <p className="mt-0.5 text-[12.5px] tabular-nums text-mute">{money.format(INVOICES.reduce((s, r) => s + r.amount, 0))} billed in the last 30 days</p>
         </div>
         <DataTable
           label="Invoices"
@@ -171,29 +162,31 @@ export default function DataTableDemo() {
           searchable
           searchPlaceholder="Search invoices…"
           pageSize={6}
-          maxHeight={380}
           actions={(rows) =>
             rows.length > 0 ? (
               <>
-                <button type="button" className={`${btn} text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:bg-paper-2`}>
-                  Export {rows.length}
-                </button>
-                <button type="button" className={`${btn} bg-brand text-on-brand hover:bg-[color-mix(in_srgb,var(--color-brand)_88%,black)]`}>
-                  Mark paid
-                </button>
+                <Button size="sm" variant="outline">
+                  Export
+                </Button>
+                <Button size="sm" variant="accent">
+                  Mark as paid
+                </Button>
               </>
             ) : (
-              <button type="button" className={`${btn} bg-ink text-paper hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))]`}>
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M12 4v16" />
-                  <path d="M4 12h16" />
-                </svg>
+              <Button
+                size="sm"
+                variant="accent"
+                iconLeft={
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                }
+              >
                 New invoice
-              </button>
+              </Button>
             )
           }
         />
-        <p className="text-center text-[12.5px] text-mute">Click a header to sort. Search, select rows and page through.</p>
       </div>
     </div>
   );

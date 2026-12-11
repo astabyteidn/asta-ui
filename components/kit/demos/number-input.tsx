@@ -1,30 +1,46 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/kit/button";
 import { NumberInput } from "@/components/kit/number-input";
+
+const Row = ({ title, note, children }: { title: string; note: string; children: React.ReactNode }) => (
+  <div className="flex items-center justify-between gap-4 px-5 py-4">
+    <div className="min-w-0">
+      <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">{title}</p>
+      <p className="mt-0.5 text-[12.5px] tabular-nums text-mute">{note}</p>
+    </div>
+    {children}
+  </div>
+);
 
 export default function NumberInputDemo() {
   const [seats, setSeats] = useState(8);
+  const [storage, setStorage] = useState(100);
+  const total = seats * 12 + storage * 0.2;
 
   return (
-    <div className="flex min-h-[420px] w-full items-center justify-center p-6 sm:p-10">
-      <div className="flex w-full max-w-sm flex-col gap-8">
-        <div className="flex items-center justify-between gap-4 rounded-xl bg-paper-2 p-4 pl-5">
-          <div>
-            <p className="text-[14px] font-medium tracking-[-0.01em] text-ink">Seats</p>
-            <p className="mt-0.5 text-[13px] tabular-nums text-mute">${seats * 12}/month</p>
+    <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-10">
+      <div className="w-full max-w-[400px]">
+        <div className="divide-y divide-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] rounded-2xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
+          <p className="px-5 py-4 text-[15px] font-medium tracking-[-0.01em] text-ink">Change your plan</p>
+          <Row title="Seats" note="$12 each">
+            <NumberInput label="Seats" value={seats} onChange={setSeats} min={1} max={250} />
+          </Row>
+          <Row title="Storage" note="$0.20 per GB">
+            <NumberInput label="Storage" size="sm" value={storage} onChange={setStorage} step={50} max={900} suffix="GB" />
+          </Row>
+          <Row title="Guests" note="Free">
+            <NumberInput label="Guests" size="sm" defaultValue={1} max={10} />
+          </Row>
+          <div className="flex items-center justify-between gap-4 px-5 py-4">
+            <p className="text-[13.5px] text-mute">
+              <span className="text-[20px] font-medium tracking-[-0.03em] tabular-nums text-ink">${total.toFixed(0)}</span> a month
+            </p>
+            <Button variant="accent">Update plan</Button>
           </div>
-          <NumberInput label="Seats" value={seats} onChange={setSeats} min={1} max={250} />
         </div>
-        <div className="flex items-center justify-between gap-4 px-1">
-          <p className="text-[14px] text-ink-2">Quantity</p>
-          <NumberInput label="Quantity" size="sm" defaultValue={1} min={1} max={10} />
-        </div>
-        <div className="flex items-center justify-between gap-4 px-1">
-          <p className="text-[14px] text-ink-2">Weight</p>
-          <NumberInput label="Weight" size="sm" defaultValue={20} step={5} max={300} suffix="kg" />
-        </div>
-        <p className="text-center text-[12.5px] text-mute">Hold − or + to repeat. Arrows, Page Up/Down and digits work too.</p>
+        <p className="mt-4 text-center text-[12.5px] text-mute">Hold a key to repeat, or type a number.</p>
       </div>
     </div>
   );

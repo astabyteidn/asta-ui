@@ -108,7 +108,7 @@ export function Pagination({ count, page, defaultPage = 1, onPageChange, sibling
         requestAnimationFrame(() => list.current?.querySelector<HTMLElement>("[aria-current=page]")?.focus());
       }}
     >
-      <button type="button" onClick={() => go(current - 1)} disabled={current === 1} aria-label="Previous page" className={cx(btn, "text-ink-2 hover:bg-paper-2 hover:text-ink disabled:pointer-events-none disabled:opacity-35")}>
+      <button type="button" onClick={() => go(current - 1)} disabled={current === 1} aria-label="Previous page" className={cx(btn, "text-ink-2 hover:bg-ink/6 hover:text-ink disabled:pointer-events-none disabled:opacity-35")}>
         <Arrow dir={-1} />
       </button>
       <div className="relative">
@@ -126,7 +126,7 @@ export function Pagination({ count, page, defaultPage = 1, onPageChange, sibling
                 onClick={() => go(s)}
                 aria-current={s === current ? "page" : undefined}
                 aria-label={`Page ${s}`}
-                className={cx(btn, s === current ? "font-medium text-brand" : "text-ink-2 hover:bg-paper-2 hover:text-ink")}
+                className={cx(btn, s === current ? "font-medium text-brand" : "text-ink-2 hover:bg-ink/6 hover:text-ink")}
               >
                 {s}
               </button>
@@ -139,7 +139,7 @@ export function Pagination({ count, page, defaultPage = 1, onPageChange, sibling
         )}
         </ul>
       </div>
-      <button type="button" onClick={() => go(current + 1)} disabled={current === pages} aria-label="Next page" className={cx(btn, "text-ink-2 hover:bg-paper-2 hover:text-ink disabled:pointer-events-none disabled:opacity-35")}>
+      <button type="button" onClick={() => go(current + 1)} disabled={current === pages} aria-label="Next page" className={cx(btn, "text-ink-2 hover:bg-ink/6 hover:text-ink disabled:pointer-events-none disabled:opacity-35")}>
         <Arrow dir={1} />
       </button>
     </nav>

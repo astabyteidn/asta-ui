@@ -147,7 +147,7 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
   return (
     <section
       aria-label={rootLabel}
-      className={cx("w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}
+      className={cx("w-full overflow-hidden rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}
     >
       <style href="asta-aui232" precedence="asta">
         {CSS}
@@ -158,7 +158,7 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
           <button
             type="button"
             onClick={() => setPath(path.slice(0, -1))}
-            className="inline-flex h-8 items-center gap-1 rounded-[7px] pl-1.5 pr-2.5 font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 sm:hidden"
+            className="inline-flex h-8 items-center gap-1 rounded-[7px] pl-1.5 pr-2.5 font-medium text-ink outline-none transition-[background-color] duration-150 hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50 sm:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m15 6-6 6 6 6" />
@@ -212,8 +212,8 @@ export function ColumnBrowser({ items = ITEMS, rootLabel = "Team files", default
                   className={cx(
                     "flex h-9 cursor-default items-center gap-2.5 rounded-[8px] px-2.5 text-[13px] transition-[background-color,color,box-shadow] duration-150",
                     on && !deeper && "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)] font-medium text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_22%,transparent)]",
-                    deeper && "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
-                    !on && "text-ink-2 hover:bg-paper-2/70 hover:text-ink",
+                    deeper && "bg-paper font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]",
+                    !on && "text-ink-2 hover:bg-ink/4 hover:text-ink",
                   )}
                 >
                   <Icon kind={n.kind} className={cx("h-4 w-4 shrink-0", n.kind === "folder" || (on && !deeper) ? "text-brand" : "text-mute")} />

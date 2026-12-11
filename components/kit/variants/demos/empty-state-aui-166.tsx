@@ -48,7 +48,7 @@ export default function Demo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-5 sm:p-8">
-      <div className="w-full max-w-[640px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]">
+      <div className="w-full max-w-[640px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
           <div>
             <h3 className="text-[15px] font-medium tracking-[-0.015em] text-ink">Invoices</h3>
@@ -93,7 +93,7 @@ export default function Demo() {
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.no} className="h-12 border-t border-line transition-[background-color] duration-150 hover:bg-paper-2/70">
+                  <tr key={r.no} className="h-12 border-t border-line transition-[background-color] duration-150 hover:bg-ink/4">
                     <td className="whitespace-nowrap px-5 font-mono text-[12.5px] text-ink">{r.no}</td>
                     <td className="whitespace-nowrap px-4 text-ink-2">{r.client}</td>
                     <td className="whitespace-nowrap px-4">

@@ -141,7 +141,7 @@ export function AvailabilityField({
       <div
         className={cx(
           "mt-2 flex h-11 items-center overflow-hidden rounded-[9px] bg-paper transition-[box-shadow] duration-200",
-          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]",
+          "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_2px_rgb(0_0_0/0.06)]",
           "focus-within:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]",
           invalid && "!shadow-[inset_0_0_0_1.5px_var(--color-ink),0_0_0_3px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]",
           disabled && "pointer-events-none opacity-50",
@@ -205,7 +205,7 @@ export function AvailabilityField({
                     key={s}
                     type="button"
                     onClick={() => set(s)}
-                    className="h-7 rounded-[6px] bg-paper px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-[background-color,transform] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
+                    className="h-7 rounded-[6px] bg-paper px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
                   >
                     Use {s}
                   </button>

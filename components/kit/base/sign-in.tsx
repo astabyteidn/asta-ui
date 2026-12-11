@@ -13,13 +13,14 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 const CSS = `
 @keyframes kit-signin-pop { from { opacity: 0; transform: scale(.94) translateY(6px) } to { opacity: 1; transform: none } }
 @keyframes kit-signin-draw { from { stroke-dashoffset: 24 } to { stroke-dashoffset: 0 } }
+@keyframes kit-signin-up { from { opacity: 0; transform: translateY(6px) } }
 @media (prefers-reduced-motion: reduce) { .kit-signin * { animation: none !important } }
 `;
 
 // The house surface: a lit top edge, a hairline ring and a short two-layer drop.
 const SURFACE =
-  "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_16px_40px_-18px_color-mix(in_srgb,var(--color-ink)_24%,transparent)]";
-const TINT = "color-mix(in_srgb,var(--color-brand)_13%,var(--color-paper))";
+  "bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_16px_40px_-18px_rgb(0_0_0/0.24)]";
+const TINT = "color-mix(in srgb, var(--color-brand) 13%, var(--color-paper))";
 
 /** The product mark on a brand tile. Swap it for your own logo. */
 const Mark = () => (
@@ -75,7 +76,7 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [touched, setTouched] = useState({ email: false, password: false });
-  const [state, setState] = useState<"idle" | "loading" | "done">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "ok" | "done">("idle");
   const [formError, setFormError] = useState("");
 
   const check = {
@@ -94,6 +95,7 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (state !== "idle") return;
     setTouched({ email: true, password: true });
     setFormError("");
     if (errors.email || errors.password) {
@@ -104,6 +106,9 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
     setState("loading");
     try {
       await (onSubmit?.({ email, password }) ?? new Promise((r) => setTimeout(r, 1200)));
+      // The button draws its tick first, then the card changes.
+      setState("ok");
+      await new Promise((r) => setTimeout(r, 700));
       setState("done");
     } catch (err) {
       setState("idle");
@@ -124,26 +129,12 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
       {/* One brand moment: a soft brand wash behind the mark. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-44" style={{ background: `linear-gradient(${TINT}, transparent)` }} />
 
-      {state === "done" ? (
-        <div className="relative flex min-h-[460px] flex-col items-center justify-center px-7 text-center" style={{ animation: "kit-signin-pop .5s cubic-bezier(.16,1,.3,1) both" }} role="status">
-          <span className="grid h-14 w-14 place-items-center rounded-[16px] bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_10px_24px_-10px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]">
-            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray="24" style={{ animation: "kit-signin-draw .5s .15s cubic-bezier(.16,1,.3,1) both" }} />
-            </svg>
-          </span>
-          <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-ink">You&apos;re in</h3>
-          <p className="mt-1.5 max-w-[30ch] break-words text-[14px] leading-snug text-mute">
-            Signed in as <span className="text-ink">{email}</span>.
-          </p>
-          <Badge tone="accent" dot className="mt-4">
-            Session kept for 30 days
-          </Badge>
-          <Button variant="outline" size="sm" className="mt-6" onClick={reset}>
-            Sign out
-          </Button>
-        </div>
-      ) : (
-        <form noValidate onSubmit={submit} className="relative flex flex-col">
+        <form
+          noValidate
+          onSubmit={submit}
+          inert={state === "done"}
+          className={cx("relative flex flex-col transition-[opacity,transform] duration-200 motion-reduce:transition-none", state === "done" && "scale-[0.98] opacity-0")}
+        >
           <div className="px-6 pt-7 sm:px-7">
             <Mark />
             <h3 className="mt-5 text-[22px] font-medium tracking-[-0.025em] text-ink">{title}</h3>
@@ -209,7 +200,16 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
             )}
 
             <Button type="submit" variant="accent" loading={state === "loading"} className="mb-6 mt-5 w-full">
-              Sign in
+              {state === "idle" || state === "loading" ? (
+                "Sign in"
+              ) : (
+                <>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray="24" style={{ animation: "kit-signin-draw .45s cubic-bezier(.16,1,.3,1) both" }} />
+                  </svg>
+                  <span style={{ animation: "kit-signin-up .35s .1s cubic-bezier(.16,1,.3,1) both" }}>Signed in</span>
+                </>
+              )}
             </Button>
           </div>
           <p className="bg-paper-2 px-6 py-3.5 text-center text-[13px] text-mute shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-ink)_6%,transparent)] sm:px-7">
@@ -219,6 +219,25 @@ export function SignInCard({ title = "Welcome back", subtitle = "Sign in to cont
             </a>
           </p>
         </form>
+      {/* Over the form, so the card keeps its size. */}
+      {state === "done" && (
+        <div ref={(el) => el?.focus({ preventScroll: true })} tabIndex={-1} className="absolute inset-0 flex flex-col items-center justify-center px-7 text-center outline-none" style={{ animation: "kit-signin-pop .5s cubic-bezier(.16,1,.3,1) both" }} role="status">
+          <span className="grid h-14 w-14 place-items-center rounded-[16px] bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_10px_24px_-10px_color-mix(in_srgb,var(--color-brand)_80%,transparent)]">
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray="24" style={{ animation: "kit-signin-draw .5s .15s cubic-bezier(.16,1,.3,1) both" }} />
+            </svg>
+          </span>
+          <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-ink">You&apos;re in</h3>
+          <p className="mt-1.5 max-w-[30ch] break-words text-[14px] leading-snug text-mute">
+            Signed in as <span className="text-ink">{email}</span>.
+          </p>
+          <Badge tone="accent" dot className="mt-4">
+            Session kept for 30 days
+          </Badge>
+          <Button variant="outline" size="sm" className="mt-6" onClick={reset}>
+            Sign out
+          </Button>
+        </div>
       )}
     </div>
   );

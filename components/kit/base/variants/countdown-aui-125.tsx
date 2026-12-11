@@ -122,7 +122,7 @@ export function TrialCountdown({
       ref={root}
       aria-label={`${plan} trial`}
       className={cx(
-        "aui125 relative w-full rounded-[12px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)] transition-opacity duration-500",
+        "aui125 relative w-full rounded-[12px] bg-paper p-4 shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] transition-opacity duration-500",
         now === null && "opacity-0",
         className,
       )}
@@ -154,7 +154,7 @@ export function TrialCountdown({
             type="button"
             onClick={onDismiss}
             aria-label="Hide trial reminder"
-            className="-mr-1.5 -mt-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="-mr-1.5 -mt-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="m5 5 14 14" />

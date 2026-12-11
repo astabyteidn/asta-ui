@@ -90,7 +90,7 @@ export function TableFooterPager({
         setNote("");
       }}
       className={cx(
-        "grid h-8 w-8 place-items-center rounded-[7px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:h-10 max-sm:w-10",
+        "grid h-8 w-8 place-items-center rounded-[7px] text-ink-2 outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-brand/50 max-sm:h-10 max-sm:w-10",
         extra,
       )}
     >
@@ -115,7 +115,7 @@ export function TableFooterPager({
                 commit(Math.floor((from - 1) / s) + 1, s);
                 setNote("");
               }}
-              className="h-8 appearance-none rounded-[7px] bg-paper pl-2.5 pr-7 text-[13px] font-medium tabular-nums text-ink outline-none shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[box-shadow] duration-150 hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50"
+              className="h-8 appearance-none rounded-[7px] bg-paper pl-2.5 pr-7 text-[13px] font-medium tabular-nums text-ink outline-none shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_1px_2px_rgb(0_0_0/0.06)] transition-[box-shadow] duration-150 hover:shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent),0_1px_2px_rgb(0_0_0/0.08)] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50"
             >
               {pageSizes.map((s) => (
                 <option key={s} value={s}>
@@ -175,7 +175,7 @@ export function TableFooterPager({
                 }
               }}
               style={{ width: `${Math.max(2, String(pages).length) + 2.2}ch` }}
-              className="h-8 rounded-[7px] bg-paper px-1 text-center text-[16px] font-medium tabular-nums text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] disabled:opacity-50 sm:text-[13px]"
+              className="h-8 rounded-[7px] bg-paper px-1 text-center text-[16px] font-medium tabular-nums text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] disabled:opacity-50 sm:text-[13px]"
             />
             <span className="whitespace-nowrap text-mute">of {fmt(pages)}</span>
           </label>

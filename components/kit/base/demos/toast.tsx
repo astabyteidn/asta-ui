@@ -11,7 +11,7 @@ function Buttons() {
 
   return (
     <div className="flex max-w-sm flex-wrap justify-center gap-2.5">
-      <Button variant="outline" onClick={() => toast({ title: "Changes saved", description: "Your profile is up to date.", tone: "success" })}>
+      <Button variant="accent" onClick={() => toast({ title: "Changes saved", description: "Your profile is up to date.", tone: "success" })}>
         Success
       </Button>
       <Button variant="outline" onClick={() => toast({ title: "Payment failed", description: "The card was declined. Try another one.", tone: "error" })}>
@@ -30,7 +30,7 @@ function Buttons() {
         Plain
       </Button>
       <p className="w-full text-center text-[12px] text-mute">
-        Archived: <span className="tabular-nums text-ink">{archived}</span> · hover the stack to fan it out, swipe a toast to dismiss
+        Archived: <span className="tabular-nums text-ink">{archived}</span> · Hover or tap the pile to open it. Swipe a toast away.
       </p>
     </div>
   );

@@ -154,7 +154,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
       <button
         type="button"
         onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === "name" || key === "owner" ? 1 : -1 }))}
-        className={cx("-mx-1.5 inline-flex h-8 items-center gap-1 rounded-[6px] px-1.5 outline-none transition-[color,background-color] hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50", sort.key === key ? "text-ink" : "text-mute")}
+        className={cx("-mx-1.5 inline-flex h-8 items-center gap-1 rounded-[6px] px-1.5 outline-none transition-[color,background-color] hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50", sort.key === key ? "text-ink" : "text-mute")}
       >
         {label}
         <svg viewBox="0 0 12 12" className={cx("h-3 w-3 transition-[transform,opacity] duration-200", sort.key === key ? "opacity-100" : "opacity-0")} style={{ transform: `rotate(${sort.dir === 1 ? 180 : 0}deg)`, transitionTimingFunction: EASE }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -167,7 +167,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
   return (
     <section
       aria-labelledby={`${uid}-t`}
-      className={cx("aui231 relative w-full rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}
+      className={cx("aui231 relative w-full rounded-[14px] bg-paper", "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}
     >
       <style href="asta-aui231" precedence="asta">
         {CSS}
@@ -228,7 +228,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
               const on = sel.includes(f.id);
               const editing = edit?.id === f.id;
               return (
-                <tr key={f.id} className={cx("group/row transition-[background-color] duration-150", on ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,transparent)]" : "hover:bg-paper-2/70")}>
+                <tr key={f.id} className={cx("group/row transition-[background-color] duration-150", on ? "bg-[color-mix(in_srgb,var(--color-brand)_6%,transparent)]" : "hover:bg-ink/4")}>
                   <td className="pl-5 sm:pl-6">
                     <input type="checkbox" aria-label={`Select ${f.name}`} checked={on} onChange={() => setSel((s) => (on ? s.filter((x) => x !== f.id) : [...s, f.id]))} className="h-4 w-4 cursor-pointer accent-[var(--color-brand)]" />
                   </td>
@@ -292,7 +292,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
                         type="button"
                         aria-label={`Rename ${f.name}`}
                         onClick={() => setEdit({ id: f.id, draft: f.name, error: null })}
-                        className="grid h-8 w-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="grid h-8 w-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
                         <Icon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
                       </button>
@@ -300,7 +300,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
                         type="button"
                         aria-label={`Delete ${f.name}`}
                         onClick={() => remove([f.id])}
-                        className="grid h-8 w-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="grid h-8 w-8 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-brand/50"
                       >
                         <Icon d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13" />
                       </button>
@@ -315,7 +315,7 @@ export function FileTable({ files: initial = FILES, title = "Recent files", onRe
 
       <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center px-3">
         {undo && (
-          <div key={undo.label} className="aui231-in pointer-events-auto flex max-w-full items-center gap-3 rounded-[12px] bg-paper py-1.5 pl-3.5 pr-1.5 text-[13px] text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]">
+          <div key={undo.label} className="aui231-in pointer-events-auto flex max-w-full items-center gap-3 rounded-[12px] bg-paper py-1.5 pl-3.5 pr-1.5 text-[13px] text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_18px_40px_-14px_rgb(0_0_0/0.28)]">
             <span className="truncate">Deleted {undo.label}</span>
             <Button variant="outline" size="xs" onClick={restore}>
               Undo delete

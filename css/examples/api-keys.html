@@ -4,7 +4,7 @@
      Error: <div class="asta-api-keys-error" role="alert"> with an icon, two lines and a "Try again" button. -->
 <section class="asta-api-keys" data-asta-keys data-undo-ms="8000" aria-labelledby="ak-title" style="max-width:880px">
 <header class="asta-api-keys-header"><div><h3 class="asta-api-keys-title" id="ak-title">API keys</h3><p class="asta-api-keys-desc">Keys let your servers call the Astabyte API. Keep them out of client code and rotate them often.</p></div>
-<button type="button" class="asta-btn asta-btn-sm" data-asta-keys-create aria-expanded="false" aria-controls="ak-form"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg>Create key</button></header>
+<button type="button" class="asta-btn asta-btn-accent asta-btn-sm" data-asta-keys-create aria-expanded="false" aria-controls="ak-form"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg>Create key</button></header>
 <form class="asta-api-keys-form" id="ak-form" data-asta-keys-form novalidate hidden>
 <div class="asta-api-keys-fields">
 <div class="asta-api-keys-field"><label for="ak-name">Key name</label><input class="asta-api-keys-control" id="ak-name" name="name" maxlength="60" autocomplete="off" placeholder="e.g. Production server" aria-describedby="ak-name-msg">
@@ -20,7 +20,7 @@
 </div>
 <p class="asta-api-keys-msg" id="ak-scope-msg" data-hint="Give it only what it needs." data-error-text="Pick at least one permission."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 4.5A2 2 0 0 1 13.73 4.5L21.24 17.5A2 2 0 0 1 19.51 20.5L4.49 20.5A2 2 0 0 1 2.76 17.5Z"/><path d="M12 9.5v4"/><path d="M12 16.75h.01"/></svg><span>Give it only what it needs.</span></p></fieldset>
 <p class="asta-api-keys-alert" role="alert" data-asta-keys-alert hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 4.5A2 2 0 0 1 13.73 4.5L21.24 17.5A2 2 0 0 1 19.51 20.5L4.49 20.5A2 2 0 0 1 2.76 17.5Z"/><path d="M12 9.5v4"/><path d="M12 16.75h.01"/></svg>Couldn't create the key. Try again in a moment.</p>
-<div class="asta-api-keys-actions"><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-cancel>Cancel</button><button type="submit" class="asta-btn asta-btn-sm">Create key</button></div>
+<div class="asta-api-keys-actions"><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-cancel>Cancel</button><button type="submit" class="asta-btn asta-btn-accent asta-btn-sm">Create key</button></div>
 </form>
 <div class="asta-api-keys-body">
 <div class="asta-api-keys-head" aria-hidden="true"><span>Name</span><span>Key</span><span>Permissions</span><span>Last used</span><span>Status</span><span></span></div>
@@ -35,7 +35,7 @@
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Last used</span><span>3 min ago</span></div>
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Status</span><span class="asta-api-keys-status">Active</span></div>
 </div>
-<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking Production server" hidden><p>Apps using ak_live_…9f2c stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
+<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking Production server" hidden><p>Apps using ak_live_…9f2c stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-accent asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
 <div class="asta-api-keys-undo"><p>Revoked <b>Production server</b><span>. Requests with ak_live_…9f2c now fail.</span></p><button type="button" class="asta-btn asta-btn-ghost asta-btn-xs" data-asta-keys-undo>Undo</button><span class="asta-api-keys-countdown" aria-hidden="true"></span></div>
 </li>
 <li class="asta-api-keys-row" data-id="k2">
@@ -47,7 +47,7 @@
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Last used</span><span>2 h ago</span></div>
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Status</span><span class="asta-api-keys-status">Expires in 9 d</span></div>
 </div>
-<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking GitHub Actions deploy pipeline for the marketing site and the docs" hidden><p>Apps using ak_live_…a71e stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
+<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking GitHub Actions deploy pipeline for the marketing site and the docs" hidden><p>Apps using ak_live_…a71e stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-accent asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
 <div class="asta-api-keys-undo"><p>Revoked <b>GitHub Actions deploy pipeline for the marketing site and the docs</b><span>. Requests with ak_live_…a71e now fail.</span></p><button type="button" class="asta-btn asta-btn-ghost asta-btn-xs" data-asta-keys-undo>Undo</button><span class="asta-api-keys-countdown" aria-hidden="true"></span></div>
 </li>
 <li class="asta-api-keys-row" data-id="k3">
@@ -59,7 +59,7 @@
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Last used</span><span>6 d ago</span></div>
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Status</span><span class="asta-api-keys-status">Active</span></div>
 </div>
-<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking Staging" hidden><p>Apps using ak_test_…04bd stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
+<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking Staging" hidden><p>Apps using ak_test_…04bd stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-accent asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
 <div class="asta-api-keys-undo"><p>Revoked <b>Staging</b><span>. Requests with ak_test_…04bd now fail.</span></p><button type="button" class="asta-btn asta-btn-ghost asta-btn-xs" data-asta-keys-undo>Undo</button><span class="asta-api-keys-countdown" aria-hidden="true"></span></div>
 </li>
 <li class="asta-api-keys-row" data-id="k4">
@@ -71,18 +71,18 @@
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Last used</span><span>Aug 11</span></div>
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Status</span><span class="asta-api-keys-status" data-expired>Expired</span></div>
 </div>
-<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking Old analytics export" hidden><p>It has already expired. Revoking removes it from the list.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
+<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking Old analytics export" hidden><p>It has already expired. Revoking removes it from the list.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-accent asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
 <div class="asta-api-keys-undo"><p>Revoked <b>Old analytics export</b><span>. Requests with ak_live_…e3a8 now fail.</span></p><button type="button" class="asta-btn asta-btn-ghost asta-btn-xs" data-asta-keys-undo>Undo</button><span class="asta-api-keys-countdown" aria-hidden="true"></span></div>
 </li>
 </ul>
-<div class="asta-api-keys-empty"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5a3 3 0 1 1-2.6 4.5L3 11.9V13.5h1.6v-1.2h1.2v-1.2H7l1.1-1.1A3 3 0 0 1 10.5 2.5ZM11 5h.01"/></svg></span><p>No API keys yet</p><p>Create one to call the Astabyte API from your server or CI.</p><button type="button" class="asta-btn asta-btn-sm" data-asta-keys-create><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg>Create your first key</button></div>
+<div class="asta-api-keys-empty"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5a3 3 0 1 1-2.6 4.5L3 11.9V13.5h1.6v-1.2h1.2v-1.2H7l1.1-1.1A3 3 0 0 1 10.5 2.5ZM11 5h.01"/></svg></span><p>No API keys yet</p><p>Create one to call the Astabyte API from your server or CI.</p><button type="button" class="asta-btn asta-btn-outline asta-btn-sm" data-asta-keys-create><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg>Create your first key</button></div>
 </div>
 <template data-asta-keys-reveal><li class="asta-api-keys-reveal">
 <p class="asta-api-keys-reveal-title"><span data-slot="name"></span><span>New</span></p>
 <p class="asta-api-keys-reveal-text">Copy this key and store it somewhere safe, like a secrets manager.</p>
 <div class="asta-api-keys-secret"><input readonly aria-label="Secret" value=""><button type="button" class="asta-copy-button asta-copy-button-outline asta-copy-button-text" data-asta-copy="" data-timeout="1600" data-state="idle" data-copied="Copied"><span class="asta-copy-button-icons" aria-hidden="true"><svg viewBox="0 0 24 24" class="asta-copy-button-copy" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="9.5" width="11" height="11" rx="2"/><path d="M14.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><svg viewBox="0 0 16 16" class="asta-copy-button-done" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7" pathLength="1" class="asta-copy-tick"></path></svg></span><span class="asta-copy-button-labels" aria-hidden="true"><span class="asta-copy-button-idle">Copy key</span><span class="asta-copy-button-copied"><span class="asta-copy-button-ok">Copied</span><span class="asta-copy-button-fail">Couldn't copy</span></span></span><span class="asta-sr-only">Copy key</span></button><span class="asta-sr-only" role="status" aria-live="polite" data-asta-copy-status></span></div>
 <div class="asta-api-keys-note"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 4.5A2 2 0 0 1 13.73 4.5L21.24 17.5A2 2 0 0 1 19.51 20.5L4.49 20.5A2 2 0 0 1 2.76 17.5Z"/><path d="M12 9.5v4"/><path d="M12 16.75h.01"/></svg><span data-when="calm">You won't see this key again.</span><span data-when="warn">You haven't copied it. It can't be shown again.</span></p>
-<button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-dismiss><span data-when="calm">I've saved it</span><span data-when="warn">Close anyway</span></button></div>
+<button type="button" class="asta-btn asta-btn-outline asta-btn-sm" data-asta-keys-dismiss><span data-when="calm">I've saved it</span><span data-when="warn">Close anyway</span></button></div>
 </li></template>
 <template data-asta-keys-row><li class="asta-api-keys-row" data-id="">
 <div class="asta-api-keys-grid">
@@ -93,7 +93,7 @@
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Last used</span><span>Never</span></div>
 <div class="asta-api-keys-meta"><span class="asta-api-keys-cell-label">Status</span><span class="asta-api-keys-status">Active</span></div>
 </div>
-<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking this key" hidden><p>Apps using <span data-slot="key"></span> stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
+<div class="asta-api-keys-confirm" role="group" aria-label="Confirm revoking this key" hidden><p>Apps using <span data-slot="key"></span> stop working right away.</p><div><button type="button" class="asta-btn asta-btn-ghost asta-btn-sm" data-asta-keys-keep>Keep key</button><button type="button" class="asta-btn asta-btn-accent asta-btn-sm" data-asta-keys-confirm>Revoke key</button></div></div>
 <div class="asta-api-keys-undo"><p>Revoked <b><span data-slot="name"></span></b><span>. Requests with the key now fail.</span></p><button type="button" class="asta-btn asta-btn-ghost asta-btn-xs" data-asta-keys-undo>Undo</button><span class="asta-api-keys-countdown" aria-hidden="true"></span></div>
 </li></template>
 </section>

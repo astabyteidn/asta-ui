@@ -104,7 +104,7 @@ export function PromptBox({ models, defaultModel, placeholder = "Ask anything…
                   <Menu.RadioItem
                     key={m.id}
                     value={m.id}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 outline-none transition-colors duration-150 data-[highlighted]:bg-paper-2"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 outline-none transition-colors duration-150 data-[highlighted]:bg-ink/6"
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block text-[13px] text-ink">{m.label}</span>

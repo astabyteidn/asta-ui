@@ -89,7 +89,7 @@ export function TrialBar({ daysLeft, totalDays = 14, plan = "Pro", onUpgrade, on
           type="button"
           onClick={() => fold(false)}
           aria-label={`${plan} trial, ${days} left. Show details`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-paper px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] transition-[background-color,transform] duration-150 hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-paper px-2.5 text-[12.5px] font-medium text-ink outline-none shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper))] focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97]"
           style={{ animation: "aui182-chip .3s cubic-bezier(.16,1,.3,1) both" }}
         >
           <span className="text-brand">
@@ -126,7 +126,7 @@ export function TrialBar({ daysLeft, totalDays = 14, plan = "Pro", onUpgrade, on
               "mt-px grid h-7 w-7 shrink-0 place-items-center rounded-[7px] sm:mt-0",
               dark
                 ? "bg-paper/10 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_rgb(255_255_255/0.12)]"
-                : "bg-paper text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]",
+                : "bg-paper text-brand shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]",
             )}
           >
             <Icon d={ended ? LOCK : CLOCK} />

@@ -133,7 +133,7 @@ export function TypeConfirmDialog({
       }}
       className={cx(
         "asta-tc fixed inset-0 m-auto h-fit max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[440px] overflow-y-auto overscroll-contain rounded-[14px] bg-paper p-0 text-ink",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_32px_64px_-20px_color-mix(in_srgb,var(--color-ink)_36%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_32px_64px_-20px_rgb(0_0_0/0.36)]",
         "backdrop:bg-[color-mix(in_srgb,var(--color-ink)_32%,transparent)]",
         className,
       )}
@@ -193,7 +193,7 @@ export function TypeConfirmDialog({
             "mt-2 h-10 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink outline-none transition-[box-shadow] duration-150 sm:text-[13.5px] disabled:opacity-60",
             showMismatch
               ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
-              : "shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
+              : "shadow-[inset_0_1px_2px_rgb(0_0_0/0.05),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_13%,transparent)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]",
           )}
         />
         <p id={`${uid}-m`} className="mt-1.5 min-h-[18px] text-[12.5px] text-ink" aria-live="polite">

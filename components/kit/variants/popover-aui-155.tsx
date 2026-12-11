@@ -40,7 +40,7 @@ export interface ConfirmPopoverProps {
 }
 
 const SURFACE =
-  "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-12px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]";
+  "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_18px_40px_-12px_rgb(0_0_0/0.26)]";
 
 /**
  * aui-155 · An inline confirm for destructive actions. Signature: a small panel that opens from the button itself
@@ -156,7 +156,7 @@ export function ConfirmPopover({
       {typeof trigger === "function" ? (
         trigger(tp)
       ) : (
-        <Button variant="outline" size="sm" {...tp} className="aria-expanded:bg-paper-2">
+        <Button variant="outline" size="sm" {...tp} className="aria-expanded:bg-ink/6">
           {trigger}
         </Button>
       )}
@@ -222,7 +222,7 @@ export function ConfirmPopover({
                   onChange={(e) => setTyped(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && go()}
                   aria-invalid={(!!error && !matches) || undefined}
-                  className="mt-2 h-9 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent)] outline-none transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:text-[13px]"
+                  className="mt-2 h-9 w-full rounded-[8px] bg-paper px-3 font-mono text-[16px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[box-shadow] duration-150 focus-visible:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-ink)] sm:text-[13px]"
                 />
               </div>
             )}

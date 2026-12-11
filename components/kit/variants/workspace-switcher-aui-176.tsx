@@ -67,7 +67,7 @@ const initials = (n: string) =>
     .map((p) => p[0]!.toUpperCase())
     .join("");
 const Mark = ({ name, size = "sm" }: { name: string; size?: "sm" | "md" }) => (
-  <span aria-hidden className={cx("grid shrink-0 place-items-center rounded-[6px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_color-mix(in_srgb,var(--color-ink)_18%,transparent)]", size === "sm" ? "size-5 text-[9.5px]" : "size-6 text-[10.5px]")}>
+  <span aria-hidden className={cx("grid shrink-0 place-items-center rounded-[6px] bg-ink bg-[image:linear-gradient(rgb(255_255_255/0.14),transparent)] font-medium text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.18)]", size === "sm" ? "size-5 text-[9.5px]" : "size-6 text-[10.5px]")}>
     {initials(name)}
   </span>
 );
@@ -172,8 +172,8 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
     setActive(0);
     search.current?.focus();
   };
-  const crumb = "inline-flex h-8 min-w-0 items-center gap-2 rounded-[8px] px-2 text-[13.5px] font-medium tracking-[-0.01em] text-ink transition-[background-color,box-shadow] duration-150 hover:bg-paper-2 aria-expanded:bg-paper aria-expanded:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]";
-  const row = (on: boolean) => cx("flex min-h-10 w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left text-[13px] transition-[background-color] duration-100", on ? "bg-paper-2 text-ink" : "text-ink-2 hover:bg-paper-2/70");
+  const crumb = "inline-flex h-8 min-w-0 items-center gap-2 rounded-[8px] px-2 text-[13.5px] font-medium tracking-[-0.01em] text-ink transition-[background-color,box-shadow] duration-150 hover:bg-ink/6 aria-expanded:bg-paper aria-expanded:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]";
+  const row = (on: boolean) => cx("flex min-h-10 w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left text-[13px] transition-[background-color] duration-100", on ? "bg-paper-2 text-ink" : "text-ink-2 hover:bg-ink/4");
 
   return (
     <div ref={root} className={cx("aui176 relative inline-flex min-w-0 items-center gap-0.5", className)}>
@@ -204,7 +204,7 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
           onBlur={(e) => {
             if (e.relatedTarget && !root.current?.contains(e.relatedTarget as Node)) close(false);
           }}
-          className="absolute left-0 top-full z-50 mt-2 w-[min(480px,calc(100vw-32px))] origin-top-left overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]"
+          className="absolute left-0 top-full z-50 mt-2 w-[min(480px,calc(100vw-32px))] origin-top-left overflow-hidden rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_20px_44px_-16px_rgb(0_0_0/0.28)]"
           style={{ animation: `aui176-in .2s ${EASE} both` }}
         >
           <div className="flex items-center gap-1 border-b border-line px-3">
@@ -260,7 +260,7 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
                           <span className="sr-only">(current)</span>
                         </>
                       ) : (
-                        <span className="rounded-[5px] bg-paper px-1.5 text-[11px] leading-[18px] tabular-nums text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">{t.projects.length}</span>
+                        <span className="rounded-[5px] bg-paper px-1.5 text-[11px] leading-[18px] tabular-nums text-mute shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">{t.projects.length}</span>
                       )}
                     </li>
                   );
@@ -300,7 +300,7 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
                 <p className="px-2 py-6 text-center text-[12.5px] text-mute">{needle ? `No project matches “${q.trim()}”.` : "No projects yet."}</p>
               )}
               {onCreateProject && peekTeam && (
-                <button type="button" onClick={() => onCreateProject(peekTeam.id)} className={cx("mt-1 flex h-10 w-full items-center gap-2 rounded-[8px] px-2 text-left text-[13px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink", FOCUS)}>
+                <button type="button" onClick={() => onCreateProject(peekTeam.id)} className={cx("mt-1 flex h-10 w-full items-center gap-2 rounded-[8px] px-2 text-left text-[13px] font-medium text-mute transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink", FOCUS)}>
                   <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                     <path d="M12 4v16" />
                     <path d="M4 12h16" />
@@ -318,7 +318,7 @@ export function ProjectSwitcher({ teams = TEAMS, value, defaultValue, onChange, 
               ["Esc", "close"],
             ].map(([k, w]) => (
               <span key={w} className="inline-flex items-center gap-1">
-                <kbd className="rounded-[4px] bg-paper px-1 font-sans leading-[16px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">{k}</kbd>
+                <kbd className="rounded-[4px] bg-paper px-1 font-sans leading-[16px] text-ink-2 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">{k}</kbd>
                 {w}
               </span>
             ))}

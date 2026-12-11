@@ -199,7 +199,7 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
         }}
         className={cx(
           "inline-flex h-[22px] translate-y-[-1px] items-center gap-1 rounded-[6px] px-1.5 align-middle font-mono text-[12px] font-medium text-ink outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-          pinned ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]" : "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] hover:bg-paper-2",
+          pinned ? "bg-paper shadow-[inset_0_0_0_1.5px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]" : "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper))]",
         )}
       >
         <StatusIcon status={issue.status} />
@@ -208,11 +208,11 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
 
       {open && (
         <span ref={card} id={`${uid}-c`} role="dialog" aria-label={`${issue.key} details`} className="asta-ip-card absolute z-40 block animate-[asta-ip-in_.22s_cubic-bezier(.16,1,.3,1)]" style={{ top: "100%", paddingTop: 8, width: WIDTH }}>
-          <span className="block rounded-[12px] bg-paper p-4 text-left font-sans shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_20px_44px_-16px_color-mix(in_srgb,var(--color-ink)_28%,transparent)]">
+          <span className="block rounded-[12px] bg-paper p-4 text-left font-sans shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_20px_44px_-16px_rgb(0_0_0/0.28)]">
             <span className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11.5px] text-mute">{issue.key}</span>
               {pinned ? (
-                <button type="button" aria-label="Close details" onClick={() => shut(true)} className="-mr-1.5 -mt-1 flex h-7 w-7 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
+                <button type="button" aria-label="Close details" onClick={() => shut(true)} className="-mr-1.5 -mt-1 flex h-7 w-7 items-center justify-center rounded-full text-mute outline-none transition-colors hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
                   <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden>
                     <path d="m5 5 14 14" />
                     <path d="M19 5 5 19" />
@@ -240,7 +240,7 @@ export function IssuePeek({ issue = ISSUE, onAssignToMe, openDelay = 400, closeD
                 </span>
               )}
               <span className="col-span-2 flex items-center gap-1.5 text-ink-2">
-                <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-[9px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
+                <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-[9px] font-medium text-ink shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">
                   {issue.assignee?.initials ?? issue.assignee?.name.charAt(0) ?? "?"}
                 </span>
                 <span className="truncate">{issue.assignee ? issue.assignee.name : "No one assigned"}</span>

@@ -82,7 +82,7 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
       aria-labelledby={`${uid}-t`}
       className={cx(
         "flex w-full max-w-[420px] flex-col overflow-hidden rounded-[14px] bg-paper",
-        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
+        "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]",
         className,
       )}
     >
@@ -99,7 +99,7 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
         <button
           type="button"
           onClick={() => setPaused(!paused)}
-          className="inline-flex h-8 shrink-0 items-center gap-2 rounded-[8px] bg-paper px-2.5 text-[12px] font-medium text-ink outline-none shadow-[inset_0_1px_0_var(--color-highlight),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="inline-flex h-8 shrink-0 items-center gap-2 rounded-[8px] bg-paper px-2.5 text-[12px] font-medium text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_11%,transparent),inset_0_1px_0_var(--color-highlight),0_1px_2px_rgb(0_0_0/0.06)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--color-ink)_3%,var(--color-paper))] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50"
         >
           <span aria-hidden className="relative grid h-2 w-2 place-items-center">
             {!paused && <span className="aui071-ping absolute inset-0 rounded-full bg-brand" />/* perf-ok: a live dot ripple */}
@@ -121,7 +121,7 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
             onClick={() => setFilter(c)}
             className={cx(
               "h-7 flex-1 shrink-0 rounded-[8px] px-2.5 text-[12px] font-medium outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-brand/50",
-              filter === c ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] text-ink" : "text-mute hover:text-ink",
+              filter === c ? "bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] text-ink" : "text-mute hover:text-ink",
             )}
           >
             {c === "all" ? "All" : CAT[c]}
@@ -185,7 +185,7 @@ export function LiveAuditFeed({ events, title = "Activity", defaultPaused = fals
               <button
                 type="button"
                 onClick={() => onOpen?.(e)}
-                className="flex min-h-[52px] w-full gap-3 rounded-[10px] px-3 py-2.5 text-left outline-none transition-[background-color] duration-150 hover:bg-paper-2/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="flex min-h-[52px] w-full gap-3 rounded-[10px] px-3 py-2.5 text-left outline-none transition-[background-color] duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-[11px] font-medium text-ink-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]">
                   {initials(e.actor.name)}

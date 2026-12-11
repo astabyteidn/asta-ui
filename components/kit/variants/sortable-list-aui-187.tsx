@@ -37,7 +37,7 @@ const Arrow = ({ d }: { d: string }) => (
 );
 
 const BTN =
-  "grid h-9 w-9 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-paper-2 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-25 sm:h-8 sm:w-8";
+  "grid h-9 w-9 shrink-0 place-items-center rounded-[7px] text-mute outline-none transition-[background-color,color,transform,opacity] duration-150 hover:bg-ink/6 hover:text-ink active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-25 sm:h-8 sm:w-8";
 
 /**
  * A ranking you set with buttons instead of dragging: up, down and to the top. It works the same with a thumb,
@@ -109,7 +109,7 @@ export function RankedList<T extends { id: string }>({ items, onReorder, renderI
                 }}
                 onKeyDown={(e) => onRowKey(e, i)}
                 className={cx(
-                  "relative flex min-h-[56px] items-center gap-3 rounded-[10px] bg-paper py-2 pl-2.5 pr-1.5 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-within:ring-2 focus-within:ring-brand/30",
+                  "relative flex min-h-[56px] items-center gap-3 rounded-[10px] bg-paper py-2 pl-2.5 pr-1.5 shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] focus-within:ring-2 focus-within:ring-brand/30",
                   disabled && "opacity-60",
                 )}
               >

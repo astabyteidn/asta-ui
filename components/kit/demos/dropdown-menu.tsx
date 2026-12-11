@@ -4,62 +4,108 @@ import { useState } from "react";
 import { DropdownMenu } from "@/components/kit/dropdown-menu";
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d={d} />
   </svg>
 );
+const COPY = icon("M10.5 8.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2");
+const PIN = icon("M9 4h6l-.8 6 3.3 3.5h-11L9.8 10ZM12 13.5V20");
+const FOLDER = icon("M3.5 7A1.5 1.5 0 0 1 5 5.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z");
+const TRASH = icon("M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5");
+const FILE = icon("M7 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5ZM13.5 3.5V8.5h5");
+
+const ROW = 56;
+const START = [
+  { id: 1, name: "Launch plan", age: 2, edited: "2 hours ago" },
+  { id: 2, name: "Pricing page copy", age: 26, edited: "Yesterday" },
+  { id: 3, name: "Brand guide", age: 96, edited: "Monday" },
+  { id: 4, name: "Customer interviews", age: 400, edited: "2 weeks ago" },
+];
+type Sort = "Newest" | "Oldest" | "Name";
 
 export default function DropdownMenuDemo() {
-  const [last, setLast] = useState("Nothing yet");
-  const pick = (label: string) => () => setLast(label);
+  const [files, setFiles] = useState(START);
+  const [current, setCurrent] = useState(2);
+  const [pinned, setPinned] = useState<number | null>(null);
+  const [sort, setSort] = useState<Sort>("Newest");
+
+  const file = files.find((f) => f.id === current) ?? files[0];
+  const order = [...files].sort((a, b) => {
+    if ((a.id === pinned) !== (b.id === pinned)) return a.id === pinned ? -1 : 1;
+    return sort === "Name" ? a.name.localeCompare(b.name) : sort === "Newest" ? a.age - b.age : b.age - a.age;
+  });
+
+  const duplicate = () => {
+    const id = Math.max(...files.map((f) => f.id)) + 1;
+    setFiles([...files, { id, name: `${file.name} copy`, age: 0, edited: "Just now" }]);
+    setCurrent(id);
+  };
+  const remove = () => {
+    const left = files.filter((f) => f.id !== file.id);
+    setFiles(left.length ? left : START);
+    setCurrent((left[0] ?? START[0]).id);
+  };
 
   return (
-    <div className="relative flex min-h-[420px] w-full flex-col items-center justify-start gap-4 p-6 pt-16 sm:p-10 sm:pt-20">
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <DropdownMenu
-          groups={[
-            {
-              items: [
-                { label: "Edit", icon: icon("M4.5 19.5 5 16 15.5 5.5a2.1 2.1 0 0 1 3 3L8 19ZM13.5 7.5l3 3"), shortcut: "⌘E", onSelect: pick("Edit") },
-                { label: "Duplicate", icon: icon("M10.5 8.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"), shortcut: "⌘D", onSelect: pick("Duplicate") },
-                { label: "Share", icon: icon("M8 9.5H6.5A1.5 1.5 0 0 0 5 11v8a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-8a1.5 1.5 0 0 0-1.5-1.5H16M12 14V3.5M8.5 7 12 3.5 15.5 7"), onSelect: pick("Share") },
-              ],
-            },
-            {
-              label: "Move",
-              items: [
-                { label: "Archive", icon: icon("M4 4.5h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1ZM5 8.5v10A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12h4"), shortcut: "⌘A", onSelect: pick("Archive") },
-                { label: "Move to folder", icon: icon("M3.5 7A1.5 1.5 0 0 1 5 5.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z"), disabled: true },
-              ],
-            },
-            { items: [{ label: "Delete", icon: icon("M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"), shortcut: "⌫", danger: true, onSelect: pick("Delete") }] },
-          ]}
-        >
-          Options
-        </DropdownMenu>
+    <div className="flex min-h-[460px] w-full justify-center p-4 pt-8 sm:p-10">
+      <section className="w-full max-w-md">
+        <header className="flex items-center gap-2 pb-4">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-[16px] font-medium tracking-[-0.02em] text-ink">Documents</h3>
+            <p className="text-[12.5px] tabular-nums text-mute">{files.length} files</p>
+          </div>
+          <DropdownMenu
+            align="end"
+            variant="ghost"
+            className="h-9 px-3 text-[13px]"
+            groups={[{ label: "Sort by", items: (["Newest", "Oldest", "Name"] as const).map((s) => ({ label: s, checked: s === sort, onSelect: () => setSort(s) })) }]}
+          >
+            {sort}
+          </DropdownMenu>
+          <DropdownMenu
+            align="end"
+            className="h-9 px-3 text-[13px]"
+            groups={[
+              {
+                label: file.name,
+                items: [
+                  { label: "Duplicate", icon: COPY, shortcut: "⌘D", onSelect: duplicate },
+                  { label: "Pin to top", icon: PIN, checked: pinned === file.id, onSelect: () => setPinned(pinned === file.id ? null : file.id) },
+                  { label: "Move to folder", icon: FOLDER, disabled: true },
+                ],
+              },
+              { items: [{ label: "Delete", icon: TRASH, shortcut: "⌫", danger: true, onSelect: remove }] },
+            ]}
+          >
+            Options
+          </DropdownMenu>
+        </header>
 
-        <DropdownMenu
-          align="end"
-          variant="ghost"
-          label="More"
-          groups={[
-            {
-              label: "Sort by",
-              items: [
-                { label: "Newest", onSelect: pick("Sort: Newest") },
-                { label: "Oldest", onSelect: pick("Sort: Oldest") },
-                { label: "Name", onSelect: pick("Sort: Name") },
-              ],
-            },
-          ]}
-        >
-          Sort
-        </DropdownMenu>
-      </div>
-      <p className="text-[13px] text-mute" aria-live="polite">
-        Selected: <span className="text-ink">{last}</span>
-      </p>
-      <p className="mt-auto text-[12px] text-mute">Try the keyboard: ↓ to open, type a letter to jump, Esc to close.</p>
+        <ul className="relative" style={{ height: files.length * ROW }}>
+          {files.map((f) => {
+            const on = f.id === file.id;
+            return (
+              <li
+                key={f.id}
+                className="absolute inset-x-0 top-0 transition-transform duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none"
+                style={{ height: ROW, transform: `translateY(${order.indexOf(f) * ROW}px)` }}
+              >
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setCurrent(f.id)}
+                  className={`flex h-[52px] w-full items-center gap-3 rounded-xl px-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${on ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)]" : "hover:bg-ink/4"}`}
+                >
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg [&_svg]:h-[18px] [&_svg]:w-[18px] ${on ? "bg-brand text-on-brand" : "bg-ink/6 text-mute"}`}>{FILE}</span>
+                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-ink">{f.name}</span>
+                  {f.id === pinned && <span className="text-brand [&_svg]:h-4 [&_svg]:w-4">{PIN}</span>}
+                  <span className="shrink-0 text-[12.5px] text-mute">{f.edited}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </div>
   );
 }

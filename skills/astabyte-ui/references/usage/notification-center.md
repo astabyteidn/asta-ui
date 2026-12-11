@@ -48,7 +48,10 @@ export function NotificationCenter({
 ```tsx
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Avatar } from "@/components/astabyte/avatar";
+import { Badge } from "@/components/astabyte/badge";
+import { Button } from "@/components/astabyte/button";
 import { NotificationCenter, type NotificationEntry } from "@/components/astabyte/notification-center";
 
 const ago = (min: number) => new Date(Date.now() - min * 60_000);
@@ -68,28 +71,64 @@ const INCOMING: Omit<NotificationEntry, "id" | "time">[] = [
   { title: "Dimas Arya moved Audit empty states to Done", actor: { name: "Dimas Arya" } },
 ];
 
+const PROJECTS = [
+  { name: "Pricing page v3", note: "Due Thursday", who: "Sekar Ayu", status: "In review", tone: "accent" },
+  { name: "Invoice PDF layout", note: "Due Friday", who: "Dimas Arya", status: "In progress", tone: "neutral" },
+  { name: "Onboarding email", note: "Sent to 2,140 people", who: "Laras Wening", status: "Live", tone: "neutral" },
+] as const;
+
 export default function NotificationCenterDemo() {
   const [items, setItems] = useState(START);
   const [n, setN] = useState(0);
 
-  const simulate = () => {
+  const receive = () => {
     setItems((all) => [{ ...INCOMING[n % INCOMING.length], id: `new-${n}`, time: new Date() }, ...all]);
     setN((x) => x + 1);
   };
 
+  // One arrives on its own, so you see the bell ring.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setItems((all) => [{ ...INCOMING[2], id: "hello", time: new Date() }, ...all]);
+    }, 1600);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
-    <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-6 p-4 sm:p-8">
-      <div className="flex w-full max-w-[560px] items-center justify-between rounded-[12px] bg-paper-2 py-2 pl-4 pr-2">
-        <p className="text-[13.5px] font-medium tracking-[-0.01em] text-ink">Workspace</p>
-        <NotificationCenter notifications={items} onNotificationsChange={setItems} />
+    <div className="flex min-h-[420px] w-full items-center justify-center p-4 sm:p-8">
+      <div className="w-full max-w-[600px] overflow-hidden rounded-2xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
+        <header className="flex h-14 items-center gap-2.5 border-b border-ink/8 pl-4 pr-3">
+          <Avatar name="Astabyte" shape="square" size="xs" />
+          <p className="mr-auto truncate text-[14px] font-medium tracking-[-0.01em] text-ink">Astabyte Studio</p>
+          <NotificationCenter notifications={items} onNotificationsChange={setItems} />
+          <Avatar name="Rani Pratama" size="sm" className="ml-1" />
+        </header>
+        <div className="p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+            <div>
+              <h3 className="text-[17px] font-medium tracking-[-0.02em] text-ink">Good morning, Rani</h3>
+              <p className="mt-0.5 text-[13.5px] text-mute">Two projects are due this week.</p>
+            </div>
+            <Button variant="accent" size="sm" onClick={receive}>
+              Send a test alert
+            </Button>
+          </div>
+          <ul className="mt-4 divide-y divide-ink/8">
+            {PROJECTS.map((p) => (
+              <li key={p.name} className="flex items-center gap-3 py-3 last:pb-0">
+                <Avatar name={p.who} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[14px] font-medium tracking-[-0.01em] text-ink">{p.name}</p>
+                  <p className="truncate text-[12.5px] text-mute">{p.note}</p>
+                </div>
+                <Badge size="sm" tone={p.tone}>
+                  {p.status}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <button
-        type="button"
-        onClick={simulate}
-        className="rounded-lg px-3 py-1.5 text-[13px] text-mute outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
-      >
-        Simulate a new notification
-      </button>
     </div>
   );
 }

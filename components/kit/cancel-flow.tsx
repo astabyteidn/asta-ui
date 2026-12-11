@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/kit/button";
+import { SegmentedControl } from "@/components/kit/segmented-control";
+import { Textarea } from "@/components/kit/textarea";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 const CURVE = "cubic-bezier(.16,1,.3,1)";
@@ -73,28 +76,30 @@ const DEFAULT_REASONS: CancelReason[] = [
   { value: "other", label: "Other", offer: { kind: "talk" } },
 ];
 
-const KEYFRAMES = `@keyframes kit-cf-next { from { opacity: 0; transform: translateX(16px) } }
-@keyframes kit-cf-back { from { opacity: 0; transform: translateX(-16px) } }
+const KEYFRAMES = `@keyframes kit-cf-next { from { opacity: 0; transform: translateX(48px) } }
+@keyframes kit-cf-back { from { opacity: 0; transform: translateX(-48px) } }
 @keyframes kit-cf-in { from { opacity: 0; transform: translateY(4px) } }
+@keyframes kit-cf-pop { from { opacity: 0; transform: scale(.9) } }
+@keyframes kit-cf-draw { from { stroke-dashoffset: 1 } }
 @keyframes kit-cf-pulse { 50% { opacity: .45 } }
-@media (prefers-reduced-motion: reduce) { .kit-cf, .kit-cf * { animation-duration: 0s !important; transition-duration: 0s !important } }`;
+@media (prefers-reduced-motion: reduce) { .kit-cf, .kit-cf * { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important } }`;
 
-const BTN =
-  "inline-flex shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium tracking-[-0.01em] outline-none transition-[background-color,color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-45";
-const SOLID = `${BTN} h-10 px-4 text-[14px] bg-ink text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.16),0_6px_14px_-8px_rgb(0_0_0/0.45)] hover:bg-[color-mix(in_srgb,var(--color-ink)_84%,var(--color-paper))] aria-busy:opacity-70`;
-const LINE = "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]";
-const OUTLINE = `${BTN} h-10 px-4 text-[14px] bg-paper text-ink ${LINE} hover:bg-paper-2 aria-busy:opacity-70`;
-const GHOST = `${BTN} h-10 px-4 text-[14px] text-ink-2 hover:bg-paper-2 hover:text-ink`;
-const FIELD = `w-full rounded-lg bg-paper px-3 text-[16px] text-ink outline-none transition-shadow duration-200 placeholder:text-mute sm:text-[14px] ${LINE} hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_24%,transparent)] focus:!shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]`;
-const HEAD = "text-[19px] font-medium leading-tight tracking-[-0.02em] outline-none";
+const RAISED =
+  "shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
+const TILE = "grid shrink-0 place-items-center bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand";
+const HEAD = "text-[17px] font-medium leading-tight tracking-[-0.02em] outline-none";
 const LEAD = "mt-1.5 text-[13.5px] leading-relaxed text-mute";
 
+const SPRING = "linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938,1.077 20.4%,1.121 22.5%,1.149 25.5%,1.163,1.154 34.6%,1.017 52.2%,.993 62.5%,.998 85%,1)";
+
 const Icon = ({ d, className = "h-4 w-4" }: { d: string; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d={d} />
-  </svg>
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
 );
 const CHECK = "M5 12.5l4.5 4.5L19 7.5";
+/** A tick that draws itself. */
+const Tick = ({ className, delay = 0 }: { className: string; delay?: number }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={CHECK} pathLength={1} strokeDasharray="1" style={{ animation: `kit-cf-draw .4s ${CURVE} ${delay}ms backwards` }} /></svg>
+);
 const LEFT = "M15 6l-6 6 6 6";
 const WARN = "M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01";
 const CAL = "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM16 3v4M8 3v4M4 11h16";
@@ -113,27 +118,27 @@ const STEPS: { id: CancelStep; label: string }[] = [
 function Steps({ step }: { step: CancelStep }) {
   const at = STEPS.findIndex((s) => s.id === step);
   return (
-    <ol aria-label="Progress" className="mt-5 grid grid-cols-4">
+    <ol aria-label="Progress" className="isolate mt-5 grid grid-cols-4">
       {STEPS.map((s, i) => {
         const done = i < at || (step === "done" && i === at);
         const current = i === at;
         return (
           <li key={s.id} aria-current={current ? "step" : undefined} className="relative flex flex-col items-center gap-1.5 text-center">
-            {i > 0 && (
-              <span aria-hidden className="absolute right-1/2 top-3 h-px w-full overflow-hidden bg-ink/12">
-                <span className="block h-full origin-left bg-brand transition-transform duration-500" style={{ transform: `scaleX(${i <= at ? 1 : 0})`, transitionTimingFunction: CURVE }} />
-              </span>
-            )}
+            {i > 0 && <span aria-hidden className="absolute right-1/2 top-[13px] h-0.5 w-full overflow-hidden bg-ink/10"><span className="block h-full origin-left bg-brand transition-transform duration-600" style={{ transform: `scaleX(${i <= at ? 1 : 0})`, transitionTimingFunction: CURVE }} /></span>}
             <span
               aria-hidden
               className={cx(
-                "relative grid h-6 w-6 place-items-center rounded-full text-[12px] font-medium tabular-nums shadow-[0_0_0_4px_var(--color-paper)] transition-[background-color,color] duration-300",
-                done ? "bg-brand text-on-brand" : current ? "bg-ink text-paper" : "bg-paper text-mute ring-1 ring-inset ring-ink/18",
+                "relative z-10 grid h-7 w-7 place-items-center rounded-full text-[12.5px] font-medium tabular-nums ring-4 ring-paper transition-[background-color,color,box-shadow] delay-200 duration-300",
+                done
+                  ? "bg-brand text-on-brand"
+                  : current
+                    ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,var(--color-paper))] text-brand inset-shadow-[0_0_0_1.5px_var(--color-brand)]"
+                    : "bg-paper text-mute inset-shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_16%,transparent)]",
               )}
             >
-              {done ? <Icon d={CHECK} className="h-3.5 w-3.5" /> : i + 1}
+              {done ? <Tick className="h-3.5 w-3.5" delay={120} /> : i + 1}
             </span>
-            <span className={cx("text-[12px]", current ? "font-medium text-ink" : "text-mute")}>
+            <span className={cx("text-[12.5px]", current ? "font-medium text-ink" : "text-mute")}>
               {s.label}
               <span className="sr-only">{done ? ", completed" : current ? ", current step" : ""}</span>
             </span>
@@ -145,10 +150,8 @@ function Steps({ step }: { step: CancelStep }) {
 }
 
 const Alert = ({ children }: { children: ReactNode }) => (
-  <p role="alert" className={cx("mt-4 flex items-start gap-2 rounded-lg bg-paper px-3 py-2.5 text-[13px] text-ink", LINE)} style={{ animation: `kit-cf-in .25s ${CURVE}` }}>
-    <Icon d={WARN} className="mt-px h-4 w-4 shrink-0" />
-    <span>{children}</span>
-  </p>
+  <p role="alert" className="mt-4 flex items-start gap-2 rounded-[10px] bg-ink/4 px-3 py-2.5 text-left text-[13px] text-ink" style={{ animation: `kit-cf-in .25s ${CURVE}` }}>
+    <Icon d={WARN} className="mt-px h-4 w-4 shrink-0" /><span>{children}</span></p>
 );
 
 /**
@@ -260,16 +263,11 @@ export function CancelFlow({
   };
 
   const back = (to: CancelStep) => (
-    <button type="button" onClick={() => go(to, "back")} className="-ml-2 mb-3 inline-flex h-8 items-center gap-1 rounded-md px-2 text-[13px] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50">
-      <Icon d={LEFT} className="h-4 w-4" />
-      Back
-    </button>
+    <Button variant="ghost" size="sm" onClick={() => go(to, "back")} disabled={!!busy} iconLeft={<Icon d={LEFT} />} className="-ml-3 mb-2">Back</Button>
   );
 
   const keep = onKeep && (
-    <button type="button" onClick={onKeep} disabled={!!busy} className={GHOST}>
-      Keep my plan
-    </button>
+    <Button variant="ghost" onClick={onKeep} disabled={!!busy}>Keep my plan</Button>
   );
 
   const meta = [plan.price != null && `${money(plan.price)} a month`, plan.seats != null && `${plan.seats} ${plan.seats === 1 ? "seat" : "seats"}`].filter(Boolean).join(" · ");
@@ -278,15 +276,13 @@ export function CancelFlow({
   if (step === "reason") {
     panel = (
       <>
-        <h3 ref={head} tabIndex={-1} className={HEAD}>
-          Why are you cancelling?
-        </h3>
+        <h3 ref={head} tabIndex={-1} className={HEAD}>Why are you cancelling?</h3>
         <p className={LEAD}>Your answer picks what we show next. You can still cancel on the next screens.</p>
         <fieldset className="mt-4 min-w-0" aria-describedby={`${id}-reason-msg`}>
           <legend className="sr-only">Reason for cancelling</legend>
           <div className="flex flex-col gap-1">
             {reasons.map((r) => (
-              <label key={r.value} className={cx("flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 transition-[background-color,box-shadow] duration-150 hover:bg-ink/4", reason === r.value && "bg-paper-2 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_45%,transparent)] hover:bg-paper-2")}>
+              <label key={r.value} className={cx("flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2 transition-colors duration-150", reason === r.value ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,transparent)]" : "hover:bg-ink/4")}>
                 <input
                   type="radio"
                   name={`${id}-reason`}
@@ -296,10 +292,8 @@ export function CancelFlow({
                     setReason(r.value);
                     setReasonError(false);
                   }}
-                  className="h-[18px] w-[18px] shrink-0 cursor-pointer appearance-none rounded-full bg-paper shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] outline-none transition-shadow duration-200 checked:shadow-[inset_0_0_0_5px_var(--color-brand)] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-                />
-                <span className="min-w-0 break-words text-[14px] text-ink">{r.label}</span>
-              </label>
+                  className="h-[18px] w-[18px] shrink-0 cursor-pointer appearance-none rounded-full shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,var(--color-ink)_26%,transparent)] outline-none transition-shadow duration-200 checked:shadow-[inset_0_0_0_5px_var(--color-brand)] focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                /><span className="min-w-0 break-words text-[14px] text-ink">{r.label}</span></label>
             ))}
           </div>
         </fieldset>
@@ -308,7 +302,7 @@ export function CancelFlow({
             <label htmlFor={`${id}-detail`} className="text-[13px] font-medium">
               What made you decide? <span className="font-normal text-mute">Optional</span>
             </label>
-            <textarea id={`${id}-detail`} name="detail" rows={3} maxLength={500} autoComplete="off" placeholder="e.g. We merged two teams and use one workspace now" value={detail} onChange={(e) => setDetail(e.target.value)} className={cx(FIELD, "min-h-[84px] resize-y py-2.5 leading-relaxed")} />
+            <Textarea id={`${id}-detail`} name="detail" rows={3} maxLength={500} autoComplete="off" placeholder="e.g. We merged two teams and use one workspace now" value={detail} onChange={(e) => setDetail(e.target.value)} />
           </div>
         )}
         <p id={`${id}-reason-msg`} className={cx("mt-3 flex min-h-4 items-center gap-1.5 text-[12.5px]", reasonError ? "font-medium text-ink" : "text-mute")}>
@@ -317,9 +311,7 @@ export function CancelFlow({
         </p>
         <div className="mt-5 flex flex-col-reverse gap-2 @min-[420px]:flex-row @min-[420px]:justify-end">
           {keep}
-          <button type="button" onClick={fromReason} className={SOLID}>
-            Continue
-          </button>
+          <Button variant="accent" onClick={fromReason}>Continue</Button>
         </div>
       </>
     );
@@ -333,13 +325,11 @@ export function CancelFlow({
           {o.kind === "discount" ? "Would a lower price help?" : o.kind === "pause" ? "Pause instead of cancelling?" : (o.title ?? "Can we help?")}
         </h3>
         <p className={LEAD}>One offer, based on your answer. Say no and you go straight to the last step.</p>
-        <div className="mt-4 rounded-[12px] bg-paper-2 p-4 sm:p-5">
+        <div className="mt-4 rounded-[12px] bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] p-4 sm:p-5">
           {o.kind === "discount" ? (
             <>
               <p className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-[28px] font-medium leading-none tracking-[-0.03em]">{o.percent}% off</span>
-                <span className="text-[14px] text-ink-2">for {o.months} months</span>
-              </p>
+                <span className="text-[28px] font-medium leading-none tracking-[-0.03em] text-brand">{o.percent}% off</span><span className="text-[14px] text-ink-2">for {o.months} months</span></p>
               {plan.price != null && (
                 <p className="mt-3 text-[13.5px] tabular-nums text-ink-2">
                   <s className="text-mute">{money(plan.price)}</s>
@@ -353,19 +343,16 @@ export function CancelFlow({
           ) : o.kind === "pause" ? (
             <>
               <p className="text-[14px] text-ink-2">Keep everything as it is and stop paying for a while. Nothing is charged while paused.</p>
-              <label htmlFor={`${id}-months`} className="mt-4 block text-[13px] font-medium">
-                Pause for
-              </label>
-              <span className="relative mt-1.5 block max-w-[220px]">
-                <select id={`${id}-months`} name="months" value={months} onChange={(e) => setMonths(Number(e.target.value))} className={cx(FIELD, "h-10 cursor-pointer appearance-none pr-9")}>
-                  {(o.options ?? [1, 2, 3]).map((m) => (
-                    <option key={m} value={m}>
-                      {m} {m === 1 ? "month" : "months"}
-                    </option>
-                  ))}
-                </select>
-                <Icon d="M6 9.5l6 6 6-6" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" />
-              </span>
+              <p className="mb-1.5 mt-4 text-[13px] font-medium">Pause for</p>
+              <div className="max-w-full overflow-x-auto">
+                <SegmentedControl
+                  size="sm"
+                  label="Pause for"
+                  segments={(o.options ?? [1, 2, 3]).map((m) => ({ value: String(m), label: `${m} ${m === 1 ? "month" : "months"}` }))}
+                  value={String(months)}
+                  onChange={(v) => setMonths(Number(v))}
+                />
+              </div>
               <p className="mt-2 text-[12.5px] text-mute">Your data and seats stay. Billing starts again when the pause ends.</p>
             </>
           ) : (
@@ -374,12 +361,8 @@ export function CancelFlow({
         </div>
         {error && <Alert>{error}</Alert>}
         <div className="mt-5 grid gap-2 @min-[420px]:grid-cols-2">
-          <button type="button" onClick={accept} disabled={!!busy} aria-busy={busy === "accept" || undefined} className={OUTLINE}>
-            {busy === "accept" ? "Applying…" : acceptLabel}
-          </button>
-          <button type="button" onClick={() => go("confirm")} disabled={!!busy} className={OUTLINE}>
-            Continue to cancel
-          </button>
+          <Button variant="outline" onClick={accept} disabled={!!busy} loading={busy === "accept"}>{busy === "accept" ? "Applying…" : acceptLabel}</Button>
+          <Button variant="outline" onClick={() => go("confirm")} disabled={!!busy}>Continue to cancel</Button>
         </div>
       </>
     );
@@ -393,29 +376,21 @@ export function CancelFlow({
     panel = (
       <>
         {back("offer")}
-        <h3 ref={head} tabIndex={-1} className={HEAD}>
-          Here&apos;s what happens
-        </h3>
+        <h3 ref={head} tabIndex={-1} className={HEAD}>Here&apos;s what happens</h3>
         <p className={LEAD}>Cancelling stops renewal. Nothing is deleted today.</p>
-        <ul className="mt-4 flex flex-col divide-y divide-ink/8 rounded-[12px] bg-paper-2 px-4">
+        <ul className="mt-4 flex flex-col divide-y divide-ink/7 rounded-[12px] bg-ink/4 px-4">
           {rows.map(([d, t, s]) => (
             <li key={d} className="flex items-start gap-3 py-3">
-              <span className={cx("mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-paper text-ink-2", LINE)}>
-                <Icon d={d} className="h-4 w-4" />
-              </span>
+              <span className={cx(TILE, "mt-0.5 h-8 w-8 rounded-[9px]")}><Icon d={d} className="h-4 w-4" /></span>
               <span className="min-w-0">
-                <span className="block break-words text-[13.5px] font-medium text-ink">{t}</span>
-                <span className="mt-0.5 block text-[12.5px] text-mute">{s}</span>
-              </span>
+                <span className="block break-words text-[13.5px] font-medium text-ink">{t}</span><span className="mt-0.5 block text-[12.5px] text-mute">{s}</span></span>
             </li>
           ))}
         </ul>
         {error && <Alert>{error}</Alert>}
         <div className="mt-5 flex flex-col-reverse gap-2 @min-[420px]:flex-row @min-[420px]:justify-end">
           {keep}
-          <button type="button" onClick={cancel} disabled={!!busy} aria-busy={busy === "cancel" || undefined} className={SOLID}>
-            {busy === "cancel" ? "Cancelling…" : "Cancel subscription"}
-          </button>
+          <Button variant="accent" onClick={cancel} disabled={!!busy} loading={busy === "cancel"}>{busy === "cancel" ? "Cancelling…" : "Cancel subscription"}</Button>
         </div>
       </>
     );
@@ -443,24 +418,17 @@ export function CancelFlow({
         : `You keep ${plan.name} until ${plan.accessUntil}. We've emailed you a receipt.`;
     panel = (
       <div className="flex flex-col items-center py-2 text-center">
-        <span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-on-brand" style={{ animation: `kit-cf-in .4s ${CURVE}` }}>
-          <Icon d={CHECK} className="h-5 w-5" />
+        <span className={cx(TILE, "h-11 w-11 rounded-[12px]")} style={{ animation: `kit-cf-pop .6s ${SPRING} .15s backwards` }}>
+          <Tick className="h-5 w-5" delay={320} />
         </span>
-        <h3 ref={head} tabIndex={-1} className={cx(HEAD, "mt-4")}>
-          {heading}
-        </h3>
+        <h3 ref={head} tabIndex={-1} className={cx(HEAD, "mt-4")}>{heading}</h3>
         <p className={cx(LEAD, "max-w-[380px] break-words")}>{text}</p>
         {error && <Alert>{error}</Alert>}
         {!kept && !welcome && (
           <>
             <div className="mt-6 grid w-full gap-2 @min-[420px]:w-auto @min-[420px]:grid-cols-2">
-              <button type="button" onClick={exportData} disabled={!!busy || exported} aria-busy={busy === "export" || undefined} className={OUTLINE}>
-                {exported && <Icon d={CHECK} className="h-4 w-4" />}
-                {busy === "export" ? "Starting export…" : exported ? "Export started" : "Export data"}
-              </button>
-              <button type="button" onClick={resubscribe} disabled={!!busy} aria-busy={busy === "resub" || undefined} className={SOLID}>
-                {busy === "resub" ? "Resubscribing…" : "Resubscribe"}
-              </button>
+              <Button variant="outline" onClick={exportData} disabled={!!busy || exported} loading={busy === "export"} iconLeft={exported && <Icon d={CHECK} />}>{busy === "export" ? "Starting export…" : exported ? "Export started" : "Export data"}</Button>
+              <Button variant="accent" onClick={resubscribe} disabled={!!busy} loading={busy === "resub"}>{busy === "resub" ? "Resubscribing…" : "Resubscribe"}</Button>
             </div>
             <p className="mt-3 min-h-4 text-[12.5px] text-mute">{exported ? "We'll email you a download link when it's ready." : `Data is kept for ${dataDays} days after ${plan.accessUntil}.`}</p>
           </>
@@ -470,16 +438,14 @@ export function CancelFlow({
   }
 
   return (
-    <div ref={root} className={cx("kit-cf @container w-full rounded-[14px] bg-paper p-5 text-ink sm:p-7", LINE, className)}>
+    <div ref={root} className={cx("kit-cf @container w-full rounded-[14px] bg-paper p-5 text-ink sm:p-7", RAISED, className)}>
       <style href="asta-cancel-flow" precedence="asta">{KEYFRAMES}</style>
-      <p className="sr-only" role="status" aria-live="polite">
-        {status}
-      </p>
+      <p className="sr-only" role="status" aria-live="polite">{status}</p>
       <header>
-        <h2 className="text-[13px] font-medium text-mute">{title}</h2>
-        <p className="mt-0.5 break-words text-[15px] font-medium tracking-[-0.01em]">
+        <h2 className="text-[15px] font-medium tracking-[-0.01em]">{title}</h2>
+        <p className="mt-0.5 break-words text-[12.5px] tabular-nums text-mute">
           {plan.name}
-          {meta && <span className="font-normal text-mute"> · {meta}</span>}
+          {meta && ` · ${meta}`}
         </p>
       </header>
       <Steps step={step} />
@@ -488,12 +454,10 @@ export function CancelFlow({
           <div aria-busy="true" aria-label="Loading your plan" className="flex flex-col gap-2" style={{ animation: `kit-cf-pulse 1.6s ease-in-out infinite` }}>
             <span className="h-5 w-48 rounded-full bg-ink/8" />
             <span className="mb-3 h-3 w-64 max-w-full rounded-full bg-ink/8" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className="h-11 rounded-lg bg-ink/5" />
-            ))}
+            {[0, 1, 2, 3, 4].map((i) => <span key={i} className="h-11 rounded-[10px] bg-ink/5" />)}
           </div>
         ) : (
-          <div key={`${step}-${outcome}`} style={{ animation: `kit-cf-${dir} .32s ${CURVE}` }}>
+          <div key={`${step}-${outcome}`} style={{ animation: `kit-cf-${dir} .5s ${CURVE}` }}>
             {panel}
           </div>
         )}

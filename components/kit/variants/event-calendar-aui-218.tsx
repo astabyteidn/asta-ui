@@ -100,10 +100,10 @@ export function DayTimeline({ events, title, subtitle, startHour = 8, endHour = 
 
   const slots: number[] = [];
   for (let m = from; m < to; m += 30) slots.push(m);
-  const navBtn = "flex size-7 items-center justify-center rounded-[6px] text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50";
+  const navBtn = "flex size-7 items-center justify-center rounded-[6px] text-ink-2 outline-none transition-[background-color,box-shadow,color] duration-150 hover:bg-paper hover:text-ink hover:shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)] focus-visible:ring-2 focus-visible:ring-brand/50";
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cx("aui218 flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-labelledby={`${uid}-h`} className={cx("aui218 flex w-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui218" precedence="asta">{CSS}</style>
       <header className="flex items-center gap-3 border-b border-line px-5 py-4">
         <div className="min-w-0 flex-1">
@@ -173,7 +173,7 @@ export function DayTimeline({ events, title, subtitle, startHour = 8, endHour = 
                   short ? "items-center gap-1.5" : "flex-col gap-0.5 py-1.5",
                   e.accent
                     ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,var(--color-paper))] shadow-[inset_3px_0_0_var(--color-brand),inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_18%,transparent)]"
-                    : "bg-paper shadow-[inset_3px_0_0_color-mix(in_srgb,var(--color-ink)_30%,transparent),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_7%,transparent)]",
+                    : "bg-paper shadow-[inset_3px_0_0_color-mix(in_srgb,var(--color-ink)_30%,transparent),0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_14%,transparent),0_1px_2px_rgb(0_0_0/0.07)]",
                   e.tentative && "bg-[repeating-linear-gradient(135deg,color-mix(in_srgb,var(--color-ink)_6%,transparent)_0_3px,transparent_3px_8px)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]",
                 )}
                 style={{ top: y(s) + 7, height: h, left: `calc(${(c.col / c.cols) * 100}% + 2px)`, width: `calc(${100 / c.cols}% - 4px)` }}

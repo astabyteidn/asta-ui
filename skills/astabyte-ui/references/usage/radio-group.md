@@ -19,9 +19,9 @@ export interface RadioGroupProps {
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
-  /** `cards` (default): option cards with a ring that glides to the selection. `list`: compact rows. */
+  /** `cards` (default): option cards with a ring that glides to the selection. `list`: compact rows with a tint that glides. */
   variant?: "cards" | "list";
-  /** Cards per row on wider screens. */
+  /** Cards per row when there is room. Narrow boxes stack them. */
   columns?: 1 | 2 | 3;
   label?: string;
   name?: string;
@@ -42,13 +42,13 @@ import { useState } from "react";
 import { RadioGroup } from "@/components/astabyte/radio-group";
 
 const PLANS = [
-  { value: "starter", label: "Starter", aside: "$0", description: "For side projects and trying things out." },
-  { value: "pro", label: "Pro", aside: "$24", description: "Unlimited projects and a custom domain." },
-  { value: "team", label: "Team", aside: "$79", description: "Shared workspaces, roles and audit logs." },
+  { value: "starter", label: "Starter", aside: "$0", description: "Side projects and trying things out." },
+  { value: "pro", label: "Pro", aside: "$24", description: "Unlimited projects, your own domain." },
+  { value: "team", label: "Team", aside: "$79", description: "Shared workspaces and audit logs." },
 ];
 
 const SHIPPING = [
-  { value: "standard", label: "Standard", aside: "Free", description: "3–5 business days" },
+  { value: "standard", label: "Standard", aside: "Free", description: "3 to 5 business days" },
   { value: "express", label: "Express", aside: "$12", description: "Next business day" },
   { value: "pickup", label: "Pick up in store", aside: "Free", disabled: true, description: "Not available near you" },
 ];
@@ -58,16 +58,17 @@ export default function RadioGroupDemo() {
 
   return (
     <div className="flex min-h-[420px] w-full items-center justify-center p-6 sm:p-10">
-      <div className="flex w-full max-w-[640px] flex-col gap-8">
-        <div>
-          <p className="mb-3 text-[13px] text-mute">
-            Plan · <span className="text-ink">{PLANS.find((p) => p.value === plan)?.label}</span>
-          </p>
+      <div className="flex w-full max-w-[640px] flex-col gap-7">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Choose a plan</p>
+            <p className="text-[12.5px] text-mute">Billed monthly</p>
+          </div>
           <RadioGroup label="Plan" options={PLANS} value={plan} onChange={setPlan} />
         </div>
-        <div className="max-w-sm">
-          <p className="mb-3 text-[13px] text-mute">Shipping</p>
-          <RadioGroup label="Shipping" variant="list" options={SHIPPING} defaultValue="standard" />
+        <div className="flex flex-col gap-3">
+          <p className="text-[15px] font-medium tracking-[-0.01em] text-ink">Delivery</p>
+          <RadioGroup label="Delivery" variant="list" options={SHIPPING} defaultValue="standard" />
         </div>
       </div>
     </div>

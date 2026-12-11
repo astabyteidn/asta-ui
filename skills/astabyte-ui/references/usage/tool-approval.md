@@ -50,6 +50,7 @@ export function ToolApproval({ calls, onDecide, defaultAllowed = [], className }
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/astabyte/button";
 import { ToolApproval, type ToolCallRequest } from "@/components/astabyte/tool-approval";
 
 const CALLS: ToolCallRequest[] = [
@@ -113,13 +114,9 @@ export default function ToolApprovalDemo() {
       </div>
       <div className="flex w-full max-w-[520px] items-center justify-between gap-3 text-[12.5px] text-mute">
         <span>Focus the card, then Enter allows and Esc denies.</span>
-        <button
-          type="button"
-          onClick={() => setRound((r) => r + 1)}
-          className="shrink-0 rounded-md px-2 py-1 font-medium text-brand outline-none transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-brand)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
+        <Button size="xs" variant="ghost" onClick={() => setRound((r) => r + 1)}>
           Replay requests
-        </button>
+        </Button>
       </div>
     </div>
   );

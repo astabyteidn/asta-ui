@@ -125,7 +125,7 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
         aria-expanded={open}
         aria-label={summary}
         onClick={() => (open ? close() : (setActive(0), setOpen(true)))}
-        className="group/as inline-flex h-10 items-center gap-2 rounded-[9px] px-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45 aria-expanded:bg-paper-2"
+        className="group/as inline-flex h-10 items-center gap-2 rounded-[9px] px-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink-2 outline-none transition-[background-color,color] duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-45 aria-expanded:bg-ink/6"
       >
         {chosen.length ? (
           <span className="flex items-center">
@@ -151,7 +151,7 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
 
       {open && (
         <div
-          className={cx("absolute top-full z-30 mt-1.5 w-[min(280px,calc(100vw-40px))] rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_color-mix(in_srgb,var(--color-ink)_6%,transparent),0_18px_40px_-14px_color-mix(in_srgb,var(--color-ink)_26%,transparent)]", align === "end" ? "right-0" : "left-0")}
+          className={cx("absolute top-full z-30 mt-1.5 w-[min(280px,calc(100vw-40px))] rounded-[12px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_2px_4px_rgb(0_0_0/0.06),0_18px_40px_-14px_rgb(0_0_0/0.26)]", align === "end" ? "right-0" : "left-0")}
           style={{ animation: "aui122-pop .2s cubic-bezier(.16,1,.3,1) both", transformOrigin: align === "end" ? "top right" : "top left" }}
           onKeyDown={(e) => e.key === "Escape" && e.target !== input.current && close()}
         >
@@ -199,7 +199,7 @@ export function AssigneeStack({ people = PEOPLE, value, defaultValue = [], onCha
                     </span>
                     {p.team && <span className="block truncate text-[11.5px] text-mute">{p.team}</span>}
                   </span>
-                  <span aria-hidden className={cx("grid h-[18px] w-[18px] place-items-center rounded-[5px] transition-[background-color,box-shadow] duration-150", on ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]")}>
+                  <span aria-hidden className={cx("grid h-[18px] w-[18px] place-items-center rounded-[5px] transition-[background-color,box-shadow] duration-150", on ? "bg-brand text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_2px_color-mix(in_srgb,var(--color-brand)_30%,transparent)]" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_20%,transparent),0_1px_1px_rgb(0_0_0/0.06)]")}>
                     {on && (
                       <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
                         <path d="m4 12 5.5 5.5L20 7" />

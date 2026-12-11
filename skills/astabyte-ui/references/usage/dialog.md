@@ -27,10 +27,18 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
 "use client";
 
 import { useState } from "react";
+import { Badge } from "@/components/astabyte/badge";
 import { Button } from "@/components/astabyte/button";
 import { Dialog } from "@/components/astabyte/dialog";
+import { Field } from "@/components/astabyte/field";
+import { Input } from "@/components/astabyte/input";
 
-const NAME = "astabyte-web";
+const NAME = "Marketing site";
+const FACTS = [
+  ["Domain", "astabyte.com"],
+  ["Last deploy", "Today at 09:41"],
+  ["Deploys this month", "12"],
+];
 
 export default function DialogDemo() {
   const [open, setOpen] = useState(false);
@@ -52,56 +60,72 @@ export default function DialogDemo() {
   };
 
   return (
-    <div className="relative flex min-h-[420px] w-full flex-col items-center justify-center gap-4 overflow-hidden p-6 sm:p-10">
-      <div className="flex w-full max-w-sm items-center justify-between gap-4 rounded-xl bg-paper p-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]">
-        <div className="min-w-0">
-          <p className={`truncate font-mono text-[13px] ${deleted ? "text-mute line-through" : "text-ink"}`}>{NAME}</p>
-          <p className="mt-0.5 text-[12px] text-mute">{deleted ? "Deleted just now" : "Production · 12 deploys"}</p>
+    <div className="relative flex min-h-[460px] w-full items-center justify-center overflow-hidden rounded-xl p-4 sm:p-10">
+      <section className="w-full max-w-md overflow-hidden rounded-xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]">
+        <header className="flex items-center gap-3 p-5 pb-4">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-brand text-[16px] font-medium text-on-brand">M</span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[15.5px] font-medium tracking-[-0.015em] text-ink">{NAME}</p>
+            <p className="truncate text-[12.5px] text-mute">Project settings</p>
+          </div>
+          <Badge tone={deleted ? "neutral" : "accent"} dot>
+            {deleted ? "Deleted" : "Live"}
+          </Badge>
+        </header>
+        <dl className="px-5 pb-4">
+          {FACTS.map(([k, v]) => (
+            <div key={k} className="flex justify-between gap-4 py-1.5 text-[13.5px]">
+              <dt className="text-mute">{k}</dt>
+              <dd className="tabular-nums text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex items-center justify-between gap-4 bg-paper-2 px-5 py-4">
+          <p className="text-[13px] leading-snug text-mute">{deleted ? "Deleted just now. You have 30 days to restore it." : "Take the site offline and remove its deploys."}</p>
+          {deleted ? (
+            <Button size="sm" variant="outline" onClick={() => setDeleted(false)}>
+              Restore
+            </Button>
+          ) : (
+            <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+              Delete
+            </Button>
+          )}
         </div>
-        {deleted ? (
-          <Button size="sm" variant="soft" onClick={() => setDeleted(false)}>
-            Restore
-          </Button>
-        ) : (
-          <Button size="sm" variant="outline" className="text-ink" onClick={() => setOpen(true)}>
-            Delete
-          </Button>
-        )}
-      </div>
+      </section>
 
       <Dialog
         contained
         open={open}
         onOpenChange={close}
         title="Delete this project?"
-        description="This removes every deploy and domain. It cannot be undone."
+        description="The site goes offline now. You can restore it for 30 days."
         footer={
           <>
             <Button variant="outline" onClick={() => close(false)}>
-              Cancel
+              Keep project
             </Button>
-            <Button variant="danger" disabled={typed !== NAME} loading={busy} onClick={confirm}>
+            <Button variant="accent" disabled={typed !== NAME} loading={busy} onClick={confirm}>
               Delete project
             </Button>
           </>
         }
       >
-        <label className="block text-[13px] text-ink-2">
-          Type <span className="font-mono text-ink">{NAME}</span> to confirm
-          <input
+        <Field label="Project name" hint={`Type ${NAME} to confirm.`}>
+          <Input
             data-autofocus
             name="confirm"
+            placeholder={NAME}
             value={typed}
+            state={typed === NAME ? "success" : "default"}
             onChange={(e) => setTyped(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && typed === NAME && confirm()}
             spellCheck={false}
             autoComplete="off"
             autoCapitalize="none"
-            className="mt-2 h-10 w-full rounded-lg bg-paper px-3 font-mono text-[16px] sm:text-[13px] text-ink outline-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_14%,transparent)] transition-shadow focus:shadow-[inset_0_0_0_1px_var(--color-brand),0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)]"
           />
-        </label>
+        </Field>
       </Dialog>
-      <p className="text-[12px] text-mute">Tab stays inside the dialog · Esc closes it</p>
     </div>
   );
 }

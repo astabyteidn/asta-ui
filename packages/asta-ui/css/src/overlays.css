@@ -10,7 +10,7 @@
  * Open it with <button data-asta-open="filters">. data-side: right (default) left bottom. */
 .asta-drawer {
   @apply fixed max-h-none overflow-hidden rounded-[14px] bg-paper p-0 text-ink outline-none;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_24px_64px_-24px_color-mix(in_srgb,var(--ink)_45%,transparent)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_32px_64px_-24px_rgb(0_0_0/0.5)];
   @apply m-0 max-w-none top-2 bottom-auto right-2 left-auto h-[calc(100%-16px)] w-[min(400px,calc(100%-48px))];
   &[data-side="left"] {
     @apply left-2 right-auto;
@@ -56,7 +56,7 @@
   @apply flex shrink-0 flex-col-reverse gap-2 px-5 pb-5 sm:flex-row sm:justify-end;
 }
 .asta-drawer-close {
-  @apply absolute right-3.5 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-mute outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 [&>svg]:h-3.5 [&>svg]:w-3.5;
+  @apply absolute right-3.5 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-mute outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 [&>svg]:h-3.5 [&>svg]:w-3.5;
   .asta-drawer[data-side="bottom"] > & {
     @apply top-[22px];
   }
@@ -68,7 +68,7 @@
  *   class="asta-float asta-popover"><svg class="asta-popover-arrow" data-asta-arrow>…</svg>…</div> */
 .asta-popover {
   @apply fixed inset-auto m-0 w-max max-w-[calc(100vw-16px)] overflow-visible rounded-xl bg-paper p-3 text-ink outline-none;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_14px_36px_-14px_rgb(0_0_0/0.3),0_4px_10px_-6px_rgb(0_0_0/0.12)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.15)];
 }
 .asta-popover-arrow {
   @apply pointer-events-none absolute left-0 top-0 origin-center;
@@ -86,7 +86,7 @@
  *   data-align="center" class="asta-float asta-lift asta-hover-card">…</div> */
 .asta-hover-card {
   @apply fixed inset-auto m-0 w-[300px] max-w-[calc(100vw-16px)] overflow-visible rounded-xl bg-paper p-4 text-ink outline-none;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_18px_44px_-16px_rgb(0_0_0/0.32),0_4px_10px_-6px_rgb(0_0_0/0.12)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.15)];
   @apply before:absolute before:inset-x-0 before:h-[var(--asta-gap,10px)] before:content-[''] data-[placed=bottom]:before:bottom-full data-[placed=top]:before:top-full;
 }
 
@@ -95,7 +95,7 @@
  * <div role="menu" popover="manual" tabindex="-1" data-asta-mpanel class="asta-float asta-dropdown-panel">…</div> */
 .asta-dropdown-panel {
   @apply fixed inset-auto m-0 min-w-[232px] max-w-[calc(100vw-16px)] overflow-visible rounded-xl bg-paper p-1.5 text-left text-ink outline-none;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_12px_32px_-12px_rgb(0_0_0/0.28),0_4px_10px_-6px_rgb(0_0_0/0.12)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.15)];
 }
 
 /* ---- Dropdown menu ----
@@ -110,7 +110,7 @@
 }
 .asta-dropdown-trigger {
   [data-asta-dropdown][data-open] > & {
-    @apply bg-paper-2;
+    @apply bg-ink/6;
   }
 }
 .asta-dropdown-icon {
@@ -132,11 +132,11 @@
   @apply relative;
 }
 .asta-dropdown-sub-trigger {
-  @apply aria-expanded:bg-paper-2;
+  @apply aria-expanded:bg-ink/8;
 }
-/* The submenu trigger keeps its icon dark while the submenu is open. */
+/* The submenu trigger keeps its icon in brand while the submenu is open. */
 .asta-dropdown-sub-trigger[aria-expanded="true"] > .asta-menu-item-icon {
-  @apply text-ink;
+  @apply text-brand;
 }
 .asta-dropdown-sub-chevron {
   @apply -mr-1 h-3.5 w-3.5 text-mute;
@@ -149,26 +149,24 @@
  * <button role="menuitemradio" aria-checked="false" data-group="sort" data-value="date" class="asta-menu-item">
  *   <span class="asta-menu-radio"><span></span></span>…</button> */
 .asta-menu-check {
-  @apply inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent)] transition-colors duration-150;
+  @apply inline-flex h-4 w-4 shrink-0 items-center justify-center text-brand;
   & > svg {
-    @apply h-3 w-3 scale-50 opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+    @apply h-4 w-4 scale-75 opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   }
   [aria-checked="true"] > & {
-    @apply bg-brand text-on-brand shadow-none;
     & > svg {
       @apply scale-100 opacity-100;
     }
   }
 }
 .asta-menu-radio {
-  @apply inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_18%,transparent)] transition-shadow duration-150;
+  @apply inline-flex h-4 w-4 shrink-0 items-center justify-center;
   & > span {
-    @apply h-2 w-2 scale-0 rounded-full bg-brand transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+    @apply h-1.5 w-1.5 scale-50 rounded-full bg-brand opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   }
   [aria-checked="true"] > & {
-    @apply shadow-[inset_0_0_0_1.5px_var(--brand)];
     & > span {
-      @apply scale-100;
+      @apply scale-100 opacity-100;
     }
   }
 }
@@ -180,8 +178,7 @@
   @apply outline-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-brand/50;
 }
 .asta-context-menu-panel {
-  @apply min-w-[220px] select-none shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_14px_36px_-14px_rgb(0_0_0/0.3),0_4px_10px_-6px_rgb(0_0_0/0.12)];
-  @apply [&_[role^=menuitem]]:h-8 [&_[role^=menuitem]]:rounded-lg [&_[role^=menuitem]]:text-[13px];
+  @apply min-w-[220px] select-none;
 }
 
 /* ---- Command palette ----
@@ -191,8 +188,8 @@
  *     <div role="group" data-asta-command-group class="asta-cmd-group">…<div role="option" aria-selected="false"
  *       data-asta-command-item class="asta-cmd-item">…</div></div></div></div></div></dialog> */
 .asta-cmd {
-  @apply mx-auto mb-auto mt-[10vh] w-[calc(100%-1.5rem)] max-w-[560px] overflow-hidden rounded-xl bg-paper p-0 text-ink outline-none;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent),0_24px_60px_-20px_rgb(0_0_0/0.4)];
+  @apply mx-auto mb-auto mt-[10vh] w-[calc(100%-1.5rem)] max-w-[560px] overflow-hidden rounded-2xl bg-paper p-0 text-ink outline-none;
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_32px_64px_-24px_rgb(0_0_0/0.5)];
 }
 .asta-cmd-inner {
   @apply flex max-h-[min(440px,calc(100dvh-10vh-1rem))] flex-col;
@@ -204,10 +201,10 @@
   }
 }
 .asta-cmd-input {
-  @apply h-12 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute sm:text-[15px];
+  @apply h-14 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-mute;
 }
 .asta-cmd-esc {
-  @apply rounded-md bg-paper-2 px-1.5 font-sans text-[11px] leading-5 text-mute;
+  @apply rounded-[5px] bg-ink/6 px-1 text-center font-sans text-[11.5px] leading-5 text-mute;
 }
 .asta-cmd-scroll {
   @apply min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5;
@@ -216,7 +213,7 @@
   @apply flex flex-col items-center px-4 py-10 text-center;
 }
 .asta-cmd-empty-icon {
-  @apply flex h-10 w-10 items-center justify-center rounded-full bg-paper-2 text-mute [&>svg]:h-4 [&>svg]:w-4;
+  @apply flex h-10 w-10 items-center justify-center rounded-full bg-ink/6 text-mute [&>svg]:h-4 [&>svg]:w-4;
 }
 .asta-cmd-empty-title {
   @apply mt-3 text-[14px] text-ink;
@@ -230,7 +227,7 @@
 .asta-cmd-hint {
   @apply flex items-center gap-1.5;
   & > kbd {
-    @apply min-w-5 rounded-md bg-paper-2 px-1 text-center font-sans text-[11px] leading-5 text-ink-2;
+    @apply min-w-5 rounded-[5px] bg-ink/6 px-1 text-center font-sans text-[11.5px] leading-5 text-mute;
   }
 }
 .asta-cmd-count {
@@ -240,24 +237,25 @@
   @apply mb-1 last:mb-0;
 }
 .asta-cmd-heading {
-  @apply px-2.5 pb-1 pt-2 text-[11.5px] font-medium text-mute;
+  @apply px-2.5 pb-1 pt-2 text-[12px] font-medium text-mute;
 }
 .asta-cmd-item {
-  @apply relative flex h-10 cursor-pointer select-none items-center gap-3 rounded-[10px] px-2.5 text-[14px] text-ink-2 no-underline outline-none transition-colors duration-150;
-  @apply aria-selected:bg-paper-2 aria-selected:text-ink;
-  @apply before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-brand before:opacity-0 before:content-[''] aria-selected:before:opacity-100;
+  @apply relative flex h-11 cursor-pointer select-none items-center gap-3 rounded-[10px] px-2 text-[14.5px] text-ink no-underline outline-none aria-selected:bg-ink/8;
+  & mark {
+    @apply bg-transparent !font-medium !text-brand;
+  }
 }
 .asta-cmd-item-icon {
-  @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-paper-2 text-mute [&_svg]:h-3.5 [&_svg]:w-3.5;
+  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-ink/6 text-mute [&_svg]:h-4 [&_svg]:w-4;
   [aria-selected="true"] > & {
-    @apply bg-paper text-ink;
+    @apply bg-brand text-on-brand;
   }
 }
 .asta-cmd-item-label {
   @apply min-w-0 flex-1 truncate;
 }
 .asta-cmd-item-kbd {
-  @apply font-sans text-[11.5px] text-mute;
+  @apply min-w-5 tracking-[0.15em] rounded-[5px] bg-ink/6 px-1 text-center font-sans text-[11.5px] leading-5 text-mute;
 }
 .asta-cmd-item-enter {
   @apply hidden h-3.5 w-3.5 text-mute;
@@ -288,13 +286,13 @@
   @apply flex flex-1 items-center gap-2 rounded-md text-[15px] font-semibold tracking-[-0.02em] text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand/50;
 }
 .asta-navbar-nav {
-  @apply hidden @min-[560px]:block;
+  @apply hidden @min-[620px]:block;
   & > ul {
     @apply flex items-center gap-0.5;
   }
 }
 .asta-navbar-trigger {
-  @apply relative flex h-8 items-center gap-1 rounded-md px-2.5 text-[13.5px] font-medium text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-paper-2 aria-expanded:text-ink;
+  @apply relative flex h-8 items-center gap-1 rounded-md px-2.5 text-[13.5px] font-medium text-ink-2 outline-none transition-colors duration-200 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50 aria-expanded:bg-ink/6 aria-expanded:text-ink;
   &:is(button) {
     @apply pr-2;
   }
@@ -317,7 +315,7 @@
   }
 }
 .asta-navbar-docs {
-  @apply absolute right-full mr-1.5 hidden transition-[opacity,translate] duration-500 ease-[cubic-bezier(.16,1,.3,1)] @min-[680px]:inline-flex;
+  @apply absolute right-full mr-1.5 hidden transition-[opacity,translate] duration-500 ease-[cubic-bezier(.16,1,.3,1)] @min-[740px]:inline-flex;
   .asta-navbar[data-scrolled] & {
     @apply pointer-events-none translate-x-2 opacity-0;
   }
@@ -326,7 +324,7 @@
   @apply @max-[399px]:hidden;
 }
 .asta-navbar-burger {
-  @apply relative flex h-8 w-8 items-center justify-center rounded-md outline-none transition-colors hover:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50 @min-[560px]:hidden;
+  @apply relative flex h-8 w-8 items-center justify-center rounded-md outline-none transition-colors hover:bg-ink/6 focus-visible:ring-2 focus-visible:ring-brand/50 @min-[620px]:hidden;
   & > span {
     @apply absolute h-[1.5px] w-4 rounded-full bg-ink transition-[translate,rotate] duration-500 ease-[cubic-bezier(.16,1,.3,1)];
   }
@@ -359,7 +357,7 @@
   }
 }
 .asta-navbar-bg {
-  @apply absolute inset-0 origin-top rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent),0_16px_40px_-12px_rgb(0_0_0/0.22)] transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
+  @apply absolute inset-0 origin-top rounded-xl bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.4)] transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
 }
 /* One panel per menu: <div data-asta-nav-panel="0" hidden class="asta-navbar-panel" style="width:min(560px,calc(100cqw - 24px))"> */
 .asta-navbar-panel {
@@ -399,7 +397,10 @@
   }
 }
 .asta-navbar-tile-icon {
-  @apply flex h-6 w-6 items-center justify-center rounded-md bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent)] [&_svg]:h-3.5 [&_svg]:w-3.5;
+  @apply flex h-6 w-6 items-center justify-center rounded-md bg-paper text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_12%,transparent)] transition-colors duration-150 [&_svg]:h-3.5 [&_svg]:w-3.5;
+  .asta-navbar-tile:hover & {
+    @apply text-brand;
+  }
 }
 .asta-navbar-tile-desc {
   @apply text-[12.5px] leading-snug text-mute;
@@ -449,7 +450,7 @@
   @apply mb-1.5 px-2 text-[11.5px] text-mute;
 }
 .asta-navbar-col-link {
-  @apply flex flex-col rounded-lg px-2 py-1.5 outline-none transition-[background-color,opacity] duration-200 hover:bg-paper-2 hover:!opacity-100 focus-visible:bg-paper-2;
+  @apply flex flex-col rounded-lg px-2 py-1.5 outline-none transition-[background-color,opacity] duration-200 hover:bg-ink/6 hover:!opacity-100 focus-visible:bg-ink/6;
   .asta-navbar-menu:has(a:hover) & {
     @apply opacity-60;
   }
@@ -510,7 +511,7 @@
 }
 .asta-navbar-sec {
   & > summary {
-    @apply flex h-12 w-full cursor-pointer list-none items-center justify-between rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-paper-2 [&::-webkit-details-marker]:hidden;
+    @apply flex h-12 w-full cursor-pointer list-none items-center justify-between rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-ink/6 [&::-webkit-details-marker]:hidden;
   }
   & > summary > svg {
     @apply h-3.5 w-3.5 rotate-90 text-mute transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)];
@@ -523,7 +524,7 @@
   @apply flex flex-col gap-0.5 pb-2 pl-2;
 }
 .asta-navbar-sheet-link {
-  @apply flex items-center gap-3 rounded-lg px-3 py-2 outline-none hover:bg-paper-2 focus-visible:bg-paper-2;
+  @apply flex items-center gap-3 rounded-lg px-3 py-2 outline-none hover:bg-ink/6 focus-visible:bg-ink/6;
   & > span:last-child {
     @apply flex flex-col;
   }
@@ -538,7 +539,7 @@
   @apply text-[12px] leading-snug text-mute;
 }
 .asta-navbar-sheet-item {
-  @apply flex h-12 items-center rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-paper-2;
+  @apply flex h-12 items-center rounded-[10px] px-3 text-[15px] font-medium text-ink outline-none focus-visible:bg-ink/6;
 }
 .asta-navbar-sheet-actions {
   @apply mt-4 flex flex-col gap-2 px-1 [&>*]:w-full;
@@ -560,7 +561,7 @@
 }
 .asta-sidebar-link {
   @apply text-ink-2 hover:bg-[color-mix(in_srgb,var(--ink)_4%,transparent)] hover:text-ink;
-  @apply aria-[current=page]:text-ink aria-[current=page]:hover:bg-transparent;
+  @apply aria-[current=page]:font-medium aria-[current=page]:text-brand aria-[current=page]:hover:bg-transparent;
 }
 .asta-sidebar-slot {
   @apply flex w-10 shrink-0 justify-center;
@@ -591,7 +592,7 @@
   }
 }
 .asta-sidebar-ws-logo {
-  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-ink text-[12.5px] font-semibold tracking-[-0.02em] text-paper;
+  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-brand text-[12.5px] font-semibold tracking-[-0.02em] text-on-brand;
 }
 .asta-sidebar-ws-text {
   @apply flex flex-col leading-tight;
@@ -612,10 +613,10 @@
   @apply w-[232px] min-w-0;
 }
 .asta-sidebar-ws-heading {
-  @apply px-2 pb-1.5 pt-1 text-[11.5px] text-mute;
+  @apply px-2 pb-1.5 pt-1 text-[12px] font-medium text-mute;
 }
 .asta-sidebar-ws-option {
-  @apply flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left outline-none transition-colors hover:bg-paper-2 focus:bg-paper-2;
+  @apply flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left outline-none hover:bg-ink/8 focus:bg-ink/8;
   & > svg {
     @apply hidden h-4 w-4 shrink-0 text-brand;
   }
@@ -626,7 +627,7 @@
 .asta-sidebar-ws-option-logo {
   @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-paper text-[12.5px] font-semibold tracking-[-0.02em] text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)];
   [aria-checked="true"] > & {
-    @apply bg-ink text-paper shadow-none;
+    @apply bg-brand text-on-brand shadow-none;
   }
 }
 .asta-sidebar-ws-option-text {
@@ -645,7 +646,7 @@
   }
 }
 .asta-sidebar-indicator {
-  @apply absolute inset-x-0 top-0 h-9 rounded-lg bg-paper opacity-0 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.06)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
+  @apply absolute inset-x-0 top-0 h-9 rounded-lg bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] opacity-0 transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
 }
 .asta-sidebar-group {
   & + & {
@@ -764,7 +765,7 @@
   }
 }
 .asta-ws-row {
-  @apply flex w-full cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left no-underline outline-none transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] focus:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)];
+  @apply flex w-full cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left no-underline outline-none hover:bg-ink/8 focus:bg-ink/8;
   & > svg {
     @apply hidden h-4 w-4 shrink-0 text-brand;
   }
@@ -805,10 +806,10 @@
  *   <div class="asta-footer-legal">…</div><div class="asta-footer-wordmark" data-asta-wordmark aria-hidden="true">
  *   <span data-l>A</span>…</div></footer> */
 .asta-footer {
-  @apply @container overflow-hidden rounded-2xl bg-ink px-6 pt-8 text-paper sm:px-8;
+  @apply @container overflow-hidden rounded-2xl bg-paper-2 px-6 pt-8 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)] sm:px-8;
 }
 .asta-footer-grid {
-  @apply grid gap-8 @min-[620px]:grid-cols-[1.3fr_2fr];
+  @apply grid gap-8 @min-[620px]:grid-cols-[1.25fr_2fr] @min-[620px]:gap-12;
 }
 .asta-footer-intro {
   @apply flex min-w-0 flex-col gap-4;
@@ -817,19 +818,19 @@
   @apply flex items-center gap-2 text-[15px] font-semibold tracking-[-0.02em];
 }
 .asta-footer-tagline {
-  @apply max-w-[30ch] text-[13.5px] leading-relaxed text-paper/60;
+  @apply max-w-[30ch] text-[14px] leading-relaxed text-mute;
 }
 .asta-footer-nav {
   @apply grid grid-cols-2 gap-6 @min-[420px]:grid-cols-3;
 }
 .asta-footer-heading {
-  @apply text-[12px] text-paper/45;
+  @apply text-[13px] font-medium text-ink;
 }
 .asta-footer-links {
   @apply mt-3 flex flex-col gap-2;
 }
 .asta-footer-link {
-  @apply inline-flex items-center gap-1 rounded text-[13.5px] text-paper/80 outline-none transition-colors hover:text-paper focus-visible:ring-2 focus-visible:ring-brand/60;
+  @apply inline-flex items-center gap-1 rounded text-[14px] text-mute outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60;
   & > span {
     @apply -translate-x-1 text-[11px] opacity-0 transition-[translate,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)];
   }
@@ -838,15 +839,22 @@
   }
 }
 .asta-footer-legal {
-  @apply mt-8 flex flex-wrap justify-between gap-2 text-[12px] text-paper/45;
+  @apply mt-8 flex flex-wrap justify-between gap-2 border-t border-ink/8 pt-4 text-[12.5px] text-mute;
   & a {
-    @apply hover:text-paper;
+    @apply hover:text-ink;
   }
 }
 .asta-footer-wordmark {
-  @apply relative -mb-[0.18em] mt-6 flex select-none justify-center overflow-hidden pt-[0.1em] text-[clamp(3rem,19.5cqw,13rem)] font-semibold leading-[0.9] tracking-[-0.06em];
+  @apply relative -mb-[0.3em] mt-4 flex select-none justify-center pt-[0.1em] text-[clamp(3rem,21cqw,13rem)] font-semibold leading-none tracking-[-0.06em] [mask-image:linear-gradient(#000_45%,transparent_78%)];
   & > span {
-    @apply inline-block text-[color-mix(in_srgb,var(--paper)_24%,var(--ink))] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)];
+    @apply inline-block text-[color-mix(in_srgb,var(--ink)_11%,var(--paper-2))] transition-[transform,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)];
+    &:hover {
+      @apply text-brand;
+    }
+    &:hover + span,
+    &:has(+ span:hover) {
+      @apply text-[color-mix(in_srgb,var(--brand)_45%,var(--paper-2))];
+    }
   }
 }
 /* Newsletter: <div class="asta-newsletter" data-asta-newsletter data-state="idle"><form class="asta-newsletter-form">
@@ -857,7 +865,7 @@
   @apply relative;
 }
 .asta-newsletter-form {
-  @apply flex h-11 items-center gap-1 rounded-[10px] bg-paper/10 p-1 pl-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--paper)_14%,transparent)] transition-[opacity,transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--paper)_45%,transparent)];
+  @apply flex h-11 items-center gap-1 rounded-[10px] bg-paper p-1 pl-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_14%,transparent)] transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(.16,1,.3,1)] focus-within:shadow-[inset_0_0_0_1.5px_var(--brand),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)];
   & .asta-btn {
     @apply shadow-none;
   }
@@ -865,14 +873,14 @@
     @apply pointer-events-none -translate-y-2 opacity-0;
   }
   [data-state="error"] > & {
-    @apply shadow-[inset_0_0_0_1.5px_var(--paper)];
+    @apply shadow-[inset_0_0_0_1.5px_var(--ink)];
   }
 }
 .asta-newsletter-input {
-  @apply min-w-0 flex-1 bg-transparent text-[16px] sm:text-[14px] text-paper outline-none placeholder:text-paper/40;
+  @apply min-w-0 flex-1 bg-transparent text-[16px] sm:text-[14px] text-ink outline-none placeholder:text-mute;
 }
 .asta-newsletter-done {
-  @apply pointer-events-none absolute inset-0 flex translate-y-2 items-center gap-2 pl-1 text-[14px] text-paper opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)];
+  @apply pointer-events-none absolute inset-0 flex translate-y-2 items-center gap-2 pl-1 text-[14px] text-ink opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)];
   & > span {
     @apply flex h-6 w-6 items-center justify-center rounded-full bg-brand text-on-brand [&>svg]:h-3.5 [&>svg]:w-3.5;
   }
@@ -887,7 +895,7 @@
   }
 }
 .asta-newsletter-msg {
-  @apply mt-2 h-4 text-[12px] text-paper;
+  @apply mt-2 min-h-4 text-[12.5px] text-ink;
 }
 .asta-newsletter-error {
   @apply hidden;
@@ -916,7 +924,7 @@
   @apply bg-brand text-on-brand;
 }
 .asta-announcement-subtle {
-  @apply bg-paper-2 text-ink;
+  @apply bg-[color-mix(in_srgb,var(--brand)_12%,var(--paper))] text-ink;
 }
 .asta-announcement-spacer {
   @apply w-7 shrink-0;
@@ -966,7 +974,7 @@
     @apply text-on-brand/70 hover:bg-on-brand/10 hover:text-on-brand;
   }
   .asta-announcement-subtle & {
-    @apply text-mute hover:bg-paper hover:text-ink;
+    @apply text-mute hover:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] hover:text-ink;
   }
 }
 
@@ -986,13 +994,13 @@
   @apply flex items-start;
 }
 .asta-stepper-step {
-  @apply flex min-w-0 items-center;
+  @apply relative flex min-w-0 items-start;
   &:not(:last-child) {
     @apply flex-1;
   }
 }
 .asta-stepper-goto {
-  @apply -m-1 flex min-w-0 items-center gap-2.5 rounded-lg p-1 text-left outline-none transition-[opacity,transform] duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.98] disabled:cursor-default disabled:hover:opacity-100 disabled:active:scale-100;
+  @apply -m-1 flex min-w-0 flex-col items-start gap-2 rounded-lg p-1 text-left outline-none transition-[opacity,transform] duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.98] disabled:cursor-default disabled:hover:opacity-100 disabled:active:scale-100;
 }
 .asta-stepper-mark {
   @apply relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-medium tabular-nums transition-[background-color,box-shadow,color] duration-300;
@@ -1020,19 +1028,16 @@
   }
 }
 .asta-stepper-text {
-  @apply hidden min-w-0 flex-col text-left sm:flex;
-  [data-state="current"] & {
-    @apply flex;
-  }
+  @apply flex min-w-0 flex-col text-left;
 }
 .asta-stepper-title {
-  @apply truncate text-[13px] font-medium tracking-[-0.01em] text-ink transition-colors duration-300;
+  @apply text-[13px] font-medium tracking-[-0.01em] text-ink transition-colors duration-300;
   [data-state="todo"] & {
     @apply text-mute;
   }
 }
 .asta-stepper-desc {
-  @apply truncate text-[12px] text-mute;
+  @apply hidden text-[12px] text-mute sm:block;
 }
 /* Screen-reader suffixes: <span class="asta-stepper-sr" data-for="done">, done</span><span class="asta-stepper-sr"
  * data-for="todo">, not started</span> */
@@ -1044,7 +1049,7 @@
   }
 }
 .asta-stepper-line {
-  @apply relative mx-3 h-[2px] min-w-6 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)];
+  @apply absolute left-[42px] right-2.5 top-[15px] h-[2px] overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)];
   & > span {
     @apply absolute inset-0 origin-left scale-x-0 rounded-full bg-brand transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
   }
@@ -1094,7 +1099,7 @@
  * Add asta-tool-dock-tips-below to the root to show the tooltips under the dock. */
 .asta-tool-dock {
   @apply relative inline-flex items-center gap-0.5 rounded-[12px] bg-paper p-1;
-  @apply shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_12px_32px_-14px_rgb(0_0_0/0.3),0_2px_6px_-3px_rgb(0_0_0/0.12)];
+  @apply shadow-[inset_0_1px_0_var(--highlight),0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent),0_16px_40px_-14px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.15)];
 }
 .asta-tool-dock-pill {
   @apply pointer-events-none absolute left-0 top-1 h-[calc(100%-8px)] w-9 rounded-[8px] bg-brand opacity-0 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none;
@@ -1120,6 +1125,6 @@
     @apply translate-y-0 opacity-100;
   }
   & > span {
-    @apply rounded-[4px] bg-[color-mix(in_srgb,var(--paper)_18%,transparent)] px-1 font-mono text-[10.5px];
+    @apply rounded-[4px] bg-[color-mix(in_srgb,var(--paper)_18%,transparent)] px-1 font-sans text-[11px];
   }
 }

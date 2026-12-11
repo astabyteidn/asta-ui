@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -38,11 +38,15 @@ const KEYFRAMES = `@keyframes asta-cite-in { from { opacity: 0; transform: trans
 @keyframes asta-cite-pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .asta-cite, .asta-cite * { animation: none !important; transition-duration: 0s !important } }`;
 
-const TILES = ["bg-ink text-paper", "bg-brand text-on-brand", "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"];
+const TILES = [
+  "bg-brand text-on-brand",
+  "bg-[color-mix(in_srgb,var(--color-brand)_22%,var(--color-paper))] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))]",
+  "bg-[color-mix(in_srgb,var(--color-ink)_12%,var(--color-paper))] text-ink",
+];
 
 function Tile({ domain, i, size = "sm" }: { domain: string; i: number; size?: "sm" | "md" }) {
   return (
-    <span aria-hidden className={cx("grid shrink-0 place-items-center font-semibold uppercase", size === "md" ? "h-7 w-7 rounded-md text-[12px]" : "h-[18px] w-[18px] rounded-[5px] text-[10px]", TILES[i % TILES.length])}>
+    <span aria-hidden className={cx("grid shrink-0 place-items-center font-medium uppercase", size === "md" ? "h-7 w-7 rounded-md text-[12px]" : "h-[18px] w-[18px] rounded-[5px] text-[10px]", TILES[i % TILES.length])}>
       {domain.replace(/^www\./, "").charAt(0)}
     </span>
   );
@@ -75,8 +79,14 @@ const parse = (p: string): Part[] => {
   return out;
 };
 
+// Splits off the last sentence: the claim the citation after it stands for.
+const claim = (t: string): [string, string] => {
+  const m = t.match(/^([\s\S]*[.!?]\s+|[,;]\s+)?([\s\S]*)$/);
+  return [m?.[1] ?? "", m?.[2] ?? t];
+};
+
 const arrow = (
-  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="M5 19 19 5" />
     <path d="M11 5h8v8" />
   </svg>
@@ -84,8 +94,8 @@ const arrow = (
 
 /**
  * An answer with numbered citation pills. Hover or focus a pill to preview its source: title, domain and
- * the quoted passage with the cited part highlighted. The Sources row below expands into a full list, and
- * hovering a source lights up its pills in the text. Tap a pill on touch screens.
+ * the quoted passage with the cited part highlighted. It works both ways: a pill lights its source card, and
+ * hovering a source marks every sentence that leans on it while the rest of the answer steps back.
  */
 export function Citations({ text, sources, loading, visible = 3, className }: CitationsProps) {
   const [card, setCard] = useState<{ key: string; src: number; x: number; below: boolean; pinned: boolean } | null>(null);
@@ -122,6 +132,8 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
   };
   const closeSoon = () => later(() => setCard((c) => (c?.pinned ? c : null)), 140);
 
+  // The source in focus, from either side.
+  const active = lit ?? card?.src ?? null;
   const paragraphs = text.split(/\n\s*\n/);
   const shown = all ? sources : sources.slice(0, visible);
   const more = sources.length - visible;
@@ -131,7 +143,7 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
     const s = sources[i];
     if (!s) return <span key={key} className="text-mute">[{n}]</span>;
     const open = card?.key === key;
-    const on = lit === i || (card?.src === i && !open);
+    const on = active === i;
     return (
       <span key={key} className="relative inline-block">
         <button
@@ -149,9 +161,9 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
           onBlur={() => setCard((c) => (c?.key === key ? null : c))}
           onClick={(e) => (open && card?.pinned ? setCard(null) : openCard(e.currentTarget, key, i, true))}
           className={cx(
-            "mx-px inline-grid h-[18px] min-w-[18px] -translate-y-px place-items-center rounded-[5px] px-1 align-middle text-[11px] font-semibold leading-none tabular-nums outline-none",
+            "mx-px inline-grid h-[18px] min-w-[18px] -translate-y-px place-items-center rounded-[5px] px-1 align-middle text-[11px] font-medium leading-none tabular-nums outline-none",
             "transition-[background-color,color,transform] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-95",
-            open || on ? "bg-brand text-on-brand" : "bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)] hover:text-ink",
+            open || on ? "bg-brand text-on-brand" : "bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-[color-mix(in_srgb,var(--color-brand)_80%,var(--color-ink))] hover:bg-[color-mix(in_srgb,var(--color-brand)_24%,transparent)]",
           )}
         >
           {n}
@@ -165,7 +177,7 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
             style={{ left: card.x }}
             className={cx(
               "absolute z-50 block w-[304px] max-w-[calc(100vw-32px)] whitespace-normal rounded-xl bg-paper p-3.5 text-left leading-normal",
-              "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_36px_-12px_rgb(0_0_0/0.28),0_4px_10px_-6px_rgb(0_0_0/0.1)]",
+              "text-ink shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent),0_16px_36px_-12px_rgb(0_0_0/0.35),0_4px_10px_-6px_rgb(0_0_0/0.1)]",
               "animate-[asta-cite-in_.18s_cubic-bezier(.16,1,.3,1)_both]",
               card.below ? "top-full mt-2 origin-top" : "bottom-full mb-2 origin-bottom",
             )}
@@ -176,7 +188,7 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
                 {s.domain}
                 {s.date && ` · ${s.date}`}
               </span>
-              <span className="font-mono text-[11px] text-mute">[{n}]</span>
+              <span className="text-[12px] tabular-nums text-mute">{n}</span>
             </span>
             <span className="mt-2 line-clamp-2 text-[13.5px] font-medium leading-snug text-ink">{s.title}</span>
             <span className="mt-1.5 line-clamp-4 text-[12.5px] leading-relaxed text-ink-2">
@@ -211,7 +223,19 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
       <div className="flex flex-col gap-3 text-[15px] leading-[1.7] text-ink">
         {paragraphs.map((p, pi) => (
           <p key={pi}>
-            {parse(p).map((part, k) => (typeof part === "string" ? part : <span key={k} className="whitespace-nowrap">{part.map((n, j) => pill(n, `${pi}-${k}-${j}`))}</span>))}
+            {parse(p).map((part, k, parts) => {
+              if (typeof part !== "string") return <span key={k} className="whitespace-nowrap">{part.map((n, j) => pill(n, `${pi}-${k}-${j}`))}</span>;
+              const [lead, said] = claim(part);
+              const cited = parts[k + 1];
+              const hot = active !== null && Array.isArray(cited) && cited.includes(active + 1);
+              const dim = active !== null && "text-mute";
+              return (
+                <Fragment key={k}>
+                  {lead && <span className={cx("transition-colors duration-200", dim)}>{lead}</span>}
+                  <span className={cx("-mx-0.5 rounded-[4px] px-0.5 py-px transition-colors duration-200 [box-decoration-break:clone]", hot ? "bg-[color-mix(in_srgb,var(--color-brand)_18%,transparent)]" : dim)}>{said}</span>
+                </Fragment>
+              );
+            })}
           </p>
         ))}
       </div>
@@ -228,9 +252,9 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
       ) : (
         <section aria-labelledby={`${uid}-h`} className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">
-            <h4 id={`${uid}-h`} className="flex items-center gap-2 text-[12.5px] font-medium text-ink-2">
+            <h4 id={`${uid}-h`} className="flex items-center gap-2 text-[14px] font-medium tracking-[-0.01em] text-ink">
               Sources
-              <span className="rounded-[5px] bg-paper-2 px-1.5 text-[11px] tabular-nums text-mute">{sources.length}</span>
+              <span className="rounded-[5px] bg-ink/6 px-1.5 text-[11.5px] font-normal tabular-nums text-mute">{sources.length}</span>
             </h4>
             {more > 0 && (
               <button
@@ -238,7 +262,7 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
                 aria-expanded={all}
                 aria-controls={`${uid}-list`}
                 onClick={() => setAll((a) => !a)}
-                className="flex h-7 items-center gap-1 rounded-md px-2 text-[12.5px] font-medium text-ink-2 outline-none transition-colors duration-150 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
+                className="flex h-7 items-center gap-1 rounded-md px-2 text-[12.5px] font-medium text-ink-2 outline-none transition-colors duration-150 hover:bg-ink/6 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50"
               >
                 {all ? "Show less" : `Show all ${sources.length}`}
                 <svg viewBox="0 0 24 24" className={cx("h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)]", all && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -250,10 +274,10 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
           <ol id={`${uid}-list`} className={cx(all ? "flex flex-col gap-1" : "grid grid-cols-1 gap-2 min-[480px]:grid-cols-2 sm:grid-cols-4")}>
             {shown.map((s, i) => {
               const lightUp = { onPointerEnter: () => setLit(i), onPointerLeave: () => setLit(null), onFocus: () => setLit(i), onBlur: () => setLit(null) };
-              const hot = lit === i || card?.src === i;
+              const hot = active === i;
               const body = all ? (
                 <>
-                  <span className="w-5 shrink-0 pt-1 text-right font-mono text-[11px] tabular-nums text-mute">{i + 1}</span>
+                  <span className="w-5 shrink-0 pt-1 text-right text-[12px] tabular-nums text-mute">{i + 1}</span>
                   <Tile domain={s.domain} i={i} size="md" />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1.5">
@@ -273,17 +297,19 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
                 <>
                   <span className="flex items-center gap-1.5">
                     <Tile domain={s.domain} i={i} />
-                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-mute">{s.domain}</span>
-                    <span className="font-mono text-[11px] tabular-nums text-mute">{i + 1}</span>
+                    <span className="min-w-0 flex-1 truncate text-[12px] text-mute">{s.domain}</span>
+                    <span className={cx("text-[12px] tabular-nums transition-colors duration-200", hot ? "font-medium text-ink" : "text-mute")}>{i + 1}</span>
                   </span>
-                  <span className="mt-1.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-ink">{s.title}</span>
+                  <span className="mt-2 line-clamp-2 text-[13px] font-medium leading-snug tracking-[-0.01em] text-ink">{s.title}</span>
                 </>
               );
               const cls = cx(
-                "block w-full rounded-[10px] text-left outline-none transition-[background-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-brand/50",
-                all ? "flex gap-3 p-2.5" : "p-2.5",
-                hot ? "bg-[color-mix(in_srgb,var(--color-brand)_7%,var(--color-paper))] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-brand)_35%,transparent)]" : "bg-paper-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-paper-2))]",
-                all && !hot && "bg-transparent",
+                "block h-full w-full rounded-[10px] text-left outline-none transition-[background-color,box-shadow,transform] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-brand/50",
+                all ? "flex gap-3 p-2.5" : "p-3",
+                hot
+                  ? "bg-[color-mix(in_srgb,var(--color-brand)_10%,var(--color-paper))] shadow-[inset_0_0_0_1.5px_var(--color-brand),0_8px_20px_-12px_color-mix(in_srgb,var(--color-brand)_60%,transparent)]"
+                  : "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)]",
+                hot && !all && "-translate-y-0.5 motion-reduce:translate-y-0",
               );
               return (
                 <li key={i} style={{ animation: `asta-cite-rise .35s cubic-bezier(.16,1,.3,1) ${all ? i * 35 : 0}ms both` }}>
@@ -304,10 +330,16 @@ export function Citations({ text, sources, loading, visible = 3, className }: Ci
                 <button
                   type="button"
                   onClick={() => setAll(true)}
-                  className="flex h-full w-full flex-col justify-between rounded-[10px] bg-paper-2 p-2.5 text-left outline-none transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-paper-2))] focus-visible:ring-2 focus-visible:ring-brand/50"
+                  className="group/more flex h-full w-full flex-col items-start rounded-[10px] p-3 text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent)] outline-none transition-colors duration-150 hover:bg-ink/4 focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
-                  <span className="line-clamp-1 text-[11.5px] text-mute">{sources.slice(visible).map((s) => s.domain).join(", ")}</span>
-                  <span className="mt-1.5 text-[12.5px] font-medium text-ink">+{more} more</span>
+                  <span className="flex -space-x-1">
+                    {sources.slice(visible, visible + 4).map((s, i) => (
+                      <span key={s.domain + i} className="rounded-[6px] bg-paper p-px">
+                        <Tile domain={s.domain} i={visible + i} />
+                      </span>
+                    ))}
+                  </span>
+                  <span className="mt-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink">{more} more</span>
                 </button>
               </li>
             )}

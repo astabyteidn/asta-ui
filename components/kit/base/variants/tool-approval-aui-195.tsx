@@ -132,7 +132,7 @@ export function ToolPlanApproval({ steps = STEPS, agent = "Astabyte Assistant", 
   for (const v of Object.values(state)) counts[v] = (counts[v] ?? 0) + 1;
 
   return (
-    <section aria-label={`${agent} plan`} className={cx("aui195 w-full max-w-[540px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]", className)}>
+    <section aria-label={`${agent} plan`} className={cx("aui195 w-full max-w-[540px] overflow-hidden rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]", className)}>
       <style href="asta-aui195" precedence="asta">
         {CSS}
       </style>
@@ -167,7 +167,7 @@ export function ToolPlanApproval({ steps = STEPS, agent = "Astabyte Assistant", 
             const reviewing = phase === "review";
             const risk = s.risk ?? "read";
             return (
-              <li key={s.id} className={cx("flex gap-3 rounded-[10px] px-3 py-3 transition-[opacity,background-color] duration-200 hover:bg-paper-2/70", reviewing && (!on || block) && "opacity-60", !reviewing && st === "skipped" && "opacity-55")} style={rise(i)}>
+              <li key={s.id} className={cx("flex gap-3 rounded-[10px] px-3 py-3 transition-[opacity,background-color] duration-200 hover:bg-ink/4", reviewing && (!on || block) && "opacity-60", !reviewing && st === "skipped" && "opacity-55")} style={rise(i)}>
                 {reviewing ? (
                   <input
                     type="checkbox"

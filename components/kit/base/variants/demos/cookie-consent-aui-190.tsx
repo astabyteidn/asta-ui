@@ -18,7 +18,7 @@ export default function Demo() {
           if (fail) throw new Error("blocked");
         }}
       />
-      <label className="flex h-9 cursor-pointer items-center gap-2 rounded-[8px] px-2 text-[12px] text-mute transition-[background-color] duration-150 hover:bg-paper-2/70">
+      <label className="flex h-9 cursor-pointer items-center gap-2 rounded-[8px] px-2 text-[12px] text-mute transition-[background-color] duration-150 hover:bg-ink/4">
         <input type="checkbox" checked={fail} onChange={(e) => setFail(e.target.checked)} className="h-4 w-4 accent-[var(--color-brand)]" />
         Make the next save fail
       </label>

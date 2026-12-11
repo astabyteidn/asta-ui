@@ -71,6 +71,8 @@ function Panel({
   // What was unread when the Unread tab opened stays listed, so rows don't vanish as you read them.
   const [snap, setSnap] = useState<Set<string>>(() => new Set());
   const [status, setStatus] = useState("");
+  // Set by "Mark all read": the dots then go out one after another.
+  const [sweep, setSweep] = useState(false);
   const list = useRef<HTMLUListElement>(null);
   const tabsId = useId();
 
@@ -106,6 +108,8 @@ function Panel({
     return fmt.clock.format(t);
   };
 
+  const delay = (n: NotificationEntry) => `${Math.min(shown.indexOf(n), 8) * 55}ms`;
+
   const markRead = (ids: string[]) => {
     const set = new Set(ids);
     if (!items.some((n) => set.has(n.id) && !n.read)) return;
@@ -133,10 +137,11 @@ function Panel({
         {status}
       </p>
       <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3.5">
-        <h3 className="text-[14px] font-medium tracking-[-0.01em] text-ink">{label}</h3>
+        <h3 className="text-[16px] font-medium tracking-[-0.015em] text-ink">{label}</h3>
         <button
           type="button"
           onClick={() => {
+            setSweep(true);
             markRead(items.map((n) => n.id));
             setStatus("All notifications marked as read.");
           }}
@@ -175,12 +180,12 @@ function Panel({
               }
             }}
             className={cx(
-              "relative z-10 flex h-7 items-center justify-center gap-1.5 rounded-[7px] text-[12.5px] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand/50",
+              "relative z-10 flex h-8 items-center justify-center gap-1.5 rounded-[7px] text-[13px] pointer-coarse:h-11 outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand/50",
               tab === t ? "text-ink" : "text-mute hover:text-ink",
             )}
           >
             {t === "all" ? "All" : "Unread"}
-            {t === "unread" && unread > 0 && <span className="text-[11.5px] tabular-nums text-mute">{unread}</span>}
+            {t === "unread" && unread > 0 && <span className="rounded-md bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] px-1.5 text-[12px] font-medium leading-[18px] tabular-nums text-brand">{unread}</span>}
           </button>
         ))}
       </div>
@@ -188,7 +193,7 @@ function Panel({
       <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-${tab}`} className="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2 [scrollbar-width:thin]">
         {groups.length === 0 ? (
           <div key={tab} className="flex flex-col items-center px-6 py-12 text-center" style={{ animation: `kit-nc-in .4s ${CURVE}` }}>
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-paper-2 text-mute">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand">
               <BellIcon className="h-5 w-5" />
             </span>
             <p className="mt-4 text-[14px] font-medium text-ink">{tab === "unread" ? "You're all caught up" : "No notifications yet"}</p>
@@ -196,35 +201,40 @@ function Panel({
           </div>
         ) : (
           <ul ref={list} key={tab} onKeyDown={onListKey} aria-label={tab === "all" ? "All notifications" : "Unread notifications"}>
-            {groups.map((g, gi) => (
-              <li key={g.label} style={{ animation: `kit-nc-in .4s ${CURVE} ${gi * 40}ms both` }}>
-                <p className="px-4 pb-1 pt-3 text-[11.5px] font-medium text-mute">{g.label}</p>
-                <ul>
+            {groups.map((g) => (
+              <li key={g.label}>
+                <p className="px-4 pb-1 pt-3 text-[12.5px] font-medium text-mute">{g.label}</p>
+                <ul className="flex flex-col gap-px">
                   {g.items.map((n) => (
-                    <li key={n.id} className="group relative px-1.5">
+                    <li key={n.id} className="group relative px-1.5" style={{ animation: `kit-nc-in .4s ${CURVE} ${Math.min(shown.indexOf(n), 8) * 35}ms backwards` }}>
                       <button
                         type="button"
                         data-nc-item
                         onClick={() => {
+                          setSweep(false);
                           markRead([n.id]);
                           onOpenItem?.(n.read ? n : { ...n, read: true });
                         }}
-                        className="flex w-full gap-3 rounded-[10px] py-2.5 pl-2.5 pr-9 text-left outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:bg-paper-2 focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className={cx(
+                          "flex w-full gap-3 rounded-[10px] py-2.5 pl-2.5 pr-9 text-left outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/50",
+                          n.read ? "hover:bg-ink/6" : "bg-[color-mix(in_srgb,var(--color-brand)_7%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-brand)_11%,transparent)]",
+                        )}
+                        style={{ transitionDelay: sweep ? delay(n) : undefined }}
                       >
                         {n.actor ? (
                           <Avatar name={n.actor.name} src={n.actor.src} size="sm" />
                         ) : (
-                          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-2 text-mute">
+                          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--color-brand)_13%,transparent)] text-brand">
                             <BellIcon className="h-4 w-4" />
                           </span>
                         )}
                         <span className="min-w-0 flex-1">
-                          <span className={cx("block text-[13px] leading-snug transition-colors duration-300", n.read ? "text-ink-2" : "text-ink")}>
+                          <span className={cx("block text-[13.5px] leading-snug transition-colors duration-300", n.read ? "text-ink-2" : "font-medium text-ink")}>
                             {!n.read && <span className="sr-only">Unread: </span>}
                             {n.title}
                           </span>
                           {n.body && <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-mute">{n.body}</span>}
-                          <span className="mt-1 block text-[11.5px] tabular-nums text-mute">{ago(n.time)}</span>
+                          <span className="mt-1 block text-[12.5px] tabular-nums text-mute">{ago(n.time)}</span>
                         </span>
                       </button>
                       {/* The dot doubles as "mark as read". It fades out once read. */}
@@ -234,15 +244,16 @@ function Panel({
                         tabIndex={n.read ? -1 : 0}
                         aria-hidden={n.read || undefined}
                         onClick={(e) => {
+                          setSweep(false);
                           markRead([n.id]);
                           setStatus("Marked as read.");
                           (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
                         }}
                         className={cx(
-                          "absolute right-3 top-3.5 grid h-6 w-6 place-items-center rounded-full outline-none transition-[opacity,transform] duration-500 focus-visible:ring-2 focus-visible:ring-brand/50",
+                          "absolute right-3 top-3.5 grid h-6 w-6 place-items-center rounded-full outline-none transition-[opacity,scale] duration-500 focus-visible:ring-2 focus-visible:ring-brand/50",
                           n.read ? "pointer-events-none scale-50 opacity-0" : "opacity-100 hover:scale-110",
                         )}
-                        style={{ transitionTimingFunction: CURVE }}
+                        style={{ transitionTimingFunction: CURVE, transitionDelay: sweep ? delay(n) : undefined }}
                       >
                         <span className="h-2 w-2 rounded-full bg-brand" />
                       </button>
@@ -262,8 +273,8 @@ function Panel({
 
 /**
  * A bell with an unread count that opens a notification panel. Switch between All and Unread, read
- * them grouped by day, and mark one or all as read: the blue dot fades out. The bell rings when new
- * ones arrive. Arrow keys move through the list.
+ * them grouped by day, and mark one or all as read: the blue dots go out one after another. The bell rings
+ * when new ones arrive. Arrow keys move through the list.
  */
 export function NotificationCenter({
   notifications,
@@ -300,7 +311,7 @@ export function NotificationCenter({
       <Popover
         align={align}
         label={label}
-        className="w-[380px] !p-0"
+        className="w-[min(380px,calc(100vw-24px))] !p-0"
         onOpenChange={(o) => {
           if (o) setOpened(new Date());
         }}
@@ -310,8 +321,8 @@ export function NotificationCenter({
             {...props}
             aria-label={unread ? `${label}, ${unread} unread` : label}
             className={cx(
-              "relative grid h-9 w-9 place-items-center rounded-lg text-ink-2 outline-none transition-colors duration-200 hover:bg-paper-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/50",
-              open && "bg-paper-2 text-ink",
+              "relative grid h-9 w-9 place-items-center rounded-lg outline-none transition-[background-color,color,scale] duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/50 before:absolute before:-inset-1",
+              open ? "bg-[color-mix(in_srgb,var(--color-brand)_12%,transparent)] text-brand" : "text-ink-2 hover:bg-ink/6 hover:text-ink",
               className,
             )}
           >

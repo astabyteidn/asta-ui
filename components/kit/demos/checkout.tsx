@@ -3,9 +3,9 @@
 import { Checkout, type CheckoutLineItem } from "@/components/kit/checkout";
 
 const ITEMS: CheckoutLineItem[] = [
-  { id: "i1", name: "Linen overshirt", variant: "Oat · M", price: 68, qty: 1 },
-  { id: "i2", name: "Everyday tote", variant: "Charcoal", price: 34, qty: 1 },
-  { id: "i3", name: "Wool socks", variant: "Pack of 3", price: 18, qty: 2 },
+  { id: "i1", name: "Poppy field print", variant: "50 × 70 cm", price: 68, qty: 1, image: "/lab/art/poppies.webp" },
+  { id: "i2", name: "Parasol print", variant: "30 × 40 cm", price: 34, qty: 1, image: "/lab/art/parasol.webp" },
+  { id: "i3", name: "Wheat field cards", variant: "Pack of 6", price: 18, qty: 2, image: "/lab/art/wheat.webp" },
 ];
 
 /** Fake payment: waits a moment, declines any card ending in 0000. */

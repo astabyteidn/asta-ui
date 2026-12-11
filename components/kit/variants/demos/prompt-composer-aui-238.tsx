@@ -20,7 +20,7 @@ export default function Demo() {
         ) : (
           <ul className="flex flex-col gap-2" aria-label="Sent messages">
             {sent.slice(-2).map((m, i) => (
-              <li key={i} className="max-w-[85%] self-end rounded-[14px] rounded-br-[5px] bg-ink px-4 py-2.5 text-[13.5px] leading-relaxed text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_6px_16px_-8px_color-mix(in_srgb,var(--color-ink)_40%,transparent)] animate-[aui238d-in_.3s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none">
+              <li key={i} className="max-w-[85%] self-end rounded-[14px] rounded-br-[5px] bg-ink px-4 py-2.5 text-[13.5px] leading-relaxed text-paper shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_6px_16px_-8px_rgb(0_0_0/0.4)] animate-[aui238d-in_.3s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none">
                 {m.text}
                 <span className="mt-1 block text-[11.5px] text-paper/75">
                   With {m.context.length ? m.context.map((c) => c.label).join(", ") : "no context"}

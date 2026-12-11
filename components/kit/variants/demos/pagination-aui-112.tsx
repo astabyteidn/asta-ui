@@ -4,7 +4,7 @@ import { useState } from "react";
 import { TableFooterPager } from "@/components/kit/variants/pagination-aui-112";
 
 const CARD =
-  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_5%,transparent),0_12px_32px_-14px_color-mix(in_srgb,var(--color-ink)_20%,transparent)]";
+  "rounded-[14px] bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)]";
 
 const FIRST = ["Nadia", "Rani", "Dimas", "Laras", "Bayu", "Sekar", "Arif", "Wulan", "Galih", "Intan", "Reza", "Putri"];
 const LAST = ["Putri", "Arya", "Santoso", "Wibowo", "Halim", "Lestari", "Nugroho", "Pratama"];
@@ -46,7 +46,7 @@ export default function Demo() {
           </thead>
           <tbody className="divide-y divide-line">
             {rows.map((r) => (
-              <tr key={r.id} className="transition-[background-color] duration-150 hover:bg-paper-2/70">
+              <tr key={r.id} className="transition-[background-color] duration-150 hover:bg-ink/4">
                 <td className="px-4 py-2.5 sm:px-6">
                   <span className="flex min-w-0 items-center gap-2.5">
                     <span aria-hidden className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[10.5px] font-medium shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] ${r.tone}`}>

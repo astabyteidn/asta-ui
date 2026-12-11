@@ -11,9 +11,9 @@ export default function PhoneInputDemo() {
   const [error, setError] = useState("");
 
   return (
-    <div className="flex min-h-[460px] w-full items-start justify-center p-6 pt-12 sm:p-10 sm:pt-14">
+    <div className="flex min-h-[480px] w-full items-start justify-center p-5 pt-10 sm:p-10 sm:pt-14">
       <form
-        className="flex w-full max-w-[380px] flex-col gap-5"
+        className="flex w-full max-w-[400px] flex-col gap-5 rounded-2xl bg-paper shadow-[inset_0_1px_0_var(--color-highlight),0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent),0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-14px_rgb(0_0_0/0.2)] p-5 sm:p-6"
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
@@ -24,8 +24,8 @@ export default function PhoneInputDemo() {
         }}
       >
         <div>
-          <p className="text-[18px] font-medium tracking-[-0.02em] text-ink">Turn on two-step sign-in</p>
-          <p className="mt-1 text-[13px] leading-snug text-mute">We text a six-digit code to this number each time you sign in to Astabyte.</p>
+          <p className="text-[16px] font-medium tracking-[-0.015em] text-ink">Turn on two-step sign-in</p>
+          <p className="mt-1 text-[13.5px] leading-snug text-mute">We text you a code each time you sign in.</p>
         </div>
         <PhoneInput
           defaultCountry="ID"
@@ -38,14 +38,9 @@ export default function PhoneInputDemo() {
             setError("");
           }}
         />
-        <div className="flex items-center justify-between gap-3">
-          <p className="min-w-0 truncate text-[12px] tabular-nums text-mute" aria-live="polite">
-            {sent ? `Code sent to ${value?.e164}` : value?.e164 ? `${value.e164}${value.valid ? "" : " · keep typing"}` : "No number yet"}
-          </p>
-          <Button type="submit" size="sm" variant="accent">
-            Send code
-          </Button>
-        </div>
+        <Button type="submit" variant={sent ? "outline" : "accent"} className="w-full">
+          {sent ? `✓ Code sent to ${value?.e164}` : "Send code"}
+        </Button>
       </form>
     </div>
   );

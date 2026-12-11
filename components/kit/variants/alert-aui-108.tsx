@@ -161,7 +161,7 @@ export function DetailsAlert({
       <div id={panel} className="grid transition-[grid-template-rows] duration-300" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr", transitionTimingFunction: EASE }} inert={!isOpen}>
         <div className="min-h-0 overflow-hidden">
           <div className={cx("transition-[opacity,transform] duration-300", isOpen ? "opacity-100" : "-translate-y-1 opacity-0")} style={{ transitionTimingFunction: EASE }}>
-            <ul className="mx-2 flex flex-col divide-y divide-line rounded-[10px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent),inset_0_1px_0_var(--color-highlight)]">
+            <ul className="mx-2 flex flex-col divide-y divide-line rounded-[10px] bg-paper shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_var(--color-highlight)]">
               {items.map((it, i) => (
                 <li key={i} className="flex items-start gap-3 px-3.5 py-3">
                   <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[color-mix(in_srgb,var(--color-ink)_45%,transparent)]" />
