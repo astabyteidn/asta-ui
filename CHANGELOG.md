@@ -2,6 +2,15 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.14.0 — 2026-12-11
+
+- **Every molecule and organism, reworked.** All 75 get a raised surface, one brand moment and one blue primary action. Boxes inside boxes, white slabs, clipped text and mono labels are gone.
+- **Motion that tells you something.** The date range draws between its ends, a wrong field shakes once, the Pay button becomes a receipt and a finished step draws its tick. Most of it is transform and opacity, and Reduce motion turns it off.
+- **Dark surfaces stack the right way.** A card is now lighter than the well it sits in, the same order as light. Hover, shadow and muted text are tuned to match.
+- **A better toast.** Tap the stack to open it, press Escape to close it, and clear all of it at once. Timers wait while the tab is hidden.
+- **A few defaults change.** `AnnouncementBar` starts in its subtle look; pass `variant="ink"` for the old one. `DataTable` shows your `actions` in a bar that rises when you select rows. New props: `Field` takes `valid` and `Carousel` takes `peek`.
+- **Fixed.** Outline buttons show their top edge again in light. In HTML + CSS, the What's new tag filter works and the usage chart draws separate bars.
+
 ## 0.13.0 — 2026-12-09
 
 - **Isometric scenes.** A new page, `/isometric`, has 16 animated line-art scenes on an isometric grid. Ten are about money: cash, coins, a wallet, a card payment, a transfer, a cash machine, a receipt, a savings jar, gold bars and a bank.
