@@ -86,7 +86,7 @@ export default function PanelBar({ titles }: { titles: Record<string, string> })
   const guide = GUIDES[slug];
   const title = guide ?? titles[slug] ?? slug;
   return (
-    <div className="sticky top-14 z-20 flex h-11 items-center gap-2 rounded-t-[14px] border-b border-line bg-paper/95 px-4 text-[13px] sm:px-6">
+    <div className="sticky top-14 z-20 flex h-11 items-center gap-2 bg-[var(--color-chrome)] text-[13px] sm:px-8 xl:px-10">
       <IndexSheet />
       <Link href="/introduction" className="text-mute transition-colors hover:text-ink">
         {guide ? "Get started" : "Components"}

@@ -261,7 +261,7 @@ export function Spot({ className = "", style, children }: { className?: string; 
         if (!st.f) st.f = requestAnimationFrame(paint);
       }}
       style={style}
-      className={`spot group relative overflow-hidden rounded-xl bg-paper-2 ${className}`}
+      className={`spot group relative overflow-hidden rounded-[20px] bg-[var(--color-frame)] ${className}`}
     >
       <span ref={light} aria-hidden className="spot-light" />
       {children}

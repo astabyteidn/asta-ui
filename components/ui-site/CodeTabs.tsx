@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 type File = { name: string; path: string; code: string; html: string };
 
@@ -31,16 +31,9 @@ export default function CodeTabs({
   const [full, setFull] = useState<number | null>(null);
   const body = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
   const file = files[active];
   const lines = file.code.split("\n").length;
   const long = !fill && (prose ? file.code.length > peek * 3 : lines > Math.floor(peek / 18));
-
-  useLayoutEffect(() => {
-    const el = tabs.current[active];
-    if (el && files.length > 1) setBar({ x: el.offsetLeft, w: el.offsetWidth });
-  }, [active, files.length]);
 
   async function copy() {
     try {
@@ -67,22 +60,12 @@ export default function CodeTabs({
   const done = copied === active;
 
   return (
-    <div className={`ui-dark overflow-hidden rounded-[10px] bg-[#0e0e0f] ${fill ? "flex h-full flex-col rounded-none" : ""}`}>
-      <div className="flex shrink-0 items-center justify-between gap-3 bg-paper-2 px-2 py-2">
-        <div className="relative flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none]">
-          {bar && (
-            <span
-              aria-hidden
-              className="absolute left-0 top-0 h-8 w-px origin-left bg-[#0e0f0d] transition-transform duration-500 ease-expo"
-              style={{ transform: `translateX(${bar.x}px) scaleX(${bar.w})` }}
-            />
-          )}
+    <div className={`ui-dark ${fill ? "flex h-full flex-col bg-[var(--color-chrome)]" : "ui-frame"}`}>
+      <div className={`flex shrink-0 items-center justify-between gap-3 ${fill ? "p-2" : "pb-2"}`}>
+        <div className="flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none]">
           {files.map((f, i) => (
             <button
               key={f.path}
-              ref={(el) => {
-                tabs.current[i] = el;
-              }}
               type="button"
               title={f.path}
               onClick={() => {
@@ -90,7 +73,7 @@ export default function CodeTabs({
                 setOpen(false);
                 setFull(null);
               }}
-              className={`relative h-8 shrink-0 px-3 font-mono text-[13px] transition-colors duration-300 ${i === active ? `text-ink ${bar ? "" : "bg-[#0e0f0d]"}` : "text-mute hover:text-ink"}`}
+              className={`h-8 shrink-0 rounded-[8px] px-3 font-mono text-[13px] transition-colors duration-300 ${i === active ? `text-ink ${files.length > 1 ? "bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)]" : ""}` : "text-mute hover:text-ink"}`}
             >
               {f.name}
             </button>
@@ -108,7 +91,7 @@ export default function CodeTabs({
       </div>
       <div
         ref={wrap}
-        className={fill ? "min-h-0 flex-1 overflow-auto [scrollbar-width:thin]" : `relative ${long ? "ui-collapse" : ""}`}
+        className={fill ? "min-h-0 flex-1 overflow-auto [scrollbar-width:thin]" : `ui-stage relative ${long ? "ui-collapse" : ""}`}
         style={long ? { height: open ? (full ?? "auto") : peek } : undefined}
         onTransitionEnd={(e) => {
           if (e.target === e.currentTarget && open) setFull(null);
@@ -117,7 +100,7 @@ export default function CodeTabs({
         <div ref={body} key={active} className={`code-block ui-swap ${prose ? "code-wrap" : ""}`} dangerouslySetInnerHTML={{ __html: file.html }} />
         {long && (
           <div
-            className={`absolute inset-x-0 bottom-0 flex items-end justify-center pb-4 transition-[opacity,transform] duration-500 ease-expo ${open ? "pointer-events-none h-16" : "h-32 bg-gradient-to-t from-[#0e0f0d] via-[#0e0f0d]/80 to-transparent"}`}
+            className={`absolute inset-x-0 bottom-0 flex items-end justify-center pb-4 transition-[opacity,transform] duration-500 ease-expo ${open ? "pointer-events-none h-16" : "h-32 bg-gradient-to-t from-[var(--color-chrome)] via-[color-mix(in_srgb,var(--color-chrome)_80%,transparent)] to-transparent"}`}
           >
             <button type="button" onClick={toggle} className={`btn btn-quiet btn-sm pointer-events-auto ${open ? "opacity-70 hover:opacity-100" : ""}`}>
               {open ? "Collapse" : prose ? "Expand" : `Expand · ${lines} lines`}

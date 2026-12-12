@@ -23,10 +23,10 @@ function Segmented<T extends string>({
   const i = Math.max(0, options.findIndex((o) => o.id === value));
   const item = role === "tablist" ? "tab" : "radio";
   return (
-    <div role={role} aria-label={label} className="relative grid auto-cols-fr grid-flow-col rounded-[8px] bg-paper-2 p-0.5">
+    <div role={role} aria-label={label} className="relative grid auto-cols-fr grid-flow-col rounded-[9px] bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] p-0.5">
       <span
         aria-hidden
-        className="absolute inset-y-0.5 left-0.5 rounded-[6px] bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-transform duration-300 ease-expo motion-reduce:transition-none"
+        className="absolute inset-y-0.5 left-0.5 rounded-[7px] bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-transform duration-300 ease-expo motion-reduce:transition-none"
         style={{ width: `calc((100% - 4px) / ${options.length})`, transform: `translateX(${i * 100}%)` }}
       />
       {options.map((o, j) => (
@@ -48,7 +48,7 @@ function Segmented<T extends string>({
             onChange(n.id);
             (e.currentTarget.parentElement?.querySelectorAll("button")[options.indexOf(n)] as HTMLElement | undefined)?.focus();
           }}
-          className={`relative flex h-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] px-2.5 text-[13px] font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-accent/40 ${value === o.id ? "text-ink" : "text-mute hover:text-ink"}`}
+          className={`relative flex h-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] px-2 text-[13px] sm:px-2.5 font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-accent/40 ${value === o.id ? "text-ink" : "text-ink-2/75 hover:text-ink"}`}
         >
           {o.label}
         </button>
@@ -101,11 +101,9 @@ export default function PreviewTabs({
 
   return (
     <div
-      className={`relative -mx-[var(--gutter)] overflow-hidden sm:mx-0 sm:rounded-[14px] ${
-        light ? "bg-paper shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)]" : "ui-dark bg-paper-2"
-      }`}
+      className={`ui-frame relative ${light ? "" : "ui-dark"}`}
     >
-      <div className="flex min-h-11 flex-wrap items-center gap-2 border-b border-line px-2 py-1.5">
+      <div className="flex flex-wrap items-center gap-1.5 pb-2 sm:gap-2">
         {title && <div className="mr-1 flex min-w-0 items-center gap-2 pl-1">{title}</div>}
         <Segmented
           role="tablist"
@@ -118,7 +116,7 @@ export default function PreviewTabs({
             { id: "code", label: "Code" },
           ]}
         />
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
           {tools}
           {light && (
             <span className="hidden sm:block">
@@ -142,9 +140,9 @@ export default function PreviewTabs({
           </button>
         </div>
       </div>
-      <div className="relative">
+      <div className="ui-stage relative">
         <div
-          className={`ui-fade-panel ${light ? "bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-ink)_9%,transparent)_1px,transparent_1.2px)] [background-size:18px_18px]" : ""}`}
+          className="ui-fade-panel"
           data-on={tab === "preview"}
           inert={tab !== "preview"}
         >

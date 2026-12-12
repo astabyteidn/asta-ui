@@ -27,7 +27,7 @@ export default function UiGrid({ blocks, limit }: { blocks: LabMeta[]; limit?: n
   return (
     <div className="px-shell">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="flex gap-1 overflow-x-auto rounded-[10px] bg-paper-2 p-1">
+        <div className="flex gap-1 overflow-x-auto rounded-[10px] bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] p-1">
           {(["All", ...KINDS] as const).map((k) => (
             <button
               key={k}
@@ -52,7 +52,7 @@ export default function UiGrid({ blocks, limit }: { blocks: LabMeta[]; limit?: n
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {visible.map(({ b, i }) => (
           <Spot key={b.slug} className="flex flex-col">
-            <div className="ui-dark relative m-1.5 mb-0 aspect-[4/3] overflow-hidden rounded-lg bg-paper-2">
+            <div className="ui-dark relative m-2 mb-0 aspect-[4/3] overflow-hidden rounded-[13px] bg-[var(--color-chrome)]">
               <Live slug={b.slug} />
             </div>
             <Link href={`/${b.slug}`} className="relative flex items-end justify-between gap-4 px-4 pb-4 pt-4">

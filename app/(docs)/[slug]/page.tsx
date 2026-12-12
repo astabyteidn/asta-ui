@@ -188,17 +188,17 @@ export default async function UiComponent({ params }: Props) {
                     preview={<Live slug={v.slug} />}
                     code={vdual ? <ByPrimitive radix={<CodeTabs files={r.files} fill />} base={<CodeTabs files={b.files} fill />} /> : <CodeTabs files={r.files} fill />}
                   />
-                  <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-mute">
-                    {v.description}
-                    {r.deps.length ? (
-                      <>
-                        {" "}
-                        Needs <Code>{vdual ? <PrimitiveText radix={r.deps.join(", ")} base={b.deps.join(", ")} /> : r.deps.join(", ")}</Code>.
-                      </>
-                    ) : null}
-                  </p>
-                  <div className="mt-3">
-                    <InstallCommand slugs={[v.slug]} hasBase={vdual} />
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:px-2">
+                    <p className="max-w-2xl text-[14.5px] leading-relaxed text-mute">
+                      {v.description}
+                      {r.deps.length ? (
+                        <>
+                          {" "}
+                          Needs <Code>{vdual ? <PrimitiveText radix={r.deps.join(", ")} base={b.deps.join(", ")} /> : r.deps.join(", ")}</Code>.
+                        </>
+                      ) : null}
+                    </p>
+                    <InstallCommand slugs={[v.slug]} hasBase={vdual} compact />
                   </div>
                 </div>
               ))}
@@ -320,7 +320,7 @@ export default async function UiComponent({ params }: Props) {
             <Link
               key={dir}
               href={`/${b.slug}`}
-              className={`group flex flex-col rounded-[10px] bg-paper-2 p-5 surface-hover ${back ? "" : "sm:items-end sm:text-right"}`}
+              className={`group flex flex-col rounded-[16px] ui-panel p-5 surface-hover ${back ? "" : "sm:items-end sm:text-right"}`}
             >
               <span className="flex items-center gap-2 text-[14px] text-mute">
                 {back && <span className="btn-arrow back" />}

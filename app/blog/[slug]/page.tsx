@@ -103,7 +103,7 @@ export default async function BlogPost({ params }: Props) {
 
         <article className="ui-enter mx-auto w-full min-w-0 max-w-[680px] pb-10 [--i:2]">
           <div className="doc-body blog-body">
-            <section id="tldr" aria-label="TL;DR" className="scroll-mt-28 rounded-[12px] bg-paper-2 p-5 sm:p-6">
+            <section id="tldr" aria-label="TL;DR" className="scroll-mt-28 rounded-[16px] ui-panel p-5 sm:p-6">
               <span className="label block text-accent">TL;DR</span>
               <ul>
                 {p.tldr.map((t) => (
@@ -116,7 +116,7 @@ export default async function BlogPost({ params }: Props) {
             <Prose post={p} />
           </div>
 
-          <Link href={`/blog/${next.slug}`} className="group mt-20 flex flex-col items-end rounded-xl bg-paper-2 p-5 text-right surface-hover sm:p-6">
+          <Link href={`/blog/${next.slug}`} className="group mt-20 flex flex-col items-end rounded-[16px] ui-panel p-5 text-right surface-hover sm:p-6">
             <span className="label flex items-center gap-2 text-mute">
               Next · {postId(next)} <span className="btn-arrow" />
             </span>
