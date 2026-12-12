@@ -709,9 +709,9 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
   /* 5.2:1 on paper, 5.6:1 on paper-2. */
   --color-mute: #8a8a8d;
   --color-line: rgb(242 242 240 / 0.12);
-  --color-accent: #8aa4ff;
-  --color-brand: #8aa4ff;
-  /* 8.3:1 on brand: the light blue needs dark text, white is only 2.4:1. */
+  --color-accent: #3385ff;
+  --color-brand: #3385ff;
+  /* 5.6:1 on brand, white is only 3.5:1. Brand text is 5.1:1 on paper: a deeper blue fails as small text. */
   --color-on-brand: #0b0b0c;
   --color-signal: #f2f2f0;
   --color-on-signal: #0b0b0c;
@@ -820,9 +820,9 @@ body.ui-site {
   --color-line: color-mix(in srgb, var(--color-ink) 8%, transparent);
   --color-chrome: #151516;
   --color-frame: #1f1f22;
-  --color-accent: #8aa4ff;
-  --color-brand: #8aa4ff;
-  /* 8.3:1 on brand: the light blue needs dark text. */
+  --color-accent: #3385ff;
+  --color-brand: #3385ff;
+  /* 5.6:1 on brand. Brand text is 5.0:1 on paper and 4.7:1 on frame. */
   --color-on-brand: #0b0b0c;
   --color-signal: #f0f0ee;
   --color-on-signal: #0b0b0c;
