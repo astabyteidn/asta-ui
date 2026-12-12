@@ -52,10 +52,10 @@ export function PrimitiveSwitch({ className = "", compact = false }: { className
       <span className={compact ? "sr-only" : "label text-mute"} id={id}>
         Primitive
       </span>
-      <div role="radiogroup" aria-labelledby={id} className="relative grid grid-cols-2 rounded-[9px] bg-paper-2 p-0.5">
+      <div role="radiogroup" aria-labelledby={id} className="relative grid grid-cols-2 rounded-[9px] bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] p-0.5">
         <span
           aria-hidden
-          className="pv-slab absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[7px] bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] transition-transform duration-500 ease-expo motion-reduce:transition-none"
+          className="pv-slab absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[7px] bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)] transition-transform duration-500 ease-expo motion-reduce:transition-none"
         />
         {OPTIONS.map((o) => (
           <button
@@ -73,7 +73,7 @@ export function PrimitiveSwitch({ className = "", compact = false }: { className
               (e.currentTarget.parentElement?.querySelector(`[data-id="${next.id}"]`) as HTMLElement | null)?.focus();
             }}
             data-id={o.id}
-            className="pv-opt relative h-7 whitespace-nowrap rounded-[7px] px-3 text-[13.5px] font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-accent/40"
+            className={`pv-opt relative h-7 whitespace-nowrap rounded-[7px] ${compact ? "px-2 sm:px-3" : "px-3"} text-[13.5px] font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-accent/40`}
           >
             {o.label}
           </button>

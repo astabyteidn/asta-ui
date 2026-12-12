@@ -28,7 +28,7 @@ export default function BlogGrid({ cards, tabs }: { cards: BlogCard[]; tabs: Blo
   return (
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex max-w-full gap-1 self-start overflow-x-auto rounded-[10px] bg-paper-2 p-1 [scrollbar-width:none]" role="tablist" aria-label="Topic">
+        <div className="flex max-w-full gap-1 self-start overflow-x-auto rounded-[10px] bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] p-1 [scrollbar-width:none]" role="tablist" aria-label="Topic">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -50,7 +50,7 @@ export default function BlogGrid({ cards, tabs }: { cards: BlogCard[]; tabs: Blo
         {shown.map((c, n) => (
           <Spot key={c.slug} className="ui-rise flex flex-col" style={{ animationDelay: `${Math.min(n, 5) * 50}ms` }}>
             <div
-              className={`relative m-1.5 mb-0 aspect-[4/3] overflow-hidden rounded-lg ${c.tone === "dark" ? "ui-dark bg-paper-2" : "bg-paper shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_6%,transparent)]"}`}
+              className={`relative ui-stage m-2 mb-0 aspect-[4/3] ${c.tone === "dark" ? "ui-dark" : ""}`}
             >
               <Fit width={c.tone === "dark" ? 520 : 600}>{c.thumb}</Fit>
             </div>
@@ -63,7 +63,7 @@ export default function BlogGrid({ cards, tabs }: { cards: BlogCard[]; tabs: Blo
                 <span className="mt-2 block text-[17px] font-medium leading-snug tracking-[-0.015em]">{c.title}</span>
                 <span className="mt-1 line-clamp-2 text-[14px] leading-snug text-mute">{c.summary}</span>
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-paper text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-paper">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-paper">
                 <span className="btn-arrow" />
               </span>
             </Link>

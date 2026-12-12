@@ -25,7 +25,7 @@ export default function DocPage({
         </p>
         <div className="doc-body ui-enter mt-8 border-t border-line pt-8 [--i:3]">{children}</div>
         {next && (
-          <Link href={next.href} className="group mt-16 flex flex-col items-end rounded-[10px] bg-paper-2 p-5 text-right surface-hover">
+          <Link href={next.href} className="group mt-16 flex flex-col items-end rounded-[16px] ui-panel p-5 text-right surface-hover">
             <span className="flex items-center gap-2 text-[14px] text-mute">
               Next <span className="btn-arrow" />
             </span>

@@ -128,9 +128,9 @@ export default function IconGrid() {
 
   return (
     <div ref={rootRef} className="mt-10" style={{ "--ic-size": `${SIZE.initial}px`, "--ic-stroke": String(STROKE.initial) } as CSSProperties}>
-      <div className="sticky top-14 z-20 -mx-[var(--gutter)] bg-[var(--color-chrome)] px-[var(--gutter)] pb-3 pt-3.5 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-gradient-to-b after:from-[var(--color-chrome)] after:to-transparent before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-paper">
+      <div className="sticky top-14 z-20 -mx-[var(--gutter)] bg-[var(--color-chrome)] px-[var(--gutter)] pb-3 pt-3.5 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-gradient-to-b after:from-[var(--color-chrome)] after:to-transparent before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-[var(--color-chrome)]">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
-          <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-lg bg-paper-2 px-4 text-mute focus-within:outline-2 focus-within:outline-brand">
+          <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-lg bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] px-4 text-mute focus-within:outline-2 focus-within:outline-brand">
             <Icon name="search" className="h-4 w-4" />
             <input
               ref={searchRef}
@@ -201,7 +201,7 @@ function Slider({
   onInput: (v: number) => void;
 }) {
   return (
-    <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-lg bg-paper-2 px-3.5 lg:w-56 lg:flex-none">
+    <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-lg bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] px-3.5 lg:w-56 lg:flex-none">
       <span className="text-[13px] text-mute">{label}</span>
       <input
         type="range"
@@ -258,10 +258,10 @@ function Chips({ groups }: { groups: Group[] }) {
             document.getElementById(`icons-${g.slug}`)?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
           }}
           aria-current={active === g.slug ? "true" : undefined}
-          className="flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-paper-2 px-3 text-[13px] text-ink-2 transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand aria-[current]:bg-ink aria-[current]:text-paper"
+          className="flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] px-3 text-[13px] text-ink-2 transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand aria-[current]:bg-ink aria-[current]:text-paper"
         >
           {g.name}
-          <span className="font-mono text-[11px] tabular-nums opacity-60">{g.icons.length}</span>
+          <span className="font-mono text-[11px] tabular-nums opacity-75">{g.icons.length}</span>
         </a>
       ))}
     </nav>
@@ -301,7 +301,7 @@ const Tile = memo(function Tile({ name }: { name: IconName }) {
         data-name={name}
         aria-label={`Copy ${name} SVG`}
         title={name}
-        className="icon-hover group flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-xl bg-paper-2 text-ink-2 transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-paper))] hover:text-ink focus-visible:outline-2 focus-visible:outline-brand data-[copied]:text-brand"
+        className="icon-hover group flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-xl bg-[var(--color-frame)] text-ink-2 transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-frame))] hover:text-ink focus-visible:outline-2 focus-visible:outline-brand data-[copied]:text-brand"
       >
         <span className="grid h-8 w-8 place-items-center transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-active:scale-[.82] group-active:duration-100 motion-reduce:transition-none">
           <svg

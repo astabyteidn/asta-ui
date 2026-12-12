@@ -75,7 +75,7 @@ const Tile = memo(function Tile({ logo, onCopy }: { logo: Logo; onCopy: (l: Logo
         onClick={() => onCopy(logo, "svg")}
         aria-label={`Copy ${logo.title} SVG`}
         title={`${logo.title} · #${logo.hex}`}
-        className="logo-btn relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-paper-2 text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper-2))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="logo-btn relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-[var(--color-frame)] text-ink hover:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-frame))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <span aria-hidden className="logo-face absolute inset-0 bg-ink opacity-0" />
         <span className="relative grid h-12 w-12 place-items-center">
@@ -154,7 +154,7 @@ export default function LogoGrid() {
       </style>
 
       <div className="flex flex-col gap-2 lg:flex-row">
-        <label className="flex h-11 min-w-0 shrink-0 items-center lg:flex-1 gap-3 rounded-lg bg-paper-2 px-4 text-mute">
+        <label className="flex h-11 min-w-0 shrink-0 items-center lg:flex-1 gap-3 rounded-lg bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] px-4 text-mute">
           <Icon name="search" className="h-4 w-4 shrink-0" />
           <input
             ref={input}
@@ -181,7 +181,7 @@ export default function LogoGrid() {
         </div>
       </div>
 
-      <div className="mt-3 flex gap-1 overflow-x-auto rounded-[10px] bg-paper-2 p-1 [scrollbar-width:none]" role="group" aria-label="Category">
+      <div className="mt-3 flex gap-1 overflow-x-auto rounded-[10px] bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] p-1 [scrollbar-width:none]" role="group" aria-label="Category">
         {(["All", ...LOGO_CATEGORIES] as const).map((k) => (
           <button
             key={k}
@@ -222,7 +222,7 @@ export default function LogoGrid() {
 
 function Segmented<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
   return (
-    <div className="flex h-11 shrink-0 gap-1 rounded-lg bg-paper-2 p-1" role="group" aria-label={label}>
+    <div className="flex h-11 shrink-0 gap-1 rounded-lg bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] p-1" role="group" aria-label={label}>
       {options.map((o) => (
         <button
           key={o.id}

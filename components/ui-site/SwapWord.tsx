@@ -60,7 +60,7 @@ export default function SwapWord({ words, className = "" }: { words: string[]; c
   }, [i, paused, onScreen]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
-  const handle = "absolute h-[0.11em] w-[0.11em] min-h-[7px] min-w-[7px] border-[1.5px] border-accent bg-paper";
+  const handle = "absolute h-[0.11em] w-[0.11em] min-h-[7px] min-w-[7px] border-[1.5px] border-accent bg-[var(--color-chrome)]";
 
   return (
     <button

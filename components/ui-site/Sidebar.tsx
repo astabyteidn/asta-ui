@@ -20,8 +20,8 @@ export const GUIDES: { href: string; title: string; icon: CoreIconName }[] = [
 ];
 
 type Item = { href: string; title: string };
-type Sub = { key: string; n: number; label: string; items: Item[] };
-type Tree = { key: string; label: string; icon: CoreIconName; subs: Sub[] };
+type Sub = { key: string; label: string; items: Item[] };
+type Tree = { key: string; label: string; subs: Sub[] };
 
 const ROW = "flex w-full items-center rounded-[9px] text-left outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-accent)]";
 const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
@@ -41,7 +41,7 @@ const Chevron = ({ open }: { open: boolean }) => (
 );
 
 /**
- * Docs index as a tree: guides with icons, then Kit and Motion lab, each folding into numbered groups and then
+ * Docs index as a tree: guides, then Kit and Motion lab, each folding into groups and then
  * components. The branch with the current page starts open. Filtering opens every branch that has a match. In the
  * filter, ↑ ↓ pick a result, Enter opens it and Esc clears.
  */
@@ -62,8 +62,8 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
   const guides = GUIDES.filter((g) => match(g.title));
   const trees = (
     [
-    { key: "kit", label: "Kit", icon: "layers", subs: LAYERS.map((l, i) => ({ key: `kit/${l}`, n: i + 1, label: l, items: pick(l) })) },
-    { key: "motion", label: "Motion lab", icon: "wave", subs: KINDS.map((k, i) => ({ key: `motion/${k}`, n: i + 1, label: k, items: pick(`Motion · ${k}`) })) },
+    { key: "kit", label: "Kit", subs: LAYERS.map((l) => ({ key: `kit/${l}`, label: l, items: pick(l) })) },
+    { key: "motion", label: "Motion lab", subs: KINDS.map((k) => ({ key: `motion/${k}`, label: k, items: pick(`Motion · ${k}`) })) },
     ] as Tree[]
   )
     .map((t) => ({ ...t, subs: t.subs.filter((s) => s.items.length) }))
@@ -137,7 +137,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
   return (
     <div>
       <div className="sticky top-0 z-20 -mx-1.5 bg-[var(--color-chrome)] px-1.5 pb-3 pt-4">
-        <label className="flex h-8 items-center gap-2 rounded-lg bg-paper px-2.5 text-[13px] text-mute shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_color-mix(in_srgb,var(--color-accent)_15%,transparent)]">
+        <label className="flex h-8 items-center gap-2 rounded-lg bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] px-2.5 text-[13px] text-mute focus-within:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_color-mix(in_srgb,var(--color-accent)_15%,transparent)]">
           <Icon name="search" className="h-3.5 w-3.5" />
           <input
             ref={input}
@@ -172,10 +172,7 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
                   {link(
                     g,
                     "h-8 gap-2.5 px-2.5 text-[13.5px]",
-                    <>
-                      <Icon name={g.icon} className="h-[18px] w-[18px] text-mute" />
-                      {g.title}
-                    </>,
+                    g.title,
                   )}
                 </li>
               ))}
@@ -194,7 +191,6 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
                 return (
                   <li key={t.key}>
                     <button type="button" onClick={() => toggle(t.key, all)} aria-expanded={open} aria-controls={id} className={`${ROW} h-8 gap-2.5 px-2.5 text-[13.5px] ${hasPage(all) ? "text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}>
-                      <Icon name={t.icon} className={`h-[18px] w-[18px] ${hasPage(all) ? "text-ink" : "text-mute"}`} />
                       {t.label}
                       <Chevron open={open} />
                     </button>
@@ -212,12 +208,11 @@ export function Index({ items, onNavigate }: { items: UiItem[]; onNavigate?: () 
                                 aria-controls={subId}
                                 className={`${ROW} h-8 gap-2.5 pl-4 pr-2.5 text-[13.5px] ${hasPage(s.items) ? "text-ink" : "text-ink-2 hover:bg-[color-mix(in_srgb,var(--color-ink)_4.5%,transparent)] hover:text-ink"}`}
                               >
-                                <span className="w-3 font-mono text-[12px] tabular-nums text-mute">{s.n}</span>
                                 {s.label}
                                 <Chevron open={subOpen} />
                               </button>
                               <Fold id={subId} open={subOpen}>
-                                <ul className="ml-[1.625rem] space-y-px border-l border-ink/10 py-1 pl-2">
+                                <ul className="space-y-px py-1 pl-[1.375rem]">
                                   {s.items.map((it) => (
                                     <li key={it.href}>{link(it, "h-[30px] truncate px-2.5 text-[13px]", it.title)}</li>
                                   ))}

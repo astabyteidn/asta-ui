@@ -360,35 +360,11 @@ html[data-motion="paused"] :is(.marquee-track, .ui-marquee-track, .ui-river-trac
   transition: transform 0.55s var(--ease-expo);
 }
 .btn:hover::before { transform: none; }
-/* Tactile buttons: a lit top edge, an inner ring and a two-layer drop shadow, so they sit on the page like keys. */
-.btn-primary {
-  background-color: var(--color-ink);
-  background-image: linear-gradient(rgb(255 255 255 / 0.12), transparent);
-  color: var(--color-paper);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.2),
-    inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 40%, transparent),
-    0 1px 2px color-mix(in srgb, var(--color-ink) 16%, transparent),
-    0 4px 12px -4px color-mix(in srgb, var(--color-ink) 24%, transparent);
-}
+/* Flat buttons: a fill and nothing else. Depth comes from tone, not from shadows. */
+.btn-primary { background: var(--color-ink); color: var(--color-paper); }
 .btn-primary::before { background: rgb(255 255 255 / 0.08); }
-.btn-quiet {
-  background: color-mix(in srgb, var(--color-paper) 64%, transparent);
-  color: var(--color-ink);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--color-paper) 100%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 10%, transparent),
-    0 1px 2px color-mix(in srgb, var(--color-ink) 6%, transparent),
-    0 4px 12px -4px color-mix(in srgb, var(--color-ink) 8%, transparent);
-}
-.btn-quiet::before { background: color-mix(in srgb, var(--color-ink) 4%, transparent); }
-.btn-quiet:hover {
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--color-paper) 100%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent),
-    0 1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent),
-    0 4px 12px -4px color-mix(in srgb, var(--color-ink) 12%, transparent);
-}
+.btn-quiet { background: color-mix(in srgb, var(--color-ink) 7%, transparent); color: var(--color-ink); }
+.btn-quiet::before { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
 .btn-ghost { color: var(--color-mute); }
 .btn-ghost::before { background: var(--color-paper-2); }
 .btn-ghost:hover { color: var(--color-ink); }
@@ -691,7 +667,7 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
 .blog-body > .blog-code { margin-top: 1.25rem; }
 .blog-body > p, .blog-body > ul, .blog-body > ol, .blog-body > section > ul { font-size: 18px; }
 .doc-body strong { color: var(--color-ink); font-weight: 500; }
-.doc-body p code, .doc-body li code { background: var(--color-paper-2); padding: 0.1rem 0.35rem; font-family: var(--font-mono); font-size: 0.82em; color: var(--color-ink); word-break: break-word; }
+.doc-body p code, .doc-body li code:not(pre code) { background: var(--color-paper-2); padding: 0.1rem 0.35rem; font-family: var(--font-mono); font-size: 0.82em; color: var(--color-ink); word-break: break-word; }
 .doc-body > section > p, .doc-body > section > ul { margin-top: 1rem; font-size: 17px; line-height: 1.7; color: var(--color-ink-2); }
 .doc-body > section > ul, .changelog-sub { display: flex; flex-direction: column; gap: 0.6rem; }
 .doc-body > section > ul > li, .changelog-sub > li { position: relative; padding-left: 1.4rem; }
@@ -745,11 +721,11 @@ svg.ic-copied { animation: ic-pop .5s cubic-bezier(.16,1,.3,1) both; }
 }
 html:has(.ui-light), html:has(.ui-light) body { background: #fcfcfb; }
 .surface-hover { transition: background-color 0.3s; }
-.surface-hover:hover { background: color-mix(in srgb, var(--color-ink) 5%, var(--color-paper-2)); }
+.surface-hover:hover { background: color-mix(in srgb, var(--color-ink) 5%, var(--color-frame)); }
 
 /* Rounded, softer controls on the ui site; the main site keeps square corners. */
-.ui-light .btn { border-radius: 8px; }
-.ui-light .btn-sm { border-radius: 7px; }
+.ui-light .btn { border-radius: var(--r-btn, 10px); }
+.ui-light .btn-sm { border-radius: var(--r-btn, 8px); }
 .ui-light .kbd { border-radius: 4px; }
 .ui-light .btn-primary::before { background: var(--color-accent); }
 .ui-light .btn-primary:hover { color: var(--color-on-brand); }
@@ -782,66 +758,6 @@ html:has(.ui-light), html:has(.ui-light) body { background: #fcfcfb; }
   .ui-header::before { opacity: 1; }
 }
 @keyframes ui-header-fade { to { opacity: 1; } }
-
-/* Home timeline (components/ui-site/Timeline.tsx): a rail that fills while the list passes the middle of the screen,
-   and a node per step that lights up when the step reaches it. Scroll timelines only, transform and opacity only. */
-.ui-tl { --tl-x: 15px; }
-.ui-tl-rail, .ui-tl-fill {
-  position: absolute;
-  top: 16px;
-  bottom: 0;
-  left: var(--tl-x);
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 2px;
-  pointer-events: none;
-}
-.ui-tl-rail { background: color-mix(in srgb, var(--color-ink) 9%, transparent); }
-.ui-tl-fill { background: var(--color-brand); transform-origin: top; transform: scaleY(0); }
-.ui-tl-node {
-  position: absolute;
-  top: 0;
-  left: calc(var(--tl-x) - 16px);
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--color-paper);
-  color: var(--color-mute);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-ink) 14%, transparent);
-}
-.ui-tl-node > * { grid-area: 1 / 1; }
-.ui-tl-on {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--color-brand);
-  color: #fff;
-  opacity: 0;
-}
-@supports (animation-timeline: view()) {
-  .ui-tl { view-timeline: --ui-tl block; }
-  .ui-tl-fill {
-    animation: ui-tl-fill linear both;
-    animation-timeline: --ui-tl;
-    animation-range: cover 50vh cover calc(100% - 50vh);
-  }
-  .ui-tl-on {
-    animation: ui-tl-on linear both;
-    animation-timeline: view();
-    animation-range: cover calc(50vh - 24px) cover 50vh;
-  }
-}
-@keyframes ui-tl-fill { to { transform: scaleY(1); } }
-@keyframes ui-tl-on { to { opacity: 1; } }
-@media (min-width: 640px) { .ui-tl { --tl-x: 19px; } }
-@media (prefers-reduced-motion: reduce) {
-  .ui-tl-fill { display: none; }
-  .ui-tl-on { animation: none; }
-}
 
 /* Anchors land below the sticky header. */
 main :is(h2, h3, section)[id], :is(h2, h3, section)[id] { scroll-margin-top: 5rem; }
@@ -891,63 +807,34 @@ html { scroll-padding-top: calc(3.5rem + 1rem); }
 
 /* App shell for docs pages: the header and sidebar sit on a grey chrome, the page sits in an inset white panel,
    like a desktop app. Denser type than the marketing pages. */
-/* Site skin: dark and tactile. The chrome is the darkest layer and raised surfaces get lighter, so depth still
-   reads: panels with a hairline, a faint lit top edge and a short drop. Site only: the published tokens come from
-   .ui-light (`:root`) and .ui-dark (`.dark`); the body keeps .ui-light for its shape rules and this block wins. */
+/* Site skin: soft charcoal. Surfaces are told apart by tone alone: a ground, a frame a step lighter, and the stage
+   inside it. No hairlines, no drop shadows. Site only: the published tokens come from .ui-light (`:root`) and
+   .ui-dark (`.dark`); the body keeps .ui-light for its shape rules and this block wins. */
 body.ui-site {
-  --color-paper: #1a1a1d;
-  --color-paper-2: #111113;
-  --color-ink: #ededeb;
+  --color-paper: #19191b;
+  --color-paper-2: #101011;
+  --color-ink: #f0f0ee;
   --color-ink-2: #c4c4c0;
-  /* 5.5:1 on paper, 6.0:1 on paper-2, 6.2:1 on chrome. */
+  /* 5.2:1 on frame, 5.6:1 on paper, 5.8:1 on chrome. */
   --color-mute: #92928e;
-  --color-line: color-mix(in srgb, var(--color-ink) 10%, transparent);
-  --color-chrome: #0c0c0d;
+  --color-line: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --color-chrome: #151516;
+  --color-frame: #1f1f22;
   --color-accent: #8aa4ff;
   --color-brand: #8aa4ff;
   /* 8.3:1 on brand: the light blue needs dark text. */
   --color-on-brand: #0b0b0c;
-  --color-signal: #ededeb;
+  --color-signal: #f0f0ee;
   --color-on-signal: #0b0b0c;
   --color-highlight: rgb(255 255 255 / 0.06);
   color-scheme: dark;
   background: var(--color-chrome);
 }
 body.ui-site .ui-header::before { background: var(--color-chrome); }
-html:has(body.ui-site), html:has(body.ui-site) body.ui-site { background: #0c0c0d; }
-.ui-panel {
-  background: var(--color-paper);
-  box-shadow:
-    0 0 0 0.5px color-mix(in srgb, var(--color-ink) 12%, transparent),
-    0 1px 2px color-mix(in srgb, var(--color-ink) 5%, transparent),
-    0 3px 3px color-mix(in srgb, var(--color-ink) 3%, transparent),
-    inset 0 0 1px 0.5px var(--color-highlight);
-}
-/* A selected row: a small white key lifted off the chrome. */
-.ui-key {
-  background: var(--color-paper);
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--color-ink) 12%, transparent), 0 1px 2px color-mix(in srgb, var(--color-ink) 7%, transparent), inset 0 1px 0 var(--color-highlight);
-}
-/* A product window: the frame around a live demo, with a quiet title bar. */
-.ui-window {
-  border-radius: 18px;
-  padding: 6px;
-  background: color-mix(in srgb, var(--color-paper) 55%, transparent);
-  box-shadow:
-    inset 0 1px 0 var(--color-highlight),
-    inset 0 0 0 1px color-mix(in srgb, var(--color-highlight) 55%, transparent),
-    0 0 0 0.5px color-mix(in srgb, var(--color-ink) 12%, transparent),
-    0 24px 48px -24px color-mix(in srgb, var(--color-ink) 22%, transparent);
-}
-.ui-window-bar { display: flex; align-items: center; gap: 0.75rem; height: 2rem; padding: 0 0.6rem; }
-.ui-window-dots { display: flex; gap: 6px; }
-.ui-window-dots i { width: 10px; height: 10px; border-radius: 9999px; background: color-mix(in srgb, var(--color-ink) 14%, transparent); }
-/* Light streaks behind the hero, in the one brand blue. Static, decorative. */
-.ui-streaks {
-  position: absolute;
-  inset: -10% -20% -10% 35%;
-  pointer-events: none;
-  background: repeating-linear-gradient(115deg, transparent 0 46px, color-mix(in srgb, var(--color-brand) 16%, transparent) 46px 58px, color-mix(in srgb, var(--color-ink) 10%, transparent) 58px 62px, transparent 62px 96px);
-  mask-image: radial-gradient(60% 55% at 70% 40%, #000 0%, transparent 72%);
-  transform: skewY(-6deg);
-}
+html:has(body.ui-site), html:has(body.ui-site) body.ui-site { background: #151516; }
+.ui-panel { background: var(--color-frame); }
+/* A selected row. */
+.ui-key { background: color-mix(in srgb, var(--color-ink) 8%, transparent); }
+/* The frame around a live demo: one step lighter than the page, with the stage set into it. */
+.ui-frame { border-radius: 20px; padding: 8px; background: var(--color-frame); }
+.ui-stage { border-radius: 13px; overflow: hidden; background: var(--color-chrome); }

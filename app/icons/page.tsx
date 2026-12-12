@@ -35,7 +35,7 @@ export default function Icons() {
 
       <section className="mt-16 grid gap-3 sm:grid-cols-3" aria-label="How they're drawn">
         {RULES.map(([t, d], i) => (
-          <div key={t} className="rounded-xl bg-paper-2 p-6">
+          <div key={t} className="rounded-[16px] ui-panel p-6">
             <span className="label tabular-nums text-accent">§ {String(i + 1).padStart(2, "0")}</span>
             <p className="mt-6 flex items-center gap-2 text-[18px] font-medium tracking-[-0.01em]">{t}</p>
             <p className="mt-2 text-[15px] leading-relaxed text-mute">{d}</p>

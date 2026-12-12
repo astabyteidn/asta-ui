@@ -21,7 +21,7 @@ export default function InstallTabs({ items }: { items: { id: string; label: str
   }, [ids]);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   return (
-    <div className="overflow-hidden rounded-[14px] bg-paper shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ink)_9%,transparent),0_1px_2px_rgb(0_0_0/0.04)]">
+    <div className="overflow-hidden rounded-[20px] bg-[var(--color-frame)]">
       <div role="tablist" aria-label="Ways to install" className="flex gap-1 overflow-x-auto border-b border-line px-2.5 pt-2 [scrollbar-width:none]">
         {items.map((it, j) => (
           <button
