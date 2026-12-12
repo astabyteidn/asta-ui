@@ -13,7 +13,7 @@ Light is the default (`:root`). Previews and code sit on dark stages (`.dark`).
 | `ink` | `#0a0a0a` | `#f2f2f0` | Headlines, main text, solid buttons |
 | `ink-2` | `#3b3b3a` | `#cfcfcc` | Body copy, ghost buttons |
 | `mute` | `#8a8a87` | `#7d7d80` | Secondary text, hints |
-| `brand` | `#2f54eb` | `#8aa4ff` | The one blue. Accent buttons, focus rings, active states, link underlines |
+| `brand` | `#2f54eb` | `#3385ff` | The one blue. Accent buttons, focus rings, active states, link underlines |
 | `signal` | `#0a0a0a` | `#f2f2f0` | Strong neutral highlight (bullets, active chips) |
 | `on-signal` | `#ffffff` | `#0b0b0c` | Text on a `signal` fill |
 | `line` | `rgb(10 10 10 / 0.1)` | `rgb(242 242 240 / 0.12)` | Rare separators, inset outlines |

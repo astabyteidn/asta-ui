@@ -176,7 +176,7 @@ Copy the block for your surface into a Tailwind v4 stylesheet. The references ex
   --color-ink: #f2f2f0;
   --color-ink-2: #cfcfcc;
   --color-mute: #7d7d80;
-  --color-brand: #8aa4ff;
+  --color-brand: #3385ff;
   --color-signal: #f2f2f0;
   --color-on-signal: #0b0b0c;
   --color-line: rgb(242 242 240 / 0.12);
