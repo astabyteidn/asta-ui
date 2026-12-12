@@ -2,6 +2,13 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.15.0 — 2026-12-12
+
+- **A lighter site.** Surfaces on ui.astabyte.com are flat, with no hairline or drop shadow. Every live demo sits in one frame around a stage.
+- **Real components on the home page.** A wall of live components replaces the motion lab tabs and the timeline. Each tile opens its page.
+- **Better on phones.** The docs keep 16px at the sides instead of 32px. The preview toolbar fits on one row from 390px, and the code tabs no longer hide behind Copy.
+- **A brighter dark blue.** The dark brand blue goes from `#8aa4ff` to `#3385ff`. Blue text still passes 4.5:1, and labels on blue stay dark. This changes the `.dark` token, so dark installs get it too. Light stays `#2f54eb`.
+
 ## 0.14.0 — 2026-12-11
 
 - **Every molecule and organism, reworked.** All 75 get a raised surface, one brand moment and one blue primary action. Boxes inside boxes, white slabs, clipped text and mono labels are gone.
