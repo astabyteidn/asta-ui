@@ -7,7 +7,7 @@ import Icon from "@/components/icons/Icon";
 import { uiItems } from "@/lib/ui-catalog";
 import { MotionToggle } from "./MotionPause";
 import { Index } from "./Sidebar";
-import { activeKey, ITEMS } from "./SiteNav";
+import { activeKey, ASSETS, ITEMS } from "./SiteNav";
 
 /**
  * Phone menu, the only menu on small screens: the site links in a compact grid, GitHub and the motion switch, then the
@@ -16,7 +16,7 @@ import { activeKey, ITEMS } from "./SiteNav";
 export default function MobileMenu({ studio, children }: { studio: string; children?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
-  const current = path.startsWith("/isometric") ? "isometric" : activeKey(path);
+  const current = ASSETS.find((a) => path.startsWith(a.href))?.key ?? activeKey(path);
 
   // Close on route change (back/forward too), adjusted during render instead of in an effect.
   const [at, setAt] = useState(path);
@@ -35,7 +35,7 @@ export default function MobileMenu({ studio, children }: { studio: string; child
     };
   }, [open]);
 
-  const links = [...ITEMS.flatMap((i) => (i.key === "logos" ? [i, { key: "isometric", label: "Isometric", href: "/isometric" }] : [i])), { key: "studio", label: "Studio", href: `${studio}/?utm_source=ui`, external: true }];
+  const links = [...ITEMS.flatMap((i) => (i.key === "assets" ? ASSETS : [i])), { key: "studio", label: "Studio", href: `${studio}/?utm_source=ui`, external: true }];
   const close = () => setOpen(false);
 
   return (

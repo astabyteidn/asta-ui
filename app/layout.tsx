@@ -8,6 +8,7 @@ import CommandMenu from "@/components/ui-site/CommandMenu";
 import GitHubStars from "@/components/ui-site/GitHubStars";
 import MobileMenu from "@/components/ui-site/MobileMenu";
 import { MotionToggle } from "@/components/ui-site/MotionPause";
+import { assetsArt } from "@/components/ui-site/AssetsArt";
 import SiteNav from "@/components/ui-site/SiteNav";
 import { DESIGN_URL } from "@/lib/design";
 import { MOTION_SCRIPT } from "@/lib/motion";
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Astabyte
           <span className="rounded-[5px] bg-brand/10 px-1.5 font-mono text-[11px] leading-[18px] text-brand">UI</span>
         </Link>
-        <SiteNav />
+        <SiteNav art={assetsArt()} />
         <div className="ml-auto flex items-center gap-1">
           <CommandMenu />
           <span className="hidden items-center gap-1 lg:flex">
