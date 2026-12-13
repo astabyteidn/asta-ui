@@ -2,6 +2,13 @@
 
 Releases are git tags (`vX.Y.Z`); pushing a tag deploys ui.astabyte.com. Merging to `main` does not.
 
+## 0.16.0 — 2026-12-13
+
+- **Illustrations.** A new page, `/illustrations`, has 15 spot illustrations: ink lines over watercolor washes. Each one is a single SVG. Click one to copy it. Use them for free in personal and commercial work.
+- **Theme them with CSS.** Lines take the text colour. Set `--ill-wash` to your brand colour and `--ill-paper` to your background.
+- **New blog cards.** Each blog card now shows the post's illustration instead of a live demo.
+- **An Assets menu.** The navbar has one Assets menu for Icons, Logos, Isometric and Illustrations, each with a real preview. Isometric is no longer in the Motion menu.
+
 ## 0.15.0 — 2026-12-12
 
 - **A lighter site.** Surfaces on ui.astabyte.com are flat, with no hairline or drop shadow. Every live demo sits in one frame around a stage.
