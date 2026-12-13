@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { kitItems } from "@/lib/kit";
 import { labBlocks } from "@/lib/lab";
 import { DESIGN_URL } from "@/lib/design";
@@ -14,10 +14,17 @@ export const ITEMS: Item[] = [
   { key: "components", label: "Components", href: "/#kit" },
   { key: "motion", label: "Motion", href: "/#components" },
   { key: "showcase", label: "Showcase", href: "/showcase" },
-  { key: "icons", label: "Icons", href: "/icons" },
-  { key: "logos", label: "Logos", href: "/logos" },
+  { key: "assets", label: "Assets", href: "/illustrations" },
   { key: "blog", label: "Blog", href: "/blog" },
   { key: "design", label: "Design", href: DESIGN_URL, external: true },
+];
+
+/** The pages in the Assets menu. The phone menu lists them one by one. */
+export const ASSETS = [
+  { key: "icons", label: "Icons", href: "/icons", description: "One stroke, two sizes, with motion." },
+  { key: "logos", label: "Logos", href: "/logos", description: "Tools and brands as clean SVG." },
+  { key: "isometric", label: "Isometric", href: "/isometric", description: "Line-art scenes that move." },
+  { key: "illustrations", label: "Illustrations", href: "/illustrations", description: "Ink and watercolor spot art." },
 ];
 
 const GUIDES = ["/introduction", "/installation", "/skill", "/css", "/prompts", "/changelog"];
@@ -29,15 +36,13 @@ export function activeKey(path: string) {
   if (KIT.has(path)) return "components";
   if (LAB.has(path)) return "motion";
   if (path.startsWith("/showcase")) return "showcase";
-  if (path.startsWith("/icons")) return "icons";
-  if (path.startsWith("/logos")) return "logos";
-  if (path.startsWith("/isometric")) return "motion";
+  if (ASSETS.some((a) => path.startsWith(a.href))) return "assets";
   if (path.startsWith("/blog")) return "blog";
   return null;
 }
 
 type Link_ = { title: string; description?: string; href: string; icon?: string };
-type Menu = { width: number; tiles?: Link_[]; columns?: { heading: string; links: Link_[] }[]; feature?: Link_ & { cta: string; stat: string } };
+type Menu = { width: number; cards?: typeof ASSETS; tiles?: Link_[]; columns?: { heading: string; links: Link_[] }[]; feature?: Link_ & { cta: string; stat: string } };
 
 const pick = (slugs: string[]) =>
   slugs.flatMap((s) => {
@@ -68,22 +73,14 @@ const MENUS: Record<string, Menu> = {
     feature: { stat: String(kitItems.length), title: "components", description: "From the smallest atom to whole sections. Every demo is live.", href: "/#kit", cta: "Browse the kit" },
   },
   motion: {
-    width: 760,
+    width: 560,
     columns: [
       { heading: "Commerce", links: pick(["add-to-cart", "cart-drawer", "card-checkout", "seat-picker"]) },
       { heading: "Feedback", links: pick(["payment-status", "hold-to-confirm", "now-playing", "shipment-tracker"]) },
-      {
-        heading: "Isometric",
-        links: [
-          { title: "All scenes", href: "/isometric" },
-          { title: "Cash stack", href: "/isometric#cash" },
-          { title: "Money transfer", href: "/isometric#transfer" },
-          { title: "Savings jar", href: "/isometric#jar" },
-        ],
-      },
     ],
     feature: { stat: String(labBlocks.length), title: "motion experiments", description: "Physics, springs and real resistance, in finished product UI.", href: "/#components", cta: "Open the lab" },
   },
+  assets: { width: 840, cards: ASSETS },
 };
 
 const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
@@ -94,10 +91,26 @@ const Glyph = ({ d }: { d: string }) => (
   </svg>
 );
 
-function Panel({ menu, close }: { menu: Menu; close: () => void }) {
+function Panel({ menu, art, close }: { menu: Menu; art?: Record<string, ReactNode>; close: () => void }) {
   const link = "rounded-lg outline-none transition-colors duration-150 hover:bg-paper-2 focus-visible:bg-paper-2";
   return (
     <div className="p-2">
+      {menu.cards && (
+        <div className="grid grid-cols-4 gap-1">
+          {menu.cards.map((c) => (
+            <Link key={c.href} href={c.href} onClick={close} data-nav-link className="group/card flex flex-col rounded-[10px] p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
+              <span
+                aria-hidden
+                className="ui-nav-art relative block aspect-[4/3] overflow-hidden rounded-lg bg-paper-2 text-ink shadow-[inset_0_0_0_1px_transparent] transition-shadow duration-150 group-hover/card:shadow-[inset_0_0_0_1px_var(--color-line)]"
+              >
+                {art?.[c.key]}
+              </span>
+              <span className="mt-2.5 px-1.5 text-[14px] font-medium text-ink">{c.label}</span>
+              <span className="mt-0.5 px-1.5 pb-1 text-[12.5px] leading-snug text-mute">{c.description}</span>
+            </Link>
+          ))}
+        </div>
+      )}
       {menu.tiles && (
         <div className="grid grid-cols-2 gap-0.5">
           {menu.tiles.map((t) => (
@@ -149,11 +162,11 @@ function Panel({ menu, close }: { menu: Menu; close: () => void }) {
 }
 
 /**
- * Site header nav: plain links, the current section in ink and the rest muted. Docs, Components and Motion open a
+ * Site header nav: plain links, the current section in ink and the rest muted. Docs, Components, Motion and Assets open a
  * mega menu (the kit's Navbar pattern): one shared panel that morphs its size between menus while the new content
  * slides in from the side you moved toward. Hover with intent, click, or Enter / ArrowDown from the keyboard.
  */
-export default function SiteNav() {
+export default function SiteNav({ art }: { art?: Record<string, ReactNode> }) {
   const path = usePathname();
   const current = activeKey(path);
   const [open, setOpen] = useState<string | null>(null);
@@ -287,6 +300,9 @@ export default function SiteNav() {
       <style href="asta-site-nav" precedence="asta">{`
         @keyframes ui-nav-in { from { opacity: 0; transform: translateX(calc(var(--nav-dir) * 12px)); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .ui-nav-panel, .ui-nav-panel * { animation: none !important; transition-duration: 0s !important; } }
+        html[data-motion="paused"] .ui-nav-art * { animation: none !important; }
+        html[data-motion="paused"] .ui-nav-art .tr { opacity: 0; }
+        .ui-nav-panel[inert] .ui-nav-art * { animation-play-state: paused !important; }
       `}</style>
       {/* perf-ok: the pill's width snaps to each trigger; only its transform and opacity are animated */}
       <span ref={pill} aria-hidden className={`pointer-events-none absolute left-0 top-0 h-8 rounded-md bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] opacity-0 transition-[transform,opacity] duration-250 ${EASE}`} />
@@ -360,7 +376,7 @@ export default function SiteNav() {
               ref={content}
               style={{ "--nav-dir": dir, width: `min(${menu.width}px, calc(100vw - 48px))`, animation: slide ? "ui-nav-in .26s cubic-bezier(.16,1,.3,1) both" : undefined } as React.CSSProperties}
             >
-              <Panel menu={menu} close={() => show(null)} />
+              <Panel menu={menu} art={art} close={() => show(null)} />
             </div>
           )}
         </div>
