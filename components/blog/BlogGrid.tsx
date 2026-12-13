@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Spot } from "@/components/ui-site/Live";
-import { Fit } from "@/components/ui-site/KitGrid";
 
 export type BlogCard = {
   slug: string;
@@ -12,8 +11,8 @@ export type BlogCard = {
   title: string;
   summary: string;
   meta: string;
-  tone: "light" | "dark";
-  thumb: ReactNode;
+  /** The post's illustration, one SVG string. */
+  art: string;
 };
 
 export type BlogTab = { id: string; label: string; lead: string };
@@ -49,11 +48,12 @@ export default function BlogGrid({ cards, tabs }: { cards: BlogCard[]; tabs: Blo
       <div key={tab} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {shown.map((c, n) => (
           <Spot key={c.slug} className="ui-rise flex flex-col" style={{ animationDelay: `${Math.min(n, 5) * 50}ms` }}>
+            {/* Its own layer, so the SVG filters paint once and not again when the spotlight moves. */}
             <div
-              className={`relative ui-stage m-2 mb-0 aspect-[4/3] ${c.tone === "dark" ? "ui-dark" : ""}`}
-            >
-              <Fit width={c.tone === "dark" ? 520 : 600}>{c.thumb}</Fit>
-            </div>
+              aria-hidden
+              className="relative ui-stage m-2 mb-0 aspect-[4/3] text-ink [--ill-paper:var(--color-chrome)] [--ill-wash:var(--color-brand)] [transform:translateZ(0)] [&>svg]:absolute [&>svg]:inset-0 [&>svg]:h-full [&>svg]:w-full"
+              dangerouslySetInnerHTML={{ __html: c.art }}
+            />
             <Link href={`/blog/${c.slug}`} className="relative flex flex-1 items-end justify-between gap-4 px-4 pb-4 pt-4">
               <span className="min-w-0">
                 <span className="label flex gap-3 text-mute">

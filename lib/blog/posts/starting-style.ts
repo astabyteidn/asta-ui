@@ -88,7 +88,6 @@ Older browsers ignore the new rules. The element shows and hides instantly, exac
 
 \`@starting-style\` handles one element coming and going. To animate between two whole states of a page, use [View Transitions](/blog/view-transitions).
 `,
-  thumb: "toast",
   demos: {
     popover: {
       title: "popover · @starting-style",

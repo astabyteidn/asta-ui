@@ -33,6 +33,4 @@ export type Post = {
   tldr: string[];
   body: string;
   demos?: Record<string, DemoMeta>;
-  /** Demo id to use as the card thumbnail on /blog. Defaults to the first demo. */
-  thumb?: string;
 };
