@@ -53,22 +53,6 @@ function useOffscreen(ref: RefObject<HTMLElement | null>) {
 }
 
 /**
- * A demo as a still-ish thumbnail, e.g. on a blog card: no header, no controls to tab into, and the same pause rules
- * as the full frame.
- */
-export function DemoStill({ children }: { children: ReactNode }) {
-  const stage = useRef<HTMLDivElement>(null);
-  const motionPaused = useMotionPaused();
-  const paused = useOffscreen(stage) || motionPaused;
-  const [claim] = useState(() => () => {});
-  return (
-    <div ref={stage} data-paused={paused} className="blog-stage pointer-events-none h-full w-full" inert aria-hidden>
-      <DemoCtx.Provider value={{ n: 0, paused, claim }}>{children}</DemoCtx.Provider>
-    </div>
-  );
-}
-
-/**
  * The stage for a blog demo: a header with a title and Replay, the live demo (mounted near the viewport), then the
  * code and a caption. Replay remounts the demo unless it uses `useReplay`. Animations pause offscreen, on a hidden tab
  * and when the visitor pauses motion (the header button, shared with every frame on the page).

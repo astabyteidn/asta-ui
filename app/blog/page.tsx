@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BlogGrid, { type BlogCard, type BlogTab } from "@/components/blog/BlogGrid";
-import { thumbOf } from "@/components/blog/Thumb";
 import Icon from "@/components/icons/Icon";
+import { ILLUSTRATIONS } from "@/components/illustrations/illustrations";
 import { GROUPS, POSTS, postId, readingTime } from "@/lib/blog";
 import { DESIGN_URL } from "@/lib/design";
 
@@ -34,7 +34,7 @@ export default function Blog() {
       title: p.title,
       summary: p.summary,
       meta: [SHORT[p.group], `${readingTime(p)} min`, demos ? `${demos} demos` : ""].filter(Boolean).join(" · "),
-      ...thumbOf(p),
+      art: ILLUSTRATIONS.find((i) => i.slug === p.slug)?.svg ?? "",
     };
   });
 

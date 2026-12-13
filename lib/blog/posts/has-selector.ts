@@ -98,7 +98,6 @@ Old browsers drop the whole rule they do not understand. Plan for that:
 
 Last stop in this group: keeping all of this smooth on a cheap phone. Next: [Smooth on a mid-range phone](/blog/smooth-on-phones).
 `,
-  thumb: "bulk",
   demos: {
     field: {
       title: "A field that styles itself",
