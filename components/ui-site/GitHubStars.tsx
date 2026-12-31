@@ -2,12 +2,16 @@ import Icon from "@/components/icons/Icon";
 
 const REPO = "astabyteidn/asta-ui";
 
-/** Star count from the GitHub API, refreshed hourly. Falls back to no number if the API is down or rate-limited. */
+/**
+ * Star count from the GitHub API, read once at build time. Falls back to no number if the API is down or rate-limited.
+ * No `revalidate`: this sits in the root layout, so it would re-render every page at runtime, where the component
+ * sources that lib/ui-source.ts reads are not in the image.
+ */
 async function stars(): Promise<number | null> {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}`, {
       headers: { Accept: "application/vnd.github+json" },
-      next: { revalidate: 3600 },
+      cache: "force-cache",
     });
     if (!res.ok) return null;
     const n = (await res.json()).stargazers_count;

@@ -53,6 +53,11 @@ const rules: { rule: string; level: Level; test: (src: string, line: string, i: 
     test: (_s, line) => /\btransition-all\b|\btransition(-property)?\s*:\s*["'`]?all\b/.test(line),
   },
   {
+    rule: "timed revalidate (pages are built once: a re-render at runtime fails, the image has no component sources)",
+    level: "error",
+    test: (_s, line) => /\brevalidate\s*:/.test(line),
+  },
+  {
     rule: "scale(0) / scale-0 (surfaces enter at ≥0.9 with opacity; mark a real dot or ripple with perf-ok and why)",
     level: "error",
     test: (_s, line) => /\bscale\(\s*0\s*(,\s*0\s*)?\)|(?<![\w-])scale-0(?![\w.-])/.test(line),
